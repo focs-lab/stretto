@@ -27,9 +27,12 @@ OUT on the shared file system:
            nodes the ranks ran on, and which alternatives take a message from another node
   replay   every finding of every trace forced by stretto.confirm on the same nodes, with its
            control (OUT/<name>/replays.csv)
+  protocol-calibrate  the campaign's timeout calibration (RULE.md Section 2.1) of a configuration
+           on the job's nodes: 10 runs of the fixed version per tool setting, then
+           experiments/protocol/calibrate.py derive (OUT/protocol/results/<subject>/timeouts.csv)
   protocol one run of the campaign's own harness (experiments/protocol/run.py run: its file
            unchanged, its launcher constant set to the job's launcher, its ranks in blocks over
-           every node) on the job's nodes, the row in
+           every node) on the job's nodes, at the calibrated T, the row in
            OUT/protocol/results/<subject>/<tool>[-<setting>].csv
   protocol-replays  the campaign's replays (experiments/protocol/replays.py, unchanged) of the
            alternatives those traced runs predicted, on the job's nodes
@@ -52,8 +55,9 @@ usage: job.py setup --out OUT [--launcher srun|mpirun] [--pmi pmix|pmi2] [--runt
        job.py env --out OUT [--map node|slot|block] [--np N] [--bind core|hwthread|none]
        job.py analyse --out OUT --name NAME [--sp]
        job.py replay --out OUT --name NAME [--timeout T] [--all] [--max K] -- EXE [ARGS...]
-       job.py protocol --out OUT -- <run.py run arguments without --row>
-       job.py protocol-replays --out OUT --subject S --config C --timeout T [--max K]
+       job.py protocol-calibrate --out OUT --subject S --config C [--tools TOOL:SETTING ...] [--runs 10] [--cap SECONDS]
+       job.py protocol --out OUT -- <run.py run arguments without --row; --timeout only to override the calibration>
+       job.py protocol-replays --out OUT --subject S --config C [--timeout T] [--max K]
 """
 import argparse
 import csv
@@ -489,6 +493,9 @@ PATCH = ("import os, sys; sys.path.insert(0, %r); sys.argv[0] = os.path.join(%r,
          "OMPI_MCA_rmaps_base_mapping_policy=os.environ['STRETTO_PROTOCOL_MAP']); ") % (PROTOCOL, PROTOCOL)
 RUN_PY = PATCH % "run.py" + "sys.exit(run.main())"
 REPLAYS_PY = PATCH % "replays.py" + "import replays; sys.exit(replays.main())"
+# the tools and settings of the protocol that run without the image (experiments/protocol/run.py):
+# NINJA's library and MUST are built in the image only
+NATIVE_TOOLS = ["plain:-", "delays:D50", "stretto:traced"]
 
 
 def protocol_config(subject, config):
@@ -520,6 +527,17 @@ def protocol_env(job, d, np):
     os.environ.setdefault("KEEP_TRACES", os.path.join(d, "keep"))
 
 
+def calibrated(d, subject, config, tool, setting):
+    """(T, cannot run) of a configuration's tool setting from the calibration of this job's
+    protocol directory (RESULTS/<subject>/timeouts.csv, calibrate.py derive): the replays take
+    the traced runs' T, as schedule.py's timeout_key gives them; (None, "") when not calibrated."""
+    key = ("stretto", "traced") if tool == "stretto" else (tool, setting)
+    for r in rows.read(os.path.join(d, "results", subject, "timeouts.csv")):
+        if (r["config"], r["tool"], r["setting"]) == (config,) + key:
+            return (int(r["T"]) if r["T"] else None), r.get("cannot_run", "")
+    return None, ""
+
+
 def protocol_row(job, d, np, r, table):
     import run as protocol_run
     r.update(job_columns(job, "block", np))
@@ -533,36 +551,103 @@ def protocol_run(job, d, args, row):
 def protocol(a):
     """One run of experiments/protocol/run.py on the job's nodes, as the campaign runs it on one
     node: every rank on a hardware thread of its own, in blocks of consecutive ranks per node
-    (protocol_map). The row lands in OUT/protocol/results/<subject>/<tool>[-<setting>].csv with
-    the job's columns, where protocol-replays (replays.py) finds the traced runs."""
+    (protocol_map). Without --timeout among run.py's arguments, the run takes the T of the job's
+    calibration (protocol-calibrate), and a setting the calibration found unable to run
+    (amendment 34) gets the row that says so, as schedule.py writes it, with nothing run. The row
+    lands in OUT/protocol/results/<subject>/<tool>[-<setting>].csv with the job's columns, where
+    protocol-replays (replays.py) finds the traced runs."""
     job = load(a.out)
     d = os.path.join(os.path.abspath(a.out), "protocol")
     ap = argparse.ArgumentParser()
-    for k in ("subject", "config", "tool", "setting"):
+    for k in ("subject", "config", "version", "tool", "setting"):
         ap.add_argument("--" + k, required=True)
+    ap.add_argument("--run", type=int, required=True)
+    ap.add_argument("--timeout", type=int, default=0)
     known, _ = ap.parse_known_args(a.cmd)
     s, c = protocol_config(known.subject, known.config)
     protocol_env(job, d, c["np"])
     table = known.tool if known.setting == "-" else "%s-%s" % (known.tool, known.setting)
     tag = re.sub(r"[^A-Za-z0-9._=-]+", "_", "-".join(x.lstrip("-") for x in a.cmd))
     row = os.path.join(d, "rows", tag + ".json")
-    p = protocol_run(job, d, a.cmd, row)
+    cmd = list(a.cmd)
+    if not known.timeout:
+        t, cannot = calibrated(d, known.subject, known.config, known.tool, known.setting)
+        if cannot:
+            r = {"subject": known.subject, "config": known.config, "np": c["np"], "mpi": c["mpi"],
+                 "version": known.version, "label": "", "tool": known.tool, "setting": known.setting, "run": known.run,
+                 "result": "CANNOT-RUN", "seconds": 0, "says": "", "symptom": False, "reported": False,
+                 "failure": cannot, "detail": ""}
+            r.update(rows.common(0, commit=job["commit"], category="cannot-run"))
+            protocol_row(job, d, c["np"], r, table)
+            print("%s %s %s %s %s run %d: %s" % (known.subject, known.config, known.version, known.tool, known.setting,
+                                                 known.run, cannot), flush=True)
+            return 0
+        if t is None:
+            raise SystemExit("job.py: no calibrated T for %s %s %s %s in %s (run protocol-calibrate first, or give "
+                             "--timeout)" % (known.subject, known.config, known.tool, known.setting,
+                                             os.path.join(d, "results", known.subject, "timeouts.csv")))
+        cmd += ["--timeout", str(t)]
+    p = protocol_run(job, d, cmd, row)
     if p.returncode == 0 and os.path.exists(row):
         with open(row) as fh:
             protocol_row(job, d, c["np"], json.load(fh), table)
     return p.returncode
 
 
+def protocol_calibrate(a):
+    """The timeout calibration of the campaign (RULE.md Section 2.1, amendments 5 and 34) on the
+    job's nodes, as schedule.py runs a configuration's "<subject>/calibrate" block on one node:
+    for each tool setting, --runs runs of the fixed version (run.py --calibration: a traced run's
+    trace is neither kept nor analysed) at most CALIBRATION_CAP seconds each, none after the
+    first STOP_AFTER if those all reached the cap; their rows in OUT/protocol/results/<subject>/
+    calibrate.csv. Then calibrate.py derive writes the subject's timeouts.csv, which the protocol
+    and protocol-replays steps read."""
+    import calibrate
+    job = load(a.out)
+    d = os.path.join(os.path.abspath(a.out), "protocol")
+    s, c = protocol_config(a.subject, a.config)
+    protocol_env(job, d, c["np"])
+    cap = a.cap or calibrate.CALIBRATION_CAP
+    for ts in a.tools:
+        tool, _, setting = ts.partition(":")
+        secs = []
+        for i in range(1, a.runs + 1):
+            if calibrate.stopped(secs, cap):
+                print("%s %s %s %s: its first %d calibration runs reached the %d s cap; no more (amendment 34)"
+                      % (a.subject, a.config, tool, setting, calibrate.STOP_AFTER, cap), flush=True)
+                break
+            args = ["--subject", a.subject, "--config", a.config, "--version", "fix", "--tool", tool, "--setting", setting,
+                    "--run", str(i), "--timeout", str(cap), "--calibration"]
+            row = os.path.join(d, "rows", "calibrate-%s-%s-%s-%s-%d.json" % (a.subject, a.config, tool, setting, i))
+            p = protocol_run(job, d, args, row)
+            if p.returncode or not os.path.exists(row):
+                return p.returncode or 1
+            with open(row) as fh:
+                r = json.load(fh)
+            secs.append(float(r["seconds"]) if r["result"] != "KILLED" else float(cap))
+            protocol_row(job, d, c["np"], r, "calibrate")
+    p = subprocess.run([sys.executable, os.path.join(PROTOCOL, "calibrate.py"), "derive", "--results",
+                        os.path.join(d, "results"), "--subjects", a.subject, "--runs", str(a.runs)])
+    return p.returncode
+
+
 def protocol_replays(a):
     """The replays of the campaign (experiments/protocol/replays.py, unchanged) for the traced
     runs the protocol step made: enumerate the distinct alternatives of their pins, then replay
-    the first --max of them, each with its control, on the job's nodes in the protocol step's
-    placement (stretto.confirm takes the job's launcher from STRETTO_MPIRUN)."""
+    the first --max of them (all: replays.py's sample of at most 40), each with its control, on
+    the job's nodes in the protocol step's placement (stretto.confirm takes the job's launcher
+    from STRETTO_MPIRUN), at the traced runs' T unless --timeout gives one."""
     job = load(a.out)
     d = os.path.join(os.path.abspath(a.out), "protocol")
     s, c = protocol_config(a.subject, a.config)
     protocol_env(job, d, c["np"])
     timeout = a.timeout
+    if not timeout:
+        timeout, cannot = calibrated(d, a.subject, a.config, "stretto", "replay")
+        if cannot or timeout is None:
+            print("%s %s: no replays (%s)" % (a.subject, a.config, cannot or "the traced runs have no calibrated T"),
+                  flush=True)
+            return 0 if cannot else 1
     res = os.path.join(d, "results")
     rdir = os.path.join(d, "rows")
     p = subprocess.run([sys.executable, "-c", REPLAYS_PY, "enumerate", "--subject", a.subject, "--config", a.config,
@@ -608,13 +693,22 @@ def main():
     e.add_argument("--map", default="node", choices=["node", "slot", "block"])
     e.add_argument("--np", type=int, default=0)
     e.add_argument("--bind", default="core", choices=["core", "hwthread", "none"])
-    for name in ("bimpl", "run", "analyse", "replay", "protocol", "protocol-replays"):
+    for name in ("bimpl", "run", "analyse", "replay", "protocol", "protocol-calibrate", "protocol-replays"):
         p = sub.add_parser(name)
         p.add_argument("--out", required=True)
-        if name == "protocol-replays":
+        if name in ("protocol-calibrate", "protocol-replays"):
             p.add_argument("--subject", required=True)
             p.add_argument("--config", required=True)
-            p.add_argument("--timeout", type=int, required=True)
+        if name == "protocol-calibrate":
+            p.add_argument("--tools", nargs="+", default=NATIVE_TOOLS, metavar="TOOL:SETTING",
+                           help="the tool settings to calibrate (default: %s)" % " ".join(NATIVE_TOOLS))
+            p.add_argument("--runs", type=int, default=10, help="calibration runs per setting (RULE.md 2.1: 10; fewer "
+                           "only for a smoke test)")
+            p.add_argument("--cap", type=int, default=0, help="a calibration run's limit (default calibrate.py's "
+                           "CALIBRATION_CAP, 1 800 s; less only for a smoke test)")
+        if name == "protocol-replays":
+            p.add_argument("--timeout", type=int, default=0, help="a replay's limit (default: the calibrated T of "
+                           "the traced runs)")
             p.add_argument("--max", type=int, default=0, help="replay the first K alternatives only")
         if name in ("bimpl", "run", "replay"):
             p.add_argument("--mpi", default="openmpi", choices=["openmpi", "mpich"])
@@ -645,7 +739,7 @@ def main():
     if getattr(a, "cmd", None) and a.cmd[0] == "--":
         a.cmd = a.cmd[1:]
     return {"setup": setup, "env": env, "bimpl": bimpl, "run": run, "analyse": analyse, "replay": replay, "protocol": protocol,
-            "protocol-replays": protocol_replays}[a.step](a)
+            "protocol-calibrate": protocol_calibrate, "protocol-replays": protocol_replays}[a.step](a)
 
 
 if __name__ == "__main__":

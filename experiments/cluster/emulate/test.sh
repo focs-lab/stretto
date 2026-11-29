@@ -9,7 +9,8 @@
 #            emulate/apptainer): setup and idioms under Open MPI
 #   mpirun   slurm.sbatch with LAUNCHER=mpirun RUNTIME=native: setup and idioms under both
 #            libraries, and the documented bug NPB MG 2.4.1 at 16 ranks (8 per node, MPICH)
-#            through the campaign's run.py and replays.py
+#            through the campaign's run.py and replays.py, at T calibrated on the nodes (3 runs
+#            per tool setting)
 #   bimpl    the eager limits across the nodes and on one (BIMPL_MPIS, default both libraries),
 #            under LAUNCHER=mpirun; each bisection step that hangs waits 10 s, so this is the
 #            longest step (about 5 minutes per send path and setting)
@@ -70,7 +71,8 @@ step_srun() {
     submit srun LAUNCHER=srun PMI=pmix RUNTIME=apptainer SIF="$OUT/stand-in.sif" MPIS=openmpi STEPS="build setup idioms"
 }
 step_mpirun() {
-    submit mpirun LAUNCHER=mpirun RUNTIME=native MPIS="openmpi mpich" STEPS="build setup idioms subjects" SUBJECTS="npbmg:np16"
+    submit mpirun LAUNCHER=mpirun RUNTIME=native MPIS="openmpi mpich" STEPS="build setup idioms calibrate subjects" \
+        SUBJECTS="npbmg:np16" CAL_RUNS=3 CAL_CAP=300
 }
 step_bimpl() {
     submit bimpl LAUNCHER=mpirun RUNTIME=native MPIS="${BIMPL_MPIS:-openmpi mpich}" STEPS="setup bimpl"

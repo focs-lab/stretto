@@ -27,11 +27,21 @@
 #   STEPS    the steps (default "setup bimpl idioms"): build (tracer, replay library, idioms, both
 #            libraries, inside the image or with the modules), buildsubjects (the subjects of
 #            SUBJECTS, experiments/protocol/build_subjects.sh), setup, bimpl, idioms (three idioms,
-#            both libraries: plain, traced, analysed, replayed), subjects (the campaign's subjects of
-#            SUBJECTS through experiments/protocol/run.py and replays.py; their builds must exist)
-#   SUBJECTS "subject:config ..." for the subjects step (default "npbmg:np16 hypre:np8")
-#            scaleruns, scaleanalyse, scalereplays: the scale series of APP (experiments/cluster/scale.sh)
-#   RUNS     runs per tool and configuration (default 5); REPLAYS replays per configuration (default 10)
+#            both libraries: plain, traced, analysed, replayed), calibrate (the campaign's timeout
+#            calibration of each configuration of SUBJECTS: CAL_RUNS runs of the fixed version per
+#            tool setting, RULE.md Section 2.1), subjects (the campaign's subjects of SUBJECTS
+#            through experiments/protocol/run.py and replays.py at the calibrated T; their builds
+#            must exist), scaleruns, scaleanalyse, scalereplays (the scale series of APP,
+#            experiments/cluster/scale.sh)
+#   SUBJECTS "subject:config ..." for the buildsubjects, calibrate and subjects steps (default
+#            "npbmg:np16 hypre:np8")
+#   TOOLS    the protocol's tool settings, tool:setting (default "plain:- delays:D50 stretto:traced",
+#            the ones that run without the image: NINJA's library and MUST are the image's)
+#   RUNS     runs per tool and configuration (default 5); REPLAYS replays per configuration (default
+#            10; 0: every alternative replays.py enumerates, a sample of at most 40)
+#   CAL_RUNS calibration runs per tool setting (default 10); CAL_CAP a calibration run's limit
+#            (default calibrate.py's 1 800 s); both less only for a smoke test
+#   TIMEOUT  a fixed T for every run of the subjects step instead of the calibration's (a smoke test)
 # usage: experiments/cluster/job.sh        (from the repository root, inside the allocation)
 set -euo pipefail
 R="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$R"
@@ -46,6 +56,7 @@ PYTHON="${PYTHON:-python3}"
 export MPICH_PREFIX="${MPICH_PREFIX:-$HOME/opt/mpich-4.2.0-ubuntu}"
 RUNS="${RUNS:-5}"; REPLAYS="${REPLAYS:-10}"
 SUBJECTS="${SUBJECTS:-npbmg:np16 hypre:np8}"
+TOOLS="${TOOLS:-plain:- delays:D50 stretto:traced}"
 export MACHINE="${MACHINE:-cluster}" PYTHONPATH="$R/analysis"
 export STRETTO_COMMIT="${STRETTO_COMMIT:-$("$PYTHON" experiments/provenance.py 2> /dev/null || git rev-parse --short=12 HEAD)}"
 mkdir -p "$OUT"
@@ -80,6 +91,14 @@ step_buildsubjects() {
             SUBJECTS="$names" STEPS="fetch build" experiments/protocol/build_subjects.sh
     fi
 }
+step_calibrate() {
+    local sc
+    for sc in $SUBJECTS; do
+        # shellcheck disable=SC2086
+        "${J[@]}" protocol-calibrate --out "$OUT" --subject "${sc%%:*}" --config "${sc#*:}" --runs "${CAL_RUNS:-10}" \
+            ${CAL_CAP:+--cap "$CAL_CAP"} --tools $TOOLS
+    done
+}
 step_setup() {
     "${J[@]}" setup --out "$OUT" --launcher "$LAUNCHER" --pmi "$PMI" --runtime "$RUNTIME" --local "$LOCAL" \
         --mpich-prefix "$MPICH_PREFIX" \
@@ -103,17 +122,19 @@ step_idioms() {
     done
 }
 step_subjects() {
-    local sc s c v i
+    # every tool setting at the T of the calibrate step (job.py protocol reads it), or TIMEOUT
+    local sc s c v i ts
     for sc in $SUBJECTS; do
         s="${sc%%:*}"; c="${sc#*:}"
         for v in bug fix; do
             for i in $(seq 1 "$RUNS"); do
-                "${J[@]}" protocol --out "$OUT" -- --subject "$s" --config "$c" --version $v --tool plain --setting - --run "$i" --timeout 300
-                "${J[@]}" protocol --out "$OUT" -- --subject "$s" --config "$c" --version $v --tool delays --setting D50 --run "$i" --timeout 300
-                "${J[@]}" protocol --out "$OUT" -- --subject "$s" --config "$c" --version $v --tool stretto --setting traced --run "$i" --timeout 600
+                for ts in $TOOLS; do
+                    "${J[@]}" protocol --out "$OUT" -- --subject "$s" --config "$c" --version $v --tool "${ts%%:*}" \
+                        --setting "${ts#*:}" --run "$i" ${TIMEOUT:+--timeout "$TIMEOUT"}
+                done
             done
         done
-        "${J[@]}" protocol-replays --out "$OUT" --subject "$s" --config "$c" --timeout 300 --max "$REPLAYS"
+        "${J[@]}" protocol-replays --out "$OUT" --subject "$s" --config "$c" --max "$REPLAYS" ${TIMEOUT:+--timeout "$TIMEOUT"}
     done
 }
 # the scale series' steps (scaleruns, scaleanalyse, scalereplays) and their parameters

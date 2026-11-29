@@ -588,6 +588,46 @@ class ClusterJob(unittest.TestCase):
                                                                  STRETTO_PROTOCOL_MAP="ppr:2:node", STRETTO_TCP_IF="eth1"))
             self.assertEqual(p.stdout.split(), ["ppr:2:node", "hwthread", "/x/mpirun", "eth1"])
 
+    def test_the_protocol_takes_the_calibrated_timeouts(self):
+        """job.py protocol without --timeout takes the T of the job's calibration (the replays the
+        traced runs' T); a setting the calibration found unable to run gets its CANNOT-RUN row with
+        nothing run (amendment 34); one that was not calibrated stops the step."""
+        import argparse
+        import csv
+        import json
+        import tempfile
+        saved = dict(os.environ)
+        with tempfile.TemporaryDirectory() as d:
+            res = os.path.join(d, "protocol", "results", "hypre")
+            os.makedirs(res)
+            with open(os.path.join(res, "timeouts.csv"), "w") as fh:
+                fh.write("subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run\n"
+                         "hypre,np4,plain,-,10,0.3,30,0,FINISHED=10,c,\n"
+                         "hypre,np4,stretto,traced,10,4.2,42,0,FINISHED=10,c,\n"
+                         "hypre,np4,delays,D50,3,1800,,3,TIMEOUT=3,c,cannot run: its first 3 calibration runs\n")
+            with open(os.path.join(d, "job.json"), "w") as fh:
+                json.dump({"mpirun": "/bin/false", "launcher": "mpirun", "pmi": "", "node_exec": "", "hostfile": "",
+                           "net": "", "mpich_prefix": "", "ppn": 2, "tmp": os.path.join(d, "tmp"), "nodes": ["n1", "n2"],
+                           "job": "7", "scheduler": "slurm", "commit": "c"}, fh)
+            p = os.path.join(d, "protocol")
+            self.assertEqual(self.job.calibrated(p, "hypre", "np4", "plain", "-"), (30, ""))
+            self.assertEqual(self.job.calibrated(p, "hypre", "np4", "stretto", "replay"), (42, ""))
+            self.assertEqual(self.job.calibrated(p, "hypre", "np8", "plain", "-"), (None, ""))
+            self.assertTrue(self.job.calibrated(p, "hypre", "np4", "delays", "D50")[1].startswith("cannot run"))
+            args = ["--subject", "hypre", "--config", "np4", "--version", "bug", "--run", "1"]
+            try:
+                rc = self.job.protocol(argparse.Namespace(out=d, cmd=args + ["--tool", "delays", "--setting", "D50"]))
+                with self.assertRaises(SystemExit):
+                    self.job.protocol(argparse.Namespace(out=d, cmd=args + ["--tool", "ninja", "--setting", "random"]))
+            finally:
+                os.environ.clear()
+                os.environ.update(saved)
+            self.assertEqual(rc, 0)
+            with open(os.path.join(res, "delays-D50.csv")) as fh:
+                got = list(csv.DictReader(fh))
+            self.assertEqual([(r["result"], r["outcome"], r["timeout"], r["nodes"], r["ppn"], r["map"], r["job"])
+                              for r in got], [("CANNOT-RUN", "cannot-run", "0", "2", "2", "block", "7")])
+
     def _traced_runs(self, d, launch, collect):
         """Three traced runs of job.run with --keep-traces 1 under a fake mpirun: the node-local
         copies (collect, after "--map-by node") and the program's launches (launch, the program

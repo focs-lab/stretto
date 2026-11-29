@@ -18,8 +18,8 @@ nodes, and the compute nodes take no ssh, so every rank starts through Slurm: `s
 | [sif.sh](sif.sh) | the experiment images as Apptainer images (`build/sif/*.sif`, `manifest.tsv` with the Docker image id and the .sif's sha256), built on this machine with Apptainer in a container from `docker save` archives; checks that every package of the image is in the .sif at its version |
 | [modules.sh](modules.sh) | the fallback without containers: tracer, replay library, re-execution shim and idioms built against the cluster's MPI module (`MPICC`), a trace of idiom 04 analysed on the cluster's Python |
 | [slurm.sbatch](slurm.sbatch) | the job script: loads `MODULES`, prints Slurm's MPI plugins, runs `job.sh` |
-| [job.sh](job.sh) | the job's steps (`build setup bimpl idioms subjects`) under `LAUNCHER` (srun, mpirun), `PMI` (pmix, pmi2) and `RUNTIME` (apptainer, native) |
-| [job.py](job.py) | the steps: `setup` (`job.json`, `mpi.env`, a probe of every node), `bimpl` (eager limits across nodes and on one), `run` (plain, traced, delays; traces from node-local disks collected), `analyse`, `replay` (stretto.confirm on the same nodes), `protocol` and `protocol-replays` (the campaign's `run.py` and `replays.py` on the nodes, their files unchanged) |
+| [job.sh](job.sh) | the job's steps (`build buildsubjects setup bimpl idioms calibrate subjects`) under `LAUNCHER` (srun, mpirun), `PMI` (pmix, pmi2) and `RUNTIME` (apptainer, native) |
+| [job.py](job.py) | the steps: `setup` (`job.json`, `mpi.env`, a probe of every node), `bimpl` (eager limits across nodes and on one), `run` (plain, traced, delays; traces from node-local disks collected), `analyse`, `replay` (stretto.confirm on the same nodes), `protocol-calibrate` (the campaign's timeout calibration on the nodes, `calibrate.py derive`), `protocol` and `protocol-replays` (the campaign's `run.py` and `replays.py` on the nodes at the calibrated T, their files unchanged, the ranks in blocks over every node) |
 | [srun-mpirun](srun-mpirun) | the harness's mpirun under `LAUNCHER=srun`: the Open MPI `mpirun` syntax the harness writes (`-np`, `-x`, `--mca`, `--map-by`) as an `srun --mpi=...` step, with the ranks' variables set by `env` inside the image's prefix |
 | [emulate/](emulate/) | a two-node Slurm cluster in two containers on one machine, and the test that submits the jobs to it |
 
@@ -49,7 +49,8 @@ MACHINE=<cluster> MODULES="gcc openmpi python" RUNTIME=native LAUNCHER=mpirun ST
 The first job's `setup` step records which launch works (`job.json`, `probe`); `bimpl` measures
 the eager limits between nodes; `idioms` runs three idioms traced, analysed and replayed across
 nodes. Then the campaign's subjects, once their builds exist on the shared home
-(`experiments/protocol/build_subjects.sh` in a job): `STEPS=subjects SUBJECTS="npbmg:np16 hypre:np8 ..."`.
+(`experiments/protocol/build_subjects.sh` in a job): `STEPS="setup calibrate subjects" SUBJECTS="npbmg:np16 hypre:np8 ..."`,
+the timeouts calibrated on the job's nodes first, as the campaign's rule asks.
 
 Results land in `OUT` (default `build/cluster/<job id>/`): `job.json`, `b_impl-<mpi>-{nodes,node}.csv`,
 per program `runs.csv`, `analyses.csv`, `replays.csv` and every run's output and trace, and for

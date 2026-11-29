@@ -89,10 +89,10 @@ for app in $APPS; do
     ids+=("$rep"); printf '%-10s runs %s, analyse %s, replays %s\n' "$app" "$runs" "$an" "$rep"
 done
 if [ "$STEP3" = 1 ]; then
-    mg=$(sub stretto-s3-mg32x4 STEPS="setup subjects" SUBJECTS="npbmg:np32" RUNS=5 REPLAYS=10 \
+    mg=$(sub stretto-s3-mg32x4 STEPS="setup calibrate subjects" SUBJECTS="npbmg:np32" RUNS=5 REPLAYS=10 \
          -- "${O_S3MG[@]}" --dependency=afterok:"$build")
     ids+=("$mg")
-    hy=$(sub stretto-s3-hypre-x4 STEPS="setup subjects" SUBJECTS="hypre:np8 hypre3:np8" RUNS=5 REPLAYS=10 \
+    hy=$(sub stretto-s3-hypre-x4 STEPS="setup calibrate subjects" SUBJECTS="hypre:np8 hypre3:np8" RUNS=5 REPLAYS=10 \
          -- "${O_S3HY[@]}" --dependency=afterok:"$build")
     ids+=("$hy"); echo "step 3     $mg $hy"
 fi
