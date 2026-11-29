@@ -2476,6 +2476,64 @@ own runs, so the traces differ a little): analysis time, peak memory and time pe
 | NPB LU, class A | 32 | 6608024 / 6608024 | 0 / 0 | 185.2 / 173.4 | 11.0 / 11.2 | - / - |
 | NPB LU, class A | 64 | 14232316 / 14232316 | 0 / 0 | 419.1 / 499.3 | 23.4 / 23.7 | - / - |
 
+## E11b: across nodes
+
+E11's applications and NPB MG's documented bug with its fix (class A) on two nodes of a cluster (64 cores and
+128 hardware threads each, all allocated, the switch shared; `experiments/cluster/submit-scale.sh`, docs/cluster.md).
+Per application and process count: 5 plain and 5 traced runs, np / 2 consecutive ranks per node; the kept trace
+analysed in one process on a third node under `/usr/bin/time` (`--no-sp`, at most 6 h per analysis); 10 of its
+alternatives sampled and replayed with the pins of their horizon and a control. Run times are medians of the runs
+that finished, by the harness's clock (0.1 s), MPI's start included; at 256 ranks two ranks share a core. A
+*judged* replay is one whose own trace was judged a run of the program without the pins (E8c; a trace over
+200 MB is not judged). Rows by code commit: 4eda63f (23).
+
+| application | processes | plain (s) | traced (s) | runs that did not finish | kept trace | records | wildcard receives | probes | findings by class | analysis (s) | peak memory (GB) | replays | pins matched | finished | judged runs | controls finished |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HYPRE 2.10.1, ParaSails | 16 | 0.4 | 0.4 | none | FINISHED | 16026 | 23 | 2872 | probe-alt 188, probe-flip 77, probe-unflip 64, test-flip 29, 1f 8 | 0.80 | 0.1 | 10 | 10 | 10 | 10 | 10 |
+| HYPRE 2.10.1, ParaSails | 32 | 0.5 | 0.5 | none | FINISHED | 28351 | 40 | 5539 | probe-alt 202, probe-flip 158, probe-unflip 92, test-flip 62, 1f 9 | 1.47 | 0.1 | 10 | 10 | 10 | 10 | 10 |
+| HYPRE 2.10.1, ParaSails | 64 | 0.7 | 0.8 | none | FINISHED | 66545 | 70 | 17656 | probe-flip 315, probe-alt 219, probe-unflip 146, test-flip 126, 1f 7 | 4.45 | 0.1 | 10 | 10 | 10 | 10 | 10 |
+| HYPRE 2.10.1, ParaSails | 128 | 1.8 | 1.7 | none | FINISHED | 135067 | 132 | 37949 | probe-flip 598, probe-alt 257, probe-unflip 256, test-flip 254, 1f 5 | 15.26 | 0.3 | 10 | 10 | 10 | 10 | 10 |
+| HYPRE 2.10.1, ParaSails | 256 | 3.2 | 3.2 | APP-ERROR:15 2 | FINISHED | 322948 | 255 | 103960 | probe-flip 1109, test-flip 510, probe-unflip 474, probe-alt 337 | 71.35 | 0.7 | 9 | 9 | 9 | 9 | 9 |
+| AMG | 16 | 0.7 | 0.6 | none | FINISHED | 334645 | 103 | 28608 | probe-alt 16934, probe-flip 5271, probe-unflip 3506, test-flip 419, 1f 10 | 58.69 | 1.0 | 10 | 10 | 10 | 10 | 10 |
+| AMG | 32 | 0.7 | 0.7 | none | FINISHED | 959402 | 209 | 78499 | probe-alt 91578, probe-flip 16152, probe-unflip 10878, test-flip 868, 1f 16 | 261.60 | 3.1 | 10 | 10 | 10 | 10 | 10 |
+| AMG | 64 | 1.1 | 1.1 | none | FINISHED | 2790013 | 497 | 238920 | probe-alt 501881, probe-flip 59430, probe-unflip 32563, test-flip 1764, 1f 66 | 1480.00 | 9.5 | 10 | 10 | 10 | 0 | 10 |
+| AMG | 128 | 1.6 | 1.8 | MPI-ERROR:MPI_ERR_OTHER 2 | MPI-ERROR:MPI_ERR_OTHER | 103512333 | - | - | - | over 6 h | - | - | - | - | - | - |
+| AMG | 256 | 3.2 | - | MPI-ERROR:MPI_ERR_OTHER 4 | none | - | - | - | - | - | - | - | - | - | - | - |
+| NPB LU, class A | 16 | 1.7 | 1.9 | none | FINISHED | 3049940 | 0 | 0 | none | 99.10 | 5.4 | - | - | - | - | - |
+| NPB LU, class A | 32 | 1.3 | 1.5 | none | FINISHED | 6608024 | 0 | 0 | none | 222.50 | 11.4 | - | - | - | - | - |
+| NPB LU, class A | 64 | 1.4 | 1.6 | none | FINISHED | 14232316 | 0 | 0 | none | 488.04 | 24.1 | - | - | - | - | - |
+| NPB LU, class A | 128 | 2.2 | 2.5 | none | FINISHED | 29480900 | 0 | 0 | none | 1021.54 | 49.7 | - | - | - | - | - |
+| NPB LU, class A | 256 | 3.6 | 4.0 | APP-ERROR:15 2 | FINISHED | 60994316 | 0 | 0 | none | 2174.32 | 102.3 | - | - | - | - | - |
+| NPB MG 2.4.1, class A | 16 | 0.5 | 0.5 | none | FINISHED | 58544 | 11024 | 0 | 1f 160 | 179.39 | 0.1 | 10 | 10 | 10 | 10 | 10 |
+| NPB MG 2.4.1, class A | 32 | 0.6 | 0.5 | none | FINISHED | 115488 | 21728 | 0 | 1f 320 | 1297.13 | 0.2 | 10 | 10 | 10 | 10 | 10 |
+| NPB MG 2.4.1, class A | 64 | 0.8 | 0.8 | none | FINISHED | 230176 | 43296 | 0 | 1f 480 | 12470.16 | 0.5 | 10 | 10 | 10 | 10 | 10 |
+| NPB MG 2.4.1, class A | 128 | 1.8 | 1.7 | none | FINISHED | 430752 | - | - | - | over 6 h | - | - | - | - | - | - |
+| NPB MG 2.4.1, class A | 256 | 3.1 | 3.1 | APP-ERROR:15 1 | none | - | - | - | - | - | - | - | - | - | - | - |
+| NPB MG 3.3.1, class A | 16 | 0.5 | 0.5 | none | FINISHED | 58576 | 0 | 0 | none | 1.54 | 0.1 | - | - | - | - | - |
+| NPB MG 3.3.1, class A | 32 | 0.6 | 0.5 | none | FINISHED | 115552 | 0 | 0 | none | 3.37 | 0.2 | - | - | - | - | - |
+| NPB MG 3.3.1, class A | 64 | 0.8 | 0.8 | none | FINISHED | 230304 | 0 | 0 | none | 7.06 | 0.4 | - | - | - | - | - |
+| NPB MG 3.3.1, class A | 128 | 1.8 | 1.8 | none | FINISHED | 431008 | 0 | 0 | none | 14.24 | 0.7 | - | - | - | - | - |
+| NPB MG 3.3.1, class A | 256 | 3.0 | 3.0 | APP-ERROR:15 2 | FINISHED | 834016 | 0 | 0 | none | 28.44 | 1.4 | - | - | - | - | - |
+
+Runs that did not finish: 13 of 245, all at 128 or 256 ranks, each as MPI started (MPICH's UCX timing out connections between the nodes, status 15; Open MPI's TCP connections reset, `MPI_ERR_OTHER`). The series kept each application's first traced run; AMG's at 128 ranks was one of those, its trace that of a run that never computed, and at 256 ranks copying the first run's traces off the nodes failed as such a launch does and ended the traced runs (both handled since: the first run that every rank traced is kept, and a copy is tried again). AMG's replays at 64 ranks were not judged: each one's trace is over 200 MB. Not measured: HYPRE 2.10.1, ParaSails at 256, 1 of the 10 sampled replays (the forced run died as MPI started); AMG at 128, the analysis ran past 6 h; AMG at 256, no trace that every rank wrote; NPB MG 2.4.1, class A at 128, the analysis ran past 6 h; NPB MG 2.4.1, class A at 256, no trace that every rank wrote. Sampled replays: 109; with every pin matched: 109; finished: 109; controls finished: 109. NPB MG posts every receive as a nonblocking `MPI_ANY_SOURCE`, so each 1f alternative is judged by the generic check at each threshold, and its analysis grows about as the alternatives times the trace.
+
+The campaign's protocol on the cluster (`run.py` and `replays.py` as on one machine: 5 runs per
+tool and version, 10 sampled distinct alternatives replayed with controls); a run *observes* the bug
+when it shows its symptom (MG's residual, HYPRE's hang).
+
+| job | subject | processes | nodes x ranks per node | plain runs that observe it | D50 runs that observe it | traced runs that predict it (bug / fix) | replays confirmed / not / inconclusive | commit |
+|---|---|---|---|---|---|---|---|---|
+| 1218020 | NPB MG | 16 | 2 x 8 | 0 of 5 | 0 of 5 | 5 / 0 | 6 / 4 / 0 | ca5b216 (30) |
+| 1218021 | NPB MG | 32 | 2 x 16 | 0 of 5 | 2 of 5 | 5 / 0 | not run | ca5b216 (20) |
+| 1218022 | HYPRE 2.10.1 `ij` | 8 | 2 x 4 | 0 of 5 | 0 of 5 | 5 / 0 | 10 / 0 / 0 | ca5b216 (30) |
+| 1218022 | HYPRE 3.2.0 `ex5` | 8 | 2 x 4 | 0 of 5 | 0 of 5 | 5 / 0 | 10 / 0 / 0 | ca5b216 (30) |
+| 1218807 | NPB MG | 32 | 4 x 8 | 1 of 5 | 2 of 5 | 5 / 0 | 9 / 1 / 0 | 4eda63f (30) |
+| 1218808 | HYPRE 2.10.1 `ij` | 8 | 4 x 2 | 0 of 5 | 0 of 5 | 5 / 0 | 10 / 0 / 0 | 4eda63f (30) |
+| 1218808 | HYPRE 3.2.0 `ex5` | 8 | 4 x 2 | 0 of 5 | 0 of 5 | 5 / 0 | 6 / 0 / 0 | 4eda63f (26) |
+
+Job 1218021's replays did not run: a field of its alternatives file passed the csv module's limit
+(amendment 40 of the protocol). HYPRE's replays confirm by hanging, the bug's symptom.
+
 ## Statistics
 
 Statistics of the evaluation, from the tables of the sections above. Their macros are named after the counts

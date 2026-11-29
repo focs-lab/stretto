@@ -277,6 +277,16 @@ takes {t('ScaleAMGSixteenPerAlt')} ms at {t('nScaleNpMin')} processes and {t('Sc
 analysis grows from {t('ScaleHypreSixteenTime')} to {t('ScaleHypreSixtyFourTime')} s; LU's, with no wildcards, {t('ScaleLuTimeRatio')}-fold with its
 {t('ScaleLuRecordsRatio')}-fold trace. {matched} and {replays}; {controls}.
 """
+    across = ""
+    if v("nClusterSample"):
+        across = f"""
+**Across nodes.** On two nodes of a cluster, up to {t('nClusterNpMax')} ranks, {t('nClusterSampleMatched')} of {t('nClusterSample')} sampled replays
+matched their pins and {t('nClusterSampleFinished')} finished, as did {t('nClusterSampleControls')} controls. With NPB MG's ranks spread over
+four nodes, {t('nClusterMgFourPlainSeen')} of {t('nClusterMgFourPlain')} plain runs showed its bug, every traced run predicted it, and
+{t('nClusterMgFourConfirmed')} of {t('nClusterMgFourReplays')} replays confirmed it. MG's analysis took {t('ClusterMgBugSixtyFourTime')} s at 64 ranks and more than
+6 h at 128: each of its receives is a nonblocking wildcard, which the generic check judges at every
+threshold. {t('nClusterRunsDied')} of {t('nClusterRuns')} runs died as MPI started, all at 128 or 256 ranks.
+"""
     valid = ""
     if v("nValidReplays"):
         valid = f"""
@@ -339,7 +349,7 @@ and on Nekbone: every replay matched its pins and finished, and so did every con
 **Cost.** Tracing slows NPB by {t('TraceOverhead')}× (its own timers). Analysis: lu.A on 16
 processes ({t('LuEvents')} M events) in {t('LuAnalysis')} s, AMG in {t('AMGtime')} s, Nekbone
 ({t('NekRecords')} M records) in {t('NekMinutes')} min and {t('NekGB')} GB.
-{scale}
+{scale}{across}
 Full tables: [`docs/results.md`](docs/results.md). Every bug found, latent bugs, sites shown safe and
 the tool's own defects: [`docs/findings.md`](docs/findings.md).
 <!-- results:end -->"""

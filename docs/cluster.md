@@ -178,10 +178,10 @@ shared nodes, no timing claims). Each job's CSVs are kept in `experiments/result
 
 | job | what | layout | state |
 |---|---|---|---|
-| 1218019 | `bimpl`: eager limits of both libraries across the nodes and on one | 2x2 | running |
+| 1218019 | `bimpl`: eager limits of both libraries across the nodes and on one | 2x2 | done, kept |
 | 1218020 | idioms 01, 04, 05 (5 runs each, both libraries); NPB MG np16 through the campaign's `run.py` and `replays.py` | 2x8 | done, kept |
-| 1218021 | NPB MG np32 | 2x16 | running |
-| 1218022 | HYPRE 2.10.1 `ij` np8 (MPICH), HYPRE 3.2.0 `ex5` two levels np8 (Open MPI) | 2x4 | running (partition long, 8 h limit) |
+| 1218021 | NPB MG np32 | 2x16 | done, kept; its replays did not run (amendment 40) |
+| 1218022 | HYPRE 2.10.1 `ij` np8 (MPICH), HYPRE 3.2.0 `ex5` two levels np8 (Open MPI) | 2x4 | done, kept |
 
 **NPB MG 2.4.1, 16 ranks, 8 per node** (job 1218020, 5 runs per tool and version):
 
@@ -210,7 +210,7 @@ stays on the login node. `DRY=1` prints the `sbatch` commands instead.
 | job | partition, nodes | what |
 |---|---|---|
 | build | normal, 1 xcni, 4 tasks of 8 CPUs, 1.5 h | `scalebuild`: the tracer and replay library at the checkout's commit, HYPRE 2.10.1, AMG (`third_party/fetch.sh amg`), NPB LU class A (`third_party/fetch.sh npb` with `mpich.sh`'s wrappers), NPB MG 2.4.1 and 3.3.1 class A at 16 to 256 ranks |
-| runs, per application | long, all 128 threads of 2 xcni nodes, 200 GB each, 4 h | `scaleruns`: 5 plain and 5 traced runs at 16, 32, 64, 128 and 256 ranks, np / 2 consecutive ranks per node, timed; the first traced run that every rank traced kept (a run that failed while MPI started is not) |
+| runs, per application | long, all 128 threads of 2 xcni nodes, 200 GB each, 4 h | `scaleruns`: 5 plain and 5 traced runs at 16, 32, 64, 128 and 256 ranks, np / 2 consecutive ranks per node, timed; the first traced run that every rank traced kept (a run that failed while MPI started is not; a failed copy of the traces off the nodes is tried twice more) |
 | analyse, per application | long, 1 xcnf node (1 TB), 500 GB, 1 day | `scaleanalyse`: each trace analysed in one process under `/usr/bin/time` (`--no-sp`, E11's measure), a sample of 10 alternatives drawn (`replay_sample.py --plan-only`) |
 | replays, per application | long, 2 xcni nodes, 12 h | `scalereplays`: the sample replayed with its horizon's pins and a control (`replay_sample.py --from-csv`), each run limited to ten times the plain runs' median, at least 120 s |
 | step 3 on four nodes | 4x8 NPB MG np32 (normal, 2.5 h); 4x2 HYPRE 2.10.1 and 3.2.0 np8 (long, 8 h) | the campaign's protocol, as job 1218020 |
@@ -232,6 +232,29 @@ outcome), `scale.csv` (E11's columns, with the runs job, the analysis job and no
 `samples/<app>-np<N>.csv` (replay_sample.py's rows); `collect.sh` copies them to
 `experiments/results/cluster/<job>/`. The two-node emulation runs the same chain at 4 and 8 ranks
 on class S (`experiments/cluster/emulate/run.sh test scale`).
+
+**The series' results** (jobs 1218791 to 1218809, 28 and 29 Nov 2026, commit 4eda63f; every job
+ended with status 0, which hides the gaps below): `docs/results.md`, E11b, from
+`experiments/tables.py`.
+
+- Every sampled replay (109) matched its pins and finished, and so did its control; NPB MG's
+  bug was predicted by every traced run at 16 to 64 ranks and on four nodes, where 1 of 5 plain
+  runs showed it and 9 of 10 replays confirmed it.
+- 13 of 245 runs died as MPI started, all at 128 or 256 ranks: MPICH's UCX timed out connections
+  between the nodes (status 15), Open MPI's TCP connections were reset (`MPI_ERR_OTHER`). The
+  series kept each application's first traced run, so AMG at 128 ranks kept one of those and NPB
+  MG 2.4.1 at 256 kept none, and a failed copy of AMG's traces off the nodes at 256 ranks ended
+  its traced runs. `scaleruns` now keeps the first run that every rank traced and tries a copy
+  again.
+- NPB MG 2.4.1's analysis grows with its alternatives times its trace (each receive is a
+  nonblocking `MPI_ANY_SOURCE`, judged by the generic check at every threshold): 179 s at 16
+  ranks, 1 297 s at 32, 12 470 s at 64, over the 6 h limit at 128. Commit 01be866 cuts it 2 to
+  2.5-fold with the same reports; it stays quadratic.
+- Eager limits between the nodes (job 1218019, `b_impl.py`): Open MPI 65 480 bytes, as in the
+  emulation; MPICH (UCX) buffered every exchange up to 1 MiB on every path, and 650 633 bytes on
+  one node.
+- Not measured: AMG at 128 and 256 ranks, NPB MG 2.4.1 at 128 and 256, one of HYPRE's replays at
+  256 (the forced run died as MPI started).
 
 ## The two-node emulation
 

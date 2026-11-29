@@ -295,6 +295,13 @@ with the hunt notes, outside this repository.
   replay ends with exit status 14 and "Message truncated", which `classify_rc` does not read
   as `MPI_ERR_TRUNCATE`, so idiom 05's replays are not confirmed under MPICH, on one node as
   on two; not changed.
+- On two and four nodes of a cluster (28-29 Nov, up to 256 ranks, E11b): no new defect of a
+  verdict; all 109 sampled replays matched their pins and finished. NPB MG's bug showed in 1 of 5
+  plain runs on four nodes, and 9 of 10 replays confirmed it. Defects of the harness: the series
+  kept the first traced run even when it died as MPI started (13 of 245 runs did, all at 128 or
+  256 ranks), and a failed copy of the traces off the nodes ended an application's traced runs;
+  both fixed (`job.py`, tests `ClusterJob`). NPB MG's analysis is quadratic, alternatives times
+  trace (12 470 s at 64 ranks, over 6 h at 128); 01be866 cuts it 2 to 2.5-fold; open.
 
 ## Multithreaded benchmarks (L1, and L1+L since 30 Oct)
 

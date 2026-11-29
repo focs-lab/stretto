@@ -205,6 +205,13 @@ takes 1.6 ms at 16 processes and 0.7 ms at 64 (69 µs per record plus 0.32 ms pe
 analysis grows from 1 to 21 s; LU's, with no wildcards, 6.6-fold with its
 4.7-fold trace. All 60 sampled replays matched their pins and all but two finished: each of those left takes a request probe of HYPRE's ParaSails, the race above; every control finished.
 
+**Across nodes.** On two nodes of a cluster, up to 256 ranks, 109 of 109 sampled replays
+matched their pins and 109 finished, as did 109 controls. With NPB MG's ranks spread over
+four nodes, 1 of 5 plain runs showed its bug, every traced run predicted it, and
+9 of 10 replays confirmed it. MG's analysis took 12 470 s at 64 ranks and more than
+6 h at 128: each of its receives is a nonblocking wildcard, which the generic check judges at every
+threshold. 13 of 245 runs died as MPI started, all at 128 or 256 ranks.
+
 Full tables: [`docs/results.md`](docs/results.md). Every bug found, latent bugs, sites shown safe and
 the tool's own defects: [`docs/findings.md`](docs/findings.md).
 <!-- results:end -->

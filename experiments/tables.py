@@ -3589,7 +3589,7 @@ def ninja():
 
 
 SCALE_APPS = (("hypre", "Hypre", "HYPRE 2.10.1, ParaSails"), ("amg", "AMG", "AMG"), ("lu", "Lu", "NPB LU, class A"))
-NP_WORD = {4: "Four", 8: "Eight", 16: "Sixteen", 32: "ThirtyTwo", 64: "SixtyFour", 128: "HundredTwentyEight"}
+NP_WORD = {4: "Four", 8: "Eight", 16: "Sixteen", 32: "ThirtyTwo", 64: "SixtyFour", 128: "HundredTwentyEight", 256: "TwoHundredFiftySix"}
 
 
 def scale():
@@ -3757,6 +3757,138 @@ def scale():
                 out.append(f"| {label} | {r['np']} | {o['records']} / {r['records']} | {ao} / {an} | {float(o['analysis_s']):.1f} / "
                            f"{float(r['analysis_s']):.1f} | {int(o['peak_kb']) * 1024 / 1e9:.1f} / {int(r['peak_kb']) * 1024 / 1e9:.1f} "
                            f"| {po} / {pn} |")
+    return "\n".join(out) + "\n"
+
+
+CLUSTER_APPS = SCALE_APPS + (("mg-bug", "MgBug", "NPB MG 2.4.1, class A"), ("mg-fix", "MgFix", "NPB MG 3.3.1, class A"))
+CLUSTER_STEP3 = (("npbmg", "NPB MG"), ("hypre", "HYPRE 2.10.1 `ij`"), ("hypre3", "HYPRE 3.2.0 `ex5`"))
+
+
+def cluster():
+    """E11b: E11's applications and NPB MG's bug on two nodes of a cluster, and the campaign's
+    protocol on two and four (docs/cluster.md: experiments/results/cluster/<job>/, job.json the
+    allocation; a runs job's <app>-np<N>/runs.csv, an analyse job's scale.csv, a replays job's
+    samples/<app>-np<N>.csv, a step-3 job's protocol/results/<subject>/)."""
+    d = os.path.join(RES, "cluster")
+    jobs = sorted(glob.glob(os.path.join(d, "*", "job.json")))
+    if not jobs:
+        return "## E11b: across nodes\n\n_no results_\n"
+    alloc = {os.path.basename(os.path.dirname(p)): json.load(open(p)) for p in jobs}
+    rs = [r for p in sorted(glob.glob(os.path.join(d, "*", "scale.csv"))) for r in rows(p)]
+    runs = {}                                    # (app, np) -> runs.csv rows
+    for p in glob.glob(os.path.join(d, "*", "*-np*", "runs.csv")):
+        app, np_ = os.path.basename(os.path.dirname(p)).rsplit("-np", 1)
+        runs[app, int(np_)] = rows(p)
+    samples = {}                                 # (app, np) -> the replays job's rows
+    for p in glob.glob(os.path.join(d, "*", "samples", "*-np*.csv")):
+        if not p.endswith("-plan.csv"):
+            app, np_ = os.path.basename(p)[:-4].rsplit("-np", 1)
+            samples[app, int(np_)] = rows(p)
+    med = lambda xs: f"{statistics.median(xs):.1f}" if xs else "-"     # noqa: E731
+    some = lambda s, f: f(s) if s else "-"                                # noqa: E731
+
+    def classes(r):
+        return {k: int(v) for k, v in (c.strip().rsplit(" ", 1) for c in (r.get("findings") or "").split(";") if c.strip())}
+
+    out = ["## E11b: across nodes", "",
+           "E11's applications and NPB MG's documented bug with its fix (class A) on two nodes of a cluster (64 cores and",
+           "128 hardware threads each, all allocated, the switch shared; `experiments/cluster/submit-scale.sh`, docs/cluster.md).",
+           "Per application and process count: 5 plain and 5 traced runs, np / 2 consecutive ranks per node; the kept trace",
+           "analysed in one process on a third node under `/usr/bin/time` (`--no-sp`, at most 6 h per analysis); 10 of its",
+           "alternatives sampled and replayed with the pins of their horizon and a control. Run times are medians of the runs",
+           "that finished, by the harness's clock (0.1 s), MPI's start included; at 256 ranks two ranks share a core. A",
+           "*judged* replay is one whose own trace was judged a run of the program without the pins (E8c; a trace over",
+           f"200 MB is not judged). Rows by code commit: {commits(rs)}.", "",
+           "| application | processes | plain (s) | traced (s) | runs that did not finish | kept trace | records "
+           "| wildcard receives | probes | findings by class | analysis (s) | peak memory (GB) | replays | pins matched "
+           "| finished | judged runs | controls finished |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    an = {(r["app"], int(r["np"])): r for r in rs}
+    gaps = []
+    for app, key, label in CLUSTER_APPS:
+        for np_ in sorted(n for a, n in runs if a == app):
+            xs = runs[app, np_]
+            t = {tool: [float(x["seconds"]) for x in xs if x["tool"] == tool and x["result"] == "FINISHED"]
+                 for tool in ("plain", "traced")}
+            failed = collections.Counter(x["result"] for x in xs if x["result"] != "FINISHED")
+            r, s = an.get((app, np_)), samples.get((app, np_), [])
+            if r is None:
+                gaps.append(f"{label} at {np_}, no trace that every rank wrote")
+                cells = ["none"] + ["-"] * 6
+            else:
+                c, done = classes(r), r["analysis_s"] not in ("", "rc=124")
+                cells = [r["traced_run"], r["records"], r["wildcard_receives"] or "-", r["probes"] or "-",
+                         ", ".join(f"{k} {v}" for k, v in sorted(c.items(), key=lambda kv: -kv[1])) or ("none" if done else "-"),
+                         r["analysis_s"] if done else "over 6 h",
+                         f"{int(r['peak_kb']) * 1024 / 1e9:.1f}" if done else "-"]
+                if not done:
+                    gaps.append(f"{label} at {np_}, the analysis ran past 6 h")
+                elif c and len(s) < 10:
+                    gaps.append(f"{label} at {np_}, {10 - len(s)} of the 10 sampled replays (the forced run died as MPI started)")
+                if done:
+                    k = f"Cluster{key}{NP_WORD[np_]}"
+                    num(k + "Time", round(float(r["analysis_s"])))
+                    num(k + "GB", f"{int(r['peak_kb']) * 1024 / 1e9:.1f}")
+            out.append(f"| {label} | {np_} | {med(t['plain'])} | {med(t['traced'])} | "
+                       + (", ".join(f"{k} {v}" for k, v in sorted(failed.items())) or "none") + " | " + " | ".join(cells)
+                       + f" | {len(s) or '-'} | {some(s, lambda s: sum(x.get('matched') == 'True' for x in s))} "
+                       f"| {some(s, lambda s: sum(x.get('replay') == 'FINISHED' for x in s))} "
+                       f"| {some(s, lambda s: sum(x.get('run_valid') == 'True' for x in s))} "
+                       f"| {some(s, lambda s: sum(x.get('control') == 'FINISHED' for x in s))} |")
+    every = [x for v in samples.values() for x in v]
+    allruns = [x for v in runs.values() for x in v]
+    died = [x for x in allruns if x["result"] != "FINISHED"]
+    num("nClusterNpMax", max(n for _, n in runs))
+    num("nClusterRuns", len(allruns))
+    num("nClusterRunsDied", len(died))
+    num("nClusterSample", len(every))
+    num("nClusterSampleMatched", sum(x.get("matched") == "True" for x in every))
+    num("nClusterSampleFinished", sum(x.get("replay") == "FINISHED" for x in every))
+    num("nClusterSampleControls", sum(x.get("control") == "FINISHED" for x in every))
+    big = sum(int(x["np"]) >= 128 for x in died)
+    num("nClusterRunsDiedBig", big)
+    out += ["", f"Runs that did not finish: {len(died)} of {len(allruns)}, "
+            + ("all" if big == len(died) else f"{big} of them") + " at 128 or 256 ranks, each as MPI started (MPICH's UCX "
+            "timing out connections between the nodes, status 15; Open MPI's TCP connections reset, `MPI_ERR_OTHER`). "
+            "The series kept each application's first traced run; AMG's at 128 ranks was one of those, its trace that of a run "
+            "that never computed, and at 256 ranks copying the first run's traces off the nodes failed as such a launch "
+            "does and ended the traced runs (both handled since: the first run that every rank traced is kept, and a copy "
+            "is tried again). AMG's replays at 64 ranks were not judged: each one's trace is over 200 MB. "
+            "Not measured: " + "; ".join(gaps) + ". "
+            f"Sampled replays: {len(every)}; with every pin matched: {sum(x.get('matched') == 'True' for x in every)}; "
+            f"finished: {sum(x.get('replay') == 'FINISHED' for x in every)}; controls finished: "
+            f"{sum(x.get('control') == 'FINISHED' for x in every)}. NPB MG posts every receive as a nonblocking "
+            "`MPI_ANY_SOURCE`, so each 1f alternative is judged by the generic check at each threshold, and its analysis "
+            "grows about as the alternatives times the trace."]
+    # step 3: the campaign's protocol (experiments/protocol) with its ranks spread over the nodes
+    out += ["", "The campaign's protocol on the cluster (`run.py` and `replays.py` as on one machine: 5 runs per",
+            "tool and version, 10 sampled distinct alternatives replayed with controls); a run *observes* the bug",
+            "when it shows its symptom (MG's residual, HYPRE's hang).", "",
+            "| job | subject | processes | nodes x ranks per node | plain runs that observe it | D50 runs that observe it "
+            "| traced runs that predict it (bug / fix) | replays confirmed / not / inconclusive | commit |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    for job in sorted(alloc):
+        for subj, label in CLUSTER_STEP3:
+            p = os.path.join(d, job, "protocol", "results", subj)
+            if not os.path.isdir(p):
+                continue
+            pl, dl, tr, rp = (rows(os.path.join(p, f + ".csv")) for f in ("plain", "delays-D50", "stretto-traced", "stretto-replay"))
+            seen = lambda xs: sum(x["outcome"] == "observed-reported" for x in xs if x["version"] == "bug")   # noqa: E731
+            bug = lambda xs: sum(x["version"] == "bug" for x in xs)                                           # noqa: E731
+            pred = lambda v: sum(x["outcome"] == "predicted" for x in tr if x["version"] == v)               # noqa: E731
+            v = collections.Counter(x["outcome"] for x in rp)
+            a = alloc[job]
+            out.append(f"| {job} | {label} | {(pl or tr)[0]['np']} | {len(a['nodes'])} x {a['ppn']} | {seen(pl)} of {bug(pl)} "
+                       f"| {seen(dl)} of {bug(dl)} | {pred('bug')} / {pred('fix')} "
+                       + (f"| {v['confirmed']} / {v['not-confirmed']} / {v['inconclusive']} " if rp else "| not run ")
+                       + f"| {commits(pl + tr + rp)} |")
+            if subj == "npbmg" and len(a["nodes"]) == 4:
+                num("nClusterMgFourPlainSeen", seen(pl))
+                num("nClusterMgFourPlain", bug(pl))
+                num("nClusterMgFourConfirmed", v["confirmed"])
+                num("nClusterMgFourReplays", len(rp))
+    out += ["", "Job 1218021's replays did not run: a field of its alternatives file passed the csv module's limit",
+            "(amendment 40 of the protocol). HYPRE's replays confirm by hanging, the bug's symptom."]
     return "\n".join(out) + "\n"
 
 
@@ -4508,6 +4640,7 @@ def main():
            "## E9: MPI-PRV", "", e9(),
            "## E10: NINJA (noise injection)", "", ninja(),
            scale(),
+           cluster(),
            statistics_section()]
     path = os.path.join(ROOT, "docs", "results.md")
     open(path, "w").write("\n".join(doc))
