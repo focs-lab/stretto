@@ -4,7 +4,7 @@
 14, amendments 14 to 40); this directory is the harness that runs it. Nothing here is a result
 yet: `results/` is written by the campaign itself.
 
-Frozen commit: b4946e30c054 (the merge of the disk guard and the driver into main, 25 Nov 2026; it replaces 6185733e1da1, frozen earlier the same day, from which nothing ran). Every row's `commit` is this hash, except the rows of amendment 36's and 38's blocks.
+Frozen commit: b4946e30c054 (the merge of the disk guard and the driver into main, 25 Nov 2026; it replaces 6185733e1da1, frozen earlier the same day, from which nothing ran). Every row's `commit` is this hash, except the rows of amendment 36's and 38's blocks and the replays run after amendment 40.
 
 Declared deviations (RULE.md, Section 14, 25 to 28 Nov 2026, during the counted phase):
 
@@ -390,6 +390,25 @@ cd ~/protocol/repo38 && rsync -a ~/protocol/repo/replay/bin/ replay/bin/
 MACHINE=a-p13 STRETTO_COMMIT=<amendment 38's commit> nohup python3 experiments/protocol/schedule.py \
   --state $S --results $R --commit $STRETTO_COMMIT --prefix proto38 --pool 18-19,58-59 \
   --blocks '^corrbench/(mpich|openmpi)-delays-D50(-budget)?$' > ~/protocol/campaign/delays-38.out 2>&1 < /dev/null &
+```
+
+### The replays at amendment 40's commit
+
+The counted phase stopped at its first NPB MG replay at 32 ranks, on the field limit that
+amendment 40 raises. Its last line in `campaign.log` says `status 0` anyway: the wrapper read `$?`
+after `$(date)`. Every replay not yet run runs from a third copy of the repository, at a commit with
+amendment 40 (the commit in its rows). The frozen copy's tool builds and its untracked trees go
+beside it, so that only the harness's Python is newer: the applications' builds and inputs under
+`third_party/apps`, `study/apps` and the rest. A first start without those trees failed 19 replay
+jobs on a harness error (the application was missing, so the library never announced itself).
+Those jobs wrote no row, and the second start runs them.
+
+```bash
+cd ~/protocol && git clone repo38 repo40 && git -C repo40 checkout <a commit with amendment 40>
+rsync -a --ignore-existing --exclude .git --exclude __pycache__ repo/ repo40/    # builds, applications
+rsync -a repo/replay/bin/ repo40/replay/bin/ && rsync -a repo/tracer/bin/ repo40/tracer/bin/
+MOVED='^(...amendment 39's MOVED...|mustvc/.*)$'      # MUST-vc's blocks keep their own sequence, below
+MACHINE=a-p13 python3 experiments/protocol/schedule.py --state $S --results $R --commit <that commit> --blocks "^(?!$MOVED)"
 ```
 
 ### After the campaign: MUST-vc's blocks of amendment 36
