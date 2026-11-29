@@ -503,6 +503,12 @@ programs beyond the tracer's 256 chains (degraded; the false observed classes on
 programs are gone since 43c4c09, and `nondeterministic_deadlock` is a miss), and the transitive program, which both tools flag. Side defect found on the way:
 PaRSEC's `MPI_Allreduce(MPI_BYTE, MPI_SUM)` (parsec.c:2833) is undefined in MPI, and MPICH
 rejects it, so PaRSEC on several ranks aborts at start under MPICH.
+In the uniform campaign (40 runs per cell, 29 Nov 2026), with Uintah's source tree mounted
+(amendment 36), MUST-vc hangs in Uintah's first `MPI_Barrier` (`DataArchiver::initializeOutput`):
+6 of 6 calibration runs reached the 1 800 s cap, so both cells cannot run. Under Open MPI,
+DLA-Future without MUST shows the bug in 80 of 80 runs, and under MUST-vc rank 1 dies in MUST's
+stack unwinding in 160 of 160. Those runs had been counted as missed; amendment 42 counts them,
+and 40 such runs of PaRSEC and DLA-Future under MPICH, as tool failures.
 
 **Global Arrays bd1149f (master on 1 Nov), ComEx's progress-thread port (`--with-mpi-pt`)**,
 the first blind scan: the shipped tests traced and analysed, the findings committed (d68b241,
