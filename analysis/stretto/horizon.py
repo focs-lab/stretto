@@ -82,12 +82,50 @@ def _posted_only(t: Trace, cut: Dict[int, int], deprived: Set[Key]) -> None:
     deprived.difference_update(gone)
 
 
+def closure_index(t: Trace, M: Dict[Key, Key], changed_probes: Set[Key] = frozenset(),
+                  probe_alt: Optional[Dict[Key, Key]] = None) -> tuple:
+    """The indexes compute_cut looks records up in, which depend on the trace, M and the
+    probes only, not on B: building them was half of each closure of NPB MG's trace (6 704
+    pairs), and check_profile closes the same matching at up to every breakpoint. Read only;
+    compute_cut does not change them."""
+    recv_of = {sk: rk for rk, sk in M.items()}
+    probe_alt = probe_alt or {}
+    # rule 6 index: by (rank, comm, source or ANY, tag or ANY) of the message each receive
+    # takes under M and each probe reports, the posting indexes with the receive (None for a
+    # probe), so that a pending receive finds the first later receive or probe it deprives
+    # with one bisection
+    comp: Dict[Tuple[int, int, int, int], List[Tuple[int, Optional[Key]]]] = {}
+    for rk, sk in M.items():
+        x, m = t.recvs[rk], t.sends[sk]
+        for src in (ANY, m.proc):
+            for tag in (ANY, m.tag):
+                comp.setdefault((x.rank, x.comm, src, tag), []).append((x.idx, rk))
+    probes_seeing: Dict[Key, List] = {}
+    for p in t.probes.values():
+        sk = probe_alt.get(p.key, p.seen)
+        if p.completed and (p.flag or p.key in probe_alt) and sk is not None:
+            m = t.sends[sk]
+            for src in (ANY, m.proc):
+                for tag in (ANY, m.tag):
+                    comp.setdefault((p.rank, p.comm, src, tag), []).append((p.idx, None))
+        if p.key not in changed_probes and p.completed and p.flag and p.seen is not None:
+            probes_seeing.setdefault(p.seen, []).append(p)
+    for v in comp.values():
+        v.sort(key=lambda e: e[0])
+    comp_idx = {k: [i for i, _ in v] for k, v in comp.items()}
+    send_at = {(s.rank, s.idx): s for s in t.sends.values()}
+    recv_at = {(r.rank, r.idx): r for r in t.recvs.values()}
+    coll_at = {(c.rank, c.idx): c for c in t.colls}
+    sets = {(cs[0].comm, cs[0].ordinal): cs for cs in t.coll_sets()}
+    return recv_of, comp, comp_idx, probes_seeing, send_at, recv_at, coll_at, sets
+
+
 def compute_cut(t: Trace, M: Dict[Key, Key], changed: Set[Key], B: Optional[int], mode: str = "L1",
                 changed_probes: Set[Key] = frozenset(), hangs: Optional[Dict[int, str]] = None,
                 changed_events: Set[Tuple[int, int]] = frozenset(),
                 issued: Optional[Dict[int, int]] = None, probe_alt: Optional[Dict[Key, Key]] = None,
                 bounds=None, deprived: Optional[Set[Key]] = None, sensitive: Optional[List] = None,
-                caps: Optional[Dict[int, int]] = None) -> Dict[int, int]:
+                caps: Optional[Dict[int, int]] = None, index: Optional[tuple] = None) -> Dict[int, int]:
     """The horizon closure as a worklist: every rule is evaluated once at the start and then
     only where an input of its condition changed, which happens when a record loses its
     issue (each record does so at most once, since cuts only decrease) or a receive is
@@ -114,7 +152,10 @@ def compute_cut(t: Trace, M: Dict[Key, Key], changed: Set[Key], B: Optional[int]
     (feasible.check_profile).
 
     caps: chain -> k, a chain that does not get past the gap before its record k (stretto.locks:
-    it waits there for a lock that a chain of the horizon holds to its end)."""
+    it waits there for a lock that a chain of the horizon holds to its end).
+
+    index: closure_index(t, M, changed_probes, probe_alt), passed by a caller that closes
+    the same matching at several thresholds (feasible.check_profile)."""
     cut: Dict[int, int] = {rank: len(recs) for rank, recs in t.ranks.items()}
     if issued is None:
         issued = {}
@@ -175,35 +216,9 @@ def compute_cut(t: Trace, M: Dict[Key, Key], changed: Set[Key], B: Optional[int]
     def kept(rank: int, idx: int) -> bool:
         return idx < cut[rank]
 
-    recv_of = {sk: rk for rk, sk in M.items()}
-    probe_alt = probe_alt or {}
-    # rule 6 index: by (rank, comm, source or ANY, tag or ANY) of the message each receive
-    # takes under M and each probe reports, the posting indexes with the receive (None for a
-    # probe), so that a pending receive finds the first later receive or probe it deprives
-    # with one bisection
-    comp: Dict[Tuple[int, int, int, int], List[Tuple[int, Optional[Key]]]] = {}
-    for rk, sk in M.items():
-        x, m = t.recvs[rk], t.sends[sk]
-        for src in (ANY, m.proc):
-            for tag in (ANY, m.tag):
-                comp.setdefault((x.rank, x.comm, src, tag), []).append((x.idx, rk))
-    probes_seeing: Dict[Key, List] = {}
-    for p in t.probes.values():
-        sk = probe_alt.get(p.key, p.seen)
-        if p.completed and (p.flag or p.key in probe_alt) and sk is not None:
-            m = t.sends[sk]
-            for src in (ANY, m.proc):
-                for tag in (ANY, m.tag):
-                    comp.setdefault((p.rank, p.comm, src, tag), []).append((p.idx, None))
-        if p.key not in changed_probes and p.completed and p.flag and p.seen is not None:
-            probes_seeing.setdefault(p.seen, []).append(p)
-    for v in comp.values():
-        v.sort(key=lambda e: e[0])
-    comp_idx = {k: [i for i, _ in v] for k, v in comp.items()}
-    send_at = {(s.rank, s.idx): s for s in t.sends.values()}
-    recv_at = {(r.rank, r.idx): r for r in t.recvs.values()}
-    coll_at = {(c.rank, c.idx): c for c in t.colls}
-    sets = {(cs[0].comm, cs[0].ordinal): cs for cs in t.coll_sets()}
+    if index is None:
+        index = closure_index(t, M, changed_probes, probe_alt)
+    recv_of, comp, comp_idx, probes_seeing, send_at, recv_at, coll_at, sets = index
 
     def rule2(r: Recv) -> None:          # a receive with no message does not complete
         if r.completed and kept(*r.complete_at()):

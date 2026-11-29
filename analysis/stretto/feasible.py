@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
-from .horizon import compute_cut, witness_kept
+from .horizon import closure_index, compute_cut, witness_kept
 from .matching import Overlay, affected_ranks, build_graph, matching_order_ok
 from .trace import Key, Trace
 
@@ -80,27 +80,38 @@ class _Horizon:
         return Verdict(True, self.hang_text or "ok", self.cut, None, self.hangs, self.issued, self.deprived)
 
 
-def _horizon(t: Trace, M: Dict[Key, Key], changed, B: Optional[int], mode: str = "L1",
-             changed_probes: Set[Key] = frozenset(), probe_alt: Optional[Dict[Key, Key]] = None,
-             changed_events: Set[Tuple[int, int]] = frozenset(), must_issue: Iterable[Key] = (), bounds=None,
-             must_match: Iterable[Key] = (), sensitive: Optional[List] = None, caps: Optional[Dict[int, int]] = None):
-    """check() up to the constraint graph: the Verdict if the alternative fails before it,
-    else its _Horizon. sensitive, if given, receives the sends whose blocking at B the
-    horizon closure asked about (horizon.compute_cut)."""
+def _invalid(t: Trace, M: Dict[Key, Key]) -> Optional[str]:
+    """Why M is not a matching of the trace's operations, or None."""
     seen = {}
     for rk, sk in M.items():
         if rk not in t.recvs or sk not in t.sends:
-            return Verdict(False, f"unknown receive or send in matching: {rk} <- {sk}")
+            return f"unknown receive or send in matching: {rk} <- {sk}"
         if not t.recvs[rk].accepts(t.sends[sk]):
-            return Verdict(False, f"{t.recvs[rk]} does not accept {t.sends[sk]}")
+            return f"{t.recvs[rk]} does not accept {t.sends[sk]}"
         if sk in seen:
-            return Verdict(False, f"send {t.sends[sk]} consumed twice")
+            return f"send {t.sends[sk]} consumed twice"
         seen[sk] = rk
+    return None
+
+
+def _horizon(t: Trace, M: Dict[Key, Key], changed, B: Optional[int], mode: str = "L1",
+             changed_probes: Set[Key] = frozenset(), probe_alt: Optional[Dict[Key, Key]] = None,
+             changed_events: Set[Tuple[int, int]] = frozenset(), must_issue: Iterable[Key] = (), bounds=None,
+             must_match: Iterable[Key] = (), sensitive: Optional[List] = None, caps: Optional[Dict[int, int]] = None,
+             index: Optional[tuple] = None):
+    """check() up to the constraint graph: the Verdict if the alternative fails before it,
+    else its _Horizon. sensitive, if given, receives the sends whose blocking at B the
+    horizon closure asked about (horizon.compute_cut). index: horizon.closure_index of M
+    and the probes, from a caller that has checked M with _invalid (check_profile)."""
+    if index is None:
+        why = _invalid(t, M)
+        if why:
+            return Verdict(False, why)
     hangs: Dict[int, str] = {}
     issued: Dict[int, int] = {}
     deprived: Set[Key] = set()
     cut = compute_cut(t, M, set(changed), B, mode, changed_probes, hangs, changed_events, issued, probe_alt, bounds,
-                      deprived, sensitive, caps)
+                      deprived, sensitive, caps, index)
     M = without(M, deprived)
     # SP mode only: the continuation is fixed, so a cut operation is one its rank never completes.
     # The matching may still be realisable (the run then deadlocks): feasible says the former,
@@ -178,10 +189,16 @@ def check_profile(t: Trace, M: Dict[Key, Key], changed, Bs: List[Optional[int]],
     the same answers. Over such a run of thresholds the graph keeps its nodes and loses
     rendezvous edges as B grows, so a cycle at one threshold is a cycle at every smaller one:
     the run is judged at its least threshold, and if that graph is cyclic, at its greatest,
-    and bisected between. The verdicts are check()'s, except that one at a cyclic threshold
-    whose graph was not searched has no cycle (Verdict.cycle None); the profiles read only
-    Verdict.feasible and, at B = None, Verdict.reason, and None is searched whenever it is
-    cyclic."""
+    and bisected between. A run whose horizon is the one an earlier run reached and found
+    acyclic is not searched either: its graph has the same nodes and, at a greater B, no edge
+    that one lacks. The sends asked about bound a run of equal steps, not of equal horizons:
+    a steal at a nonblocking receive of NPB MG 2.4.1 at 32 processes asks about sends of
+    nearly every size, so each threshold was a run of its own, and the 1f alternatives had
+    5.25 graph searches each, most of them of a horizon the previous threshold had (33 of 41
+    in a sample of ten); the searches grew with the processes faster than the alternatives.
+    The verdicts are check()'s, except that one at a cyclic threshold whose graph was not
+    searched has no cycle (Verdict.cycle None); the profiles read only Verdict.feasible and,
+    at B = None, Verdict.reason, and None is searched whenever it is cyclic."""
     hkw = {k: kw[k] for k in ("changed_probes", "probe_alt", "changed_events", "must_issue", "bounds", "must_match")
            if k in kw}
     gkw = {k: kw[k] for k in ("extra_edges", "strong_only") if k in kw}
@@ -189,11 +206,16 @@ def check_profile(t: Trace, M: Dict[Key, Key], changed, Bs: List[Optional[int]],
         raise TypeError(f"check_profile: unknown arguments {sorted(set(kw) - set(hkw) - set(gkw))}")
     order = list(dict.fromkeys(Bs))
     out: Dict[Optional[int], Verdict] = {}
+    # M and the probes do not change with B: M is checked, and the closure's indexes are
+    # built, once for every run (the indexes were half of each closure of NPB MG's alternatives)
+    index = closure_index(t, M, hkw.get("changed_probes", frozenset()), hkw.get("probe_alt")) \
+        if _invalid(t, M) is None else None
+    acyclic = None              # the latest horizon whose graph is acyclic at a threshold of its run
     i = 0
     while i < len(order):
         B = order[i]
         sensitive: List = []
-        h = _horizon(t, M, changed, B, mode, sensitive=sensitive, **hkw)
+        h = _horizon(t, M, changed, B, mode, sensitive=sensitive, index=index, **hkw)
         # the run of thresholds from B on at which every send asked about blocks as at B: below
         # the least size above B of those that can block at all (send_blocks: s.bytes > B)
         above = [s.bytes for s in sensitive if not s.rendezvous_always and not s.never_blocks
@@ -217,7 +239,10 @@ def check_profile(t: Trace, M: Dict[Key, Key], changed, Bs: List[Optional[int]],
                 return bool(cyc[k])
 
             first = 0                                # the least acyclic threshold of the run
-            if cyclic(0):
+            same = (h.cut, h.issued, h.deprived, h.hangs)
+            if same == acyclic:
+                pass                                 # acyclic at a smaller B: so is every graph of the run
+            elif cyclic(0):
                 if cyclic(len(run) - 1):
                     first = len(run)
                 else:
@@ -229,6 +254,8 @@ def check_profile(t: Trace, M: Dict[Key, Key], changed, Bs: List[Optional[int]],
                         else:
                             b = m
                     first = b
+            if first < len(run):
+                acyclic = same
             for k, x in enumerate(run):
                 out[x] = h.verdict(None) if k >= first else h.verdict(cyc.get(k) or [], cyclic=True)
         i = j

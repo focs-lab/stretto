@@ -2,7 +2,7 @@
 MPI matching-order checks. See docs/model.md section 2."""
 from __future__ import annotations
 import itertools
-from collections.abc import Collection, Mapping
+from collections.abc import Collection, ItemsView, Mapping
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, Iterator, List, Optional, Set, Tuple
 
@@ -375,11 +375,34 @@ class Overlay(Mapping):
     def __len__(self) -> int:
         return len(self.base) - sum(1 for k in self.removed if k in self.base) + sum(1 for k in self.changed if k not in self.base)
 
+    def items(self) -> "_OverlayItems":
+        return _OverlayItems(self)
+
     def with_(self, changed: Dict[Key, Key] = None, removed: Iterable[Key] = ()) -> "Overlay":
         """A copy with more changes or removals; the later edit wins on a key in both."""
         rm = frozenset(removed)
         return Overlay(self.base, {k: v for k, v in {**self.changed, **(changed or {})}.items() if k not in rm},
                        (self.removed | rm) - set(changed or {}))
+
+
+class _OverlayItems(ItemsView):
+    """Overlay.items(): the pairs in the order of Mapping.items() (the base's, then the
+    receives added), from the base's own pairs instead of one lookup per key through
+    __getitem__, which took a tenth of the generic check of NPB MG's alternatives under
+    cProfile (horizon.closure_index, build_graph and matching_order_ok each walk M twice)."""
+    __slots__ = ()
+
+    def __iter__(self):
+        o = self._mapping
+        base, changed, removed = o.base, o.changed, o.removed
+        for k, v in base.items():
+            if k in changed:
+                yield k, changed[k]
+            elif k not in removed:
+                yield k, v
+        for k, v in changed.items():
+            if k not in base:
+                yield k, v
 
 
 @dataclass
