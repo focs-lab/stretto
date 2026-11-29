@@ -566,50 +566,67 @@ class ClusterJob(unittest.TestCase):
         self.assertEqual(self.job.iface_of("ib0"), "ib0")
         self.assertEqual(self.job.iface_of("127.0.0.0/8"), "lo")
 
-    def test_the_kept_trace_is_a_complete_one(self):
-        """--keep-traces K keeps the first K traced runs that every rank traced: a run that failed
-        while MPI started (the scale series' NPB MG at 256 ranks) leaves no trace to analyse."""
+    def _traced_runs(self, d, launch, collect):
+        """Three traced runs of job.run with --keep-traces 1 under a fake mpirun: the node-local
+        copies (collect, after "--map-by node") and the program's launches (launch, the program
+        writing both ranks' traces after it) take the shell lines given. The run directories
+        that kept a trace, and the rows' results and traced ranks."""
         import argparse
         import csv
         import json
-        import shutil
+        fake = os.path.join(d, "mpirun")
+        with open(fake, "w") as fh:
+            fh.write('#!/bin/sh\n'
+                     f'case "$*" in *"--map-by node"*) shift 4; {collect} exec "$@";; esac\n'
+                     'dir=$(printf "%s\\n" "$@" | sed -n "s/^STRETTO_TRACE_DIR=//p")\n'
+                     f'{launch}\n'
+                     'mkdir -p "$dir" && touch "$dir/rank-0.jsonl" "$dir/rank-1.jsonl"\n')
+        os.chmod(fake, 0o755)
+        out = os.path.join(d, "out")
+        os.makedirs(out)
+        with open(os.path.join(out, "job.json"), "w") as fh:
+            json.dump({"mpirun": fake, "launcher": "mpirun", "pmi": "", "node_exec": "", "hostfile": "", "net": "",
+                       "mpich_prefix": "", "ppn": 2, "tmp": os.path.join(d, "tmp"), "local": os.path.join(d, "local"),
+                       "nodes": ["n1"], "job": "1", "scheduler": "none", "commit": "c"}, fh)
+        a = argparse.Namespace(out=out, name="app-np2", tool="traced", np=2, mpi="openmpi", runs=3, timeout=30,
+                               map="block", bind="core", cwd=d, keep_traces=1, env=[], ok="", cmd=["/bin/true"])
+        saved = dict(os.environ)
+        try:
+            self.job.run(a)
+        finally:
+            os.environ.clear()
+            os.environ.update(saved)
+        traced = os.path.join(out, "app-np2", "traced")
+        with open(os.path.join(out, "app-np2", "runs.csv")) as fh:
+            runs = list(csv.DictReader(fh))
+        return ([r for r in sorted(os.listdir(traced)) if os.path.isdir(os.path.join(traced, r, "trace"))],
+                [(r["result"], r["trace_ranks"]) for r in runs])
+
+    def test_the_kept_trace_is_a_complete_one(self):
+        """--keep-traces K keeps the first K traced runs that every rank traced: a run that failed
+        while MPI started (the scale series' NPB MG at 256 ranks) leaves no trace to analyse."""
         import tempfile
         if not os.path.isfile(self.job.TRACER.format(mpi="openmpi")):
             self.skipTest("no tracer build")
         with tempfile.TemporaryDirectory() as d:
-            # the launcher: the node-local copies run as given; the program fails at its first
-            # launch, before any rank traced, and then every rank writes its trace
-            fake = os.path.join(d, "mpirun")
-            with open(fake, "w") as fh:
-                fh.write('#!/bin/sh\n'
-                         'case "$*" in *"--map-by node"*) shift 4; exec "$@";; esac\n'
-                         'dir=$(printf "%s\\n" "$@" | sed -n "s/^STRETTO_TRACE_DIR=//p")\n'
-                         f'n=$(cat {d}/launches 2>/dev/null || echo 0); echo $((n + 1)) > {d}/launches\n'
-                         '[ "$n" = 0 ] && exit 15\n'
-                         'mkdir -p "$dir" && touch "$dir/rank-0.jsonl" "$dir/rank-1.jsonl"\n')
-            os.chmod(fake, 0o755)
-            out = os.path.join(d, "out")
-            os.makedirs(out)
-            with open(os.path.join(out, "job.json"), "w") as fh:
-                json.dump({"mpirun": fake, "launcher": "mpirun", "pmi": "", "node_exec": "", "hostfile": "", "net": "",
-                           "mpich_prefix": "", "ppn": 2, "tmp": os.path.join(d, "tmp"), "local": os.path.join(d, "local"),
-                           "nodes": ["n1"], "job": "1", "scheduler": "none", "commit": "c"}, fh)
-            a = argparse.Namespace(out=out, name="app-np2", tool="traced", np=2, mpi="openmpi", runs=3, timeout=30,
-                                   map="block", bind="core", cwd=d, keep_traces=1, env=[], ok="", cmd=["/bin/true"])
-            saved = dict(os.environ)
-            try:
-                self.job.run(a)
-            finally:
-                os.environ.clear()
-                os.environ.update(saved)
-            traced = os.path.join(out, "app-np2", "traced")
-            self.assertEqual([r for r in sorted(os.listdir(traced)) if os.path.isdir(os.path.join(traced, r, "trace"))],
-                             ["run02"])
-            with open(os.path.join(out, "app-np2", "runs.csv")) as fh:
-                runs = list(csv.DictReader(fh))
-            self.assertEqual([(r["result"], r["trace_ranks"]) for r in runs],
-                             [("APP-ERROR:15", "0"), ("FINISHED", "2"), ("FINISHED", "")])
-            shutil.rmtree(d, ignore_errors=True)
+            # the program fails at its first launch, before any rank traced
+            kept, runs = self._traced_runs(d, f'n=$(cat {d}/launches 2>/dev/null || echo 0); echo $((n + 1)) > {d}/launches\n'
+                                              '[ "$n" = 0 ] && exit 15', "")
+            self.assertEqual(kept, ["run02"])
+            self.assertEqual(runs, [("APP-ERROR:15", "0"), ("FINISHED", "2"), ("FINISHED", "")])
+
+    def test_a_trace_that_could_not_be_copied_is_not_kept(self):
+        """A copy of the node-local traces that fails at every try (an ORTE daemon that never
+        called back, AMG at 256 ranks) neither ends the job nor counts as a kept trace."""
+        import tempfile
+        if not os.path.isfile(self.job.TRACER.format(mpi="openmpi")):
+            self.skipTest("no tracer build")
+        with tempfile.TemporaryDirectory() as d:
+            # the first three copies, the tries of the first run's, fail
+            kept, runs = self._traced_runs(d, "", f'n=$(cat {d}/copies 2>/dev/null || echo 0); echo $((n + 1)) > {d}/copies; '
+                                                  '[ "$n" -lt 3 ] && exit 1;')
+            self.assertEqual(kept, ["run02"])
+            self.assertEqual(runs, [("FINISHED", "0"), ("FINISHED", "2"), ("FINISHED", "")])
 
     def test_the_front_end_of_srun(self):
         """srun-mpirun turns the harness's mpirun lines into srun's: the ranks' variables go to

@@ -308,16 +308,21 @@ def bimpl(a):
     return rc
 
 
-def collect(job, src, dest):
+def collect(job, src, dest, tries=3):
     """Every node's part of a node-local directory, copied into dest on the shared file system
-    and removed from the node: one process per node."""
+    and removed from the node: one process per node. The launch across the nodes can fail as a
+    run's can (an ORTE daemon that never called back, at 256 ranks): tried again, and False
+    when every try failed."""
     os.makedirs(dest, exist_ok=True)
     script = 'if [ -d "$0" ]; then cp -a "$0"/. "$1"/ && rm -rf "$0"; fi'
-    p = subprocess.run(["/usr/bin/timeout", "600", job["mpirun"], "-np", str(len(job["nodes"])), "--map-by", "node",
-                        "sh", "-c", script, src, dest], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                       universal_newlines=True, stdin=subprocess.DEVNULL)
-    if p.returncode != 0:
-        raise SystemExit("job.py: collecting %s failed: %s" % (src, p.stderr[-1000:]))
+    for _ in range(tries):
+        p = subprocess.run(["/usr/bin/timeout", "600", job["mpirun"], "-np", str(len(job["nodes"])), "--map-by", "node",
+                            "sh", "-c", script, src, dest], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                           universal_newlines=True, stdin=subprocess.DEVNULL)
+        if p.returncode == 0:
+            return True
+        print("job.py: collecting %s failed: %s" % (src, p.stderr[-1000:]), file=sys.stderr, flush=True)
+    return False
 
 
 def discard(job, src):
@@ -378,9 +383,11 @@ def run(a):
         ok = result == "FINISHED" and (not a.ok or bool(re.search(a.ok, p.stdout + p.stderr)))
         ranks = ""
         if a.tool == "traced" and (not a.keep_traces or kept < a.keep_traces):
-            collect(job, local, os.path.join(rd, "trace"))
+            copied = collect(job, local, os.path.join(rd, "trace"))
             ranks = len([f for f in os.listdir(os.path.join(rd, "trace")) if f.startswith("rank-")])
-            if a.keep_traces and ranks < a.np:
+            if not copied:
+                discard(job, local)
+            if a.keep_traces and (ranks < a.np or not copied):
                 # a run whose ranks did not all trace (one that failed while MPI started, as
                 # connections between nodes timed out at 256 ranks) is not one of the K kept
                 shutil.rmtree(os.path.join(rd, "trace"))
