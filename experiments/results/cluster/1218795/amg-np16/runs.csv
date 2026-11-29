@@ -1,0 +1,11 @@
+name,exe,args,tool,run,np,mpi,result,seconds,ok,trace_ranks,bind,nodes,ppn,map,scheduler,job,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+amg-np16,./study/apps/AMG/test/amg,-P 4 2 2 -n 16 16 16 -problem 1,plain,1,16,openmpi,FINISHED,0.7,True,,core,2,8,block,slurm,1218795,soc-cluster,,1,1200,,4eda63f,,missed
+amg-np16,./study/apps/AMG/test/amg,-P 4 2 2 -n 16 16 16 -problem 1,plain,2,16,openmpi,FINISHED,0.7,True,,core,2,8,block,slurm,1218795,soc-cluster,,1,1200,,4eda63f,,missed
+amg-np16,./study/apps/AMG/test/amg,-P 4 2 2 -n 16 16 16 -problem 1,plain,3,16,openmpi,FINISHED,0.7,True,,core,2,8,block,slurm,1218795,soc-cluster,,1,1200,,4eda63f,,missed
+amg-np16,./study/apps/AMG/test/amg,-P 4 2 2 -n 16 16 16 -problem 1,plain,4,16,openmpi,FINISHED,0.6,True,,core,2,8,block,slurm,1218795,soc-cluster,,1,1200,,4eda63f,,missed
+amg-np16,./study/apps/AMG/test/amg,-P 4 2 2 -n 16 16 16 -problem 1,plain,5,16,openmpi,FINISHED,0.6,True,,core,2,8,block,slurm,1218795,soc-cluster,,1,1200,,4eda63f,,missed
+amg-np16,./study/apps/AMG/test/amg,-P 4 2 2 -n 16 16 16 -problem 1,traced,1,16,openmpi,FINISHED,0.6,True,16,core,2,8,block,slurm,1218795,soc-cluster,,1,1200,,4eda63f,,missed
+amg-np16,./study/apps/AMG/test/amg,-P 4 2 2 -n 16 16 16 -problem 1,traced,2,16,openmpi,FINISHED,0.6,True,,core,2,8,block,slurm,1218795,soc-cluster,,1,1200,,4eda63f,,missed
+amg-np16,./study/apps/AMG/test/amg,-P 4 2 2 -n 16 16 16 -problem 1,traced,3,16,openmpi,FINISHED,0.6,True,,core,2,8,block,slurm,1218795,soc-cluster,,1,1200,,4eda63f,,missed
+amg-np16,./study/apps/AMG/test/amg,-P 4 2 2 -n 16 16 16 -problem 1,traced,4,16,openmpi,FINISHED,0.6,True,,core,2,8,block,slurm,1218795,soc-cluster,,1,1200,,4eda63f,,missed
+amg-np16,./study/apps/AMG/test/amg,-P 4 2 2 -n 16 16 16 -problem 1,traced,5,16,openmpi,FINISHED,0.6,True,,core,2,8,block,slurm,1218795,soc-cluster,,1,1200,,4eda63f,,missed

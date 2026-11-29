@@ -1,0 +1,54 @@
+job 1218021 on xcni[0-1], 16 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	pmix 	pmi2 	cray_shasta specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-28T11:45:54Z)
+xcni0 shared
+xcni1 shared
+== subjects (2026-11-28T11:45:54Z)
+npbmg np32 bug plain - run 1: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 1: FINISHED 31.1 s ok -> missed
+npbmg np32 bug stretto traced run 1: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 2: FINISHED 0.4 s ok -> missed
+npbmg np32 bug delays D50 run 2: FINISHED 30.9 s norm 0.530770736305E-04 -> observed-reported
+npbmg np32 bug stretto traced run 2: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 3: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 3: FINISHED 30.6 s norm 0.530770736305E-04 -> observed-reported
+npbmg np32 bug stretto traced run 3: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 4: FINISHED 0.4 s ok -> missed
+npbmg np32 bug delays D50 run 4: FINISHED 42.0 s ok -> missed
+npbmg np32 bug stretto traced run 4: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 5: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 5: FINISHED 25.4 s ok -> missed
+npbmg np32 bug stretto traced run 5: FINISHED 0.5 s ok -> predicted
+npbmg np32 fix plain - run 1: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 1: FINISHED 31.1 s ok -> missed
+npbmg np32 fix stretto traced run 1: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 2: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 2: FINISHED 31.1 s ok -> missed
+npbmg np32 fix stretto traced run 2: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 3: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 3: FINISHED 30.8 s ok -> missed
+npbmg np32 fix stretto traced run 3: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 4: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 4: FINISHED 42.0 s ok -> missed
+npbmg np32 fix stretto traced run 4: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 5: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 5: FINISHED 25.4 s ok -> missed
+npbmg np32 fix stretto traced run 5: FINISHED 0.5 s ok -> missed
+npbmg np32: 5 traces, 1600 findings, 320 distinct alternatives, 40 to replay
+Traceback (most recent call last):
+  File "./experiments/cluster/job.py", line 557, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "./experiments/cluster/job.py", line 552, in main
+    return {"setup": setup, "bimpl": bimpl, "run": run, "analyse": analyse, "replay": replay, "protocol": protocol,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./experiments/cluster/job.py", line 486, in protocol_replays
+    alts = rows.read(protocol_replays_mod.alternatives_path(res, a.subject, a.config))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./experiments/protocol/rows.py", line 146, in read
+    return list(csv.DictReader(fh))
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/csv.py", line 116, in __next__
+    row = next(self.reader)
+          ^^^^^^^^^^^^^^^^^
+_csv.Error: field larger than field limit (131072)

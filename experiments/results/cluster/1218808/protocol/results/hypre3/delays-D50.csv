@@ -1,0 +1,11 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+hypre3,np8,8,openmpi,bug,3.2.0,delays,D50,1,FINISHED,15.1,ok,False,False,,,soc-cluster,"0,64",1,300,108,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre3,np8,8,openmpi,bug,3.2.0,delays,D50,2,FINISHED,8.3,ok,False,False,,,soc-cluster,"0,64",1,300,208,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre3,np8,8,openmpi,bug,3.2.0,delays,D50,3,FINISHED,7.8,ok,False,False,,,soc-cluster,"0,64",1,300,308,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre3,np8,8,openmpi,bug,3.2.0,delays,D50,4,FINISHED,8.4,ok,False,False,,,soc-cluster,"0,64",1,300,408,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre3,np8,8,openmpi,bug,3.2.0,delays,D50,5,FINISHED,8.1,ok,False,False,,,soc-cluster,"0,64",1,300,508,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre3,np8,8,openmpi,fix,3.2.0-fix,delays,D50,1,FINISHED,15.1,ok,False,False,,,soc-cluster,"0,64",1,300,108,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre3,np8,8,openmpi,fix,3.2.0-fix,delays,D50,2,FINISHED,8.3,ok,False,False,,,soc-cluster,"0,64",1,300,208,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre3,np8,8,openmpi,fix,3.2.0-fix,delays,D50,3,FINISHED,7.8,ok,False,False,,,soc-cluster,"0,64",1,300,308,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre3,np8,8,openmpi,fix,3.2.0-fix,delays,D50,4,FINISHED,8.4,ok,False,False,,,soc-cluster,"0,64",1,300,408,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre3,np8,8,openmpi,fix,3.2.0-fix,delays,D50,5,FINISHED,8.1,ok,False,False,,,soc-cluster,"0,64",1,300,508,4eda63f,,missed,4,2,slot,slurm,1218808

@@ -1,0 +1,10 @@
+job 1218802 on xcnf11, 1 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	cray_shasta 	pmi2 	pmix specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-28T16:15:39Z)
+xcnf11 shared
+== scaleanalyse (2026-11-28T16:15:40Z)
+mg-bug,16,mpich,FINISHED,58544,11024,0,1f 160,179.39,126000,1218801,1218802,xcnf11,4eda63f
+mg-bug,32,mpich,FINISHED,115488,21728,0,1f 320,1297.13,233440,1218801,1218802,xcnf11,4eda63f
+mg-bug,64,mpich,FINISHED,230176,43296,0,1f 480,12470.16,477064,1218801,1218802,xcnf11,4eda63f
+mg-bug,128,mpich,FINISHED,430752,,,,rc=124,,1218801,1218802,xcnf11,4eda63f
+scale.sh: no trace in ./build/cluster/1218801/mg-bug-np256/traced/run01/trace

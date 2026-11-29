@@ -1,0 +1,11 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+npbmg,np32,32,mpich,bug,2.4.1,delays,D50,1,FINISHED,31.1,ok,False,False,,,soc-cluster,"9-16,73-80",1,300,132,ca5b216,,missed,2,16,slot,slurm,1218021
+npbmg,np32,32,mpich,bug,2.4.1,delays,D50,2,FINISHED,30.9,norm 0.530770736305E-04,True,True,,,soc-cluster,"9-16,73-80",1,300,232,ca5b216,,observed-reported,2,16,slot,slurm,1218021
+npbmg,np32,32,mpich,bug,2.4.1,delays,D50,3,FINISHED,30.6,norm 0.530770736305E-04,True,True,,,soc-cluster,"9-16,73-80",1,300,332,ca5b216,,observed-reported,2,16,slot,slurm,1218021
+npbmg,np32,32,mpich,bug,2.4.1,delays,D50,4,FINISHED,42.0,ok,False,False,,,soc-cluster,"9-16,73-80",1,300,432,ca5b216,,missed,2,16,slot,slurm,1218021
+npbmg,np32,32,mpich,bug,2.4.1,delays,D50,5,FINISHED,25.4,ok,False,False,,,soc-cluster,"9-16,73-80",1,300,532,ca5b216,,missed,2,16,slot,slurm,1218021
+npbmg,np32,32,mpich,fix,3.3.1,delays,D50,1,FINISHED,31.1,ok,False,False,,,soc-cluster,"9-16,73-80",1,300,132,ca5b216,,missed,2,16,slot,slurm,1218021
+npbmg,np32,32,mpich,fix,3.3.1,delays,D50,2,FINISHED,31.1,ok,False,False,,,soc-cluster,"9-16,73-80",1,300,232,ca5b216,,missed,2,16,slot,slurm,1218021
+npbmg,np32,32,mpich,fix,3.3.1,delays,D50,3,FINISHED,30.8,ok,False,False,,,soc-cluster,"9-16,73-80",1,300,332,ca5b216,,missed,2,16,slot,slurm,1218021
+npbmg,np32,32,mpich,fix,3.3.1,delays,D50,4,FINISHED,42.0,ok,False,False,,,soc-cluster,"9-16,73-80",1,300,432,ca5b216,,missed,2,16,slot,slurm,1218021
+npbmg,np32,32,mpich,fix,3.3.1,delays,D50,5,FINISHED,25.4,ok,False,False,,,soc-cluster,"9-16,73-80",1,300,532,ca5b216,,missed,2,16,slot,slurm,1218021

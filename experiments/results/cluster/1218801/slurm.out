@@ -1,0 +1,56 @@
+job 1218801 on xcni[5-6], 128 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	cray_shasta 	pmix 	pmi2 specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-28T16:02:24Z)
+xcni5 shared
+xcni6 shared
+== scaleruns (2026-11-28T16:02:24Z)
+mg-bug-np16 plain run 1: FINISHED 0.5 s ok=True
+mg-bug-np16 plain run 2: FINISHED 0.5 s ok=True
+mg-bug-np16 plain run 3: FINISHED 0.5 s ok=True
+mg-bug-np16 plain run 4: FINISHED 0.5 s ok=True
+mg-bug-np16 plain run 5: FINISHED 0.5 s ok=True
+mg-bug-np16 traced run 1: FINISHED 0.5 s ok=True ranks traced 16/16
+mg-bug-np16 traced run 2: FINISHED 0.5 s ok=True ranks traced /16
+mg-bug-np16 traced run 3: FINISHED 0.5 s ok=True ranks traced /16
+mg-bug-np16 traced run 4: FINISHED 0.5 s ok=True ranks traced /16
+mg-bug-np16 traced run 5: FINISHED 0.5 s ok=True ranks traced /16
+mg-bug-np32 plain run 1: FINISHED 0.6 s ok=True
+mg-bug-np32 plain run 2: FINISHED 0.6 s ok=True
+mg-bug-np32 plain run 3: FINISHED 0.6 s ok=True
+mg-bug-np32 plain run 4: FINISHED 0.6 s ok=True
+mg-bug-np32 plain run 5: FINISHED 0.6 s ok=True
+mg-bug-np32 traced run 1: FINISHED 0.6 s ok=True ranks traced 32/32
+mg-bug-np32 traced run 2: FINISHED 0.6 s ok=True ranks traced /32
+mg-bug-np32 traced run 3: FINISHED 0.5 s ok=True ranks traced /32
+mg-bug-np32 traced run 4: FINISHED 0.5 s ok=True ranks traced /32
+mg-bug-np32 traced run 5: FINISHED 0.5 s ok=True ranks traced /32
+mg-bug-np64 plain run 1: FINISHED 0.9 s ok=True
+mg-bug-np64 plain run 2: FINISHED 0.8 s ok=True
+mg-bug-np64 plain run 3: FINISHED 0.8 s ok=True
+mg-bug-np64 plain run 4: FINISHED 0.8 s ok=True
+mg-bug-np64 plain run 5: FINISHED 0.8 s ok=True
+mg-bug-np64 traced run 1: FINISHED 0.9 s ok=True ranks traced 64/64
+mg-bug-np64 traced run 2: FINISHED 0.8 s ok=True ranks traced /64
+mg-bug-np64 traced run 3: FINISHED 0.7 s ok=True ranks traced /64
+mg-bug-np64 traced run 4: FINISHED 0.9 s ok=True ranks traced /64
+mg-bug-np64 traced run 5: FINISHED 0.8 s ok=True ranks traced /64
+mg-bug-np128 plain run 1: FINISHED 1.8 s ok=True
+mg-bug-np128 plain run 2: FINISHED 1.8 s ok=True
+mg-bug-np128 plain run 3: FINISHED 1.8 s ok=True
+mg-bug-np128 plain run 4: FINISHED 1.7 s ok=True
+mg-bug-np128 plain run 5: FINISHED 1.8 s ok=True
+mg-bug-np128 traced run 1: FINISHED 1.8 s ok=True ranks traced 128/128
+mg-bug-np128 traced run 2: FINISHED 1.7 s ok=True ranks traced /128
+mg-bug-np128 traced run 3: FINISHED 1.7 s ok=True ranks traced /128
+mg-bug-np128 traced run 4: FINISHED 1.7 s ok=True ranks traced /128
+mg-bug-np128 traced run 5: FINISHED 1.8 s ok=True ranks traced /128
+mg-bug-np256 plain run 1: FINISHED 80.5 s ok=True
+mg-bug-np256 plain run 2: FINISHED 48.7 s ok=True
+mg-bug-np256 plain run 3: FINISHED 3.1 s ok=True
+mg-bug-np256 plain run 4: FINISHED 3.1 s ok=True
+mg-bug-np256 plain run 5: FINISHED 3.1 s ok=True
+mg-bug-np256 traced run 1: APP-ERROR:15 145.9 s ok=False ranks traced 0/256
+mg-bug-np256 traced run 2: FINISHED 3.1 s ok=True ranks traced /256
+mg-bug-np256 traced run 3: FINISHED 3.0 s ok=True ranks traced /256
+mg-bug-np256 traced run 4: FINISHED 3.1 s ok=True ranks traced /256
+mg-bug-np256 traced run 5: FINISHED 3.1 s ok=True ranks traced /256

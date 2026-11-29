@@ -1,0 +1,6 @@
+app,np,mpi,traced_run,records,wildcard_receives,probes,findings,analysis_s,peak_kb,runs_job,analysis_job,analysis_node,commit
+lu,16,mpich,FINISHED,3049940,0,0,,99.10,5229684,1218798,1218799,xcnf10,4eda63f
+lu,32,mpich,FINISHED,6608024,0,0,,222.50,11106416,1218798,1218799,xcnf10,4eda63f
+lu,64,mpich,FINISHED,14232316,0,0,,488.04,23570560,1218798,1218799,xcnf10,4eda63f
+lu,128,mpich,FINISHED,29480900,0,0,,1021.54,48532164,1218798,1218799,xcnf10,4eda63f
+lu,256,mpich,FINISHED,60994316,0,0,,2174.32,99900932,1218798,1218799,xcnf10,4eda63f

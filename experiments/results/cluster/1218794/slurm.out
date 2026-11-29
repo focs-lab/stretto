@@ -1,0 +1,12 @@
+job 1218794 on xcni[5-6], 128 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	cray_shasta 	pmix 	pmi2 specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-29T06:00:26Z)
+xcni5 shared
+xcni6 shared
+== scalereplays (2026-11-29T06:00:26Z)
+alternatives 10, sampled 10; wrote ./build/cluster/1218794/samples/hypre-np16.csv
+alternatives 10, sampled 10; wrote ./build/cluster/1218794/samples/hypre-np32.csv
+alternatives 10, sampled 10; wrote ./build/cluster/1218794/samples/hypre-np64.csv
+alternatives 10, sampled 10; wrote ./build/cluster/1218794/samples/hypre-np128.csv
+scale.sh: the sample of hypre-np256 did not finish
+stretto.confirm.HarnessError: ./tracer/bin/mpich/libstretto-trace.so did not announce itself in the run's output

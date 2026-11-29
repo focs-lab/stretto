@@ -1,0 +1,11 @@
+finding,cls,pin,site,pins,replay,matched,run_valid,violation,control,control_matched,control_valid,control_violation,commit
+"iprobe(21, 260) src=ANY tag=1000 could observe send(5, 663)->21 tag=1000 16B instead of send(10, 664)->21 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=21:81:5,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(13, 1786) src=ANY tag=2000 could observe send(23, 2290)->13 tag=2000 24B instead of send(27, 2160)->13 tag=2000 16B",probe-alt,STRETTO_PIN_PROBE=13:305:23,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(22, 190) src=ANY tag=2000 could observe send(7, 362)->22 tag=2000 128B instead of send(19, 232)->22 tag=2000 128B",probe-alt,STRETTO_PIN_PROBE=22:54:7,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(0, 2064) src=ANY tag=1000 could return true with send(5, 2839)->0 tag=1000 16B instead of false",probe-flip,STRETTO_PIN_FLIP=0:3455:5@0:1000:9fa96:88,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(13, 1721) src=ANY tag=1000 could observe send(20, 2169)->13 tag=1000 16B instead of send(4, 2181)->13 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=13:274:20,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(14, 1755) src=ANY tag=1000 could observe send(31, 1483)->14 tag=1000 16B instead of send(4, 2182)->14 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=14:250:31,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(10, 1325) src=ANY tag=2000 could observe send(8, 2279)->10 tag=2000 16B instead of send(27, 2158)->10 tag=2000 16B",probe-alt,STRETTO_PIN_PROBE=10:400:8,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(24, 771) src=ANY tag=1000 could observe send(9, 1426)->24 tag=1000 16B instead of send(28, 617)->24 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=24:83:9,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(24, 1220) src=ANY tag=1000 could observe send(5, 2023)->24 tag=1000 16B instead of send(29, 1308)->24 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=24:158:5,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(8, 1560) src=ANY tag=1000 could observe send(25, 3136)->8 tag=1000 16B instead of send(28, 1540)->8 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=8:276:25,amg+0x9fa96,,,,,,,,,,4eda63f

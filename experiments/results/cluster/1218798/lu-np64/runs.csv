@@ -1,0 +1,11 @@
+name,exe,args,tool,run,np,mpi,result,seconds,ok,trace_ranks,bind,nodes,ppn,map,scheduler,job,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+lu-np64,./third_party/apps/NPB-mpich/NPB3.4-MPI/bin/lu.A.x,,plain,1,64,mpich,FINISHED,1.4,True,,core,2,32,block,slurm,1218798,soc-cluster,,1,1200,,4eda63f,,missed
+lu-np64,./third_party/apps/NPB-mpich/NPB3.4-MPI/bin/lu.A.x,,plain,2,64,mpich,FINISHED,1.4,True,,core,2,32,block,slurm,1218798,soc-cluster,,1,1200,,4eda63f,,missed
+lu-np64,./third_party/apps/NPB-mpich/NPB3.4-MPI/bin/lu.A.x,,plain,3,64,mpich,FINISHED,1.4,True,,core,2,32,block,slurm,1218798,soc-cluster,,1,1200,,4eda63f,,missed
+lu-np64,./third_party/apps/NPB-mpich/NPB3.4-MPI/bin/lu.A.x,,plain,4,64,mpich,FINISHED,1.4,True,,core,2,32,block,slurm,1218798,soc-cluster,,1,1200,,4eda63f,,missed
+lu-np64,./third_party/apps/NPB-mpich/NPB3.4-MPI/bin/lu.A.x,,plain,5,64,mpich,FINISHED,1.4,True,,core,2,32,block,slurm,1218798,soc-cluster,,1,1200,,4eda63f,,missed
+lu-np64,./third_party/apps/NPB-mpich/NPB3.4-MPI/bin/lu.A.x,,traced,1,64,mpich,FINISHED,1.6,True,64,core,2,32,block,slurm,1218798,soc-cluster,,1,1200,,4eda63f,,missed
+lu-np64,./third_party/apps/NPB-mpich/NPB3.4-MPI/bin/lu.A.x,,traced,2,64,mpich,FINISHED,1.6,True,,core,2,32,block,slurm,1218798,soc-cluster,,1,1200,,4eda63f,,missed
+lu-np64,./third_party/apps/NPB-mpich/NPB3.4-MPI/bin/lu.A.x,,traced,3,64,mpich,FINISHED,1.6,True,,core,2,32,block,slurm,1218798,soc-cluster,,1,1200,,4eda63f,,missed
+lu-np64,./third_party/apps/NPB-mpich/NPB3.4-MPI/bin/lu.A.x,,traced,4,64,mpich,FINISHED,1.6,True,,core,2,32,block,slurm,1218798,soc-cluster,,1,1200,,4eda63f,,missed
+lu-np64,./third_party/apps/NPB-mpich/NPB3.4-MPI/bin/lu.A.x,,traced,5,64,mpich,FINISHED,1.6,True,,core,2,32,block,slurm,1218798,soc-cluster,,1,1200,,4eda63f,,missed

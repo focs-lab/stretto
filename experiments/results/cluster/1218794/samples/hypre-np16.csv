@@ -1,0 +1,11 @@
+finding,cls,pin,site,pins,replay,matched,run_valid,violation,control,control_matched,control_valid,control_violation,commit
+"iprobe(7, 17) src=ANY tag=1000 could return true with send(5, 31)->7 tag=1000 8B instead of false",probe-flip,STRETTO_PIN_FLIP=7:158:5@0:1000:d6696:2,ij+0xd6696,197,FINISHED,True,True,,FINISHED,True,True,,4eda63f
+"recv(11, 0) src=ANY tag=17 cap=8B <- send(6, 29)->11 tag=17 8B (observed send(7, 26)->11 tag=17 8B); recv(11, 1) src=ANY tag=17 cap=8B left without send(6, 29)-",1f,STRETTO_PIN=11:0:6,ij+0xa56f6,193,FINISHED,True,True,,FINISHED,True,True,,4eda63f
+"iprobe(7, 16) src=ANY tag=1000 could observe send(5, 31)->7 tag=1000 8B instead of send(4, 32)->7 tag=1000 8B",probe-alt,STRETTO_PIN_PROBE=7:15:5,ij+0xd6696,196,FINISHED,True,True,,FINISHED,True,True,,4eda63f
+"probe(8, 7) src=ANY tag=223 could observe send(7, 14)->8 tag=223 3444B instead of send(6, 12)->8 tag=223 3444B",probe-alt,STRETTO_PIN_PROBE=8:7:7,ij+0x12a7a8,87,FINISHED,True,True,,FINISHED,True,True,,4eda63f
+"iprobe(6, 15) src=ANY tag=1000 could return true with send(2, 33)->6 tag=1000 8B instead of false",probe-flip,STRETTO_PIN_FLIP=6:155:2@0:1000:d6696:0,ij+0xd6696,195,FINISHED,True,True,,FINISHED,True,True,,4eda63f
+"probe(5, 2) src=ANY tag=222 could observe send(4, 7)->5 tag=222 400B instead of send(6, 6)->5 tag=222 400B",probe-alt,STRETTO_PIN_PROBE=5:2:4,ij+0x127e03,48,FINISHED,True,True,,FINISHED,True,True,,4eda63f
+"iprobe(12, 0) src=ANY tag=1000 could observe send(9, 15)->12 tag=1000 8B instead of send(6, 34)->12 tag=1000 8B",probe-alt,STRETTO_PIN_PROBE=12:0:9,ij+0xd6696,195,FINISHED,True,True,,FINISHED,True,True,,4eda63f
+"probe(8, 2) src=ANY tag=222 could observe send(7, 7)->8 tag=222 400B instead of send(9, 3)->8 tag=222 400B",probe-alt,STRETTO_PIN_PROBE=8:2:7,ij+0x127e03,49,FINISHED,True,True,,FINISHED,True,True,,4eda63f
+"recv(3, 27) src=ANY tag=17 cap=8B <- send(1, 24)->3 tag=17 8B (observed send(2, 26)->3 tag=17 8B); recv(3, 28) src=ANY tag=17 cap=8B left without send(1, 24)->3",1f,STRETTO_PIN=3:0:1,ij+0xa56f6,183,FINISHED,True,True,,FINISHED,True,True,,4eda63f
+"iprobe(4, 17) src=ANY tag=1000 could observe send(3, 31)->4 tag=1000 8B instead of send(1, 28)->4 tag=1000 8B",probe-alt,STRETTO_PIN_PROBE=4:16:3,ij+0xd6696,196,FINISHED,True,True,,FINISHED,True,True,,4eda63f

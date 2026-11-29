@@ -1,0 +1,88 @@
+job 1218022 on xcni[5-6], 4 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	cray_shasta 	pmix 	pmi2 specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-28T11:45:54Z)
+xcni5 shared
+xcni6 shared
+== subjects (2026-11-28T11:45:54Z)
+hypre np8 bug plain - run 1: FINISHED 0.3 s ok -> missed
+hypre np8 bug delays D50 run 1: FINISHED 12.2 s ok -> missed
+hypre np8 bug stretto traced run 1: FINISHED 0.3 s ok -> predicted
+hypre np8 bug plain - run 2: FINISHED 0.3 s ok -> missed
+hypre np8 bug delays D50 run 2: FINISHED 6.9 s ok -> missed
+hypre np8 bug stretto traced run 2: FINISHED 0.3 s ok -> predicted
+hypre np8 bug plain - run 3: FINISHED 0.3 s ok -> missed
+hypre np8 bug delays D50 run 3: FINISHED 6.4 s ok -> missed
+hypre np8 bug stretto traced run 3: FINISHED 0.3 s ok -> predicted
+hypre np8 bug plain - run 4: FINISHED 0.3 s ok -> missed
+hypre np8 bug delays D50 run 4: FINISHED 7.0 s ok -> missed
+hypre np8 bug stretto traced run 4: FINISHED 0.3 s ok -> predicted
+hypre np8 bug plain - run 5: FINISHED 0.3 s ok -> missed
+hypre np8 bug delays D50 run 5: FINISHED 6.6 s ok -> missed
+hypre np8 bug stretto traced run 5: FINISHED 0.3 s ok -> predicted
+hypre np8 fix plain - run 1: FINISHED 0.3 s ok -> missed
+hypre np8 fix delays D50 run 1: FINISHED 12.2 s ok -> missed
+hypre np8 fix stretto traced run 1: FINISHED 0.3 s ok -> missed
+hypre np8 fix plain - run 2: FINISHED 0.3 s ok -> missed
+hypre np8 fix delays D50 run 2: FINISHED 6.9 s ok -> missed
+hypre np8 fix stretto traced run 2: FINISHED 0.3 s ok -> missed
+hypre np8 fix plain - run 3: FINISHED 0.3 s ok -> missed
+hypre np8 fix delays D50 run 3: FINISHED 6.4 s ok -> missed
+hypre np8 fix stretto traced run 3: FINISHED 0.3 s ok -> missed
+hypre np8 fix plain - run 4: FINISHED 0.3 s ok -> missed
+hypre np8 fix delays D50 run 4: FINISHED 7.0 s ok -> missed
+hypre np8 fix stretto traced run 4: FINISHED 0.3 s ok -> missed
+hypre np8 fix plain - run 5: FINISHED 0.3 s ok -> missed
+hypre np8 fix delays D50 run 5: FINISHED 6.6 s ok -> missed
+hypre np8 fix stretto traced run 5: FINISHED 0.3 s ok -> missed
+hypre np8: 5 traces, 67 findings, 67 distinct alternatives, 40 to replay
+hypre np8 replay 1: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre np8 replay 2: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre np8 replay 3: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre np8 replay 4: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre np8 replay 5: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre np8 replay 6: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre np8 replay 7: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre np8 replay 8: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre np8 replay 9: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre np8 replay 10: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre3 np8 bug plain - run 1: FINISHED 0.5 s ok -> missed
+hypre3 np8 bug delays D50 run 1: FINISHED 15.1 s ok -> missed
+hypre3 np8 bug stretto traced run 1: FINISHED 0.5 s ok -> predicted
+hypre3 np8 bug plain - run 2: FINISHED 0.5 s ok -> missed
+hypre3 np8 bug delays D50 run 2: FINISHED 8.3 s ok -> missed
+hypre3 np8 bug stretto traced run 2: FINISHED 0.5 s ok -> predicted
+hypre3 np8 bug plain - run 3: FINISHED 0.5 s ok -> missed
+hypre3 np8 bug delays D50 run 3: FINISHED 7.8 s ok -> missed
+hypre3 np8 bug stretto traced run 3: FINISHED 0.5 s ok -> predicted
+hypre3 np8 bug plain - run 4: FINISHED 0.5 s ok -> missed
+hypre3 np8 bug delays D50 run 4: FINISHED 8.4 s ok -> missed
+hypre3 np8 bug stretto traced run 4: FINISHED 0.5 s ok -> predicted
+hypre3 np8 bug plain - run 5: FINISHED 0.5 s ok -> missed
+hypre3 np8 bug delays D50 run 5: FINISHED 8.0 s ok -> missed
+hypre3 np8 bug stretto traced run 5: FINISHED 0.5 s ok -> predicted
+hypre3 np8 fix plain - run 1: FINISHED 0.5 s ok -> missed
+hypre3 np8 fix delays D50 run 1: FINISHED 15.1 s ok -> missed
+hypre3 np8 fix stretto traced run 1: FINISHED 0.5 s ok -> missed
+hypre3 np8 fix plain - run 2: FINISHED 0.5 s ok -> missed
+hypre3 np8 fix delays D50 run 2: FINISHED 8.3 s ok -> missed
+hypre3 np8 fix stretto traced run 2: FINISHED 0.5 s ok -> missed
+hypre3 np8 fix plain - run 3: FINISHED 0.5 s ok -> missed
+hypre3 np8 fix delays D50 run 3: FINISHED 7.8 s ok -> missed
+hypre3 np8 fix stretto traced run 3: FINISHED 0.5 s ok -> missed
+hypre3 np8 fix plain - run 4: FINISHED 0.5 s ok -> missed
+hypre3 np8 fix delays D50 run 4: FINISHED 8.4 s ok -> missed
+hypre3 np8 fix stretto traced run 4: FINISHED 0.5 s ok -> missed
+hypre3 np8 fix plain - run 5: FINISHED 0.5 s ok -> missed
+hypre3 np8 fix delays D50 run 5: FINISHED 8.0 s ok -> missed
+hypre3 np8 fix stretto traced run 5: FINISHED 0.5 s ok -> missed
+hypre3 np8: 5 traces, 30 findings, 27 distinct alternatives, 27 to replay
+hypre3 np8 replay 1: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre3 np8 replay 2: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre3 np8 replay 3: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre3 np8 replay 4: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre3 np8 replay 5: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre3 np8 replay 6: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre3 np8 replay 7: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre3 np8 replay 8: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre3 np8 replay 9: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+hypre3 np8 replay 10: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed

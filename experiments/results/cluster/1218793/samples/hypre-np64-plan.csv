@@ -1,0 +1,11 @@
+finding,cls,pin,site,pins,replay,matched,run_valid,violation,control,control_matched,control_valid,control_violation,commit
+"iprobe(38, 5) src=ANY tag=1000 could return true with send(7, 34)->38 tag=1000 8B instead of false",probe-flip,STRETTO_PIN_FLIP=38:51:7@0:1000:d6696:0,ij+0xd6696,,,,,,,,,,4eda63f
+"probe(0, 6) src=ANY tag=226 could observe send(3, 16)->0 tag=226 400B instead of send(2, 16)->0 tag=226 400B",probe-alt,STRETTO_PIN_PROBE=0:6:3,ij+0x135a95,,,,,,,,,,4eda63f
+"iprobe(37, 10) src=ANY tag=1000 could return true with send(6, 40)->37 tag=1000 8B instead of false",probe-flip,STRETTO_PIN_FLIP=37:60:6@0:1000:d6696:3,ij+0xd6696,,,,,,,,,,4eda63f
+"iprobe(41, 15) src=ANY tag=1000 could return true with send(5, 45)->41 tag=1000 8B instead of false",probe-flip,STRETTO_PIN_FLIP=41:53:5@0:1000:d6696:1,ij+0xd6696,,,,,,,,,,4eda63f
+"iprobe(30, 0) src=ANY tag=1000 could return true with send(3, 46)->30 tag=1000 8B instead of false",probe-flip,STRETTO_PIN_FLIP=30:48:3@0:1000:d6696:0,ij+0xd6696,,,,,,,,,,4eda63f
+"iprobe(18, 0) src=ANY tag=1000 could return true with send(2, 40)->18 tag=1000 8B instead of false",probe-flip,STRETTO_PIN_FLIP=18:49:2@0:1000:d6696:0,ij+0xd6696,,,,,,,,,,4eda63f
+"iprobe(52, 16) src=ANY tag=1000 could return true with send(7, 42)->52 tag=1000 8B instead of false",probe-flip,STRETTO_PIN_FLIP=52:55:7@0:1000:d6696:1,ij+0xd6696,,,,,,,,,,4eda63f
+"iprobe(40, 12) src=ANY tag=1000 could return true with send(5, 44)->40 tag=1000 8B instead of false",probe-flip,STRETTO_PIN_FLIP=40:56:5@0:1000:d6696:1,ij+0xd6696,,,,,,,,,,4eda63f
+"iprobe(42, 0) src=ANY tag=1000 could return true with send(5, 46)->42 tag=1000 8B instead of false",probe-flip,STRETTO_PIN_FLIP=42:48:5@0:1000:d6696:0,ij+0xd6696,,,,,,,,,,4eda63f
+"recv(6, 27) src=ANY tag=17 cap=8B <- send(0, 19)->6 tag=17 8B (observed send(1, 23)->6 tag=17 8B); recv(6, 28) src=ANY tag=17 cap=8B left without send(0, 19)->6",1f,STRETTO_PIN=6:0:0,ij+0xa56f6,,,,,,,,,,4eda63f

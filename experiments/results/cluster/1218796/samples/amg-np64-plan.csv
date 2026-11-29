@@ -1,0 +1,11 @@
+finding,cls,pin,site,pins,replay,matched,run_valid,violation,control,control_matched,control_valid,control_violation,commit
+"iprobe(42, 1538) src=ANY tag=1000 could observe send(40, 3571)->42 tag=1000 16B instead of send(4, 2407)->42 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=42:559:40,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(1, 3183) src=ANY tag=1000 could observe send(2, 2215)->1 tag=1000 16B instead of send(0, 1719)->1 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=1:293:2,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(42, 1156) src=ANY tag=1000 could observe send(24, 2928)->42 tag=1000 16B instead of send(53, 2838)->42 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=42:400:24,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(45, 1334) src=ANY tag=1000 could observe send(63, 924)->45 tag=1000 16B instead of send(62, 1380)->45 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=45:227:63,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(36, 613) src=ANY tag=2000 could observe send(40, 1330)->36 tag=2000 64B instead of send(52, 898)->36 tag=2000 88B",probe-alt,STRETTO_PIN_PROBE=36:112:40,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(26, 1176) src=ANY tag=1000 could observe send(12, 1440)->26 tag=1000 16B instead of send(58, 2984)->26 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=26:394:12,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(56, 2721) src=ANY tag=1000 could observe send(32, 1999)->56 tag=1000 16B instead of send(49, 2137)->56 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=56:227:32,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(44, 2158) src=ANY tag=2000 could observe send(38, 4361)->44 tag=2000 64B instead of send(12, 1554)->44 tag=2000 48B",probe-alt,STRETTO_PIN_PROBE=44:279:38,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(45, 1658) src=ANY tag=1000 could observe send(37, 4222)->45 tag=1000 16B instead of send(59, 2142)->45 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=45:292:37,amg+0x9fa96,,,,,,,,,,4eda63f
+"iprobe(0, 462) src=ANY tag=1000 could return true with send(1, 332)->0 tag=1000 16B instead of false",probe-flip,STRETTO_PIN_FLIP=0:541:1@0:1000:9fa96:7,amg+0x9fa96,,,,,,,,,,4eda63f

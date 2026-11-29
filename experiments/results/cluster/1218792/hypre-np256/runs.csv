@@ -1,0 +1,11 @@
+name,exe,args,tool,run,np,mpi,result,seconds,ok,trace_ranks,bind,nodes,ppn,map,scheduler,job,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+hypre-np256,./third_party/apps/hypre/hypre-2.10.1/test/ij,-solver 8 -pout 0,plain,1,256,mpich,FINISHED,3.1,True,,hwthread,2,128,block,slurm,1218792,soc-cluster,,1,1200,,4eda63f,,missed
+hypre-np256,./third_party/apps/hypre/hypre-2.10.1/test/ij,-solver 8 -pout 0,plain,2,256,mpich,FINISHED,3.2,True,,hwthread,2,128,block,slurm,1218792,soc-cluster,,1,1200,,4eda63f,,missed
+hypre-np256,./third_party/apps/hypre/hypre-2.10.1/test/ij,-solver 8 -pout 0,plain,3,256,mpich,APP-ERROR:15,141.2,False,,hwthread,2,128,block,slurm,1218792,soc-cluster,,1,1200,,4eda63f,,observed-reported
+hypre-np256,./third_party/apps/hypre/hypre-2.10.1/test/ij,-solver 8 -pout 0,plain,4,256,mpich,FINISHED,3.2,True,,hwthread,2,128,block,slurm,1218792,soc-cluster,,1,1200,,4eda63f,,missed
+hypre-np256,./third_party/apps/hypre/hypre-2.10.1/test/ij,-solver 8 -pout 0,plain,5,256,mpich,FINISHED,3.1,True,,hwthread,2,128,block,slurm,1218792,soc-cluster,,1,1200,,4eda63f,,missed
+hypre-np256,./third_party/apps/hypre/hypre-2.10.1/test/ij,-solver 8 -pout 0,traced,1,256,mpich,FINISHED,3.2,True,256,hwthread,2,128,block,slurm,1218792,soc-cluster,,1,1200,,4eda63f,,missed
+hypre-np256,./third_party/apps/hypre/hypre-2.10.1/test/ij,-solver 8 -pout 0,traced,2,256,mpich,FINISHED,3.1,True,,hwthread,2,128,block,slurm,1218792,soc-cluster,,1,1200,,4eda63f,,missed
+hypre-np256,./third_party/apps/hypre/hypre-2.10.1/test/ij,-solver 8 -pout 0,traced,3,256,mpich,FINISHED,22.4,True,,hwthread,2,128,block,slurm,1218792,soc-cluster,,1,1200,,4eda63f,,missed
+hypre-np256,./third_party/apps/hypre/hypre-2.10.1/test/ij,-solver 8 -pout 0,traced,4,256,mpich,APP-ERROR:15,150.4,False,,hwthread,2,128,block,slurm,1218792,soc-cluster,,1,1200,,4eda63f,,observed-reported
+hypre-np256,./third_party/apps/hypre/hypre-2.10.1/test/ij,-solver 8 -pout 0,traced,5,256,mpich,FINISHED,3.2,True,,hwthread,2,128,block,slurm,1218792,soc-cluster,,1,1200,,4eda63f,,missed

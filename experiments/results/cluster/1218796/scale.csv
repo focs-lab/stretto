@@ -1,0 +1,5 @@
+app,np,mpi,traced_run,records,wildcard_receives,probes,findings,analysis_s,peak_kb,runs_job,analysis_job,analysis_node,commit
+amg,16,openmpi,FINISHED,334645,103,28608,1f 10;probe-alt 16934;probe-flip 5271;probe-unflip 3506;test-flip 419,58.69,1023448,1218795,1218796,xcnf8,4eda63f
+amg,32,openmpi,FINISHED,959402,209,78499,1f 16;probe-alt 91578;probe-flip 16152;probe-unflip 10878;test-flip 868,261.60,3044628,1218795,1218796,xcnf8,4eda63f
+amg,64,openmpi,FINISHED,2790013,497,238920,1f 66;probe-alt 501881;probe-flip 59430;probe-unflip 32563;test-flip 1764,1480.00,9246716,1218795,1218796,xcnf8,4eda63f
+amg,128,openmpi,MPI-ERROR:MPI_ERR_OTHER,103512333,,,,rc=124,,1218795,1218796,xcnf8,4eda63f

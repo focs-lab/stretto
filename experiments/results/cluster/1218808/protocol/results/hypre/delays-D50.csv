@@ -1,0 +1,11 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+hypre,np8,8,mpich,bug,2.10.1,delays,D50,1,FINISHED,12.2,ok,False,False,,,soc-cluster,"0,64",1,300,108,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre,np8,8,mpich,bug,2.10.1,delays,D50,2,FINISHED,6.9,ok,False,False,,,soc-cluster,"0,64",1,300,208,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre,np8,8,mpich,bug,2.10.1,delays,D50,3,FINISHED,6.4,ok,False,False,,,soc-cluster,"0,64",1,300,308,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre,np8,8,mpich,bug,2.10.1,delays,D50,4,FINISHED,7.0,ok,False,False,,,soc-cluster,"0,64",1,300,408,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre,np8,8,mpich,bug,2.10.1,delays,D50,5,FINISHED,6.6,ok,False,False,,,soc-cluster,"0,64",1,300,508,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre,np8,8,mpich,fix,2.11.0,delays,D50,1,FINISHED,12.2,ok,False,False,,,soc-cluster,"0,64",1,300,108,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre,np8,8,mpich,fix,2.11.0,delays,D50,2,FINISHED,6.9,ok,False,False,,,soc-cluster,"0,64",1,300,208,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre,np8,8,mpich,fix,2.11.0,delays,D50,3,FINISHED,6.4,ok,False,False,,,soc-cluster,"0,64",1,300,308,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre,np8,8,mpich,fix,2.11.0,delays,D50,4,FINISHED,7.0,ok,False,False,,,soc-cluster,"0,64",1,300,408,4eda63f,,missed,4,2,slot,slurm,1218808
+hypre,np8,8,mpich,fix,2.11.0,delays,D50,5,FINISHED,6.6,ok,False,False,,,soc-cluster,"0,64",1,300,508,4eda63f,,missed,4,2,slot,slurm,1218808

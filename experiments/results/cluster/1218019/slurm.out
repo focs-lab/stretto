@@ -1,0 +1,31 @@
+job 1218019 on xcni[0-1], 2 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	pmix 	pmi2 	cray_shasta specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-28T11:45:54Z)
+xcni0 shared
+xcni1 shared
+== bimpl (2026-11-28T11:45:54Z)
+openmpi-default send: eager up to 65480 bytes, rendezvous from 65481
+openmpi-default isend: eager up to 65480 bytes, rendezvous from 65481
+openmpi-default persistent: eager up to 65480 bytes, rendezvous from 65481
+openmpi-tcp-64 send: eager up to 8 bytes, rendezvous from 9
+openmpi-tcp-64 isend: eager up to 8 bytes, rendezvous from 9
+openmpi-tcp-64 persistent: eager up to 8 bytes, rendezvous from 9
+wrote ./build/cluster/1218019/b_impl-openmpi-nodes.csv
+openmpi-default send: eager up to 4040 bytes, rendezvous from 4041
+openmpi-default isend: eager up to 4040 bytes, rendezvous from 4041
+openmpi-default persistent: eager up to 4040 bytes, rendezvous from 4041
+openmpi-forced-rendezvous send: eager up to 256 bytes, rendezvous from 257
+openmpi-forced-rendezvous isend: eager up to 256 bytes, rendezvous from 257
+openmpi-forced-rendezvous persistent: eager up to 8 bytes, rendezvous from 9
+openmpi-tcp-64 send: eager up to 8 bytes, rendezvous from 9
+openmpi-tcp-64 isend: eager up to 8 bytes, rendezvous from 9
+openmpi-tcp-64 persistent: eager up to 8 bytes, rendezvous from 9
+wrote ./build/cluster/1218019/b_impl-openmpi-node.csv
+wrote ./build/cluster/1218019/b_impl-mpich-nodes.csv
+mpich-default send: eager up to 650633 bytes, rendezvous from 650634
+mpich-default isend: eager up to 650633 bytes, rendezvous from 650634
+mpich-default persistent: eager up to 650633 bytes, rendezvous from 650634
+mpich-nolocal send: eager up to 650633 bytes, rendezvous from 650634
+mpich-nolocal isend: eager up to 650633 bytes, rendezvous from 650634
+mpich-nolocal persistent: eager up to 650633 bytes, rendezvous from 650634
+wrote ./build/cluster/1218019/b_impl-mpich-node.csv

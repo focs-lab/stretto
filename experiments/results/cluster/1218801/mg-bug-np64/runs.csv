@@ -1,0 +1,11 @@
+name,exe,args,tool,run,np,mpi,result,seconds,ok,trace_ranks,bind,nodes,ppn,map,scheduler,job,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+mg-bug-np64,./third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.A.64,,plain,1,64,mpich,FINISHED,0.9,True,,core,2,32,block,slurm,1218801,soc-cluster,,1,1200,,4eda63f,,missed
+mg-bug-np64,./third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.A.64,,plain,2,64,mpich,FINISHED,0.8,True,,core,2,32,block,slurm,1218801,soc-cluster,,1,1200,,4eda63f,,missed
+mg-bug-np64,./third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.A.64,,plain,3,64,mpich,FINISHED,0.8,True,,core,2,32,block,slurm,1218801,soc-cluster,,1,1200,,4eda63f,,missed
+mg-bug-np64,./third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.A.64,,plain,4,64,mpich,FINISHED,0.8,True,,core,2,32,block,slurm,1218801,soc-cluster,,1,1200,,4eda63f,,missed
+mg-bug-np64,./third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.A.64,,plain,5,64,mpich,FINISHED,0.8,True,,core,2,32,block,slurm,1218801,soc-cluster,,1,1200,,4eda63f,,missed
+mg-bug-np64,./third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.A.64,,traced,1,64,mpich,FINISHED,0.9,True,64,core,2,32,block,slurm,1218801,soc-cluster,,1,1200,,4eda63f,,missed
+mg-bug-np64,./third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.A.64,,traced,2,64,mpich,FINISHED,0.8,True,,core,2,32,block,slurm,1218801,soc-cluster,,1,1200,,4eda63f,,missed
+mg-bug-np64,./third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.A.64,,traced,3,64,mpich,FINISHED,0.7,True,,core,2,32,block,slurm,1218801,soc-cluster,,1,1200,,4eda63f,,missed
+mg-bug-np64,./third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.A.64,,traced,4,64,mpich,FINISHED,0.9,True,,core,2,32,block,slurm,1218801,soc-cluster,,1,1200,,4eda63f,,missed
+mg-bug-np64,./third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.A.64,,traced,5,64,mpich,FINISHED,0.8,True,,core,2,32,block,slurm,1218801,soc-cluster,,1,1200,,4eda63f,,missed

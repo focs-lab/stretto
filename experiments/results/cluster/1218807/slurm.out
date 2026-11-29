@@ -1,0 +1,49 @@
+job 1218807 on xcni[0-3], 8 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	pmix 	pmi2 	cray_shasta specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-28T14:22:24Z)
+xcni0 shared
+xcni1 shared
+xcni2 shared
+xcni3 shared
+== subjects (2026-11-28T14:22:24Z)
+npbmg np32 bug plain - run 1: FINISHED 0.4 s ok -> missed
+npbmg np32 bug delays D50 run 1: FINISHED 31.0 s ok -> missed
+npbmg np32 bug stretto traced run 1: FINISHED 0.4 s ok -> predicted
+npbmg np32 bug plain - run 2: FINISHED 0.4 s ok -> missed
+npbmg np32 bug delays D50 run 2: FINISHED 30.8 s norm 0.530770736305E-04 -> observed-reported
+npbmg np32 bug stretto traced run 2: FINISHED 0.4 s ok -> predicted
+npbmg np32 bug plain - run 3: FINISHED 0.4 s ok -> missed
+npbmg np32 bug delays D50 run 3: FINISHED 30.6 s norm 0.530770736305E-04 -> observed-reported
+npbmg np32 bug stretto traced run 3: FINISHED 0.4 s ok -> predicted
+npbmg np32 bug plain - run 4: FINISHED 0.4 s ok -> missed
+npbmg np32 bug delays D50 run 4: FINISHED 41.9 s ok -> missed
+npbmg np32 bug stretto traced run 4: FINISHED 0.4 s ok -> predicted
+npbmg np32 bug plain - run 5: FINISHED 0.4 s norm 0.530777970254E-04 -> observed-reported
+npbmg np32 bug delays D50 run 5: FINISHED 25.4 s ok -> missed
+npbmg np32 bug stretto traced run 5: FINISHED 0.4 s ok -> predicted
+npbmg np32 fix plain - run 1: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 1: FINISHED 31.0 s ok -> missed
+npbmg np32 fix stretto traced run 1: FINISHED 0.4 s ok -> missed
+npbmg np32 fix plain - run 2: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 2: FINISHED 31.0 s ok -> missed
+npbmg np32 fix stretto traced run 2: FINISHED 0.4 s ok -> missed
+npbmg np32 fix plain - run 3: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 3: FINISHED 30.7 s ok -> missed
+npbmg np32 fix stretto traced run 3: FINISHED 0.4 s ok -> missed
+npbmg np32 fix plain - run 4: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 4: FINISHED 41.9 s ok -> missed
+npbmg np32 fix stretto traced run 4: FINISHED 0.4 s ok -> missed
+npbmg np32 fix plain - run 5: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 5: FINISHED 25.3 s ok -> missed
+npbmg np32 fix stretto traced run 5: FINISHED 0.4 s ok -> missed
+npbmg np32: 5 traces, 1600 findings, 320 distinct alternatives, 40 to replay
+npbmg np32 replay 1: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 2: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 3: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 4: FINISHED matched=True symptom=False; control FINISHED -> not-confirmed
+npbmg np32 replay 5: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 6: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 7: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 8: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 9: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 10: FINISHED matched=True symptom=True; control FINISHED -> confirmed
