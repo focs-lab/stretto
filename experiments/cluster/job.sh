@@ -42,6 +42,9 @@
 #   CAL_RUNS calibration runs per tool setting (default 10); CAL_CAP a calibration run's limit
 #            (default calibrate.py's 1 800 s); both less only for a smoke test
 #   TIMEOUT  a fixed T for every run of the subjects step instead of the calibration's (a smoke test)
+#   MAKE_JOBS  the builds' make jobs (default: the job's CPUs per task, else 8)
+#   STRETTO_PINNED  the commit the submission pinned (submit-protocol.sh): setup checks that the
+#            code that runs is that commit and records it in job.json
 # usage: experiments/cluster/job.sh        (from the repository root, inside the allocation)
 set -euo pipefail
 R="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$R"
@@ -57,6 +60,7 @@ export MPICH_PREFIX="${MPICH_PREFIX:-$HOME/opt/mpich-4.2.0-ubuntu}"
 RUNS="${RUNS:-5}"; REPLAYS="${REPLAYS:-10}"
 SUBJECTS="${SUBJECTS:-npbmg:np16 hypre:np8}"
 TOOLS="${TOOLS:-plain:- delays:D50 stretto:traced}"
+export MAKE_JOBS="${MAKE_JOBS:-${SLURM_CPUS_PER_TASK:-8}}"
 export MACHINE="${MACHINE:-cluster}" PYTHONPATH="$R/analysis"
 export STRETTO_COMMIT="${STRETTO_COMMIT:-$("$PYTHON" experiments/provenance.py 2> /dev/null || git rev-parse --short=12 HEAD)}"
 mkdir -p "$OUT"
@@ -75,6 +79,7 @@ step_build() {
         "${IN[@]}" bash -c 'for m in openmpi mpich; do make -s -j8 -C tracer MPI=$m && make -s -j8 -C replay MPI=$m && make -s -j8 -C idioms MPI=$m || exit 1; done'
     else
         # the system's Open MPI, and the image's MPICH from experiments/cluster/mpich.sh
+        [ -x "$MPICH_PREFIX/bin/mpicc.mpich" ] || PREFIX="$MPICH_PREFIX" experiments/cluster/mpich.sh
         MPI=openmpi MPICC=/usr/bin/mpicc.openmpi experiments/cluster/modules.sh
         MPI=mpich MPICC="$MPICH_PREFIX/bin/mpicc.mpich" experiments/cluster/modules.sh
     fi
@@ -84,10 +89,19 @@ step_buildsubjects() {
     local names
     names="$(for sc in $SUBJECTS; do echo "${sc%%:*}"; done | sort -u | tr '\n' ' ')"
     # (build_subjects.sh reads SUBJECTS and STEPS, which here hold this job's pairs and steps)
+    if [ -L third_party/apps ]; then
+        # a pinned worktree (submit-protocol.sh) shares the checkout's builds: they are made at
+        # their real paths, which outlive the worktree they were made from
+        local apps
+        apps="$(cd third_party/apps && pwd -P)"
+        export HYPRE_DIR="$apps/hypre" HYPRE3_DIR="$apps/hypre3" PETSC_SRC_DIR="$apps/petsc" NPB_MG_DIR="$apps/npb-mg" \
+            DEALII_DIR="$apps/dealii" DEALII8929_DIR="$apps/dealii8929" CABANA_DIR="$apps/cabana" STEMPY_DIR="$apps/stempy" \
+            MFEM332_DIR="$apps/mfem332" LAMMPS_DIR="$apps/lammps" SLU_DIR="$apps/superlu3d" QE_DIR="$apps/qeelph"
+    fi
     if [ "$RUNTIME" = apptainer ]; then
         "${IN[@]}" env SUBJECTS="$names" STEPS="fetch build" experiments/protocol/build_subjects.sh
     else
-        PATH="$MPICH_PREFIX/bin:$PATH" MPICH_BIN="$MPICH_PREFIX/bin" MAKE_JOBS="${MAKE_JOBS:-$(nproc)}" \
+        PATH="$MPICH_PREFIX/bin:$PATH" MPICH_BIN="$MPICH_PREFIX/bin" \
             SUBJECTS="$names" STEPS="fetch build" experiments/protocol/build_subjects.sh
     fi
 }

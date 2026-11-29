@@ -236,6 +236,14 @@ def setup(a):
                                        or os.path.expanduser("~/opt/mpich-4.2.0-ubuntu"))
     mpichversion = os.path.join(mpich_prefix, "bin", "mpichversion") if mpich_prefix else "mpichversion"
     from provenance import code_commit
+    # the commit the submission pinned the job's code at (submit-protocol.sh runs the chain from a
+    # worktree at it): the code that runs must be that commit
+    pinned = os.environ.get("STRETTO_PINNED", "")
+    if pinned:
+        head = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], stdout=subprocess.PIPE,
+                              universal_newlines=True).stdout.strip()
+        if head != pinned:
+            raise SystemExit("job.py: the job was submitted at %s, but %s is at %s" % (pinned, ROOT, head or "no commit"))
     job = {"machine": rows.host(), "scheduler": sched, "job": jid, "nodes": hosts, "ppn": ppn, "hostfile": hostfile,
            "tmp": os.path.join(out, "tmp"), "local": a.local or os.environ.get("STRETTO_LOCAL") or "/tmp",
            "launcher": a.launcher, "pmi": a.pmi, "runtime": a.runtime, "mpirun": mpirun, "node_exec": node_exec,
@@ -245,7 +253,7 @@ def setup(a):
                         "mpich": version_of(inside + [mpichversion]),
                         "srun": version_of(["srun", "--version"]) if sched == "slurm" else "",
                         "python": sys.version.split()[0]},
-           "commit": os.environ.get("STRETTO_COMMIT") or code_commit(),
+           "commit": os.environ.get("STRETTO_COMMIT") or code_commit(), "pinned": pinned, "checkout": ROOT,
            "image": {"path": os.path.abspath(a.sif), "sha256": sha256(a.sif)} if a.sif else {},
            "created": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     apply_env(job)

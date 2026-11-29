@@ -256,6 +256,78 @@ ended with status 0, which hides the gaps below): `docs/results.md`, E11b, from
 - Not measured: AMG at 128 and 256 ranks, NPB MG 2.4.1 at 128 and 256, one of HYPRE's replays at
   256 (the forced run died as MPI started).
 
+## The protocol across nodes
+
+The question is whether the cluster's cells match the campaign's on a-p13, cell by cell: the
+same configurations, judges and outcome categories (RULE.md, Sections 3 and 4), N = 40 runs per
+tool and version, T calibrated by Section 2.1's rule on the cluster's own nodes, the replays of
+Section 6. `experiments/cluster/submit-protocol.sh`, run once from a login node, submits the
+chain as plain batch jobs:
+
+| job | partition, shape | what |
+|---|---|---|
+| tools | normal, 1 xcni, 4 tasks of 8 CPUs, 1 h | the tracer and replay library for both libraries at the submitted commit (`modules.sh`) |
+| build-<subject> | long, 1 xcni, 16 CPUs, 64 GB, 8 h | only for a subject some program of which is missing: the campaign's own fetch and build steps (`build_subjects.sh`), MPICH from `mpich.sh` |
+| <subject>-np<N>[-<mpi>] | long, xcni, nodes x ranks per node = N, 4 GB per rank | every configuration of that count and library, supplementary rows too: `calibrate` (10 runs of the fixed version per tool setting, `calibrate.py derive`), `subjects` (40 runs per tool and version at that T, then every distinct alternative's replay and control, replays.py's sample of 40 where there are more) |
+| collect | normal, 1 CPU, after all others | `collect.sh`, one commit, a push to `cluster-runs` |
+
+- **Tools.** Plain runs, random delays (D50) and Stretto's traced runs and replays: the ones that
+  run without the image. NINJA's library and MUST 1.11.2 are built in the experiment image only
+  (`experiments/ninja/build.sh`, `experiments/protocol/must/`), and the cluster has no container
+  runtime: their columns are not run here.
+- **Placement.** `run.py` maps by hardware thread, which fills the first node's slots before the
+  next: a program of fewer ranks than the job's slots would not leave the first node. `job.py
+  protocol` maps instead in blocks of ceil(N / nodes) consecutive ranks per node, each rank still
+  on a hardware thread of its own, and refuses a run that would leave a node without ranks or
+  oversubscribe one; the submission asks for N = nodes x ranks per node, on 2 nodes where 2
+  divides N, else on 3 (N = 3: one rank per node).
+- **Timeouts.** The `calibrate` step runs the campaign's calibration on the job's nodes (at most
+  1 800 s a run, none after 3 that reached it: amendments 5 and 34); every counted run, and every
+  replay at the traced runs' T, reads its T from the job's `timeouts.csv`, and a setting that
+  cannot run gets the rows that say so.
+- **Code.** The jobs run from a worktree pinned at the submitted commit,
+  `build/cluster/src/<commit>`, which shares the checkout's subject builds and job directories:
+  a `git pull` while jobs are pending does not change their code. `setup` checks that the code is
+  that commit and records it in `job.json` (`pinned`, `checkout`). Builds made from the worktree
+  go to their real paths under `third_party/apps`, so they outlive it.
+
+**Which subjects build without the image.** The cluster's gcc, gfortran and CMake are the
+image's versions, Open MPI is the system's and MPICH `mpich.sh`'s; every driver downloads what
+else it needs (CMake 3.28.3, p4est, Kokkos, googletest, METIS, HYPRE, f2cblaslapack, cereal,
+BigMPI) and checks its sha256, and the compute nodes reach GitHub (job 1218791).
+
+| subject | MPI | natively | series |
+|---|---|---|---|
+| NPB MG, HYPRE 2.10.1, HYPRE 3.2.0 | MPICH, MPICH, Open MPI | built (ca5b216, jobs 1218020 to 1218022) | |
+| stempy, MFEM 3.3.2, LAMMPS, Cabana | Open MPI | self-contained builds | first series |
+| SuperLU_DIST | both | internal BLAS; MPICH's wrappers from `MPICH_BIN` (89802b8) | first series |
+| deal.II NBX (8929), PETSc on HYPRE 3.2.0 | Open MPI | self-contained, long builds (deal.II, PETSc with its downloads) | second series |
+| deal.II 9.3.0 `RemotePointEvaluation` | MPICH | `MPICH_BIN`; the judge runs deal.II's `normalize.pl` (perl) | second series |
+| Quantum ESPRESSO `elph_prt` | MPICH | `MPICH_BIN`; needs the reference BLAS and LAPACK (`libblas.so.3`, `liblapack.so.3`, Ubuntu's libblas3 and liblapack3 3.12.0 in the image), which the probe did not look for | once a node is seen to have them, or with `BLAS_LIBRARIES`/`LAPACK_LIBRARIES` naming copies and their directory on the runtime path |
+
+None of the twelve needs the image to build; the columns that do are NINJA's and MUST's.
+
+**In the emulation** (`experiments/cluster/emulate/test.sh protocol`, 29 Nov 2026, from a clone,
+the chain pinned at its commit; HYPRE 2.10.1 and 3.2.0 at 4 ranks, SuperLU_DIST's blk12x6 under
+MPICH at 3, 2 runs per tool and version, 3 calibration runs, 4 replays): every job ended; the
+subjects built from the pinned worktree into the shared `third_party/apps` (SuperLU_DIST's MPICH
+build with `MPICH_BIN`'s wrappers); the calibration gave T = 30 s for plain and traced runs and
+64 s (HYPRE 2.10.1), 82 s and 128 s for D50; HYPRE's ranks ran 2 + 2 and SuperLU_DIST's 2 + 1 on
+the two nodes, as the traces' init records say; both traced runs of each bug predicted it, no
+fixed version's did; every replay (3, 3, 4) was confirmed with its control correct; SuperLU's
+two D50 runs of the bug hung past T (the symptom); `collect.sh` kept every job, `job.json` with
+`pinned` and `checkout`.
+
+**The first series.** The subjects already built and those whose builds are self-contained:
+NPB MG, HYPRE 2.10.1 and 3.2.0, stempy, MFEM 3.3.2, LAMMPS, Cabana and SuperLU_DIST, 18 jobs of
+3 to 32 ranks (133 in all), and 5 build jobs; deal.II (both bugs), PETSc and, with BLAS, Quantum
+ESPRESSO follow as a second. From a login node, in the checkout on `cluster-runs`:
+
+```bash
+git pull -q --ff-only && DRY=1 experiments/cluster/submit-protocol.sh     # the sbatch lines only
+experiments/cluster/submit-protocol.sh
+```
+
 ## The two-node emulation
 
 `experiments/cluster/emulate/run.sh up test down`: two containers of the experiment image with

@@ -11,6 +11,7 @@ nodes, and the compute nodes take no ssh, so every rank starts through Slurm: `s
 | [probe.sh](probe.sh) | a compute node's software and hardware in a few minutes on one node: containers, modules, MPIs, Slurm's MPI plugins, compilers, network, CPUs, memory, node-local disk |
 | [mpich.sh](mpich.sh) | the image's MPICH (Ubuntu 4.2.0-5build3) without containers or root: its packages from the image's Ubuntu snapshot, checked against their SHA256, unpacked under `~/opt/mpich-4.2.0-ubuntu`, with compiler wrappers that point there |
 | [submit-scale.sh](submit-scale.sh) | the next submission from a login node: the scale series (build, then runs, analysis and replays per application) and step 3 on four nodes as plain batch jobs chained by dependencies, ending in `collect.sh` (docs/cluster.md, "Runs") |
+| [submit-protocol.sh](submit-protocol.sh) | the uniform campaign's protocol on the bug subjects across nodes, from a login node, to compare cell by cell with the campaign on one machine: tools and missing subject builds, then per subject and process count the calibration, 40 runs per tool and version and the replays, ending in `collect.sh`; from a worktree pinned at the submitted commit (docs/cluster.md, "The protocol across nodes") |
 | [scale.sh](scale.sh) | the scale series' steps for `job.sh`: `scalebuild`, `scaleruns`, `scaleanalyse`, `scalereplays` |
 | [collect.sh](collect.sh) | `keep.sh` for finished jobs, one commit, a push to the branch `cluster-runs` |
 | [keep.sh](keep.sh) | a finished job's CSVs and `job.json` into `experiments/results/cluster/<job>/`, home paths removed |
@@ -50,7 +51,8 @@ The first job's `setup` step records which launch works (`job.json`, `probe`); `
 the eager limits between nodes; `idioms` runs three idioms traced, analysed and replayed across
 nodes. Then the campaign's subjects, once their builds exist on the shared home
 (`experiments/protocol/build_subjects.sh` in a job): `STEPS="setup calibrate subjects" SUBJECTS="npbmg:np16 hypre:np8 ..."`,
-the timeouts calibrated on the job's nodes first, as the campaign's rule asks.
+the timeouts calibrated on the job's nodes first, as the campaign's rule asks; or the whole
+series at once with `experiments/cluster/submit-protocol.sh`.
 
 Results land in `OUT` (default `build/cluster/<job id>/`): `job.json`, `b_impl-<mpi>-{nodes,node}.csv`,
 per program `runs.csv`, `analyses.csv`, `replays.csv` and every run's output and trace, and for

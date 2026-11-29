@@ -18,8 +18,12 @@
 #            ranks' cores per node so that 8 ranks bind to hardware threads: its build, then per
 #            application of APPS (default all) the runs, analysis and replay jobs, as submit-scale.sh
 #            chains them; the image's MPICH stands in for mpich.sh's
+#   protocol experiments/cluster/submit-protocol.sh's chain with EMULATE=1, as from a login node
+#            (the repository must be a git checkout the nodes can read): tools, the subjects'
+#            builds where missing, per subject and process count the calibration, counted runs
+#            and replays, collect; then each job's tables (experiments/protocol/summary.py)
 # Output: OUT (default build/cluster-emulate), under the repository.
-# usage: experiments/cluster/emulate/test.sh [build matrix srun mpirun bimpl scale]   (default: all but scale)
+# usage: experiments/cluster/emulate/test.sh [build matrix srun mpirun bimpl scale protocol]   (default: all but scale and protocol)
 set -euo pipefail
 R="$(cd "$(dirname "$0")/../../.." && pwd)"; cd "$R"
 OUT="${OUT:-$R/build/cluster-emulate}"
@@ -73,6 +77,22 @@ step_srun() {
 step_mpirun() {
     submit mpirun LAUNCHER=mpirun RUNTIME=native MPIS="openmpi mpich" STEPS="build setup idioms calibrate subjects" \
         SUBJECTS="npbmg:np16" CAL_RUNS=3 CAL_CAP=300
+}
+step_protocol() {
+    # the chain of submit-protocol.sh, as from a login node, then every job's tables when the queue is empty
+    local ids j
+    EMULATE=1 experiments/cluster/submit-protocol.sh | tee "$OUT/protocol-submit.txt"
+    ids=$(grep -oE '^((tools|build|collect) +)?[0-9]+' "$OUT/protocol-submit.txt" | grep -oE '[0-9]+$' | paste -sd,)
+    [ -n "$ids" ] || return 1
+    while [ -n "$(squeue -h -j "$ids" -o %i 2> /dev/null)" ]; do sleep 20; done
+    for j in ${ids//,/ }; do
+        # (the emulation keeps no accounting: each job's last line says how it ended)
+        echo "job $j: $(tail -n 1 "build/cluster/slurm-$j.out" 2> /dev/null)"
+    done
+    for j in ${ids//,/ }; do
+        [ -d "build/cluster/$j/protocol/results" ] || continue
+        echo "== job $j"; python3 experiments/protocol/summary.py --results "build/cluster/$j/protocol/results" || true
+    done
 }
 step_bimpl() {
     submit bimpl LAUNCHER=mpirun RUNTIME=native MPIS="${BIMPL_MPIS:-openmpi mpich}" STEPS="setup bimpl"
