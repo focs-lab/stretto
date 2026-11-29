@@ -28,8 +28,9 @@ OUT on the shared file system:
   replay   every finding of every trace forced by stretto.confirm on the same nodes, with its
            control (OUT/<name>/replays.csv)
   protocol one run of the campaign's own harness (experiments/protocol/run.py run: its file
-           unchanged, its launcher constant set to the job's launcher) on the job's nodes, the
-           row in OUT/protocol/results/<subject>/<tool>[-<setting>].csv
+           unchanged, its launcher constant set to the job's launcher, its ranks in blocks over
+           every node) on the job's nodes, the row in
+           OUT/protocol/results/<subject>/<tool>[-<setting>].csv
   protocol-replays  the campaign's replays (experiments/protocol/replays.py, unchanged) of the
            alternatives those traced runs predicted, on the job's nodes
 
@@ -473,61 +474,98 @@ def replay(a):
     return 0
 
 
-# experiments/protocol/run.py as it is, with two of its constants set to the job's before it runs:
-# its launcher (LAUNCHER, Open MPI's mpirun of the image) and, with a network interface, the
-# interface of its eager-0 configurations (subjects.EAGER0 names the loopback, which carries
-# nothing between nodes)
-RUN_PY = ("import os, sys; sys.path.insert(0, %r); sys.argv[0] = os.path.join(%r, 'run.py'); "
-          "import run, subjects; run.LAUNCHER = os.environ['STRETTO_MPIRUN']; "
-          "subjects.EAGER0['OMPI_MCA_btl_tcp_if_include'] = os.environ.get('STRETTO_TCP_IF') or 'lo'; "
-          "sys.exit(run.main())") % (PROTOCOL, PROTOCOL)
+# experiments/protocol/run.py and replays.py as they are, with constants of run.py and subjects.py
+# set to the job's before they run: the launcher (run.LAUNCHER, Open MPI's mpirun of the image);
+# with a network interface, the interface of the eager-0 configurations (subjects.EAGER0 names
+# the loopback, which carries nothing between nodes); and the mapping of run.launcher_env, which
+# binds every rank to a hardware thread of its own and maps by hardware thread, so that the
+# ranks fill the first node's slots before the next and a program of fewer ranks than the
+# allocation's slots would stay on one node: mapped instead in blocks of consecutive ranks per
+# node (STRETTO_PROTOCOL_MAP, protocol_map()), each rank still bound to a hardware thread of its own
+PATCH = ("import os, sys; sys.path.insert(0, %r); sys.argv[0] = os.path.join(%r, %%r); "
+         "import run, subjects; run.LAUNCHER = os.environ['STRETTO_MPIRUN']; "
+         "subjects.EAGER0['OMPI_MCA_btl_tcp_if_include'] = os.environ.get('STRETTO_TCP_IF') or 'lo'; "
+         "_env = run.launcher_env; run.launcher_env = lambda mpi: dict(_env(mpi), "
+         "OMPI_MCA_rmaps_base_mapping_policy=os.environ['STRETTO_PROTOCOL_MAP']); ") % (PROTOCOL, PROTOCOL)
+RUN_PY = PATCH % "run.py" + "sys.exit(run.main())"
+REPLAYS_PY = PATCH % "replays.py" + "import replays; sys.exit(replays.main())"
 
 
-def protocol_env(job, d):
-    apply_env(job, "slot")
+def protocol_config(subject, config):
+    import subjects as protocol_subjects
+    s = protocol_subjects.subjects()[subject]
+    return s, s["configs"][config]
+
+
+def protocol_map(job, np):
+    """The mapping of np ranks on the job's nodes: blocks of K = ceil(np / nodes) consecutive ranks
+    per node (Open MPI's ppr:K:node), so that a run spans every node. Refused when a node would get
+    no rank (np at most (nodes - 1) x K) or more ranks than its slots: such a run would not cross
+    the nodes the job asked for, or would oversubscribe them (submit-protocol.sh asks for np =
+    nodes x ranks per node)."""
+    n, ppn = len(job["nodes"]), job["ppn"]
+    k = -(-np // n)
+    if k > ppn or (n - 1) * k >= np:
+        raise SystemExit("job.py: %d ranks do not span the job's %d nodes of %d slots each: in blocks of %d a node "
+                         "would have %s; ask for %d ranks as nodes x ranks per node"
+                         % (np, n, ppn, k, "more ranks than slots" if k > ppn else "none", np))
+    return "ppr:%d:node" % k
+
+
+def protocol_env(job, d, np):
+    apply_env(job, "block", np)
+    os.environ["STRETTO_PROTOCOL_MAP"] = protocol_map(job, np)
     os.environ.setdefault("STRETTO_COMMIT", job["commit"])
     os.environ.setdefault("PROTOCOL_STATE", os.path.join(d, "state"))
     os.environ.setdefault("KEEP_TRACES", os.path.join(d, "keep"))
 
 
+def protocol_row(job, d, np, r, table):
+    import run as protocol_run
+    r.update(job_columns(job, "block", np))
+    rows.append(os.path.join(d, "results", r["subject"], table + ".csv"), [r], protocol_run.FIELDS + JOB_FIELDS)
+
+
+def protocol_run(job, d, args, row):
+    return subprocess.run([sys.executable, "-c", RUN_PY, "run"] + args + ["--row", row, "--outputs", os.path.join(d, "outputs")])
+
+
 def protocol(a):
     """One run of experiments/protocol/run.py on the job's nodes, as the campaign runs it on one
-    node. run.py sets its own placement (every rank on a hardware thread of its own, filled in
-    order), so the ranks fill a node's slots (PPN) before the next. The row lands in
-    OUT/protocol/results/<subject>/<tool>[-<setting>].csv with the job's columns, where
-    protocol-replays (replays.py) finds the traced runs."""
+    node: every rank on a hardware thread of its own, in blocks of consecutive ranks per node
+    (protocol_map). The row lands in OUT/protocol/results/<subject>/<tool>[-<setting>].csv with
+    the job's columns, where protocol-replays (replays.py) finds the traced runs."""
     job = load(a.out)
     d = os.path.join(os.path.abspath(a.out), "protocol")
-    protocol_env(job, d)
     ap = argparse.ArgumentParser()
-    for k in ("subject", "tool", "setting"):
+    for k in ("subject", "config", "tool", "setting"):
         ap.add_argument("--" + k, required=True)
     known, _ = ap.parse_known_args(a.cmd)
+    s, c = protocol_config(known.subject, known.config)
+    protocol_env(job, d, c["np"])
+    table = known.tool if known.setting == "-" else "%s-%s" % (known.tool, known.setting)
     tag = re.sub(r"[^A-Za-z0-9._=-]+", "_", "-".join(x.lstrip("-") for x in a.cmd))
     row = os.path.join(d, "rows", tag + ".json")
-    p = subprocess.run([sys.executable, "-c", RUN_PY, "run"] + a.cmd + ["--row", row, "--outputs", os.path.join(d, "outputs")])
+    p = protocol_run(job, d, a.cmd, row)
     if p.returncode == 0 and os.path.exists(row):
-        import run as protocol_run
         with open(row) as fh:
-            r = json.load(fh)
-        r.update(job_columns(job, "slot"))
-        table = known.tool if known.setting == "-" else "%s-%s" % (known.tool, known.setting)
-        rows.append(os.path.join(d, "results", known.subject, table + ".csv"), [r], protocol_run.FIELDS + JOB_FIELDS)
+            protocol_row(job, d, c["np"], json.load(fh), table)
     return p.returncode
 
 
 def protocol_replays(a):
     """The replays of the campaign (experiments/protocol/replays.py, unchanged) for the traced
     runs the protocol step made: enumerate the distinct alternatives of their pins, then replay
-    the first --max of them, each with its control, on the job's nodes (stretto.confirm takes
-    the job's launcher from STRETTO_MPIRUN)."""
+    the first --max of them, each with its control, on the job's nodes in the protocol step's
+    placement (stretto.confirm takes the job's launcher from STRETTO_MPIRUN)."""
     job = load(a.out)
     d = os.path.join(os.path.abspath(a.out), "protocol")
-    protocol_env(job, d)
+    s, c = protocol_config(a.subject, a.config)
+    protocol_env(job, d, c["np"])
+    timeout = a.timeout
     res = os.path.join(d, "results")
-    script = os.path.join(PROTOCOL, "replays.py")
     rdir = os.path.join(d, "rows")
-    p = subprocess.run([sys.executable, script, "enumerate", "--subject", a.subject, "--config", a.config,
+    p = subprocess.run([sys.executable, "-c", REPLAYS_PY, "enumerate", "--subject", a.subject, "--config", a.config,
                         "--results", res, "--row", os.path.join(rdir, "enumerate-%s-%s.json" % (a.subject, a.config))])
     if p.returncode:
         return p.returncode
@@ -537,16 +575,13 @@ def protocol_replays(a):
     for alt in alts[:a.max or None]:
         k = int(alt["index"])
         row = os.path.join(rdir, "replay-%s-%s-%d.json" % (a.subject, a.config, k))
-        p = subprocess.run([sys.executable, script, "replay", "--subject", a.subject, "--config", a.config, "--index", str(k),
-                            "--timeout", str(a.timeout), "--results", res, "--row", row,
+        p = subprocess.run([sys.executable, "-c", REPLAYS_PY, "replay", "--subject", a.subject, "--config", a.config,
+                            "--index", str(k), "--timeout", str(timeout), "--results", res, "--row", row,
                             "--outputs", os.path.join(d, "outputs")])
         rc = rc or p.returncode
         if p.returncode == 0:
-            import run as protocol_run
             with open(row) as fh:
-                r = json.load(fh)
-            r.update(job_columns(job, "slot"))
-            rows.append(os.path.join(res, a.subject, "stretto-replay.csv"), [r], protocol_run.FIELDS + JOB_FIELDS)
+                protocol_row(job, d, c["np"], json.load(fh), "stretto-replay")
     return rc
 
 

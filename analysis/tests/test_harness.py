@@ -566,6 +566,28 @@ class ClusterJob(unittest.TestCase):
         self.assertEqual(self.job.iface_of("ib0"), "ib0")
         self.assertEqual(self.job.iface_of("127.0.0.0/8"), "lo")
 
+    def test_the_protocol_spans_every_node(self):
+        """A protocol run's ranks in blocks of consecutive ranks over every node of the job, each
+        still on a hardware thread of its own (run.py's launcher_env with its mapping replaced);
+        a run that would leave a node without ranks, or give one more ranks than its slots, is
+        refused: run.py's own mapping fills the first node's slots first."""
+        import subprocess
+        import sys
+        job = {"nodes": ["n1", "n2"], "ppn": 4}
+        self.assertEqual(self.job.protocol_map(job, 8), "ppr:4:node")
+        self.assertEqual(self.job.protocol_map(job, 3), "ppr:2:node")          # 2 + 1
+        self.assertEqual(self.job.protocol_map(dict(job, nodes=["n1", "n2", "n3"], ppn=1), 3), "ppr:1:node")
+        for j, np in ((job, 9), (job, 1), (dict(job, nodes=["n1", "n2", "n3", "n4"], ppn=2), 5)):
+            with self.assertRaises(SystemExit):
+                self.job.protocol_map(j, np)
+        probe = ("e = run.launcher_env('openmpi'); print(e['OMPI_MCA_rmaps_base_mapping_policy'], "
+                 "e['OMPI_MCA_hwloc_base_binding_policy'], run.LAUNCHER, subjects.EAGER0['OMPI_MCA_btl_tcp_if_include'])")
+        for script in ("run.py", "replays.py"):
+            p = subprocess.run([sys.executable, "-c", self.job.PATCH % script + probe], stdout=subprocess.PIPE,
+                               universal_newlines=True, env=dict(os.environ, STRETTO_MPIRUN="/x/mpirun",
+                                                                 STRETTO_PROTOCOL_MAP="ppr:2:node", STRETTO_TCP_IF="eth1"))
+            self.assertEqual(p.stdout.split(), ["ppr:2:node", "hwthread", "/x/mpirun", "eth1"])
+
     def _traced_runs(self, d, launch, collect):
         """Three traced runs of job.run with --keep-traces 1 under a fake mpirun: the node-local
         copies (collect, after "--map-by node") and the program's launches (launch, the program
