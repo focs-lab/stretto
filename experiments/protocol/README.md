@@ -4,7 +4,7 @@
 14, amendments 14 to 41); this directory is the harness that runs it. Nothing here is a result
 yet: `results/` is written by the campaign itself.
 
-Frozen commit: b4946e30c054 (the merge of the disk guard and the driver into main, 25 Nov 2026; it replaces 6185733e1da1, frozen earlier the same day, from which nothing ran). Every row's `commit` is this hash, except the rows of amendment 36's and 38's blocks and the replays run after amendment 40.
+Frozen commit: b4946e30c054 (the merge of the disk guard and the driver into main, 25 Nov 2026; it replaces 6185733e1da1, frozen earlier the same day, from which nothing ran). Every row's `commit` is this hash, except these: amendment 38's blocks (185be4d57f97), the replays run after amendment 40 (4eda63f1b18a), and `npbmg/replay` (amendment 41) and amendment 36's blocks (ea6e64a2ef40).
 
 Declared deviations (RULE.md, Section 14, 25 to 29 Nov 2026, during the counted phase):
 
@@ -406,7 +406,9 @@ beside it, so that only the harness's Python is newer: the applications' builds 
 jobs on a harness error (the application was missing, so the library never announced itself).
 Those jobs wrote no row, and the second start runs them.
 `npbmg/replay` stopped again in the second start, on output that is not UTF-8 (amendment 41),
-and runs alone afterwards from a copy at the fix's commit, prepared the same way.
+and runs alone afterwards from a copy at the fix's commit, prepared the same way. The enumeration
+row at 32 ranks, written before the first stop, keeps the frozen commit. The 80 replays ran on
+29 Nov 2026 with no harness error: 58 confirmed, 20 not confirmed, 2 inconclusive.
 
 ```bash
 cd ~/protocol && git clone repo38 repo40 && git -C repo40 checkout <a commit with amendment 40>
@@ -453,6 +455,13 @@ Each schedule.py takes `--dry-run` first. derive-threads keeps the previous file
 amendment 34 makes the block's rows `cannot-run`. Once step 1 is done, campaign.sh is not run
 again from the frozen copy: it would run the superseded Uintah jobs again without `/src`. The
 commit is then written at the top of this file, beside the frozen one.
+
+Ran on 29 Nov 2026 at ea6e64a2ef40. Under MUST-vc, Uintah hangs in `MPI_Barrier` in
+`DataArchiver::initializeOutput`, right after it creates its output directory. All 6 calibration
+runs of the two cells reached the 1 800 s cap, while the same runs without MUST end in 0.3 to 10 s.
+Both cells are `cannot-run` (amendment 34), and the 40 counted jobs wrote only those rows.
+`mustvc/dlaf-openmpi` calibrated to T = 330 s and 234 s (30 s without MUST), and its 40 counted
+jobs ran with no harness error.
 
 ## Smoke test
 
