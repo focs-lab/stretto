@@ -11,6 +11,7 @@
 #   NPS      process counts (default "16 32 64 128 256")
 #   STEP3    1 (default): the step-3 runs on four nodes too; 0: not
 #   EARLIER  finished jobs whose results collect keeps as well (default: step 3's last three)
+#   ANALYSE_TIME  an analyse job's time limit (default 1-00:00:00; partition long allows 3 days)
 #   DRY      1: print the sbatch commands, submit nothing (no --test-only checks either)
 #   EMULATE  1: the same chain on the two-node emulation (experiments/cluster/emulate/), at 4 and 8
 #            ranks on class S, with small jobs, the image's MPICH, and collect without git
@@ -46,7 +47,7 @@ O_BUILD=(-p normal -N 1 --ntasks-per-node 4 -c 8 --mem 64G -t 01:30:00)   # modu
 # every hardware thread of two xcni nodes (the QOS's 256 CPUs, so no other job shares their
 # processors); --exclusive is not permitted for users, and DefMemPerCPU times 128 exceeds a node
 O_RUNS=(-p long -N 2 --ntasks-per-node 128 --mem 200G -t 04:00:00)
-O_ANALYSE=(-p long -C xcnf -N 1 --ntasks-per-node 1 -c 4 --mem 500G -t 1-00:00:00)
+O_ANALYSE=(-p long -C xcnf -N 1 --ntasks-per-node 1 -c 4 --mem 500G -t "${ANALYSE_TIME:-1-00:00:00}")
 O_REPLAYS=(-p long -N 2 --ntasks-per-node 128 --mem 200G -t 12:00:00)        # the trace is loaded again
 O_S3MG=(-N 4 --ntasks-per-node 8 --mem-per-cpu 2G -t 02:30:00)
 O_S3HY=(-p long -N 4 --ntasks-per-node 2 --mem-per-cpu 2G -t 08:00:00)
@@ -78,6 +79,11 @@ for app in $APPS; do
     an=$(sub "stretto-scale-$app-analyse" APP="$app" STEPS="setup scaleanalyse" FROM="$R/build/cluster/$runs" \
          -- "${O_ANALYSE[@]}" --dependency=afterany:"$runs")
     ids+=("$an")
+    # NPB LU and MG 3.3.1 have no wildcard receive or probe, so no alternatives: a replays job of
+    # theirs would hold two nodes for nothing (an empty job, which the cluster's rules forbid)
+    case $app in
+        lu|mg-fix) printf '%-10s runs %s, analyse %s, no replays\n' "$app" "$runs" "$an"; continue;;
+    esac
     rep=$(sub "stretto-scale-$app-replays" APP="$app" STEPS="setup scalereplays" FROM="$R/build/cluster/$runs" \
           PLAN="$R/build/cluster/$an" -- "${O_REPLAYS[@]}" --dependency=afterany:"$an")
     ids+=("$rep"); printf '%-10s runs %s, analyse %s, replays %s\n' "$app" "$runs" "$an" "$rep"
