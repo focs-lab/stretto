@@ -232,15 +232,17 @@ def threadreplay(r, a):
 def mustvc(r, a):
     """experiments/mustvc/apps.sh: a native row is a plain run; a mustvc row reports the bug when a
     report names its pair (culprit > 0); a MUST-vc run that did not end otherwise than by the
-    bug's symptom is a tool failure."""
-    s = (r.get("outcome") or "") in ("wrong", "truncate")
+    bug's symptom is a tool failure. MUST's wrapper says FINISHED when a rank died, so the driver's
+    verdict (crash, hang) decides that too (amendment 42); a kept row has it as script_outcome."""
+    v = (r["script_outcome"] if "script_outcome" in r else r.get("outcome")) or ""
+    s = v in ("wrong", "truncate")
     if r.get("tool") == "native":
         return rows.outcome(s, s)
     try:
         f = int(r.get("culprit") or 0) > 0
     except ValueError:
         f = False
-    failed = (r.get("result") or "") != "FINISHED" and not s
+    failed = ((r.get("result") or "") != "FINISHED" or v in ("crash", "hang")) and not s
     return rows.outcome(s, f, failed=failed and not f)
 
 

@@ -1,7 +1,7 @@
 # The uniform campaign: harness
 
 [RULE.md](RULE.md) fixes the protocol, with its amendments of 24 and 25 Nov 2026 (Sections 10 to
-14, amendments 14 to 41); this directory is the harness that runs it. Nothing here is a result
+14, amendments 14 to 42); this directory is the harness that runs it. Nothing here is a result
 yet: `results/` is written by the campaign itself.
 
 Frozen commit: b4946e30c054 (the merge of the disk guard and the driver into main, 25 Nov 2026; it replaces 6185733e1da1, frozen earlier the same day, from which nothing ran). Every row's `commit` is this hash, except these: amendment 38's blocks (185be4d57f97), the replays run after amendment 40 (4eda63f1b18a), and `npbmg/replay` (amendment 41) and amendment 36's blocks (ea6e64a2ef40).
@@ -32,6 +32,10 @@ Declared deviations (RULE.md, Section 14, 25 to 29 Nov 2026, during the counted 
 - Amendment 41 (29 Nov 2026). A forced run's output is read with undecodable bytes replaced, as
   a plain run's is; NPB MG's first replay at 32 ranks wrote such bytes and stopped its block.
   `npbmg/replay` runs in full at the fix's commit.
+- Amendment 42 (29 Nov 2026). A MUST-vc run whose program died while MUST's wrapper still said
+  `FINISHED` (the driver's verdict `crash`) was counted as `missed`. Under the adapter's own rule it is
+  a tool failure. `tables.py` reclassifies those rows from `script_outcome`: all 160 MUST-vc rows of
+  `mustvc/dlaf-openmpi`, 3 of `mustvc/dlaf` and 37 of `mustvc/parsec`.
 
 A change to a tool during the campaign is listed here with its
 date and reason, and every block it can affect is run again (RULE.md, Section 1.7). A block

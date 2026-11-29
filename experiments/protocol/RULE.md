@@ -479,3 +479,21 @@ already seen. They are declared deviations under 1.7 and 1.8. None leaves a run 
       earlier would differ.
     - `npbmg/replay` runs in full at the fix's commit, on the experiment machine, after the
       other replays of amendment 40. Its rows carry that commit.
+42. **A MUST-vc run that did not reach the driver's end (3, 11; 29 Nov 2026).** `apps.sh`
+    takes a run's `result` from MUST's wrapper, which says `FINISHED` once its own analyses are
+    done, even when a rank of the program died. The driver's verdict, `script_outcome`, is
+    `crash` for such a run: the program never printed its summary line. The adapter decided a
+    tool failure from `result` alone, so those runs were counted as `missed`. Rows found:
+    - all 160 MUST-vc rows of `mustvc/dlaf-openmpi`: rank 1 dies of signal 11 in MUST's stack
+      unwinding (`libdw`'s `dwarf_attr`);
+    - 3 of 160 of `mustvc/dlaf` and 37 of 160 of `mustvc/parsec`;
+    - none of `mustvc/slate`.
+
+    The change:
+    - A MUST-vc run whose verdict is `crash` or `hang` and that names the bug's pair in no report
+      (`culprit` 0) is a tool failure, as the adapter's rule already says ("a MUST-vc run that
+      did not end otherwise than by the bug's symptom").
+    - The raw rows are not changed. `tables.py` reclassifies them from `script_outcome` and gives
+      the number of rows moved beside each cell; the counts without this amendment go to the
+      appendix.
+    - No run is repeated: the rows hold everything the rule needs.

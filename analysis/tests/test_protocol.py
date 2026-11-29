@@ -141,6 +141,13 @@ class External(unittest.TestCase):
                          "predicted")
         self.assertEqual(self.ad.mustvc({"tool": "mustvc", "outcome": "hang", "result": "TIMEOUT", "culprit": ""}, self.a),
                          "tool-failure")
+        # a rank died while MUST's wrapper said FINISHED (amendment 42), in a raw row and in a kept one
+        self.assertEqual(self.ad.mustvc({"tool": "mustvc", "outcome": "crash", "result": "FINISHED", "culprit": "0"}, self.a),
+                         "tool-failure")
+        self.assertEqual(self.ad.mustvc({"tool": "mustvc", "script_outcome": "crash", "outcome": "missed",
+                                         "result": "FINISHED", "culprit": "0"}, self.a), "tool-failure")
+        self.assertEqual(self.ad.mustvc({"tool": "mustvc", "outcome": "crash", "result": "FINISHED", "culprit": "2"}, self.a),
+                         "predicted")
         self.assertEqual(self.ad.mpiprv({"outcome": "unsupported"}, self.a), "tool-failure")
         d = tempfile.mkdtemp()
         src, dst = os.path.join(d, "s.csv"), os.path.join(d, "d.csv")
