@@ -48,10 +48,16 @@
 # Writes experiments/results/qeelph/{predict,stress}-{615e40c,615e40c-spintags}.csv.
 # usage: experiments/qeelph/run.sh [fetch|build|inputs|predict|stress|fixed|all]
 #        RUNS (10), STRESS_RUNS (40), TIMEOUT (120), JOBS (3), MAKE_JOBS (8), QE_DIR
-#        (third_party/apps/qeelph)
+#        (third_party/apps/qeelph), MPICH_BIN (the MPICH wrappers' directory, default the image's
+#        /usr/bin; experiments/cluster/mpich.sh's PREFIX/bin on a cluster), BLAS_LIBRARIES and
+#        LAPACK_LIBRARIES (default the image's reference libblas.so.3 and liblapack.so.3, Ubuntu's
+#        libblas3 and liblapack3 3.12.0, under /usr/lib/x86_64-linux-gnu)
 set -uo pipefail
 R="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$R"
 D="${QE_DIR:-$R/third_party/apps/qeelph}"
+MPICH_BIN="${MPICH_BIN:-/usr/bin}"
+BLAS_LIBRARIES="${BLAS_LIBRARIES:-/usr/lib/x86_64-linux-gnu/libblas.so.3}"
+LAPACK_LIBRARIES="${LAPACK_LIBRARIES:-/usr/lib/x86_64-linux-gnu/liblapack.so.3}"
 OUT="$R/experiments/results/qeelph"; mkdir -p "$OUT"
 RUNS="${RUNS:-10}"; STRESS_RUNS="${STRESS_RUNS:-40}"; TIMEOUT="${TIMEOUT:-120}"; JOBS="${JOBS:-3}"
 source "$R/experiments/harness.sh"
@@ -110,10 +116,10 @@ step_build() {
     for v in "$BUG" "$FIX"; do
         [ -x "$(ph "$v")" ] && [ -x "$D/build-$v/bin/pw.x" ] && continue
         b="$D/build-$v"
-        ("$CMAKE" -S "$(src "$v")" -B "$b" -DCMAKE_Fortran_COMPILER=/usr/bin/mpifort.mpich -DCMAKE_C_COMPILER=/usr/bin/mpicc.mpich \
+        ("$CMAKE" -S "$(src "$v")" -B "$b" -DCMAKE_Fortran_COMPILER="$MPICH_BIN/mpifort.mpich" -DCMAKE_C_COMPILER="$MPICH_BIN/mpicc.mpich" \
              -DCMAKE_Fortran_FLAGS=-fno-lto -DCMAKE_C_FLAGS=-fno-lto -DCMAKE_EXE_LINKER_FLAGS=-fno-lto \
              -DQE_ENABLE_MPI=ON -DQE_ENABLE_OPENMP=OFF -DQE_ENABLE_SCALAPACK=OFF -DQE_FFTW_INTERNAL=ON \
-             -DBLAS_LIBRARIES=/usr/lib/x86_64-linux-gnu/libblas.so.3 -DLAPACK_LIBRARIES=/usr/lib/x86_64-linux-gnu/liblapack.so.3 \
+             -DBLAS_LIBRARIES="$BLAS_LIBRARIES" -DLAPACK_LIBRARIES="$LAPACK_LIBRARIES" \
              > "$b.log" 2>&1 && "$CMAKE" --build "$b" -j "${MAKE_JOBS:-8}" --target pw ph >> "$b.log" 2>&1) \
             || { echo "build of QE $v failed ($b.log)" >&2; return 1; }
     done

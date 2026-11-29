@@ -48,10 +48,12 @@
 #        NPS (default 4), RUNS (default 20), JOBS (default 1), TEST (default mapping_01),
 #        DEALII_DIR (default third_party/apps/dealii), DEALII_VERSIONS (default "9.3.0-rc1 9.3.0": the
 #        versions build and predict make), NINJA_VERSIONS (default 9.3.0-rc1: the versions
-#        step ninja runs), MAKE_JOBS (default 8)
+#        step ninja runs), MAKE_JOBS (default 8), MPICH_BIN (the MPICH wrappers' directory,
+#        default the image's /usr/bin; experiments/cluster/mpich.sh's PREFIX/bin on a cluster)
 set -uo pipefail
 R="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$R"
 D="${DEALII_DIR:-$R/third_party/apps/dealii}"
+MPICH_BIN="${MPICH_BIN:-/usr/bin}"
 OUT="$R/experiments/results/dealii"; mkdir -p "$OUT"
 NPS="${NPS:-4}"; RUNS="${RUNS:-20}"; TEST="${TEST:-mapping_01}"; TIMEOUT=120
 PINLIB="$R/replay/bin/mpich/libstretto-pin.so"
@@ -125,7 +127,7 @@ step_build() {
     if [ ! -f "$D/p4est/lib/libp4est.so" ]; then
         # the options of deal.II's own doc/external-libs/p4est-setup.sh, FAST variant only
         mkdir -p "$D/build-p4est" && (cd "$D/build-p4est" && "$D/p4est-2.2/configure" --enable-mpi --enable-shared \
-             --disable-static --disable-vtk-binary --without-blas --prefix="$D/p4est" CC=/usr/bin/mpicc.mpich CFLAGS=-O2 \
+             --disable-static --disable-vtk-binary --without-blas --prefix="$D/p4est" CC="$MPICH_BIN/mpicc.mpich" CFLAGS=-O2 \
              CPPFLAGS=-DSC_LOG_PRIORITY=SC_LP_ESSENTIAL > "$D/p4est-configure.log" 2>&1 \
          && make -j"${MAKE_JOBS:-8}" > "$D/p4est-make.log" 2>&1 && make install >> "$D/p4est-make.log" 2>&1) \
             || { echo "build of p4est failed" >&2; return 1; }
@@ -135,8 +137,8 @@ step_build() {
             # the Fortran wrapper is named too: CMake's FindMPI otherwise takes mpif90, which is
             # Open MPI's, and links its libraries next to MPICH's
             mkdir -p "$D/build-$v" && (cd "$D/build-$v" && "$CMAKE" -S "$D/dealii-$v" -B . -DCMAKE_BUILD_TYPE=Release \
-                 -DCMAKE_C_COMPILER=/usr/bin/mpicc.mpich -DCMAKE_CXX_COMPILER=/usr/bin/mpicxx.mpich \
-                 -DCMAKE_Fortran_COMPILER=/usr/bin/mpifort.mpich -DMPI_Fortran_COMPILER=/usr/bin/mpifort.mpich \
+                 -DCMAKE_C_COMPILER="$MPICH_BIN/mpicc.mpich" -DCMAKE_CXX_COMPILER="$MPICH_BIN/mpicxx.mpich" \
+                 -DCMAKE_Fortran_COMPILER="$MPICH_BIN/mpifort.mpich" -DMPI_Fortran_COMPILER="$MPICH_BIN/mpifort.mpich" \
                  -DCMAKE_INSTALL_PREFIX="$D/install-$v" -DDEAL_II_ALLOW_AUTODETECTION=OFF -DDEAL_II_FORCE_BUNDLED_BOOST=ON \
                  -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_P4EST=ON -DP4EST_DIR="$D/p4est" -DDEAL_II_WITH_COMPLEX_VALUES=OFF \
                  -DDEAL_II_COMPONENT_EXAMPLES=OFF > "$D/configure-$v.log" 2>&1 \

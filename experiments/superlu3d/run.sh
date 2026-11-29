@@ -55,10 +55,13 @@
 # usage: experiments/superlu3d/run.sh [fetch|build|predict|stress|fixed|tags|all]
 #        MPIS ("openmpi mpich"), SETTINGS (the five above), TAG_SETTINGS (blk8x10:2x3x1), RUNS
 #        (10), SAMPLE (10), STRESS_RUNS (40), TIMEOUT (60), SLOW_TIMEOUT (300), JOBS (3),
-#        MAKE_JOBS (8), SLU_DIR (third_party/apps/superlu3d)
+#        MAKE_JOBS (8), SLU_DIR (third_party/apps/superlu3d), MPICH_BIN (the MPICH wrappers'
+#        directory, default the image's /usr/bin; experiments/cluster/mpich.sh's PREFIX/bin on a
+#        cluster; Open MPI's stay those of /usr/bin)
 set -uo pipefail
 R="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$R"
 D="${SLU_DIR:-$R/third_party/apps/superlu3d}"
+MPICH_BIN="${MPICH_BIN:-/usr/bin}"
 OUT="$R/experiments/results/superlu3d"; mkdir -p "$OUT"
 MPIS="${MPIS:-openmpi mpich}"
 SETTINGS="${SETTINGS:-nos2:1x3x1 mhd3200b:1x3x1 blk12x6:1x3x1 blk8x10:2x3x1 g20:1x3x1}"
@@ -115,14 +118,15 @@ step_fetch() {
     cd "$R"
 }
 step_build() {
-    local mpi v b
+    local mpi v b w
     for mpi in $MPIS; do
+        w=/usr/bin; [ "$mpi" = mpich ] && w="$MPICH_BIN"
         for v in "$BUG" "$FIX"; do
             [ -x "$(exe "$mpi" "$v")" ] && continue
             b="$D/build-$mpi-$v"
             ("$CMAKE" -S "$(src "$v")" -B "$b" -DCMAKE_BUILD_TYPE=Release \
-                 -DCMAKE_C_COMPILER=/usr/bin/mpicc.$mpi -DCMAKE_CXX_COMPILER=/usr/bin/mpicxx.$mpi \
-                 -DMPI_C_COMPILER=/usr/bin/mpicc.$mpi -DMPI_CXX_COMPILER=/usr/bin/mpicxx.$mpi \
+                 -DCMAKE_C_COMPILER="$w/mpicc.$mpi" -DCMAKE_CXX_COMPILER="$w/mpicxx.$mpi" \
+                 -DMPI_C_COMPILER="$w/mpicc.$mpi" -DMPI_CXX_COMPILER="$w/mpicxx.$mpi" \
                  -DCMAKE_C_FLAGS="-O2 -g" -DTPL_ENABLE_PARMETISLIB=OFF -DTPL_ENABLE_INTERNAL_BLASLIB=ON \
                  -DTPL_ENABLE_LAPACKLIB=OFF -Denable_single=OFF -Denable_complex16=OFF -Denable_double=ON \
                  -DXSDK_ENABLE_Fortran=OFF -Denable_python=OFF -Denable_tests=OFF -Denable_examples=ON > "$b.log" 2>&1 \
