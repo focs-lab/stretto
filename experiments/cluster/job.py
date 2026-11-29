@@ -351,6 +351,7 @@ def run(a):
     lib = (TRACER if a.tool == "traced" else PINLIB).format(mpi=a.mpi)
     if a.tool in ("traced", "delays") and not os.path.isfile(lib):
         raise SystemExit("job.py: %s is missing (make -C tracer, make -C replay, MPI=%s)" % (lib, a.mpi))
+    kept = 0
     for i in range(1, a.runs + 1):
         rd = os.path.join(base, a.tool, "run%02d" % i)
         if os.path.exists(rd):
@@ -376,9 +377,15 @@ def run(a):
         result = classify_rc(p.returncode, p.stderr, el, a.timeout)
         ok = result == "FINISHED" and (not a.ok or bool(re.search(a.ok, p.stdout + p.stderr)))
         ranks = ""
-        if a.tool == "traced" and (not a.keep_traces or i <= a.keep_traces):
+        if a.tool == "traced" and (not a.keep_traces or kept < a.keep_traces):
             collect(job, local, os.path.join(rd, "trace"))
             ranks = len([f for f in os.listdir(os.path.join(rd, "trace")) if f.startswith("rank-")])
+            if a.keep_traces and ranks < a.np:
+                # a run whose ranks did not all trace (one that failed while MPI started, as
+                # connections between nodes timed out at 256 ranks) is not one of the K kept
+                shutil.rmtree(os.path.join(rd, "trace"))
+            else:
+                kept += 1
         elif a.tool == "traced":
             discard(job, local)
         row = {"name": a.name, "exe": exe, "args": " ".join(args), "tool": a.tool, "run": i, "np": a.np, "mpi": a.mpi,
@@ -586,7 +593,7 @@ def main():
             p.add_argument("--env", action="append", default=[], metavar="NAME=VALUE",
                            help="give every rank this variable (mpirun -x)")
             p.add_argument("--keep-traces", type=int, default=0,
-                           help="traced: collect the traces of the first K runs only, the others are timed and removed")
+                           help="traced: collect the traces of the first K runs that every rank traced; the others are timed and removed")
         if name == "replay":
             p.add_argument("--all", action="store_true", help="also replay informational findings")
             p.add_argument("--max", type=int, default=0, help="at most this many findings per trace")

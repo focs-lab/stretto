@@ -5,7 +5,7 @@
 #   scalebuild    every application at every count, once
 #   scaleruns     on every thread of two nodes: per process count, RUNS plain runs and RUNS traced runs of the
 #                 application, timed (the tracer's overhead), in blocks of np / nodes ranks per
-#                 node; the first traced run's trace is collected to OUT, the others removed
+#                 node; the first traced run that every rank traced is collected to OUT, the others removed
 #   scaleanalyse  on one node with the memory for it: the analysis of each collected trace in
 #                 one process under /usr/bin/time, as E11 (OUT/scale.csv), and, where there are
 #                 alternatives, a sample of SAMPLE of them (replay_sample.py --plan-only)
@@ -49,6 +49,14 @@ scale_bind() {   # the binding of np ranks on the job's nodes
     if [ "$ppn" -gt "${CORES:-64}" ]; then echo hwthread; else echo core; fi
 }
 
+scale_trace() {   # scale_trace <runs OUT> <name>: the kept trace (scaleruns keeps the first complete one)
+    local d
+    for d in "$1/$2"/traced/run*/trace; do
+        ls "$d"/rank-*.jsonl > /dev/null 2>&1 && { echo "$d"; return 0; }
+    done
+    return 1
+}
+
 step_scaleruns() {
     local np bind
     for np in ${NPS:-16 32 64 128 256}; do
@@ -71,12 +79,13 @@ step_scaleanalyse() {
     local TIMER=(/usr/bin/time -f '%e %M')
     [ -x /usr/bin/time ] || TIMER=("$PYTHON" "$R/experiments/cluster/timed.py")
     for np in ${NPS:-16 32 64 128 256}; do
-        name="$APP-np$np"; tdir="$FROM/$name/traced/run01/trace"; log="$OUT/samples/$name"
-        ls "$tdir"/rank-*.jsonl > /dev/null 2>&1 || { echo "scale.sh: no trace in $tdir"; continue; }
+        name="$APP-np$np"; log="$OUT/samples/$name"
+        tdir=$(scale_trace "$FROM" "$name") || { echo "scale.sh: no trace of $name in $FROM"; continue; }
         scale_app "$APP" "$np" || continue
-        run=$("$PYTHON" - "$FROM/$name/runs.csv" <<'PY'
-import csv, sys
-print(next((r["result"] for r in csv.DictReader(open(sys.argv[1])) if r["tool"] == "traced" and r["run"] == "1"), ""))
+        run=$("$PYTHON" - "$FROM/$name/runs.csv" "$tdir" <<'PY'
+import csv, os, sys
+i = str(int(os.path.basename(os.path.dirname(sys.argv[2]))[3:]))      # .../traced/runNN/trace
+print(next((r["result"] for r in csv.DictReader(open(sys.argv[1])) if r["tool"] == "traced" and r["run"] == i), ""))
 PY
 )
         # (job.sh runs under set -e: every command that may fail here says what follows)
@@ -103,12 +112,13 @@ PY
 }
 
 step_scalereplays() {
-    local np name plan bind limit
+    local np name plan bind limit tdir
     : "${FROM:?scalereplays needs FROM, the OUT of the scaleruns job}" "${PLAN:?scalereplays needs PLAN, the OUT of the scaleanalyse job}"
     mkdir -p "$OUT/samples"
     for np in ${NPS:-16 32 64 128 256}; do
         name="$APP-np$np"; plan="$PLAN/samples/$name-plan.csv"
         [ -s "$plan" ] || continue
+        tdir=$(scale_trace "$FROM" "$name") || continue
         scale_app "$APP" "$np" || continue
         bind=$(scale_bind "$OUT" "$np")
         # a replay's limit: ten times the plain runs' median, at least REPLAY_TIMEOUT (default 120 s,
@@ -122,7 +132,7 @@ PY
         # the job's placement and launcher for every replay and control (stretto.confirm reads them)
         (e=$("${J[@]}" env --out "$OUT" --map block --np "$np" --bind "$bind") && eval "$e" && cd "$CWD" \
             && "$PYTHON" "$R/experiments/replay_sample.py" --from-csv "$plan" --timeout "$limit" --mpi "$MPI" \
-                --out "$OUT/samples/$name.csv" "$FROM/$name/traced/run01/trace" "$np" "${CMD[@]}") \
+                --out "$OUT/samples/$name.csv" "$tdir" "$np" "${CMD[@]}") \
             > "$OUT/samples/$name.log" 2>&1 || echo "scale.sh: the sample of $name did not finish"
         tail -1 "$OUT/samples/$name.log" || true
     done

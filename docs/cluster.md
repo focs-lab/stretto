@@ -210,7 +210,7 @@ stays on the login node. `DRY=1` prints the `sbatch` commands instead.
 | job | partition, nodes | what |
 |---|---|---|
 | build | normal, 1 xcni, 4 tasks of 8 CPUs, 1.5 h | `scalebuild`: the tracer and replay library at the checkout's commit, HYPRE 2.10.1, AMG (`third_party/fetch.sh amg`), NPB LU class A (`third_party/fetch.sh npb` with `mpich.sh`'s wrappers), NPB MG 2.4.1 and 3.3.1 class A at 16 to 256 ranks |
-| runs, per application | long, all 128 threads of 2 xcni nodes, 200 GB each, 4 h | `scaleruns`: 5 plain and 5 traced runs at 16, 32, 64, 128 and 256 ranks, np / 2 consecutive ranks per node, timed; the first traced run's trace kept |
+| runs, per application | long, all 128 threads of 2 xcni nodes, 200 GB each, 4 h | `scaleruns`: 5 plain and 5 traced runs at 16, 32, 64, 128 and 256 ranks, np / 2 consecutive ranks per node, timed; the first traced run that every rank traced kept (a run that failed while MPI started is not) |
 | analyse, per application | long, 1 xcnf node (1 TB), 500 GB, 1 day | `scaleanalyse`: each trace analysed in one process under `/usr/bin/time` (`--no-sp`, E11's measure), a sample of 10 alternatives drawn (`replay_sample.py --plan-only`) |
 | replays, per application | long, 2 xcni nodes, 12 h | `scalereplays`: the sample replayed with its horizon's pins and a control (`replay_sample.py --from-csv`), each run limited to ten times the plain runs' median, at least 120 s |
 | step 3 on four nodes | 4x8 NPB MG np32 (normal, 2.5 h); 4x2 HYPRE 2.10.1 and 3.2.0 np8 (long, 8 h) | the campaign's protocol, as job 1218020 |
