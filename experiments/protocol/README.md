@@ -1,12 +1,12 @@
 # The uniform campaign: harness
 
 [RULE.md](RULE.md) fixes the protocol, with its amendments of 24 and 25 Nov 2026 (Sections 10 to
-14, amendments 14 to 40); this directory is the harness that runs it. Nothing here is a result
+14, amendments 14 to 41); this directory is the harness that runs it. Nothing here is a result
 yet: `results/` is written by the campaign itself.
 
 Frozen commit: b4946e30c054 (the merge of the disk guard and the driver into main, 25 Nov 2026; it replaces 6185733e1da1, frozen earlier the same day, from which nothing ran). Every row's `commit` is this hash, except the rows of amendment 36's and 38's blocks and the replays run after amendment 40.
 
-Declared deviations (RULE.md, Section 14, 25 to 28 Nov 2026, during the counted phase):
+Declared deviations (RULE.md, Section 14, 25 to 29 Nov 2026, during the counted phase):
 
 - Amendment 35. On NPB MG at 32 ranks under MPICH, Open MPI's launcher sometimes aborts in
   glibc's heap check after the program has ended normally. Those rows are reclassified by
@@ -29,6 +29,9 @@ Declared deviations (RULE.md, Section 14, 25 to 28 Nov 2026, during the counted 
   are kept apart and not counted.
 - Amendment 40 (28 Nov 2026). `rows.py` raises the csv module's field limit of 128 KiB, which
   the pins of NPB MG's alternatives at 32 ranks exceed; the replays run at a commit with it.
+- Amendment 41 (29 Nov 2026). A forced run's output is read with undecodable bytes replaced, as
+  a plain run's is; NPB MG's first replay at 32 ranks wrote such bytes and stopped its block.
+  `npbmg/replay` runs in full at the fix's commit.
 
 A change to a tool during the campaign is listed here with its
 date and reason, and every block it can affect is run again (RULE.md, Section 1.7). A block
@@ -402,6 +405,8 @@ beside it, so that only the harness's Python is newer: the applications' builds 
 `third_party/apps`, `study/apps` and the rest. A first start without those trees failed 19 replay
 jobs on a harness error (the application was missing, so the library never announced itself).
 Those jobs wrote no row, and the second start runs them.
+`npbmg/replay` stopped again in the second start, on output that is not UTF-8 (amendment 41),
+and runs alone afterwards from a copy at the fix's commit, prepared the same way.
 
 ```bash
 cd ~/protocol && git clone repo38 repo40 && git -C repo40 checkout <a commit with amendment 40>

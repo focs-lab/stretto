@@ -470,3 +470,12 @@ already seen. They are declared deviations under 1.7 and 1.8. None leaves a run 
       is unchanged, and the only change is that a read which raised now succeeds.
     - No counted row was read with the old limit and none is replaced. The replays (Section 6)
       run at a commit that has this fix, and their rows carry it in `commit`.
+41. **A replay's output that is not UTF-8 (1.8; 29 Nov 2026).** The harness read a forced run's
+    output as strict UTF-8, while `run.py` reads a plain run's with undecodable bytes replaced.
+    NPB MG's first replay at 32 ranks wrote such bytes to stderr, and the read raised, so its
+    block, `npbmg/replay`, stopped on a harness error before any replay row was written.
+    - This is a harness failure under 1.8. From the fix on, `run_pinned` replaces undecodable
+      bytes as `run.py` does. An output that is UTF-8 reads as before, so no row written
+      earlier would differ.
+    - `npbmg/replay` runs in full at the fix's commit, on the experiment machine, after the
+      other replays of amendment 40. Its rows carry that commit.

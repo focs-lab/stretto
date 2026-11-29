@@ -2007,7 +2007,8 @@ def run_pinned(np: int, exe: str, args: List[str], pin, timeout: int = 20, mpi: 
         cmd = ["/usr/bin/timeout", "-k", "5", str(timeout), mpirun, "-np", str(np),
                *(mpirun_args or []), *env_args, exe, *args]
         t0 = time.monotonic()
-        r = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL, cwd=cwd,
+        # a program's output need not be UTF-8 (NPB MG's replays at 32 ranks, amendment 41)
+        r = subprocess.run(cmd, capture_output=True, text=True, errors="replace", stdin=subprocess.DEVNULL, cwd=cwd,
                            env={**os.environ, "OMPI_MCA_rmaps_base_oversubscribe": "1"})
         r.elapsed = time.monotonic() - t0   # for classify_rc: a SIGKILL past the timeout is the timeout's
     if announces and not (failed_unannounced and r.returncode != 0):

@@ -111,6 +111,24 @@ class Announcement(unittest.TestCase):
             self.run_with(0, "", failed_unannounced=True)
         self.assertEqual(self.run_with(0, "[stretto-pin] rank 0: loaded\n", failed_unannounced=True).returncode, 0)
 
+    def test_output_that_is_not_utf8_is_read(self):
+        # NPB MG's replays at 32 ranks wrote such bytes to stderr (RULE.md, amendment 41): the
+        # run is judged on its output with them replaced, as run.py reads a plain run's
+        with tempfile.TemporaryDirectory() as d:
+            launcher = os.path.join(d, "mpirun")
+            with open(launcher, "w") as fh:
+                fh.write("#!/bin/sh\nprintf 'ok\\n'\nprintf '\\371\\377\\n[stretto-pin] rank 0: loaded\\n' >&2\n")
+            os.chmod(launcher, 0o755)
+            saved = C.need_preload, C.launcher
+            C.need_preload = lambda lib: None
+            C.launcher = lambda mpi: (launcher, "openmpi")
+            try:
+                r = C.run_pinned(2, "prog", [], None, extra_env={"STRETTO_SEND_DELAY_MS": "0,1"})
+            finally:
+                C.need_preload, C.launcher = saved
+        self.assertEqual((r.returncode, r.stdout), (0, "ok\n"))
+        self.assertEqual(r.stderr, "��\n[stretto-pin] rank 0: loaded\n")
+
 
 class PinsMatched(unittest.TestCase):
     """'applied' is printed when the source argument is rewritten; only 'matched', printed when
