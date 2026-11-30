@@ -3131,6 +3131,77 @@ Sign tests on the labelled errors, Stretto's first pass against each other tool'
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 9 only Stretto, 10 only the other, p = 1; DelaysBudget: 14 only Stretto, 12 only the other, p = 0.85; NinjaRandomBudget: 14 only Stretto, 10 only the other, p = 0.54; over the passes, Must: paired permutation p = 0.78 (18 labelled errors more often with Stretto, 15 less); over the passes, Delays: paired permutation p = 0.37 (18 labelled errors more often with Stretto, 12 less); MUST's first pass and the delays' budget together find 28; Stretto's first pass finds 20, 8 of them found by neither.
 
 
+## E12b: the campaign on the cluster
+
+Each cluster job of the campaign's protocol (`experiments/cluster/submit-protocol.sh`, and step 3 of the first
+series) against the same configuration, version and tool on the experiment machine (E12): runs that reveal the
+bug, k of n, on each, and Fisher's exact test of the two rates; *Holm* is the p-value after Holm's correction
+over every row of both tables. The cluster's ranks are spread over its nodes (*layout*: nodes x ranks per
+node); the experiment machine runs every rank on one node. The cluster runs a later commit than the
+campaign's frozen one: its code differs in the multi-node tooling (the tracer records each rank's node, the
+replay library shares its pin file), in amendments 38, 41, 43 and 44, and in a faster profile check whose
+reports are byte-identical (01be866).
+Rows by code commit: ca5b216 (120), 4eda63f (90).
+
+| job | layout | subject | configuration | version | tool | cluster | experiment machine | p | Holm |
+|---|---|---|---|---|---|---|---|---|---|
+| 1218020 | 2 x 8 | npbmg | np16 | bug | delays D50 | 0/5 | 7/40 | 0.58 | 1 |
+| 1218020 | 2 x 8 | npbmg | np16 | bug | plain - | 0/5 | 0/40 | 1 | 1 |
+| 1218020 | 2 x 8 | npbmg | np16 | bug | stretto traced | 5/5 | 40/40 | 1 | 1 |
+| 1218020 | 2 x 8 | npbmg | np16 | fix | delays D50 | 0/5 | 0/40 | 1 | 1 |
+| 1218020 | 2 x 8 | npbmg | np16 | fix | plain - | 0/5 | 0/40 | 1 | 1 |
+| 1218020 | 2 x 8 | npbmg | np16 | fix | stretto traced | 0/5 | 0/40 | 1 | 1 |
+| 1218021 | 2 x 16 | npbmg | np32 | bug | delays D50 | 2/5 | 10/40 | 0.60 | 1 |
+| 1218021 | 2 x 16 | npbmg | np32 | bug | plain - | 0/5 | 1/40 | 1 | 1 |
+| 1218021 | 2 x 16 | npbmg | np32 | bug | stretto traced | 5/5 | 40/40 | 1 | 1 |
+| 1218021 | 2 x 16 | npbmg | np32 | fix | delays D50 | 0/5 | 0/40 | 1 | 1 |
+| 1218021 | 2 x 16 | npbmg | np32 | fix | plain - | 0/5 | 0/40 | 1 | 1 |
+| 1218021 | 2 x 16 | npbmg | np32 | fix | stretto traced | 0/5 | 0/40 | 1 | 1 |
+| 1218022 | 2 x 4 | hypre | np8 | bug | delays D50 | 0/5 | 0/40 | 1 | 1 |
+| 1218022 | 2 x 4 | hypre | np8 | bug | plain - | 0/5 | 0/40 | 1 | 1 |
+| 1218022 | 2 x 4 | hypre | np8 | bug | stretto traced | 5/5 | 40/40 | 1 | 1 |
+| 1218022 | 2 x 4 | hypre | np8 | fix | delays D50 | 0/5 | 0/40 | 1 | 1 |
+| 1218022 | 2 x 4 | hypre | np8 | fix | plain - | 0/5 | 0/40 | 1 | 1 |
+| 1218022 | 2 x 4 | hypre | np8 | fix | stretto traced | 0/5 | 0/40 | 1 | 1 |
+| 1218022 | 2 x 4 | hypre3 | np8 | bug | delays D50 | 0/5 | 0/40 | 1 | 1 |
+| 1218022 | 2 x 4 | hypre3 | np8 | bug | plain - | 0/5 | 0/40 | 1 | 1 |
+| 1218022 | 2 x 4 | hypre3 | np8 | bug | stretto traced | 5/5 | 40/40 | 1 | 1 |
+| 1218022 | 2 x 4 | hypre3 | np8 | fix | delays D50 | 0/5 | 0/40 | 1 | 1 |
+| 1218022 | 2 x 4 | hypre3 | np8 | fix | plain - | 0/5 | 0/40 | 1 | 1 |
+| 1218022 | 2 x 4 | hypre3 | np8 | fix | stretto traced | 0/5 | 0/40 | 1 | 1 |
+| 1218807 | 4 x 8 | npbmg | np32 | bug | delays D50 | 2/5 | 10/40 | 0.60 | 1 |
+| 1218807 | 4 x 8 | npbmg | np32 | bug | plain - | 1/5 | 1/40 | 0.21 | 1 |
+| 1218807 | 4 x 8 | npbmg | np32 | bug | stretto traced | 5/5 | 40/40 | 1 | 1 |
+| 1218807 | 4 x 8 | npbmg | np32 | fix | delays D50 | 0/5 | 0/40 | 1 | 1 |
+| 1218807 | 4 x 8 | npbmg | np32 | fix | plain - | 0/5 | 0/40 | 1 | 1 |
+| 1218807 | 4 x 8 | npbmg | np32 | fix | stretto traced | 0/5 | 0/40 | 1 | 1 |
+| 1218808 | 4 x 2 | hypre | np8 | bug | delays D50 | 0/5 | 0/40 | 1 | 1 |
+| 1218808 | 4 x 2 | hypre | np8 | bug | plain - | 0/5 | 0/40 | 1 | 1 |
+| 1218808 | 4 x 2 | hypre | np8 | bug | stretto traced | 5/5 | 40/40 | 1 | 1 |
+| 1218808 | 4 x 2 | hypre | np8 | fix | delays D50 | 0/5 | 0/40 | 1 | 1 |
+| 1218808 | 4 x 2 | hypre | np8 | fix | plain - | 0/5 | 0/40 | 1 | 1 |
+| 1218808 | 4 x 2 | hypre | np8 | fix | stretto traced | 0/5 | 0/40 | 1 | 1 |
+| 1218808 | 4 x 2 | hypre3 | np8 | bug | delays D50 | 0/5 | 0/40 | 1 | 1 |
+| 1218808 | 4 x 2 | hypre3 | np8 | bug | plain - | 0/5 | 0/40 | 1 | 1 |
+| 1218808 | 4 x 2 | hypre3 | np8 | bug | stretto traced | 5/5 | 40/40 | 1 | 1 |
+| 1218808 | 4 x 2 | hypre3 | np8 | fix | delays D50 | 0/5 | 0/40 | 1 | 1 |
+| 1218808 | 4 x 2 | hypre3 | np8 | fix | plain - | 0/5 | 0/40 | 1 | 1 |
+| 1218808 | 4 x 2 | hypre3 | np8 | fix | stretto traced | 0/5 | 0/40 | 1 | 1 |
+
+Replays: the alternatives each job replayed and those confirmed (pins matched, the symptom, a correct
+control), against the campaign's replays of that configuration.
+
+| job | layout | subject | configuration | cluster confirmed | experiment machine confirmed | p | Holm |
+|---|---|---|---|---|---|---|---|
+| 1218020 | 2 x 8 | npbmg | np16 | 6/10 | 30/40 | 0.44 | 1 |
+| 1218022 | 2 x 4 | hypre | np8 | 10/10 | 40/40 | 1 | 1 |
+| 1218022 | 2 x 4 | hypre3 | np8 | 10/10 | 34/34 | 1 | 1 |
+| 1218807 | 4 x 8 | npbmg | np32 | 9/10 | 34/40 | 1 | 1 |
+| 1218808 | 4 x 2 | hypre | np8 | 10/10 | 40/40 | 1 | 1 |
+| 1218808 | 4 x 2 | hypre3 | np8 | 6/6 | 34/34 | 1 | 1 |
+
+Compared: 42 cells and 6 replay rows of 3 subjects in 5 jobs; differing after Holm's correction: 0.
+
 ## Statistics
 
 Statistics of the evaluation, from the tables of the sections above. Their macros are named after the counts

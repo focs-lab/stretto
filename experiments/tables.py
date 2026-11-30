@@ -4365,6 +4365,83 @@ def campaign() -> str:
     return "\n".join(out) + "\n"
 
 
+def cluster_vs_campaign() -> str:
+    """E12b: the campaign's protocol on the cluster (experiments/cluster/submit-protocol.sh, and the
+    first series' step 3) against the same configuration on the experiment machine, cell by cell:
+    each cluster job's revealed runs per subject, configuration, version and tool beside the
+    campaign's, with Fisher's exact test of the two rates, and the replays' confirmations alike.
+    A cell differs when Holm's correction over every compared cell keeps p below 0.05."""
+    import campaign as C
+    d = os.path.join(RES, "cluster")
+    jobs = sorted(glob.glob(os.path.join(d, "*", "protocol", "results")), key=lambda p: int(p.split(os.sep)[-3]))
+    if not jobs or not os.path.isdir(C.RESULTS):
+        return "## E12b: the campaign on the cluster\n\n_no results_\n"
+    camp = {}
+    cells, reps = [], []
+    for res in jobs:
+        job = res.split(os.sep)[-3]
+        alloc = json.load(open(os.path.join(d, job, "job.json")))
+        layout = f"{len(alloc['nodes'])} x {alloc['ppn']}"
+        for subj in sorted(os.listdir(res)):
+            if subj not in camp:
+                camp[subj] = (C.application(subj), C.replays(subj))
+            here = C.application(subj, results=res, kept={})
+            for k, c in sorted(here.items()):
+                a = camp[subj][0].get(k)
+                if a is None or not c.n:
+                    continue
+                p = C.fisher(c.k, c.n - c.k, a.k, a.n - a.k)
+                cells.append((job, layout, subj, k, c, a, p))
+            rs = [r for r in C.read(f"{subj}/stretto-replay", res) if r["setting"] == "replay"]
+            for config in sorted({r["config"] for r in rs}):
+                v = collections.Counter(r["outcome"] for r in rs if r["config"] == config)
+                n = sum(v.values())
+                cv = camp[subj][1].get(config)
+                if cv is None:
+                    continue
+                m = cv[0]
+                p = C.fisher(v["confirmed"], n - v["confirmed"], cv[1]["confirmed"], m - cv[1]["confirmed"])
+                reps.append((job, layout, subj, config, v["confirmed"], n, cv[1]["confirmed"], m, p))
+    # Holm's step-down correction over every compared cell and replay row
+    ps = sorted(range(len(cells) + len(reps)), key=lambda i: (cells[i][6] if i < len(cells) else reps[i - len(cells)][8]))
+    m, adj, run = len(ps), {}, 0.0
+    for rank, i in enumerate(ps):
+        p = cells[i][6] if i < len(cells) else reps[i - len(cells)][8]
+        run = max(run, min(1.0, (m - rank) * p))
+        adj[i] = run
+    out = ["## E12b: the campaign on the cluster", "",
+           "Each cluster job of the campaign's protocol (`experiments/cluster/submit-protocol.sh`, and step 3 of the first",
+           "series) against the same configuration, version and tool on the experiment machine (E12): runs that reveal the",
+           "bug, k of n, on each, and Fisher's exact test of the two rates; *Holm* is the p-value after Holm's correction",
+           "over every row of both tables. The cluster's ranks are spread over its nodes (*layout*: nodes x ranks per",
+           "node); the experiment machine runs every rank on one node. The cluster runs a later commit than the",
+           "campaign's frozen one: its code differs in the multi-node tooling (the tracer records each rank's node, the",
+           "replay library shares its pin file), in amendments 38, 41, 43 and 44, and in a faster profile check whose",
+           "reports are byte-identical (01be866).",
+           f"Rows by code commit: {commits([r for x in cells for r in x[4].rows])}.", "",
+           "| job | layout | subject | configuration | version | tool | cluster | experiment machine | p | Holm |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    for i, (job, layout, subj, k, c, a, p) in enumerate(cells):
+        out.append(f"| {job} | {layout} | {subj} | {k[0]} | {k[1]} | {k[2]} {k[3]} | {c.k}/{c.n} | {a.k}/{a.n} | "
+                   f"{p_text(p)} | {p_text(adj[i])} |")
+    out += ["", "Replays: the alternatives each job replayed and those confirmed (pins matched, the symptom, a correct",
+            "control), against the campaign's replays of that configuration.", "",
+            "| job | layout | subject | configuration | cluster confirmed | experiment machine confirmed | p | Holm |",
+            "|---|---|---|---|---|---|---|---|"]
+    for j, (job, layout, subj, config, kc, n, ka, m_, p) in enumerate(reps):
+        out.append(f"| {job} | {layout} | {subj} | {config} | {kc}/{n} | {ka}/{m_} | {p_text(p)} | "
+                   f"{p_text(adj[len(cells) + j])} |")
+    differ = sum(1 for v in adj.values() if v < 0.05)
+    num("nClusterCampCells", len(cells))
+    num("nClusterCampReplayRows", len(reps))
+    num("nClusterCampDiffer", differ)
+    num("nClusterCampSubjects", len({x[2] for x in cells}))
+    num("nClusterCampJobs", len({x[0] for x in cells}))
+    out += ["", f"Compared: {len(cells)} cells and {len(reps)} replay rows of {len({x[2] for x in cells})} subjects in "
+            f"{len({x[0] for x in cells})} jobs; differing after Holm's correction: {differ}."]
+    return "\n".join(out) + "\n"
+
+
 def write_campaign_tex(gen: str) -> None:
     """experiments/generated/campcost.tex (the body of a table of what each tool reveals per run of
     each application bug, the campaign's replacement for tab:cost) and camprq2.tex (the suites'
@@ -5158,6 +5235,7 @@ def main():
            scale(),
            cluster(),
            campaign(),
+           cluster_vs_campaign(),
            statistics_section()]
     path = os.path.join(ROOT, "docs", "results.md")
     open(path, "w").write("\n".join(doc))
