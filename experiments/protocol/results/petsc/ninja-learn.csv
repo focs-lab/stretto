@@ -1,0 +1,5 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+petsc,np4,4,openmpi,bug,3.26.0,ninja,learn,0,FINISHED,0.6,ok,False,False,,"{""learn"": ""attempt 1, 4/4 ranks wrote a file""}",a-p13,"4,17,44,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+petsc,np4,4,openmpi,fix,3.26.0-hypre-fix,ninja,learn,0,FINISHED,0.6,ok,False,False,,"{""learn"": ""attempt 1, 4/4 ranks wrote a file""}",a-p13,"4,17,44,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+petsc,np8,8,openmpi,bug,3.26.0,ninja,learn,0,FINISHED,0.7,ok,False,False,,"{""learn"": ""attempt 1, 8/8 ranks wrote a file""}",a-p13,"7-8,10,17,47-49,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+petsc,np8,8,openmpi,fix,3.26.0-hypre-fix,ninja,learn,0,FINISHED,0.7,ok,False,False,,"{""learn"": ""attempt 1, 8/8 ranks wrote a file""}",a-p13,"7-8,10,17,47-49,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed

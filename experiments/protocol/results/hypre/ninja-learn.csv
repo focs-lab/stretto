@@ -1,0 +1,5 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+hypre,np4,4,mpich,bug,2.10.1,ninja,learn,0,FINISHED,4.5,ok,False,False,,"{""learn"": ""attempt 1, 4/4 ranks wrote a file""}",a-p13,"9,13-14,53",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+hypre,np4,4,mpich,fix,2.11.0,ninja,learn,0,FINISHED,4.5,ok,False,False,,"{""learn"": ""attempt 1, 4/4 ranks wrote a file""}",a-p13,"3,5-6,43",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+hypre,np8,8,mpich,bug,2.10.1,ninja,learn,0,FINISHED,4.6,ok,False,False,,"{""learn"": ""attempt 1, 8/8 ranks wrote a file""}",a-p13,"7-8,10,46-50",8,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+hypre,np8,8,mpich,fix,2.11.0,ninja,learn,0,FINISHED,4.6,ok,False,False,,"{""learn"": ""attempt 1, 8/8 ranks wrote a file""}",a-p13,"9,13-15,50,53-55",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed

@@ -1,0 +1,5 @@
+suite,tool,runs,slowest,T,capped,settings,commit,cannot_run
+corrbench-openmp,delays,88,6.4,64,0,mpich/D50;openmpi/D50,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+corrbench-openmp,must,176,300.4,370,33,mpich/1.11.2;mpich/1.11.2-tsan;openmpi/1.11.2;openmpi/1.11.2-tsan,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+corrbench-openmp,ninja,264,301.0,64,3,mpich/app;mpich/random;mpich/system;openmpi/app;openmpi/random;openmpi/system,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+corrbench-openmp,stretto,88,5.38,54,0,mpich/traced;openmpi/traced,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,

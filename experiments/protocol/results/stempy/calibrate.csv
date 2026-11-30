@@ -1,0 +1,161 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+stempy,np4,4,openmpi,fix,3.3.6,delays,D50,1,FINISHED,0.8,ok,False,False,,,a-p13,"8,17,48,57",7,1800,104,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,app,1,FINISHED,0.6,ok,False,False,,,a-p13,"8,17,48,57",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,nonoise,1,FINISHED,0.6,ok,False,False,,,a-p13,"8,17,48,57",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,random,1,FINISHED,0.7,ok,False,False,,,a-p13,"8,17,48,57",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,system,1,FINISHED,0.6,ok,False,False,,,a-p13,"14,17,51,53",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,plain,-,1,FINISHED,0.5,ok,False,False,,,a-p13,"14,17,51,53",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,stretto,traced,1,FINISHED,0.5,ok,False,False,,,a-p13,"14,17,51,53",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,must,1.11.2,1,FINISHED,1.9,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"0-1,7,40-41,47",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,1,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,7,17,40-41,47,57",7,1800,108,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,1,SIGNAL:11,0.6,no 'gather ok',False,False,SIGNAL:11,,a-p13,"0-1,7,17,40-41,47,57",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+stempy,np8,8,openmpi,fix,3.3.6,ninja,nonoise,1,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,7,17,40-41,47,57",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,must,1.11.2,1,FINISHED,2.0,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"0-1,7,14,17,40-41,47,51,53,57",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,random,1,FINISHED,0.7,ok,False,False,,,a-p13,"0-1,7,40-41,47,51,53",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,system,1,FINISHED,0.7,ok,False,False,,,a-p13,"0-1,7,40-41,47,51,53",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,plain,-,1,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,7,40-41,47,51,53",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,stretto,traced,1,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,7,40-41,47,51,53",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,delays,D50,2,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,40-41",8,1800,204,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,app,2,FINISHED,0.6,ok,False,False,,,a-p13,"7,47,51,53",8,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,nonoise,2,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,40-41",8,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,random,2,FINISHED,0.6,ok,False,False,,,a-p13,"7,47,51,53",8,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,system,2,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,40-41",8,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,plain,-,2,FINISHED,0.5,ok,False,False,,,a-p13,"7,47,51,53",8,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,stretto,traced,2,FINISHED,0.5,ok,False,False,,,a-p13,"0-1,40-41",8,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,must,1.11.2,2,FINISHED,1.9,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"7,14,17,47,51,57",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,2,FINISHED,0.7,ok,False,False,,,a-p13,"7-10,47-49,51",7,1800,208,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,2,SIGNAL:11,0.6,no 'gather ok',False,False,SIGNAL:11,,a-p13,"7-10,47-49,51",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+stempy,np8,8,openmpi,fix,3.3.6,must,1.11.2,2,FINISHED,1.9,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"7-10,14,17,47-49,51,57",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,nonoise,2,FINISHED,0.7,ok,False,False,,,a-p13,"7-10,47-49,51",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,random,2,FINISHED,0.7,ok,False,False,,,a-p13,"7-10,47-49,51",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,system,2,FINISHED,0.6,ok,False,False,,,a-p13,"7-10,47-49,51",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,plain,-,2,FINISHED,0.6,ok,False,False,,,a-p13,"7-10,47-49,51",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,stretto,traced,2,FINISHED,0.6,ok,False,False,,,a-p13,"7-10,47-49,51",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,delays,D50,3,FINISHED,0.8,ok,False,False,,,a-p13,"7-8,47-48",7,1800,304,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,must,1.11.2,3,FINISHED,1.9,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"7-9,47-49",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,nonoise,3,FINISHED,0.6,ok,False,False,,,a-p13,"2,4,42,44",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,random,3,FINISHED,0.6,ok,False,False,,,a-p13,"6,9,46,49",8,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,plain,-,3,FINISHED,0.5,ok,False,False,,,a-p13,"6,9,46,49",8,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,system,3,FINISHED,0.6,ok,False,False,,,a-p13,"2,4,42,44",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,stretto,traced,3,FINISHED,0.5,ok,False,False,,,a-p13,"6,9,46,49",8,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,3,FINISHED,0.6,ok,False,False,,,a-p13,"2,4,6,9,42,44,46,49",7,1800,308,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,3,SIGNAL:11,0.6,no 'gather ok',False,False,SIGNAL:11,,a-p13,"2,4,6,9,42,44,46,49",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+stempy,np8,8,openmpi,fix,3.3.6,ninja,nonoise,3,FINISHED,0.6,ok,False,False,,,a-p13,"2,4,6,9,42,44,46,49",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,random,3,FINISHED,0.7,ok,False,False,,,a-p13,"2,4,6,9,42,44,46,49",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,system,3,FINISHED,0.7,ok,False,False,,,a-p13,"2,4,6,9,42,44,46,49",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,plain,-,3,FINISHED,0.5,ok,False,False,,,a-p13,"2,4,6,9,42,44,46,49",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,stretto,traced,3,FINISHED,0.6,ok,False,False,,,a-p13,"2,4,6,9,42,44,46,49",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,must,1.11.2,3,FINISHED,1.9,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"0-2,4,6,9,40-42,44,46",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,delays,D50,4,FINISHED,0.5,ok,False,False,,,a-p13,"6,9,46,49",7,1800,404,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,nonoise,4,FINISHED,0.6,ok,False,False,,,a-p13,"6,9,46,49",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,random,4,FINISHED,0.6,ok,False,False,,,a-p13,"6,9,46,49",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,system,4,FINISHED,0.6,ok,False,False,,,a-p13,"6,9,46,49",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,plain,-,4,FINISHED,0.5,ok,False,False,,,a-p13,"6,9,46,49",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,stretto,traced,4,FINISHED,0.5,ok,False,False,,,a-p13,"6,9,46,49",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,must,1.11.2,4,FINISHED,1.9,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"0-2,40-42",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,4,FINISHED,1.2,ok,False,False,,,a-p13,"0-2,4,40-42,44",7,1800,408,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,4,SIGNAL:11,0.6,no 'gather ok',False,False,SIGNAL:11,,a-p13,"0-2,4,40-42,44",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+stempy,np8,8,openmpi,fix,3.3.6,ninja,nonoise,4,FINISHED,0.6,ok,False,False,,,a-p13,"0-2,4,40-42,44",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,random,4,FINISHED,0.7,ok,False,False,,,a-p13,"0-2,4,40-42,44",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,system,4,FINISHED,0.6,ok,False,False,,,a-p13,"0-2,4,40-42,44",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,plain,-,4,FINISHED,0.6,ok,False,False,,,a-p13,"0-2,4,40-42,44",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,stretto,traced,4,FINISHED,0.6,ok,False,False,,,a-p13,"0-2,4,40-42,44",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,must,1.11.2,4,FINISHED,1.9,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"0-2,4,6,9,40-42,44,46",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,app,3,TIMEOUT,1805.0,no 'gather ok',False,False,timeout,,a-p13,"7-8,47-48",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+stempy,np4,4,openmpi,fix,3.3.6,ninja,app,4,FINISHED,0.6,ok,False,False,,,a-p13,"7-8,47-48",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,delays,D50,5,FINISHED,0.6,ok,False,False,,,a-p13,"11,17,50,57",5,1800,504,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,app,5,FINISHED,0.5,ok,False,False,,,a-p13,"14,17,53,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,nonoise,5,FINISHED,0.5,ok,False,False,,,a-p13,"14,17,53,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,random,5,FINISHED,0.6,ok,False,False,,,a-p13,"14,17,53,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,system,5,FINISHED,0.5,ok,False,False,,,a-p13,"14,17,53,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,plain,-,5,FINISHED,0.4,ok,False,False,,,a-p13,"14,17,53,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,stretto,traced,5,FINISHED,0.5,ok,False,False,,,a-p13,"14,17,53,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,must,1.11.2,5,FINISHED,1.8,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"4-6,44-46",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,5,FINISHED,0.7,ok,False,False,,,a-p13,"8-11,48-51",5,1800,508,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,5,SIGNAL:11,0.6,no 'gather ok',False,False,SIGNAL:11,,a-p13,"8-11,48-51",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+stempy,np8,8,openmpi,fix,3.3.6,ninja,nonoise,5,FINISHED,0.7,ok,False,False,,,a-p13,"8-11,48-51",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,random,5,FINISHED,0.7,ok,False,False,,,a-p13,"8-11,48-51",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,system,5,FINISHED,0.6,ok,False,False,,,a-p13,"8-11,48-51",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,plain,-,5,FINISHED,0.6,ok,False,False,,,a-p13,"8-11,48-51",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,stretto,traced,5,FINISHED,0.5,ok,False,False,,,a-p13,"8-11,48-51",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,must,1.11.2,5,FINISHED,1.8,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"8-11,14,17,48-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,delays,D50,6,FINISHED,0.6,ok,False,False,,,a-p13,"11,50-51,53",5,1800,604,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,app,6,FINISHED,0.6,ok,False,False,,,a-p13,"14,17,53,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,nonoise,6,FINISHED,0.6,ok,False,False,,,a-p13,"14,17,53,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,random,6,FINISHED,0.5,ok,False,False,,,a-p13,"14,17,53,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,system,6,FINISHED,0.6,ok,False,False,,,a-p13,"14,17,53,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,plain,-,6,FINISHED,0.5,ok,False,False,,,a-p13,"14,17,53,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,stretto,traced,6,FINISHED,0.5,ok,False,False,,,a-p13,"14,17,53,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,must,1.11.2,6,FINISHED,1.7,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"8-10,48-49,57",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,6,FINISHED,0.6,ok,False,False,,,a-p13,"8-11,48-51",4,1800,608,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,must,1.11.2,6,FINISHED,1.8,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"8-11,14,17,48-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,6,APP-ERROR:-11,0.6,no 'gather ok',False,False,APP-ERROR:-11,,a-p13,"8-11,48-51",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+stempy,np8,8,openmpi,fix,3.3.6,ninja,nonoise,6,FINISHED,0.7,ok,False,False,,,a-p13,"8-11,48-51",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,random,6,FINISHED,0.8,ok,False,False,,,a-p13,"8-11,48-51",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,system,6,FINISHED,0.7,ok,False,False,,,a-p13,"8-11,48-51",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,plain,-,6,FINISHED,0.6,ok,False,False,,,a-p13,"8-11,48-51",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,stretto,traced,6,FINISHED,0.5,ok,False,False,,,a-p13,"8-11,48-51",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,delays,D50,7,FINISHED,0.5,ok,False,False,,,a-p13,"8,14,51,53",5,1800,704,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,must,1.11.2,7,FINISHED,1.5,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"8,14,17,51,53,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,app,7,FINISHED,0.6,ok,False,False,,,a-p13,"8,14,51,53",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,nonoise,7,FINISHED,0.6,ok,False,False,,,a-p13,"8,14,51,53",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,random,7,FINISHED,0.6,ok,False,False,,,a-p13,"8,14,51,53",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,system,7,FINISHED,0.6,ok,False,False,,,a-p13,"8,14,51,53",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,plain,-,7,FINISHED,0.5,ok,False,False,,,a-p13,"8,14,51,53",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,stretto,traced,7,FINISHED,0.5,ok,False,False,,,a-p13,"8,14,51,53",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,7,FINISHED,0.7,ok,False,False,,,a-p13,"4-7,44-47",5,1800,708,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,7,SIGNAL:11,0.6,no 'gather ok',False,False,SIGNAL:11,,a-p13,"4-7,44-47",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+stempy,np8,8,openmpi,fix,3.3.6,ninja,nonoise,7,FINISHED,0.7,ok,False,False,,,a-p13,"4-7,44-47",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,random,7,FINISHED,0.7,ok,False,False,,,a-p13,"4-7,44-47",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,must,1.11.2,7,FINISHED,2.0,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"6,8-11,45-46,48-51",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,system,7,FINISHED,0.7,ok,False,False,,,a-p13,"6-9,45-48",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,plain,-,7,FINISHED,0.6,ok,False,False,,,a-p13,"6-9,45-48",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,stretto,traced,7,FINISHED,0.5,ok,False,False,,,a-p13,"6-9,45-48",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,delays,D50,8,FINISHED,0.5,ok,False,False,,,a-p13,"11,14,51,53",5,1800,804,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,must,1.11.2,8,FINISHED,1.7,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"11,14,17,51,53,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,app,8,SIGNAL:11,1.5,no 'gather ok',False,False,SIGNAL:11,,a-p13,"11,14,51,53",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+stempy,np4,4,openmpi,fix,3.3.6,ninja,nonoise,8,FINISHED,0.6,ok,False,False,,,a-p13,"4-5,44-45",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,random,8,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,40-41",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,system,8,FINISHED,0.6,ok,False,False,,,a-p13,"2-3,42-43",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,plain,-,8,FINISHED,0.5,ok,False,False,,,a-p13,"7-8,47-48",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,stretto,traced,8,FINISHED,0.5,ok,False,False,,,a-p13,"9-10,49-50",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,8,FINISHED,0.6,ok,False,False,,,a-p13,"7-10,47-50",5,1800,808,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,must,1.11.2,8,FINISHED,1.8,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"7-11,47-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,8,SIGNAL:11,0.6,no 'gather ok',False,False,SIGNAL:11,,a-p13,"8-11,48-51",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+stempy,np8,8,openmpi,fix,3.3.6,ninja,nonoise,8,FINISHED,0.6,ok,False,False,,,a-p13,"8-11,48-51",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,random,8,FINISHED,0.7,ok,False,False,,,a-p13,"9-11,14,49-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,system,8,FINISHED,0.6,ok,False,False,,,a-p13,"9-11,14,49-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,plain,-,8,FINISHED,0.5,ok,False,False,,,a-p13,"9-11,14,49-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,stretto,traced,8,FINISHED,0.5,ok,False,False,,,a-p13,"9-11,14,49-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,delays,D50,9,FINISHED,0.5,ok,False,False,,,a-p13,"14,49,51,53",5,1800,904,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,must,1.11.2,9,FINISHED,1.6,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"14,17,49,51,53,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,app,9,SIGNAL:11,1.5,no 'gather ok',False,False,SIGNAL:11,,a-p13,"14,49,51,53",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+stempy,np4,4,openmpi,fix,3.3.6,ninja,nonoise,9,FINISHED,0.6,ok,False,False,,,a-p13,"4-5,44-45",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,random,9,FINISHED,0.6,ok,False,False,,,a-p13,"6,8-9,48",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,plain,-,9,FINISHED,0.5,ok,False,False,,,a-p13,"2-3,42-43",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,system,9,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,40-41",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,stretto,traced,9,FINISHED,0.5,ok,False,False,,,a-p13,"0-1,40-41",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,9,FINISHED,0.6,ok,False,False,,,a-p13,"7,9-10,41,46-47,49-50",5,1800,908,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,9,SIGNAL:11,0.6,no 'gather ok',False,False,SIGNAL:11,,a-p13,"7,9-10,41,46-47,49-50",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+stempy,np8,8,openmpi,fix,3.3.6,ninja,nonoise,9,FINISHED,0.7,ok,False,False,,,a-p13,"7,9-10,41,46-47,49-50",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,must,1.11.2,9,FINISHED,2.0,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"7,9-11,41,46-47,49-51,53",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,random,9,FINISHED,0.7,ok,False,False,,,a-p13,"7,9-10,41,46-47,49-50",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,system,9,FINISHED,0.7,ok,False,False,,,a-p13,"0-1,7,9,40-41,46-47",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,plain,-,9,FINISHED,0.5,ok,False,False,,,a-p13,"0-1,7,9,40-41,46-47",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,stretto,traced,9,FINISHED,0.5,ok,False,False,,,a-p13,"0-1,7,9,40-41,46-47",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,delays,D50,10,FINISHED,0.5,ok,False,False,,,a-p13,"2-3,42-43",7,1800,1004,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,app,10,FINISHED,0.5,ok,False,False,,,a-p13,"9,14,17,57",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,must,1.11.2,10,FINISHED,1.8,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"10-11,49-51,53",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,nonoise,10,FINISHED,0.6,ok,False,False,,,a-p13,"10-11,49-50",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,random,10,FINISHED,0.5,ok,False,False,,,a-p13,"10-11,49-50",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,ninja,system,10,FINISHED,0.6,ok,False,False,,,a-p13,"10-11,49-50",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,plain,-,10,FINISHED,0.4,ok,False,False,,,a-p13,"10-11,49-50",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np4,4,openmpi,fix,3.3.6,stretto,traced,10,FINISHED,0.5,ok,False,False,,,a-p13,"10-11,49-50",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,10,FINISHED,0.7,ok,False,False,,,a-p13,"9-11,14,49-51,53",5,1800,1008,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,must,1.11.2,10,FINISHED,1.9,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"8-11,14,17,48-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,10,SIGNAL:11,0.6,no 'gather ok',False,False,SIGNAL:11,,a-p13,"8-11,48-51",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+stempy,np8,8,openmpi,fix,3.3.6,ninja,nonoise,10,FINISHED,0.6,ok,False,False,,,a-p13,"8-11,48-51",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,random,10,FINISHED,0.7,ok,False,False,,,a-p13,"8-11,48-51",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,ninja,system,10,FINISHED,0.6,ok,False,False,,,a-p13,"8-11,48-51",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,plain,-,10,FINISHED,0.5,ok,False,False,,,a-p13,"8-11,48-51",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+stempy,np8,8,openmpi,fix,3.3.6,stretto,traced,10,FINISHED,0.5,ok,False,False,,,a-p13,"8-11,48-51",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed

@@ -1,0 +1,161 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+npbmg,np32,32,mpich,fix,3.3.1,delays,D50,1,FINISHED,35.5,ok,False,False,,,a-p13,"0-15,40-55",1,1800,132,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,1,FINISHED,6.3,ok,False,False,,"{""must"": """", ""must_layout"": ""centralised""}",a-p13,"0-16,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,1,FINISHED,5.0,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,1,APP-ERROR:-6,4.8,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,1,FINISHED,13.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,1,FINISHED,4.9,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,plain,-,1,FINISHED,4.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,stretto,traced,1,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,delays,D50,2,FINISHED,35.5,ok,False,False,,,a-p13,"0-15,40-55",1,1800,232,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,2,FINISHED,6.3,ok,False,False,,"{""must"": """", ""must_layout"": ""centralised""}",a-p13,"0-16,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,2,FINISHED,5.0,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,2,APP-ERROR:-6,4.8,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,2,FINISHED,13.1,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,2,APP-ERROR:-6,4.8,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,plain,-,2,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,stretto,traced,2,FINISHED,4.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,delays,D50,3,FINISHED,35.2,ok,False,False,,,a-p13,"0-15,40-55",1,1800,332,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,3,FINISHED,6.3,ok,False,False,,"{""must"": """", ""must_layout"": ""centralised""}",a-p13,"0-16,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,3,FINISHED,5.1,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,3,FINISHED,4.9,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,3,FINISHED,13.3,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,3,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,plain,-,3,FINISHED,4.9,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,stretto,traced,3,APP-ERROR:-6,4.8,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,delays,D50,4,FINISHED,46.4,ok,False,False,,,a-p13,"0-15,40-55",1,1800,432,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,4,FINISHED,6.3,ok,False,False,,"{""must"": """", ""must_layout"": ""centralised""}",a-p13,"0-16,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,4,FINISHED,5.0,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,4,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,4,FINISHED,12.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,4,APP-ERROR:-6,4.8,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,plain,-,4,FINISHED,4.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,stretto,traced,4,FINISHED,4.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,delays,D50,5,FINISHED,29.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,532,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,5,FINISHED,6.3,ok,False,False,,"{""must"": """", ""must_layout"": ""centralised""}",a-p13,"0-16,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,5,FINISHED,5.0,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,5,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,5,APP-ERROR:-6,13.3,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,5,FINISHED,4.9,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,plain,-,5,FINISHED,4.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,stretto,traced,5,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,delays,D50,6,FINISHED,34.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,632,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,6,FINISHED,6.3,ok,False,False,,"{""must"": """", ""must_layout"": ""centralised""}",a-p13,"0-16,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,6,FINISHED,5.1,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,6,FINISHED,4.9,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,6,FINISHED,13.2,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,6,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,plain,-,6,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,stretto,traced,6,FINISHED,4.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,delays,D50,7,FINISHED,46.9,ok,False,False,,,a-p13,"0-15,40-55",1,1800,732,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,7,FINISHED,6.3,ok,False,False,,"{""must"": """", ""must_layout"": ""centralised""}",a-p13,"0-16,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,7,FINISHED,5.1,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,7,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,7,FINISHED,13.3,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,7,FINISHED,4.9,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,plain,-,7,FINISHED,4.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,stretto,traced,7,FINISHED,4.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,delays,D50,8,FINISHED,50.2,ok,False,False,,,a-p13,"0-15,40-55",1,1800,832,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,8,FINISHED,6.3,ok,False,False,,"{""must"": """", ""must_layout"": ""centralised""}",a-p13,"0-16,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,8,FINISHED,5.1,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,8,FINISHED,4.9,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,8,FINISHED,13.3,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,8,FINISHED,4.9,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,plain,-,8,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,stretto,traced,8,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,delays,D50,9,FINISHED,29.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,932,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,9,FINISHED,6.3,ok,False,False,,"{""must"": """", ""must_layout"": ""centralised""}",a-p13,"0-16,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,9,FINISHED,5.0,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,9,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,9,FINISHED,13.1,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,9,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,plain,-,9,FINISHED,4.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,stretto,traced,9,FINISHED,4.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,delays,D50,10,FINISHED,34.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,1032,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,10,FINISHED,6.3,ok,False,False,,"{""must"": """", ""must_layout"": ""centralised""}",a-p13,"0-16,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,10,TIMEOUT,1800.0,ok,False,False,timeout,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,10,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,10,APP-ERROR:-6,13.0,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,10,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,plain,-,10,FINISHED,4.8,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,stretto,traced,10,FINISHED,4.7,ok,False,False,,,a-p13,"0-15,40-55",1,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,delays,D50,1,FINISHED,49.5,ok,False,False,,,a-p13,"0-6,9,40-46,49",5,1800,116,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,app,1,FINISHED,4.8,ok,False,False,,,a-p13,"0-6,9,40-46,49",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,1,FINISHED,4.7,ok,False,False,,,a-p13,"0-6,9,40-46,49",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,1,FINISHED,12.3,ok,False,False,,,a-p13,"0-6,9,40-46,49",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,system,1,FINISHED,4.7,ok,False,False,,,a-p13,"0-6,9,40-46,49",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,plain,-,1,FINISHED,4.5,ok,False,False,,,a-p13,"0-6,9,40-46,49",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,stretto,traced,1,FINISHED,4.6,ok,False,False,,,a-p13,"0-6,9,40-46,49",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,delays,D50,2,FINISHED,29.1,ok,False,False,,,a-p13,"4-11,44-51",4,1800,216,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,must,1.11.2,1,FINISHED,6.0,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"0-10,40-49",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,must,1.11.2,2,FINISHED,6.0,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"0-10,40-49",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,app,2,FINISHED,4.7,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,2,FINISHED,4.7,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,2,FINISHED,11.9,ok,False,False,,,a-p13,"0-7,40-47",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,system,2,FINISHED,4.6,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,plain,-,2,FINISHED,4.6,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,stretto,traced,2,FINISHED,4.6,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,delays,D50,3,FINISHED,46.4,ok,False,False,,,a-p13,"0-7,40-47",6,1800,316,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,must,1.11.2,3,FINISHED,6.1,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"0-8,14,40-48,51,53",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,app,3,FINISHED,4.8,ok,False,False,,,a-p13,"0-7,40-47",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,3,FINISHED,4.7,ok,False,False,,,a-p13,"0-7,40-47",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,3,FINISHED,12.2,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,system,3,FINISHED,4.7,ok,False,False,,,a-p13,"0-7,40-47",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,plain,-,3,FINISHED,4.6,ok,False,False,,,a-p13,"0-7,40-47",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,stretto,traced,3,FINISHED,4.5,ok,False,False,,,a-p13,"0-7,40-47",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,delays,D50,4,FINISHED,29.1,ok,False,False,,,a-p13,"0-7,40-47",4,1800,416,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,app,4,FINISHED,4.8,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,4,FINISHED,4.7,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,must,1.11.2,4,FINISHED,6.1,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"0-10,40-49",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,4,FINISHED,11.4,ok,False,False,,,a-p13,"0-7,40-47",3,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,system,4,FINISHED,4.7,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,plain,-,4,FINISHED,4.6,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,stretto,traced,4,FINISHED,4.6,ok,False,False,,,a-p13,"0-7,40-47",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,delays,D50,5,FINISHED,34.1,ok,False,False,,,a-p13,"0-1,6-11,40-41,46-51",4,1800,516,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,app,5,FINISHED,4.7,ok,False,False,,,a-p13,"0-1,6-11,40-41,46-51",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,5,FINISHED,4.7,ok,False,False,,,a-p13,"0-1,6-11,40-41,46-51",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,must,1.11.2,5,FINISHED,6.1,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"0-10,40-49",3,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,5,FINISHED,12.1,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,system,5,FINISHED,4.7,ok,False,False,,,a-p13,"0-7,40-47",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,plain,-,5,FINISHED,4.6,ok,False,False,,,a-p13,"0-7,40-47",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,stretto,traced,5,FINISHED,4.6,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,delays,D50,6,FINISHED,29.5,ok,False,False,,,a-p13,"0-7,40-47",3,1800,616,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,app,6,FINISHED,4.8,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,6,FINISHED,4.6,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,must,1.11.2,6,FINISHED,6.1,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"0-10,40-49",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,6,FINISHED,11.8,ok,False,False,,,a-p13,"0-7,40-47",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,system,6,FINISHED,4.7,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,plain,-,6,FINISHED,4.5,ok,False,False,,,a-p13,"0-7,40-47",3,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,stretto,traced,6,FINISHED,4.6,ok,False,False,,,a-p13,"0-7,40-47",3,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,delays,D50,7,FINISHED,26.1,ok,False,False,,,a-p13,"0-7,40-47",4,1800,716,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,app,7,FINISHED,4.7,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,7,FINISHED,4.6,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,7,FINISHED,12.1,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,system,7,FINISHED,4.7,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,plain,-,7,FINISHED,4.6,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,stretto,traced,7,FINISHED,4.5,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,must,1.11.2,7,FINISHED,6.1,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"0-10,40-49",3,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,delays,D50,8,FINISHED,44.7,ok,False,False,,,a-p13,"0-3,9-11,14,40-43,49-51,53",4,1800,816,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,app,8,FINISHED,4.8,ok,False,False,,,a-p13,"0-3,9-11,14,40-43,49-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,8,FINISHED,4.6,ok,False,False,,,a-p13,"0-3,9-11,14,40-43,49-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,8,FINISHED,12.1,ok,False,False,,,a-p13,"0-3,9-11,14,40-43,49-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,system,8,FINISHED,4.7,ok,False,False,,,a-p13,"0-3,9-11,14,40-43,49-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,plain,-,8,FINISHED,4.5,ok,False,False,,,a-p13,"0-3,9-11,14,40-43,49-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,must,1.11.2,8,FINISHED,6.1,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"0-3,7-11,14,17,40-43,47-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,stretto,traced,8,FINISHED,4.6,ok,False,False,,,a-p13,"0-3,7-10,40-43,47-50",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,delays,D50,9,FINISHED,34.9,ok,False,False,,,a-p13,"0-6,8-9,40-45,48",4,1800,916,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,app,9,FINISHED,4.8,ok,False,False,,,a-p13,"0-6,8-9,40-45,48",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,9,FINISHED,4.7,ok,False,False,,,a-p13,"0-6,8-9,40-45,48",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,9,FINISHED,11.8,ok,False,False,,,a-p13,"0-6,8-9,40-45,48",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,system,9,FINISHED,4.7,ok,False,False,,,a-p13,"0-6,8-9,40-45,48",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,plain,-,9,FINISHED,4.5,ok,False,False,,,a-p13,"0-6,8-9,40-45,48",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,stretto,traced,9,FINISHED,4.5,ok,False,False,,,a-p13,"0-6,8-9,40-45,48",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,must,1.11.2,9,FINISHED,6.1,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"0-8,10,14,17,40-46,49-50",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,delays,D50,10,FINISHED,33.6,ok,False,False,,,a-p13,"0-3,9-11,14,40-43,49-51,53",4,1800,1016,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,app,10,FINISHED,4.8,ok,False,False,,,a-p13,"0-3,9-11,14,40-43,49-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,10,FINISHED,4.6,ok,False,False,,,a-p13,"0-3,9-11,14,40-43,49-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,10,FINISHED,12.3,ok,False,False,,,a-p13,"0-3,9-11,14,40-43,49-51,53",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,must,1.11.2,10,FINISHED,6.1,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"0-7,9-11,40-47,49-50",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,system,10,FINISHED,4.7,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,plain,-,10,FINISHED,4.6,ok,False,False,,,a-p13,"0-7,40-47",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,stretto,traced,10,FINISHED,4.6,ok,False,False,,,a-p13,"0-7,40-47",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed

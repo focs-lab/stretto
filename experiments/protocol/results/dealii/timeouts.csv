@@ -1,0 +1,9 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+dealii,np4,delays,D50,10,15.3,153,0,FINISHED=10,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+dealii,np4,must,1.11.2,10,40.7,407,0,FINISHED=10,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+dealii,np4,ninja,app,10,4.6,46,0,FINISHED=10,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+dealii,np4,ninja,nonoise,10,4.5,45,0,FINISHED=10,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+dealii,np4,ninja,random,10,6.5,65,0,FINISHED=10,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+dealii,np4,ninja,system,10,4.5,45,0,FINISHED=10,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+dealii,np4,plain,-,10,4.4,44,0,FINISHED=10,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+dealii,np4,stretto,traced,10,4.9,49,0,FINISHED=10,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,

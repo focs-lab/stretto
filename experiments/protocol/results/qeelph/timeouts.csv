@@ -1,0 +1,9 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+qeelph,np3,delays,D50,10,14.3,143,0,FINISHED=10,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+qeelph,np3,must,1.11.2,3,1801.0,,3,TIMEOUT=3,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,cannot run: its first 3 calibration runs reached the 1 800 s cap (amendment 34)
+qeelph,np3,ninja,app,10,15.5,155,0,FINISHED=10,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+qeelph,np3,ninja,nonoise,10,15.5,155,0,FINISHED=10,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+qeelph,np3,ninja,random,10,15.7,157,0,FINISHED=10,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+qeelph,np3,ninja,system,10,15.3,153,0,FINISHED=10,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+qeelph,np3,plain,-,10,14.4,144,0,FINISHED=10,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+qeelph,np3,stretto,traced,10,14.4,144,0,FINISHED=10,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,

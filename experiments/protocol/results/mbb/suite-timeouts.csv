@@ -1,0 +1,5 @@
+suite,tool,runs,slowest,T,capped,settings,commit,cannot_run
+mbb,delays,152,0.5,30,0,openmpi/D50,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+mbb,must,152,33.8,338,0,openmpi/1.11.2,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+mbb,ninja,456,0.7,30,0,openmpi/app;openmpi/random;openmpi/system,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,
+mbb,stretto,152,0.5,30,0,openmpi/traced,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,

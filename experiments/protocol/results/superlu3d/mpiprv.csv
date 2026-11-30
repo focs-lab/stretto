@@ -1,0 +1,2 @@
+app,version,configurations,step,result,reason,script_outcome,protocol_job,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+superlu_dist,9.3.1,"pddrive3d, blk12x6 on 3 and blk8x10 on 6 ranks",wacc on pdgstrs3d.c,source missing: /w/third_party/apps/superlu/superlu_dist/SRC/double/pdgstrs3d.c,no source,unsupported,superlu3d|nos2-openmpi|bug|mpiprv|attempt|1,a-p13,"17,44-45,49",11,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure

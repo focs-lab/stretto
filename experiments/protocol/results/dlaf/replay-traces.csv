@@ -1,0 +1,6 @@
+subject,run,result,rc,kept,analysis,alternatives,protocol_job,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+dlaf,1,wrong,0,True,complete,65,dlaf|the bug's replay cell|bug|stretto|replay-trace|1,a-p13,"0-3,40-43",1,30,,4eda63f1b18aa6f084ce9328c3a2301fa1039a9f,,
+dlaf,2,wrong,0,True,complete,68,dlaf|the bug's replay cell|bug|stretto|replay-trace|2,a-p13,"0-1,8-10,40,48-49",3,30,,4eda63f1b18aa6f084ce9328c3a2301fa1039a9f,,
+dlaf,3,wrong,0,True,complete,65,dlaf|the bug's replay cell|bug|stretto|replay-trace|3,a-p13,"0-1,8-10,40,48-49",3,30,,4eda63f1b18aa6f084ce9328c3a2301fa1039a9f,,
+dlaf,4,wrong,0,True,complete,61,dlaf|the bug's replay cell|bug|stretto|replay-trace|4,a-p13,"0-1,8-10,40,48-49",3,30,,4eda63f1b18aa6f084ce9328c3a2301fa1039a9f,,
+dlaf,5,wrong,0,True,complete,51,dlaf|the bug's replay cell|bug|stretto|replay-trace|5,a-p13,"0-1,4-5,40-41,44-45",9,30,,4eda63f1b18aa6f084ce9328c3a2301fa1039a9f,,

@@ -1,0 +1,81 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+lammps,np4,4,openmpi,bug,3a2da51a,ninja,nonoise,1,FINISHED,0.6,ok,False,False,,,a-p13,"2,40,42,53",16,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,fix,411c069b,ninja,nonoise,1,FINISHED,0.6,ok,False,False,,,a-p13,"2,40,42,53",16,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4-eager0,4,openmpi,bug,3a2da51a,ninja,nonoise,1,TIMEOUT,31.0,no 'Total wall time',True,True,,,a-p13,"2,40,42,47",17,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np4-eager0,4,openmpi,fix,411c069b,ninja,nonoise,1,FINISHED,0.7,ok,False,False,,,a-p13,"2,40,42,47",17,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,bug,3a2da51a,ninja,nonoise,1,FINISHED,0.6,ok,False,False,,,a-p13,"2,15,40,42,47,54,56-57",10,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,fix,411c069b,ninja,nonoise,1,FINISHED,0.6,ok,False,False,,,a-p13,"2,15,40,42,47,54,56-57",10,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8-eager0,8,openmpi,bug,3a2da51a,ninja,nonoise,1,TIMEOUT,30.0,no 'Total wall time',True,True,,,a-p13,"2,15,40,42,47,54,56-57",10,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np8-eager0,8,openmpi,fix,411c069b,ninja,nonoise,1,FINISHED,0.7,ok,False,False,,,a-p13,"2,15,40,42,47,54,56-57",10,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,bug,3a2da51a,ninja,nonoise,2,FINISHED,0.6,ok,False,False,,,a-p13,"12-13,55,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,fix,411c069b,ninja,nonoise,2,FINISHED,0.6,ok,False,False,,,a-p13,"12-13,55,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4-eager0,4,openmpi,bug,3a2da51a,ninja,nonoise,2,TIMEOUT,31.0,no 'Total wall time',True,True,,,a-p13,"12-13,55,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np4-eager0,4,openmpi,fix,411c069b,ninja,nonoise,2,FINISHED,0.6,ok,False,False,,,a-p13,"1,41,44-45",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,bug,3a2da51a,ninja,nonoise,2,FINISHED,0.6,ok,False,False,,,a-p13,"1,6-7,9,41,44-46",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,fix,411c069b,ninja,nonoise,2,FINISHED,0.6,ok,False,False,,,a-p13,"1,6-7,9,41,44-46",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8-eager0,8,openmpi,bug,3a2da51a,ninja,nonoise,2,TIMEOUT,31.0,no 'Total wall time',True,True,,,a-p13,"1,6-7,9,41,44-46",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np8-eager0,8,openmpi,fix,411c069b,ninja,nonoise,2,FINISHED,0.7,ok,False,False,,,a-p13,"1,6-7,9,41,44-46",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,bug,3a2da51a,ninja,nonoise,3,FINISHED,0.6,ok,False,False,,,a-p13,"7-8,43,47",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,fix,411c069b,ninja,nonoise,3,FINISHED,0.6,ok,False,False,,,a-p13,"7-8,43,47",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4-eager0,4,openmpi,bug,3a2da51a,ninja,nonoise,3,TIMEOUT,30.0,no 'Total wall time',True,True,,,a-p13,"7-8,47,55",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np4-eager0,4,openmpi,fix,411c069b,ninja,nonoise,3,FINISHED,0.7,ok,False,False,,,a-p13,"7-8,47,55",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,bug,3a2da51a,ninja,nonoise,3,FINISHED,0.6,ok,False,False,,,a-p13,"6,12-13,45-46,52,54,56",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,fix,411c069b,ninja,nonoise,3,FINISHED,0.6,ok,False,False,,,a-p13,"6,12-13,45-46,51-53",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8-eager0,8,openmpi,bug,3a2da51a,ninja,nonoise,3,TIMEOUT,30.0,no 'Total wall time',True,True,,,a-p13,"5-6,11,45-46,49-51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np8-eager0,8,openmpi,fix,411c069b,ninja,nonoise,3,FINISHED,0.7,ok,False,False,,,a-p13,"5-6,11,45-46,49-51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,bug,3a2da51a,ninja,nonoise,4,FINISHED,0.6,ok,False,False,,,a-p13,"11-12,50-51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,fix,411c069b,ninja,nonoise,4,FINISHED,0.6,ok,False,False,,,a-p13,"11-12,50-51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4-eager0,4,openmpi,bug,3a2da51a,ninja,nonoise,4,TIMEOUT,31.0,no 'Total wall time',True,True,,,a-p13,"11-12,50-51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np4-eager0,4,openmpi,fix,411c069b,ninja,nonoise,4,FINISHED,0.6,ok,False,False,,,a-p13,"5-6,45-46",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,bug,3a2da51a,ninja,nonoise,4,FINISHED,0.6,ok,False,False,,,a-p13,"5-8,45-47,49",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,fix,411c069b,ninja,nonoise,4,FINISHED,0.7,ok,False,False,,,a-p13,"5-8,45-47,49",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8-eager0,8,openmpi,bug,3a2da51a,ninja,nonoise,4,TIMEOUT,31.0,no 'Total wall time',True,True,,,a-p13,"5-8,45-47,49",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np8-eager0,8,openmpi,fix,411c069b,ninja,nonoise,4,FINISHED,0.7,ok,False,False,,,a-p13,"5-8,45-47,49",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,bug,3a2da51a,ninja,nonoise,5,FINISHED,0.6,ok,False,False,,,a-p13,"8,49,53-54",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,fix,411c069b,ninja,nonoise,5,FINISHED,0.6,ok,False,False,,,a-p13,"8,49,53-54",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4-eager0,4,openmpi,bug,3a2da51a,ninja,nonoise,5,TIMEOUT,31.0,no 'Total wall time',True,True,,,a-p13,"0-1,40,48",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np4-eager0,4,openmpi,fix,411c069b,ninja,nonoise,5,FINISHED,0.6,ok,False,False,,,a-p13,"9-10,13,52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,bug,3a2da51a,ninja,nonoise,5,FINISHED,0.6,ok,False,False,,,a-p13,"2,11,14-16,41-42,50",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,fix,411c069b,ninja,nonoise,5,FINISHED,0.6,ok,False,False,,,a-p13,"2-4,41-44,50",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8-eager0,8,openmpi,bug,3a2da51a,ninja,nonoise,5,TIMEOUT,31.0,no 'Total wall time',True,True,,,a-p13,"2-4,41-44,50",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np8-eager0,8,openmpi,fix,411c069b,ninja,nonoise,5,FINISHED,0.7,ok,False,False,,,a-p13,"2-4,41-44,50",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,bug,3a2da51a,ninja,nonoise,6,FINISHED,0.6,ok,False,False,,,a-p13,"12-13,51-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,fix,411c069b,ninja,nonoise,6,FINISHED,0.6,ok,False,False,,,a-p13,"12-13,51-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4-eager0,4,openmpi,bug,3a2da51a,ninja,nonoise,6,TIMEOUT,31.0,no 'Total wall time',True,True,,,a-p13,"12-13,51-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np4-eager0,4,openmpi,fix,411c069b,ninja,nonoise,6,FINISHED,0.6,ok,False,False,,,a-p13,"13,52,55-56",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,bug,3a2da51a,ninja,nonoise,6,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,8,12,40,48-49,51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,fix,411c069b,ninja,nonoise,6,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,8,12,40,48-49,51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8-eager0,8,openmpi,bug,3a2da51a,ninja,nonoise,6,TIMEOUT,30.0,no 'Total wall time',True,True,,,a-p13,"0-1,8,12,40,48-49,51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np8-eager0,8,openmpi,fix,411c069b,ninja,nonoise,6,FINISHED,0.7,ok,False,False,,,a-p13,"0-1,8,12,40,48-49,51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,bug,3a2da51a,ninja,nonoise,7,FINISHED,0.6,ok,False,False,,,a-p13,"5-6,45-46",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,fix,411c069b,ninja,nonoise,7,FINISHED,0.6,ok,False,False,,,a-p13,"5-6,45-46",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4-eager0,4,openmpi,bug,3a2da51a,ninja,nonoise,7,TIMEOUT,31.0,no 'Total wall time',True,True,,,a-p13,"5-6,45-46",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np4-eager0,4,openmpi,fix,411c069b,ninja,nonoise,7,FINISHED,0.6,ok,False,False,,,a-p13,"5-6,45-46",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,bug,3a2da51a,ninja,nonoise,7,FINISHED,0.7,ok,False,False,,,a-p13,"0-3,40-42,44",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,fix,411c069b,ninja,nonoise,7,FINISHED,0.6,ok,False,False,,,a-p13,"0-3,40-42,44",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8-eager0,8,openmpi,bug,3a2da51a,ninja,nonoise,7,TIMEOUT,30.0,no 'Total wall time',True,True,,,a-p13,"0-3,40-42,44",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np8-eager0,8,openmpi,fix,411c069b,ninja,nonoise,7,FINISHED,0.7,ok,False,False,,,a-p13,"0-3,40-42,44",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,bug,3a2da51a,ninja,nonoise,8,FINISHED,0.6,ok,False,False,,,a-p13,"8-9,48,53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,fix,411c069b,ninja,nonoise,8,FINISHED,0.6,ok,False,False,,,a-p13,"9-10,12,49",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4-eager0,4,openmpi,bug,3a2da51a,ninja,nonoise,8,TIMEOUT,31.0,no 'Total wall time',True,True,,,a-p13,"8-9,48-49",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np4-eager0,4,openmpi,fix,411c069b,ninja,nonoise,8,FINISHED,0.6,ok,False,False,,,a-p13,"3-4,43-44",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,bug,3a2da51a,ninja,nonoise,8,FINISHED,0.6,ok,False,False,,,a-p13,"3-4,11-12,43-44,50-51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,fix,411c069b,ninja,nonoise,8,FINISHED,0.6,ok,False,False,,,a-p13,"3-4,11-12,43-44,50-51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8-eager0,8,openmpi,bug,3a2da51a,ninja,nonoise,8,TIMEOUT,31.0,no 'Total wall time',True,True,,,a-p13,"3-4,11-12,43-44,50-51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np8-eager0,8,openmpi,fix,411c069b,ninja,nonoise,8,FINISHED,0.7,ok,False,False,,,a-p13,"3-4,11-12,43-44,50-51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,bug,3a2da51a,ninja,nonoise,9,FINISHED,0.6,ok,False,False,,,a-p13,"2,11,42,50",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,fix,411c069b,ninja,nonoise,9,FINISHED,0.6,ok,False,False,,,a-p13,"2,11,42,50",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4-eager0,4,openmpi,bug,3a2da51a,ninja,nonoise,9,TIMEOUT,31.0,no 'Total wall time',True,True,,,a-p13,"10-11,50,54",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np4-eager0,4,openmpi,fix,411c069b,ninja,nonoise,9,FINISHED,0.6,ok,False,False,,,a-p13,"11-12,15,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,bug,3a2da51a,ninja,nonoise,9,FINISHED,0.6,ok,False,False,,,a-p13,"2,7-9,42,47-49",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,fix,411c069b,ninja,nonoise,9,FINISHED,0.6,ok,False,False,,,a-p13,"2,7-9,42,47-49",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8-eager0,8,openmpi,bug,3a2da51a,ninja,nonoise,9,TIMEOUT,31.0,no 'Total wall time',True,True,,,a-p13,"2,7-9,42,47-49",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np8-eager0,8,openmpi,fix,411c069b,ninja,nonoise,9,FINISHED,0.7,ok,False,False,,,a-p13,"2,7-9,42,47-49",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,bug,3a2da51a,ninja,nonoise,10,FINISHED,0.6,ok,False,False,,,a-p13,"11,50-51,54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,fix,411c069b,ninja,nonoise,10,FINISHED,0.6,ok,False,False,,,a-p13,"2,6,42,46",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4-eager0,4,openmpi,bug,3a2da51a,ninja,nonoise,10,TIMEOUT,31.0,no 'Total wall time',True,True,,,a-p13,"2,6,42,46",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np4-eager0,4,openmpi,fix,411c069b,ninja,nonoise,10,FINISHED,0.6,ok,False,False,,,a-p13,"12-13,15,52",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,bug,3a2da51a,ninja,nonoise,10,FINISHED,0.6,ok,False,False,,,a-p13,"2,6,12-13,15,42,46,52",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,fix,411c069b,ninja,nonoise,10,FINISHED,0.6,ok,False,False,,,a-p13,"2,6,12-13,15,42,46,52",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8-eager0,8,openmpi,bug,3a2da51a,ninja,nonoise,10,TIMEOUT,30.0,no 'Total wall time',True,True,,,a-p13,"2,6,12-13,15,42,46,52",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+lammps,np8-eager0,8,openmpi,fix,411c069b,ninja,nonoise,10,FINISHED,0.7,ok,False,False,,,a-p13,"2,6,12-13,15,42,46,52",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed

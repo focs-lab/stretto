@@ -1,0 +1,801 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,1,TIMEOUT,53.0,no x error,True,True,,,a-p13,"12,52-53",9,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,1,FINISHED,5.1,ok,False,False,,,a-p13,"15-16,54",9,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,1,TIMEOUT,31.0,no x error,True,True,,,a-p13,"53,56-57",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,1,FINISHED,1.3,ok,False,False,,,a-p13,"53,56-57",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,1,FINISHED,5.3,ok,False,False,,,a-p13,"53,56-57",9,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,1,FINISHED,5.2,ok,False,False,,,a-p13,"7,13,46",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,1,FINISHED,1.3,ok,False,False,,,a-p13,"12,52,57",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,1,TIMEOUT,51.0,no x error,True,True,,,a-p13,"12-13,50-53",8,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,1,FINISHED,1.3,ok,False,False,,,a-p13,"15-16,56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,1,FINISHED,16.8,ok,False,False,,,a-p13,"5,11,57",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,1,FINISHED,16.6,ok,False,False,,,a-p13,"13-14,53",9,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,1,FINISHED,4.9,ok,False,False,,,a-p13,"0,3-4,6,44-45",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,1,TIMEOUT,31.0,no x error,True,True,,,a-p13,"12-14,52-54",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,1,FINISHED,1.0,ok,False,False,,,a-p13,"7,9,46,49-51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,1,FINISHED,12.8,ok,False,False,,,a-p13,"12-13,52",9,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,1,FINISHED,13.4,ok,False,False,,,a-p13,"7,9,46",10,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,1,FINISHED,12.6,ok,False,False,,,a-p13,"6,17,57",11,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,1,FINISHED,12.8,ok,False,False,,,a-p13,"44-45,49",11,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,1,FINISHED,8.0,ok,False,False,,,a-p13,"44-45,49",11,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,1,FINISHED,8.2,ok,False,False,,,a-p13,49-51,11,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,2,FINISHED,5.2,ok,False,False,,,a-p13,"15-16,56",10,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,2,FINISHED,5.1,ok,False,False,,,a-p13,"2,40,42",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,2,TIMEOUT,31.0,no x error,True,True,,,a-p13,"13,47,52",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,2,FINISHED,1.2,ok,False,False,,,a-p13,"13,47,52",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,2,FINISHED,5.1,ok,False,False,,,a-p13,"13,47,52",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,2,FINISHED,5.1,ok,False,False,,,a-p13,"13,47,52",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,2,FINISHED,1.2,ok,False,False,,,a-p13,"9-10,48",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,2,FINISHED,1.4,ok,False,False,,,a-p13,"9-10,48",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,2,FINISHED,16.6,ok,False,False,,,a-p13,"9-10,48",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,2,TIMEOUT,50.0,no x error,True,True,,,a-p13,"0,2-4,40,42",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,2,FINISHED,16.8,ok,False,False,,,a-p13,"9-10,48",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,2,FINISHED,13.1,ok,False,False,,,a-p13,"6-7,46",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,2,FINISHED,5.0,ok,False,False,,,a-p13,"0-2,40-42",8,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,2,FINISHED,13.1,ok,False,False,,,a-p13,"3-4,44",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,2,FINISHED,1.0,ok,False,False,,,a-p13,"0-2,40-42",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,2,FINISHED,12.6,ok,False,False,,,a-p13,"6,45-46",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,2,FINISHED,1.1,ok,False,False,,,a-p13,"0-2,40-42",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,2,FINISHED,12.4,ok,False,False,,,a-p13,"0-1,40",9,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,2,FINISHED,8.0,ok,False,False,,,a-p13,"0-1,40",9,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,2,FINISHED,8.0,ok,False,False,,,a-p13,"6,45-46",9,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,3,FINISHED,5.0,ok,False,False,,,a-p13,"17,56-57",10,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,3,FINISHED,5.0,ok,False,False,,,a-p13,"6,45-46",10,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,3,TIMEOUT,31.0,no x error,True,True,,,a-p13,"17,56-57",10,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,3,FINISHED,1.2,ok,False,False,,,a-p13,"17,56-57",10,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,3,FINISHED,5.1,ok,False,False,,,a-p13,"12-13,52",9,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,3,FINISHED,5.2,ok,False,False,,,a-p13,"12-13,52",9,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,3,FINISHED,1.2,ok,False,False,,,a-p13,"12-13,52",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,3,FINISHED,1.2,ok,False,False,,,a-p13,"12-13,52",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,3,FINISHED,16.8,ok,False,False,,,a-p13,"17,54,56",8,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,3,FINISHED,16.8,ok,False,False,,,a-p13,"17,54,56",8,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,3,FINISHED,13.0,ok,False,False,,,a-p13,"12-13,52",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,3,FINISHED,13.4,ok,False,False,,,a-p13,"12-13,52",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,3,FINISHED,12.7,ok,False,False,,,a-p13,"17,54,56",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,3,FINISHED,12.5,ok,False,False,,,a-p13,"17,54,56",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,3,FINISHED,8.5,ok,False,False,,,a-p13,"12-13,52",8,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,3,FINISHED,8.3,ok,False,False,,,a-p13,"12-13,52",8,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,4,TIMEOUT,53.0,no x error,True,True,,,a-p13,"17,54,56",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,4,FINISHED,5.1,ok,False,False,,,a-p13,"17,54,56",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,4,TIMEOUT,30.0,no x error,True,True,,,a-p13,"12-13,52",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,4,FINISHED,1.3,ok,False,False,,,a-p13,"12-13,52",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,4,FINISHED,5.2,ok,False,False,,,a-p13,"12-13,52",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,4,FINISHED,5.2,ok,False,False,,,a-p13,"12-13,52",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,4,FINISHED,1.3,ok,False,False,,,a-p13,"12-13,52",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,3,TIMEOUT,50.0,no x error,True,True,,,a-p13,"7-8,17,47,55-56",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,3,FINISHED,5.0,ok,False,False,,,a-p13,"7-8,17,47,55-56",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,3,FINISHED,1.0,wrong x 4.083812e-01,True,True,,,a-p13,"7-8,17,47,55-56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,3,FINISHED,1.0,ok,False,False,,,a-p13,"7-8,17,47,55-56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,4,FINISHED,1.2,ok,False,False,,,a-p13,"53-54,56",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,4,FINISHED,16.7,ok,False,False,,,a-p13,"12-13,52",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,4,FINISHED,16.8,ok,False,False,,,a-p13,"53-54,56",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,4,FINISHED,13.1,ok,False,False,,,a-p13,"12-13,52",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,4,FINISHED,13.6,ok,False,False,,,a-p13,"53-54,56",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,4,FINISHED,12.6,ok,False,False,,,a-p13,"53-54,56",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,4,TIMEOUT,132.0,no x error,True,True,,,a-p13,"12-13,52",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,4,TIMEOUT,91.0,no x error,True,True,,,a-p13,54-56,6,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,4,FINISHED,8.0,ok,False,False,,,a-p13,"13,52-53",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,4,TIMEOUT,50.0,no x error,True,True,,,a-p13,"0-1,8,40,48-49",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,4,FINISHED,4.9,ok,False,False,,,a-p13,"0-1,8,40,48-49",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,4,TIMEOUT,31.0,no x error,True,True,,,a-p13,"0-1,8,40,48-49",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,4,FINISHED,1.1,ok,False,False,,,a-p13,"0-1,8,40,48-49",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,5,FINISHED,5.3,ok,False,False,,,a-p13,"44,50,54",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,5,FINISHED,5.3,ok,False,False,,,a-p13,"44,50,54",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,5,FINISHED,1.3,ok,False,False,,,a-p13,"17,55,57",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,5,FINISHED,1.2,ok,False,False,,,a-p13,"17,55,57",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,5,FINISHED,5.3,ok,False,False,,,a-p13,"17,55,57",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,5,FINISHED,5.1,ok,False,False,,,a-p13,"17,55,57",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,5,FINISHED,1.5,ok,False,False,,,a-p13,"17,55,57",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,5,FINISHED,1.4,ok,False,False,,,a-p13,"44,50,54",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,5,TIMEOUT,51.0,no x error,True,True,,,a-p13,"9-10,13,17,52,55",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,5,FINISHED,4.9,ok,False,False,,,a-p13,"9-10,13,17,52,55",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,5,FINISHED,16.8,ok,False,False,,,a-p13,"44,50,54",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,5,FINISHED,1.0,wrong x 4.131569e-01,True,True,,,a-p13,"9-10,13,17,52,55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,5,FINISHED,1.0,ok,False,False,,,a-p13,"9-10,13,17,52,55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,5,FINISHED,16.5,ok,False,False,,,a-p13,"9-10,52",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,5,FINISHED,13.3,ok,False,False,,,a-p13,"44,50,54",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,5,FINISHED,12.7,ok,False,False,,,a-p13,"13,17,55",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,5,FINISHED,12.1,ok,False,False,,,a-p13,"13,17,55",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,5,FINISHED,12.2,ok,False,False,,,a-p13,"44,50,54",6,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,5,FINISHED,8.4,ok,False,False,,,a-p13,53-55,7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,5,FINISHED,8.7,ok,False,False,,,a-p13,"17,56-57",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,6,FINISHED,5.2,ok,False,False,,,a-p13,"53-54,57",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,6,FINISHED,5.3,ok,False,False,,,a-p13,"53-54,57",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,6,FINISHED,1.2,ok,False,False,,,a-p13,"17,55-56",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,6,FINISHED,1.2,ok,False,False,,,a-p13,"17,55-56",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,6,FINISHED,5.2,ok,False,False,,,a-p13,"17,55-56",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,6,TIMEOUT,51.0,no x error,True,True,,,a-p13,"4,12,43,51,55-56",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,6,FINISHED,4.8,ok,False,False,,,a-p13,"4,12,43,51,55-56",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,6,TIMEOUT,31.0,no x error,True,True,,,a-p13,"4,12,43,51,55-56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,6,FINISHED,1.0,ok,False,False,,,a-p13,"4,12,43,51,55-56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,6,FINISHED,5.1,ok,False,False,,,a-p13,"4,43,51",7,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,6,FINISHED,1.1,ok,False,False,,,a-p13,"4,43,51",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,6,FINISHED,1.1,ok,False,False,,,a-p13,"4,43,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,6,FINISHED,16.3,ok,False,False,,,a-p13,"4,43,51",8,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,6,FINISHED,16.8,ok,False,False,,,a-p13,"4,43,51",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,6,FINISHED,12.2,ok,False,False,,,a-p13,"12,55-56",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,6,FINISHED,12.8,ok,False,False,,,a-p13,"4,43,51",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,6,FINISHED,12.3,ok,False,False,,,a-p13,"12,55-56",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,6,FINISHED,12.1,ok,False,False,,,a-p13,"12,55-56",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,6,FINISHED,8.1,ok,False,False,,,a-p13,"12,55-56",8,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,6,FINISHED,8.7,ok,False,False,,,a-p13,"4,43,51",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,7,FINISHED,5.0,ok,False,False,,,a-p13,"12,55-56",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,7,FINISHED,5.0,ok,False,False,,,a-p13,"12,55-56",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,7,FINISHED,1.4,ok,False,False,,,a-p13,"4,43,51",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,7,FINISHED,1.3,ok,False,False,,,a-p13,"4,43,51",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,7,FINISHED,4.8,ok,False,False,,,a-p13,"10,17,50,53-54,57",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,7,FINISHED,4.9,ok,False,False,,,a-p13,"10,17,50,53-54,57",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,7,TIMEOUT,31.0,no x error,True,True,,,a-p13,"10,17,50,53-54,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,7,FINISHED,1.1,ok,False,False,,,a-p13,"10,17,50,53-54,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,7,FINISHED,5.1,ok,False,False,,,a-p13,"10,50,53",7,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,7,FINISHED,5.2,ok,False,False,,,a-p13,"10,50,53",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,7,FINISHED,1.3,ok,False,False,,,a-p13,"17,54,57",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,7,FINISHED,1.1,ok,False,False,,,a-p13,"10,50,53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,7,FINISHED,17.2,ok,False,False,,,a-p13,"17,49,54",8,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,7,TIMEOUT,172.0,no x error,True,True,,,a-p13,"10,50,53",8,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,7,FINISHED,13.1,ok,False,False,,,a-p13,"8-9,48",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,7,FINISHED,12.3,ok,False,False,,,a-p13,"17,49,54",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,7,FINISHED,11.8,ok,False,False,,,a-p13,"17,49,54",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,7,FINISHED,12.6,ok,False,False,,,a-p13,"8-9,48",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,7,FINISHED,8.5,ok,False,False,,,a-p13,"8-9,48",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,7,FINISHED,7.1,ok,False,False,,,a-p13,"17,53-54",8,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,8,TIMEOUT,53.0,no x error,True,True,,,a-p13,"11,50-51",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,8,FINISHED,4.9,ok,False,False,,,a-p13,"11,50-51",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,8,TIMEOUT,31.0,no x error,True,True,,,a-p13,"12,14,54",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,8,FINISHED,1.3,ok,False,False,,,a-p13,"12,14,54",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,8,FINISHED,5.1,ok,False,False,,,a-p13,"14,53-54",7,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,8,TIMEOUT,51.0,no x error,True,True,,,a-p13,"0-1,12,40-41,51",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,8,FINISHED,4.9,ok,False,False,,,a-p13,"0-1,12,40-41,51",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,8,TIMEOUT,30.0,no x error,True,True,,,a-p13,"0-1,12,40-41,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,8,FINISHED,1.1,ok,False,False,,,a-p13,"0-1,12,40-41,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,8,FINISHED,5.1,ok,False,False,,,a-p13,"12,41,51",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,8,FINISHED,1.2,ok,False,False,,,a-p13,"12,41,51",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,8,FINISHED,1.2,ok,False,False,,,a-p13,"12,41,51",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,8,FINISHED,16.8,ok,False,False,,,a-p13,"0-1,40",8,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,8,FINISHED,16.6,ok,False,False,,,a-p13,"5,8,45",8,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,8,FINISHED,13.1,ok,False,False,,,a-p13,"41,48,51",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,8,FINISHED,12.6,ok,False,False,,,a-p13,"0-1,40",6,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,8,FINISHED,13.1,ok,False,False,,,a-p13,"12,48,51",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,8,FINISHED,12.1,ok,False,False,,,a-p13,"12,48,51",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,8,FINISHED,8.4,ok,False,False,,,a-p13,"5,8,45",8,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,8,FINISHED,8.1,ok,False,False,,,a-p13,"3,41,43",8,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,9,FINISHED,5.1,ok,False,False,,,a-p13,"14,53-54",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,9,FINISHED,5.2,ok,False,False,,,a-p13,"14,53-54",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,9,FINISHED,1.4,ok,False,False,,,a-p13,"11-12,51",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,9,TIMEOUT,30.0,no x error,True,True,,,a-p13,"15-16,56",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,9,FINISHED,5.0,ok,False,False,,,a-p13,"15-16,56",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,9,FINISHED,5.3,ok,False,False,,,a-p13,"11-12,51",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,9,FINISHED,5.0,ok,False,False,,,a-p13,"11-12,15-16,51,56",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,9,FINISHED,4.8,ok,False,False,,,a-p13,"11-12,15-16,51,56",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,9,TIMEOUT,31.0,no x error,True,True,,,a-p13,"11-12,15-16,51,56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,9,FINISHED,1.1,ok,False,False,,,a-p13,"11-12,15-16,51,56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,9,FINISHED,1.1,ok,False,False,,,a-p13,"11-12,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,9,FINISHED,1.3,ok,False,False,,,a-p13,"11-12,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,9,FINISHED,16.9,ok,False,False,,,a-p13,"15-16,56",8,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,9,FINISHED,16.6,ok,False,False,,,a-p13,"11-12,51",8,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,9,FINISHED,12.8,ok,False,False,,,a-p13,"15-16,56",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,9,FINISHED,12.9,ok,False,False,,,a-p13,"11-12,51",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,9,FINISHED,12.8,ok,False,False,,,a-p13,"10-11,50",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,9,FINISHED,8.1,ok,False,False,,,a-p13,"12,51-52",8,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,9,TIMEOUT,131.0,no x error,True,True,,,a-p13,"15-16,56",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,9,FINISHED,8.0,ok,False,False,,,a-p13,"12,51-52",8,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,10,FINISHED,5.0,ok,False,False,,,a-p13,"16,55-56",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,10,FINISHED,5.1,ok,False,False,,,a-p13,"16,55-56",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,10,TIMEOUT,31.0,no x error,True,True,,,a-p13,"6,46,54",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,10,FINISHED,1.3,ok,False,False,,,a-p13,"6,46,54",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,10,FINISHED,5.0,ok,False,False,,,a-p13,"6,46,54",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,10,FINISHED,5.2,ok,False,False,,,a-p13,"51,54-55",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,10,FINISHED,1.3,ok,False,False,,,a-p13,"51,54-55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,10,FINISHED,1.2,ok,False,False,,,a-p13,"51,54-55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,10,FINISHED,16.8,ok,False,False,,,a-p13,"10-11,50",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,10,FINISHED,16.2,ok,False,False,,,a-p13,"10-11,50",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,10,FINISHED,13.1,ok,False,False,,,a-p13,"51,54-55",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,10,FINISHED,13.3,ok,False,False,,,a-p13,"51,54-55",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,10,FINISHED,11.5,ok,False,False,,,a-p13,"10-11,50",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,10,FINISHED,12.3,ok,False,False,,,a-p13,"10-11,50",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,10,FINISHED,8.5,ok,False,False,,,a-p13,"51,54-55",8,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,10,FINISHED,9.0,ok,False,False,,,a-p13,"51,54-55",8,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,11,FINISHED,5.3,ok,False,False,,,a-p13,"51,54-55",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,11,FINISHED,5.1,ok,False,False,,,a-p13,"51,54-55",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,11,TIMEOUT,30.0,no x error,True,True,,,a-p13,"10-11,50",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,11,FINISHED,1.3,ok,False,False,,,a-p13,"51,54-55",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,11,FINISHED,5.2,ok,False,False,,,a-p13,"51,54-55",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,11,FINISHED,5.1,ok,False,False,,,a-p13,"10-11,50",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,10,TIMEOUT,50.0,no x error,True,True,,,a-p13,"13,15,17,54-55,57",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,10,FINISHED,4.9,ok,False,False,,,a-p13,"13,15,17,54-55,57",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,10,TIMEOUT,31.0,no x error,True,True,,,a-p13,"13,15,17,54-55,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,10,FINISHED,1.0,ok,False,False,,,a-p13,"13,15,17,54-55,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,11,FINISHED,1.3,ok,False,False,,,a-p13,"17,56-57",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,11,FINISHED,1.3,ok,False,False,,,a-p13,"16-17,56",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,11,FINISHED,17.3,ok,False,False,,,a-p13,"16-17,56",3,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,11,FINISHED,16.7,ok,False,False,,,a-p13,"15,54-55",5,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,11,FINISHED,12.7,ok,False,False,,,a-p13,"13-14,53",5,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,11,TIMEOUT,51.0,no x error,True,True,,,a-p13,"15-17,54-56",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,11,FINISHED,13.4,ok,False,False,,,a-p13,"8,48,57",5,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,11,FINISHED,12.3,ok,False,False,,,a-p13,"13-14,53",3,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,11,FINISHED,12.4,ok,False,False,,,a-p13,"16-17,56",3,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,11,FINISHED,4.9,ok,False,False,,,a-p13,"14-15,53-55,57",4,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,11,FINISHED,8.6,ok,False,False,,,a-p13,"12-13,52",5,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,11,FINISHED,7.9,ok,False,False,,,a-p13,"12-13,52",5,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,11,TIMEOUT,30.0,no x error,True,True,,,a-p13,"14-15,53-55,57",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,11,FINISHED,1.0,ok,False,False,,,a-p13,"12-13,15,52,54-55",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,12,FINISHED,5.1,ok,False,False,,,a-p13,"14,53-54",6,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,12,FINISHED,5.2,ok,False,False,,,a-p13,"17,56-57",6,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,12,FINISHED,1.3,ok,False,False,,,a-p13,"14,53-54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,12,FINISHED,1.3,ok,False,False,,,a-p13,"15-16,55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,12,FINISHED,5.1,ok,False,False,,,a-p13,"8,10,48",5,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,12,FINISHED,5.2,ok,False,False,,,a-p13,"8,10,48",5,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,12,FINISHED,1.3,ok,False,False,,,a-p13,"8,10,48",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,12,FINISHED,1.3,ok,False,False,,,a-p13,"15,54-55",3,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,12,TIMEOUT,51.0,no x error,True,True,,,a-p13,"6-7,45-47,57",4,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,12,FINISHED,17.1,ok,False,False,,,a-p13,"15,54-55",5,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,12,FINISHED,4.8,ok,False,False,,,a-p13,"4-5,12-13,44,52",4,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,12,FINISHED,1.0,wrong x 3.699773e-01,True,True,,,a-p13,"6-7,45-47,53",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,12,FINISHED,1.0,ok,False,False,,,a-p13,"7,12-13,47,52-53",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,12,FINISHED,16.8,ok,False,False,,,a-p13,"7,12,47",5,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,12,FINISHED,13.2,ok,False,False,,,a-p13,"13,52-53",6,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,12,FINISHED,12.8,ok,False,False,,,a-p13,"4-5,44",6,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,12,FINISHED,12.5,ok,False,False,,,a-p13,"4-5,44",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,12,FINISHED,13.0,ok,False,False,,,a-p13,"4-5,44",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,12,FINISHED,8.6,ok,False,False,,,a-p13,"14-15,54",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,12,TIMEOUT,91.0,no x error,True,True,,,a-p13,"4-5,44",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,13,FINISHED,4.9,ok,False,False,,,a-p13,"16,51,55",10,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,13,FINISHED,5.2,ok,False,False,,,a-p13,"16,51,55",9,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,13,FINISHED,1.2,ok,False,False,,,a-p13,"10-11,50",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,13,FINISHED,1.2,ok,False,False,,,a-p13,"10-11,50",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,13,FINISHED,5.1,ok,False,False,,,a-p13,"10-11,50",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,13,FINISHED,5.3,ok,False,False,,,a-p13,"16,51,55",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,13,FINISHED,1.3,ok,False,False,,,a-p13,"15-16,55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,13,FINISHED,1.1,ok,False,False,,,a-p13,"15-16,55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,13,FINISHED,17.2,ok,False,False,,,a-p13,"12,14,51",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,13,FINISHED,17.4,ok,False,False,,,a-p13,"12,14,51",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,13,FINISHED,12.5,ok,False,False,,,a-p13,"15-16,55",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,13,FINISHED,12.6,ok,False,False,,,a-p13,"0-1,40",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,13,FINISHED,4.9,ok,False,False,,,a-p13,"0-1,17,40-41,56",6,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,13,FINISHED,5.0,ok,False,False,,,a-p13,"0-1,17,40-41,56",6,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,13,FINISHED,12.8,ok,False,False,,,a-p13,"6,9,46",6,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,13,TIMEOUT,31.0,no x error,True,True,,,a-p13,"2-4,42-44",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,13,FINISHED,1.0,ok,False,False,,,a-p13,"2-4,42-44",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,13,FINISHED,12.4,ok,False,False,,,a-p13,"9,44,46",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,13,FINISHED,8.6,ok,False,False,,,a-p13,"2-3,42",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,13,FINISHED,8.0,ok,False,False,,,a-p13,"5-6,45",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,14,TIMEOUT,53.0,no x error,True,True,,,a-p13,"14,53-54",11,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,14,FINISHED,5.1,ok,False,False,,,a-p13,"6,45,57",10,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,14,TIMEOUT,31.0,no x error,True,True,,,a-p13,"14,17,54",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,14,FINISHED,1.2,ok,False,False,,,a-p13,"14,17,54",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,14,FINISHED,5.0,ok,False,False,,,a-p13,"14,17,54",9,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,14,FINISHED,5.1,ok,False,False,,,a-p13,"17,54,57",7,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,14,FINISHED,1.3,ok,False,False,,,a-p13,"10,14,53",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,14,FINISHED,1.4,ok,False,False,,,a-p13,"10,14,53",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,14,FINISHED,17.1,ok,False,False,,,a-p13,"10,49,53",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,14,FINISHED,17.0,ok,False,False,,,a-p13,"16,55-56",5,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,14,TIMEOUT,51.0,no x error,True,True,,,a-p13,"3,7,12,17,43,51",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,14,FINISHED,4.9,ok,False,False,,,a-p13,"0-2,40-42",4,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,14,FINISHED,13.0,ok,False,False,,,a-p13,"16,55-56",5,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,14,TIMEOUT,31.0,no x error,True,True,,,a-p13,"3,7,12,17,43,51",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,14,FINISHED,1.0,ok,False,False,,,a-p13,"3,7,12,43,51,55",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,14,FINISHED,13.0,ok,False,False,,,a-p13,"16-17,56",5,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,14,FINISHED,12.0,ok,False,False,,,a-p13,"12,42,51",5,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,14,FINISHED,12.3,ok,False,False,,,a-p13,"14-15,54",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,14,FINISHED,7.9,ok,False,False,,,a-p13,"7,14,43",5,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,14,FINISHED,8.5,ok,False,False,,,a-p13,"16,55-56",6,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,15,FINISHED,5.2,ok,False,False,,,a-p13,"16,54-55",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,15,TIMEOUT,53.0,no x error,True,True,,,a-p13,"9,48-49",9,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,15,TIMEOUT,31.0,no x error,True,True,,,a-p13,"12,14,53",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,15,FINISHED,1.2,ok,False,False,,,a-p13,"12,14,53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,15,FINISHED,5.2,ok,False,False,,,a-p13,"14,53-54",7,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,15,FINISHED,5.5,ok,False,False,,,a-p13,"16,55-56",7,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,15,FINISHED,1.1,ok,False,False,,,a-p13,"17,56-57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,15,FINISHED,1.4,ok,False,False,,,a-p13,"17,56-57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,15,FINISHED,16.8,ok,False,False,,,a-p13,"10,49,51",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,15,FINISHED,17.2,ok,False,False,,,a-p13,"5,44,48",8,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,15,TIMEOUT,51.0,no x error,True,True,,,a-p13,"6-8,45-47",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,15,FINISHED,12.9,ok,False,False,,,a-p13,"17,56-57",6,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,15,FINISHED,4.9,ok,False,False,,,a-p13,"17,51,54-57",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,15,TIMEOUT,31.0,no x error,True,True,,,a-p13,"6-8,45-47",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,15,FINISHED,1.0,ok,False,False,,,a-p13,"6-8,45-47",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,15,FINISHED,12.9,ok,False,False,,,a-p13,"2-3,41",5,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,15,FINISHED,12.6,ok,False,False,,,a-p13,"11,13,52",6,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,15,FINISHED,12.9,ok,False,False,,,a-p13,"7-8,47",6,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,15,FINISHED,8.5,ok,False,False,,,a-p13,"15,55,57",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,15,FINISHED,8.5,ok,False,False,,,a-p13,"16,51,54",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,16,FINISHED,5.3,ok,False,False,,,a-p13,"10,49-50",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,16,FINISHED,5.1,ok,False,False,,,a-p13,"10,49-50",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,16,TIMEOUT,31.0,no x error,True,True,,,a-p13,"14,53,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,16,FINISHED,1.2,ok,False,False,,,a-p13,"11,13,52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,16,FINISHED,5.1,ok,False,False,,,a-p13,"16,55-56",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,16,FINISHED,5.0,ok,False,False,,,a-p13,"11,13,52",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,16,FINISHED,1.3,ok,False,False,,,a-p13,"16,55-56",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,16,FINISHED,1.4,ok,False,False,,,a-p13,"11,51-52",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,16,FINISHED,17.1,ok,False,False,,,a-p13,"11,51,57",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,16,FINISHED,4.9,ok,False,False,,,a-p13,"11,16,51,55-57",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,16,FINISHED,4.9,ok,False,False,,,a-p13,"13-15,52-54",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,16,TIMEOUT,30.0,no x error,True,True,,,a-p13,"7-8,11,47,51-52",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,16,FINISHED,1.0,ok,False,False,,,a-p13,"7-8,11,47,51-52",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,16,FINISHED,16.9,ok,False,False,,,a-p13,"16,56-57",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,16,FINISHED,12.9,ok,False,False,,,a-p13,"11,51-52",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,16,FINISHED,12.9,ok,False,False,,,a-p13,"14,52,54",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,16,FINISHED,12.0,ok,False,False,,,a-p13,"14,52,54",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,16,FINISHED,12.5,ok,False,False,,,a-p13,"11-12,51",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,16,FINISHED,8.0,ok,False,False,,,a-p13,"11-12,51",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,16,FINISHED,8.6,ok,False,False,,,a-p13,"14,52,54",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,17,FINISHED,5.1,ok,False,False,,,a-p13,"53,55,57",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,17,FINISHED,5.2,ok,False,False,,,a-p13,"53,55,57",10,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,17,FINISHED,1.2,ok,False,False,,,a-p13,"16-17,56",10,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,17,FINISHED,1.3,ok,False,False,,,a-p13,"17,56-57",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,17,FINISHED,5.2,ok,False,False,,,a-p13,"17,56-57",9,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,17,FINISHED,5.2,ok,False,False,,,a-p13,"16,56-57",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,17,FINISHED,1.3,ok,False,False,,,a-p13,"11-12,51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,17,FINISHED,1.3,ok,False,False,,,a-p13,"16,55-56",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,17,FINISHED,16.7,ok,False,False,,,a-p13,"15,17,54",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,17,FINISHED,17.4,ok,False,False,,,a-p13,"12-13,52",8,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,17,FINISHED,13.4,ok,False,False,,,a-p13,"10,49-50",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,17,FINISHED,13.3,ok,False,False,,,a-p13,"15,17,54",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,17,TIMEOUT,51.0,no x error,True,True,,,a-p13,"4-5,11,44-45,51",8,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,17,FINISHED,12.7,ok,False,False,,,a-p13,"10,49-50",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,17,FINISHED,12.5,ok,False,False,,,a-p13,"10,49-50",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,17,FINISHED,8.3,ok,False,False,,,a-p13,"11,51,53",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,17,FINISHED,8.6,ok,False,False,,,a-p13,"8,48,50",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,17,FINISHED,4.8,ok,False,False,,,a-p13,"8,11,48,50-51,53",6,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,17,TIMEOUT,31.0,no x error,True,True,,,a-p13,"8,11,48,50-51,53",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,17,FINISHED,1.0,ok,False,False,,,a-p13,"8,11,48,50-51,53",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,18,FINISHED,5.0,ok,False,False,,,a-p13,"9-10,49",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,18,FINISHED,5.1,ok,False,False,,,a-p13,"9-10,49",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,18,TIMEOUT,30.0,no x error,True,True,,,a-p13,"51,53,57",10,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,18,FINISHED,1.1,ok,False,False,,,a-p13,"14,53-54",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,18,FINISHED,5.2,ok,False,False,,,a-p13,"14,53-54",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,18,FINISHED,5.2,ok,False,False,,,a-p13,"14,54-55",7,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,18,FINISHED,1.2,ok,False,False,,,a-p13,"17,56-57",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,18,FINISHED,1.4,ok,False,False,,,a-p13,"17,56-57",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,18,FINISHED,17.1,ok,False,False,,,a-p13,"4,7,44",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,18,FINISHED,12.8,ok,False,False,,,a-p13,"11,50-51",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,18,TIMEOUT,172.0,no x error,True,True,,,a-p13,"6,46,55",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,18,TIMEOUT,51.0,no x error,True,True,,,a-p13,"11,14,50-51,53-54",6,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,18,FINISHED,5.0,ok,False,False,,,a-p13,"8-10,48-49,55",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,18,FINISHED,12.8,ok,False,False,,,a-p13,"16,45,47",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,18,FINISHED,12.1,ok,False,False,,,a-p13,"3,5,43",9,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,18,FINISHED,1.1,ok,False,False,,,a-p13,"0-2,40-42",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,18,TIMEOUT,31.0,no x error,True,True,,,a-p13,"11,14,50-51,53-54",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,18,FINISHED,13.2,ok,False,False,,,a-p13,"2,41-42",9,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,18,FINISHED,8.8,ok,False,False,,,a-p13,"0-1,40",9,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,18,FINISHED,9.1,ok,False,False,,,a-p13,"3,5,43",11,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,19,TIMEOUT,52.0,no x error,True,True,,,a-p13,"6,44,46",9,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,19,FINISHED,5.1,ok,False,False,,,a-p13,"14-15,54",5,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,19,FINISHED,1.4,ok,False,False,,,a-p13,"14-15,54",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,19,FINISHED,1.1,ok,False,False,,,a-p13,"14-15,54",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,19,FINISHED,5.1,ok,False,False,,,a-p13,"14-15,54",5,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,19,FINISHED,5.0,ok,False,False,,,a-p13,"16,55-56",5,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,19,FINISHED,5.0,ok,False,False,,,a-p13,"7,14-15,17,47,54",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,19,FINISHED,1.3,ok,False,False,,,a-p13,"9,12,51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,19,FINISHED,1.3,ok,False,False,,,a-p13,"16,53,55",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,19,FINISHED,5.0,ok,False,False,,,a-p13,"11,13,50,52-53,55",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,19,FINISHED,1.1,wrong x 4.124870e-01,True,True,,,a-p13,"7,9,12,14,47,51",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,19,FINISHED,17.2,ok,False,False,,,a-p13,"15,17,54",5,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,19,FINISHED,1.0,ok,False,False,,,a-p13,"7,9,12,14,47,51",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,19,FINISHED,17.2,ok,False,False,,,a-p13,"10,14,49",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,19,FINISHED,12.5,ok,False,False,,,a-p13,"7,9,47",6,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,19,FINISHED,13.0,ok,False,False,,,a-p13,"7,9,47",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,19,FINISHED,12.1,ok,False,False,,,a-p13,"10,13,49",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,19,FINISHED,8.5,ok,False,False,,,a-p13,"16,55-56",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,19,FINISHED,8.7,ok,False,False,,,a-p13,"16,55-56",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,19,TIMEOUT,132.0,no x error,True,True,,,a-p13,"8-9,48",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,20,FINISHED,5.1,ok,False,False,,,a-p13,"17,52,57",5,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,20,FINISHED,5.1,ok,False,False,,,a-p13,"17,55-56",5,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,20,TIMEOUT,31.0,no x error,True,True,,,a-p13,"16,54,57",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,20,FINISHED,1.4,ok,False,False,,,a-p13,"16,54,57",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,20,FINISHED,5.1,ok,False,False,,,a-p13,"17,55-56",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,20,FINISHED,5.1,ok,False,False,,,a-p13,"16,54,57",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,20,FINISHED,1.2,ok,False,False,,,a-p13,"17,56-57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,20,FINISHED,1.2,ok,False,False,,,a-p13,"7,46-47",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,20,FINISHED,16.7,ok,False,False,,,a-p13,"13-14,53",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,20,TIMEOUT,51.0,no x error,True,True,,,a-p13,"4-6,44-46",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,20,FINISHED,16.9,ok,False,False,,,a-p13,"14,16,53",5,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,20,FINISHED,4.9,ok,False,False,,,a-p13,"4-6,44-46",4,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,20,TIMEOUT,31.0,no x error,True,True,,,a-p13,"4-6,44-46",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,20,FINISHED,1.0,ok,False,False,,,a-p13,"4-6,44-46",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,20,FINISHED,13.0,ok,False,False,,,a-p13,"15,17,57",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,20,FINISHED,11.6,ok,False,False,,,a-p13,"12,52-53",6,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,20,FINISHED,12.0,ok,False,False,,,a-p13,"12,52-53",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,20,FINISHED,8.0,ok,False,False,,,a-p13,"11,13,51",5,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,20,FINISHED,8.5,ok,False,False,,,a-p13,"15-16,55",6,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,20,TIMEOUT,138.0,no x error,True,True,,,a-p13,"6,45-46",6,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,21,FINISHED,5.1,ok,False,False,,,a-p13,"5,10,49",6,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,21,FINISHED,5.3,ok,False,False,,,a-p13,"11,51,53",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,21,FINISHED,1.2,ok,False,False,,,a-p13,"12-13,52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,21,FINISHED,1.2,ok,False,False,,,a-p13,"4,13,44",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,21,FINISHED,5.2,ok,False,False,,,a-p13,"4,13,44",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,21,FINISHED,4.9,ok,False,False,,,a-p13,"11,51,53",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,21,TIMEOUT,50.0,no x error,True,True,,,a-p13,"11-12,51-53,55",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,21,FINISHED,4.8,ok,False,False,,,a-p13,"11-12,51-53,55",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,21,TIMEOUT,31.0,no x error,True,True,,,a-p13,"15-17,50,56-57",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,21,FINISHED,1.3,ok,False,False,,,a-p13,"17,56-57",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,21,FINISHED,0.9,ok,False,False,,,a-p13,"4,9-10,13,44,49",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,21,FINISHED,1.3,ok,False,False,,,a-p13,"16-17,56",3,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,21,FINISHED,17.1,ok,False,False,,,a-p13,"5-6,45",5,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,21,FINISHED,16.6,ok,False,False,,,a-p13,"3,42-43",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,21,FINISHED,13.1,ok,False,False,,,a-p13,"3,42-43",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,21,FINISHED,12.7,ok,False,False,,,a-p13,"0-1,40",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,21,FINISHED,12.1,ok,False,False,,,a-p13,"6,45-46",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,21,FINISHED,12.2,ok,False,False,,,a-p13,"7-8,47",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,21,FINISHED,8.6,ok,False,False,,,a-p13,"7-8,47",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,21,FINISHED,7.9,ok,False,False,,,a-p13,"3,42-43",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,22,FINISHED,5.1,ok,False,False,,,a-p13,"7,46-47",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,22,FINISHED,5.1,ok,False,False,,,a-p13,"7,46-47",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,22,FINISHED,1.4,ok,False,False,,,a-p13,"15,55,57",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,22,FINISHED,1.1,ok,False,False,,,a-p13,"53,55,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,22,FINISHED,5.2,ok,False,False,,,a-p13,"15,55,57",7,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,22,FINISHED,5.3,ok,False,False,,,a-p13,"7,14,46",7,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,22,FINISHED,1.2,ok,False,False,,,a-p13,"15,54-55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,22,FINISHED,1.3,ok,False,False,,,a-p13,"7,14,46",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,22,TIMEOUT,51.0,no x error,True,True,,,a-p13,"13,15,52-55",6,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,22,FINISHED,17.4,ok,False,False,,,a-p13,"4,44,48",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,22,FINISHED,5.0,ok,False,False,,,a-p13,"9,13,15,52-54",6,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,22,FINISHED,1.1,wrong x 4.036091e-01,True,True,,,a-p13,"9,13,15,52-54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,22,FINISHED,1.1,ok,False,False,,,a-p13,"9,13,15,52-54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,22,FINISHED,17.1,ok,False,False,,,a-p13,"15,55,57",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,22,TIMEOUT,138.0,no x error,True,True,,,a-p13,"9,13,52",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,22,FINISHED,12.9,ok,False,False,,,a-p13,"9,13,52",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,22,FINISHED,12.5,ok,False,False,,,a-p13,"16,55-56",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,22,FINISHED,12.4,ok,False,False,,,a-p13,"4,44,48",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,22,FINISHED,8.2,ok,False,False,,,a-p13,"9,13,52",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,22,FINISHED,8.1,ok,False,False,,,a-p13,"5,44,48",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,23,FINISHED,5.2,ok,False,False,,,a-p13,"16,55-56",6,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,23,FINISHED,5.1,ok,False,False,,,a-p13,"15,54-55",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,23,FINISHED,1.2,ok,False,False,,,a-p13,"9,13,52",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,23,FINISHED,5.1,ok,False,False,,,a-p13,"9,13,52",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,23,TIMEOUT,31.0,no x error,True,True,,,a-p13,"17,56-57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,23,FINISHED,5.0,ok,False,False,,,a-p13,"17,56-57",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,23,FINISHED,1.4,ok,False,False,,,a-p13,"9,13,52",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,23,FINISHED,4.9,wrong x 4.124870e-01,True,True,,,a-p13,"9,13-14,52-53,57",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,23,FINISHED,5.0,ok,False,False,,,a-p13,"9,13-14,52-53,57",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,23,FINISHED,1.2,ok,False,False,,,a-p13,"4,44,49",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,23,TIMEOUT,31.0,no x error,True,True,,,a-p13,"10,15-16,54-56",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,23,FINISHED,16.5,ok,False,False,,,a-p13,"4,44,49",5,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,23,FINISHED,16.4,ok,False,False,,,a-p13,"17,44,49",5,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,23,FINISHED,1.1,ok,False,False,,,a-p13,"0-2,40-42",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,23,FINISHED,12.7,ok,False,False,,,a-p13,"3-4,43",6,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,23,FINISHED,12.7,ok,False,False,,,a-p13,"0-1,40",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,23,FINISHED,12.1,ok,False,False,,,a-p13,"3,42-43",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,23,FINISHED,12.0,ok,False,False,,,a-p13,"5-6,45",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,23,FINISHED,8.2,ok,False,False,,,a-p13,"4-5,45",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,23,TIMEOUT,91.0,no x error,True,True,,,a-p13,"2,41-42",5,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,24,FINISHED,5.2,ok,False,False,,,a-p13,"16,56-57",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,24,FINISHED,5.2,ok,False,False,,,a-p13,"16,56-57",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,24,FINISHED,1.4,ok,False,False,,,a-p13,"9-10,48",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,24,FINISHED,1.3,ok,False,False,,,a-p13,"12,15,52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,24,TIMEOUT,51.0,no x error,True,True,,,a-p13,"11,16,50-51,55-56",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,24,FINISHED,5.0,ok,False,False,,,a-p13,"11,16,50-51,54-55",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,24,FINISHED,5.0,ok,False,False,,,a-p13,"16,54-55",5,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,24,FINISHED,1.0,ok,False,False,,,a-p13,"11,13-14,50-51,53",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,24,FINISHED,5.1,ok,False,False,,,a-p13,"16,54-55",5,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,24,FINISHED,0.9,ok,False,False,,,a-p13,"11,13-14,50-51,53",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,24,FINISHED,1.3,ok,False,False,,,a-p13,"16,54-55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,24,FINISHED,1.3,ok,False,False,,,a-p13,"9-10,48",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,24,FINISHED,16.8,ok,False,False,,,a-p13,"11,50-51",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,24,FINISHED,17.0,ok,False,False,,,a-p13,"9-10,48",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,24,FINISHED,13.2,ok,False,False,,,a-p13,"9-10,48",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,24,FINISHED,12.8,ok,False,False,,,a-p13,"9-10,48",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,24,FINISHED,11.7,ok,False,False,,,a-p13,"15-16,55",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,24,FINISHED,13.0,ok,False,False,,,a-p13,"12,52,54",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,24,FINISHED,8.6,ok,False,False,,,a-p13,"11,50-51",6,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,24,TIMEOUT,91.0,no x error,True,True,,,a-p13,"12,52,54",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,25,FINISHED,5.1,ok,False,False,,,a-p13,"15-16,55",10,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,25,FINISHED,5.1,ok,False,False,,,a-p13,"15-16,55",9,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,25,FINISHED,1.3,ok,False,False,,,a-p13,"15,55,57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,25,FINISHED,1.2,ok,False,False,,,a-p13,"8-9,48",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,25,FINISHED,5.1,ok,False,False,,,a-p13,"16-17,56",5,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,25,FINISHED,5.2,ok,False,False,,,a-p13,"16-17,56",5,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,25,FINISHED,5.0,wrong x 4.036091e-01,True,True,,,a-p13,"0-2,40-42",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,25,FINISHED,1.2,ok,False,False,,,a-p13,"6,44-45",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,25,FINISHED,1.2,ok,False,False,,,a-p13,"6,44-45",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,25,FINISHED,4.9,ok,False,False,,,a-p13,"0-2,40-42",4,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,25,TIMEOUT,31.0,no x error,True,True,,,a-p13,"7,16-17,46-47,56",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,25,FINISHED,1.1,ok,False,False,,,a-p13,"7,16-17,47,56-57",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,25,FINISHED,16.9,ok,False,False,,,a-p13,"16,47,56",5,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,25,FINISHED,16.6,ok,False,False,,,a-p13,"7,17,57",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,25,FINISHED,13.2,ok,False,False,,,a-p13,"7,16,56",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,25,FINISHED,12.9,ok,False,False,,,a-p13,"2,41-42",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,25,FINISHED,12.1,ok,False,False,,,a-p13,"6,44-45",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,25,FINISHED,12.3,ok,False,False,,,a-p13,"3-4,43",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,25,FINISHED,9.2,ok,False,False,,,a-p13,"3-4,43",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,25,FINISHED,8.4,ok,False,False,,,a-p13,"3-4,43",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,26,TIMEOUT,53.0,no x error,True,True,,,a-p13,"17,56-57",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,26,FINISHED,5.1,ok,False,False,,,a-p13,"7-8,57",9,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,26,TIMEOUT,31.0,no x error,True,True,,,a-p13,"17,56-57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,26,FINISHED,1.3,ok,False,False,,,a-p13,"7-8,54",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,26,FINISHED,5.1,ok,False,False,,,a-p13,"17,56-57",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,26,FINISHED,5.2,ok,False,False,,,a-p13,"12,17,52",5,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,26,TIMEOUT,51.0,no x error,True,True,,,a-p13,"12-14,52-53,57",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,26,FINISHED,1.3,ok,False,False,,,a-p13,"13-14,53",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,26,FINISHED,1.2,ok,False,False,,,a-p13,"13-14,53",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,26,FINISHED,4.9,ok,False,False,,,a-p13,"13-15,53-55",4,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,26,FINISHED,1.0,ok,False,False,,,a-p13,"10-12,50-52",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,26,FINISHED,1.1,ok,False,False,,,a-p13,"4,10,43-45,50",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,26,FINISHED,17.4,ok,False,False,,,a-p13,"10,45,50",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,26,FINISHED,16.5,ok,False,False,,,a-p13,"15,55,57",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,26,FINISHED,13.0,ok,False,False,,,a-p13,"11-12,51",6,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,26,FINISHED,13.2,ok,False,False,,,a-p13,"11-12,51",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,26,FINISHED,12.7,ok,False,False,,,a-p13,"14-15,54",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,26,FINISHED,11.8,ok,False,False,,,a-p13,"14-15,54",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,26,FINISHED,8.5,ok,False,False,,,a-p13,"4,43-44",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,26,FINISHED,8.4,ok,False,False,,,a-p13,"10,45,50",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,27,FINISHED,5.1,ok,False,False,,,a-p13,"6,9,48",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,27,TIMEOUT,53.0,no x error,True,True,,,a-p13,"15,55,57",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,27,TIMEOUT,31.0,no x error,True,True,,,a-p13,"15,55,57",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,27,FINISHED,1.2,ok,False,False,,,a-p13,"15,55,57",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,27,FINISHED,5.1,ok,False,False,,,a-p13,"15,55,57",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,27,FINISHED,5.2,ok,False,False,,,a-p13,"15,54-55",5,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,27,FINISHED,1.2,ok,False,False,,,a-p13,"15,55,57",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,27,FINISHED,1.1,ok,False,False,,,a-p13,"15,55,57",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,27,FINISHED,16.3,ok,False,False,,,a-p13,"15,55,57",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,27,TIMEOUT,51.0,no x error,True,True,,,a-p13,"0-1,10,40-41,50",6,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,27,FINISHED,17.2,ok,False,False,,,a-p13,"14-15,54",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,27,FINISHED,4.9,ok,False,False,,,a-p13,"0-1,10,40-41,50",6,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,27,FINISHED,12.8,ok,False,False,,,a-p13,"11-12,51",6,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,27,TIMEOUT,31.0,no x error,True,True,,,a-p13,"0-1,10,40-41,50",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,27,FINISHED,1.1,ok,False,False,,,a-p13,"0-1,10,40-41,50",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,27,FINISHED,13.0,ok,False,False,,,a-p13,"10,41,50",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,27,FINISHED,12.6,ok,False,False,,,a-p13,"0-1,40",6,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,27,FINISHED,12.2,ok,False,False,,,a-p13,"10,41,50",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,27,FINISHED,9.2,ok,False,False,,,a-p13,"10,41,50",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,27,FINISHED,7.9,ok,False,False,,,a-p13,"10,41,50",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,28,FINISHED,5.1,ok,False,False,,,a-p13,"10,41,50",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,28,FINISHED,5.2,ok,False,False,,,a-p13,"12-13,52",6,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,28,FINISHED,1.1,ok,False,False,,,a-p13,"12,16,56",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,28,FINISHED,1.2,ok,False,False,,,a-p13,"12,16,56",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,28,FINISHED,5.3,ok,False,False,,,a-p13,"12,16,56",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,28,FINISHED,5.3,ok,False,False,,,a-p13,"12,16,56",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,28,FINISHED,1.3,ok,False,False,,,a-p13,"13,16,55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,28,FINISHED,1.3,ok,False,False,,,a-p13,"13,16,55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,28,FINISHED,16.7,ok,False,False,,,a-p13,"13,16,55",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,28,FINISHED,16.6,ok,False,False,,,a-p13,"13,16,55",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,28,FINISHED,4.9,wrong x 4.131569e-01,True,True,,,a-p13,"9,17,49,53,56-57",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,28,FINISHED,5.0,ok,False,False,,,a-p13,"9,17,49,53,56-57",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,28,FINISHED,12.7,ok,False,False,,,a-p13,"16-17,56",5,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,28,FINISHED,1.0,ok,False,False,,,a-p13,"8-9,12,48-49,51",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,28,FINISHED,13.1,ok,False,False,,,a-p13,"13,52-53",6,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,28,FINISHED,1.0,ok,False,False,,,a-p13,"8-9,12,48-49,51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,28,FINISHED,12.8,ok,False,False,,,a-p13,"16-17,56",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,28,FINISHED,13.4,ok,False,False,,,a-p13,"8-9,48",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,28,FINISHED,8.1,ok,False,False,,,a-p13,"12,49,51",6,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,28,FINISHED,7.6,ok,False,False,,,a-p13,"8-9,48",6,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,29,FINISHED,5.1,ok,False,False,,,a-p13,"16,49,55",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,29,FINISHED,5.1,ok,False,False,,,a-p13,"8-9,48",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,29,FINISHED,1.2,ok,False,False,,,a-p13,"15-16,55",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,29,FINISHED,1.2,ok,False,False,,,a-p13,"15-16,55",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,29,FINISHED,5.0,ok,False,False,,,a-p13,"15-16,55",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,29,FINISHED,5.3,ok,False,False,,,a-p13,"15-16,55",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,29,FINISHED,1.3,ok,False,False,,,a-p13,"8-9,48",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,29,FINISHED,1.1,ok,False,False,,,a-p13,"8-9,48",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,29,FINISHED,16.8,ok,False,False,,,a-p13,"9,15,52",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,29,TIMEOUT,51.0,no x error,True,True,,,a-p13,"6-8,46-48",6,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,29,FINISHED,4.9,ok,False,False,,,a-p13,"14-15,17,53-55",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,29,FINISHED,16.4,ok,False,False,,,a-p13,"2-3,42",5,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,29,TIMEOUT,31.0,no x error,True,True,,,a-p13,"8-9,12,48-49,51",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,29,FINISHED,0.9,ok,False,False,,,a-p13,"8-9,12,48-49,51",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,29,FINISHED,13.2,ok,False,False,,,a-p13,"12,17,55",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,29,FINISHED,13.0,ok,False,False,,,a-p13,"12,15,54",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,29,FINISHED,12.1,ok,False,False,,,a-p13,"8-9,48",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,29,FINISHED,11.8,ok,False,False,,,a-p13,"8-9,48",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,29,FINISHED,8.3,ok,False,False,,,a-p13,"8-9,48",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,29,FINISHED,8.6,ok,False,False,,,a-p13,"17,47,55",10,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,30,TIMEOUT,52.0,no x error,True,True,,,a-p13,"4,6,46",12,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,30,FINISHED,5.4,ok,False,False,,,a-p13,"6,44,46",11,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,30,FINISHED,1.1,ok,False,False,,,a-p13,"8-9,48",11,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,30,FINISHED,1.2,ok,False,False,,,a-p13,"8-9,48",11,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,30,FINISHED,5.1,ok,False,False,,,a-p13,"8-9,48",11,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,30,FINISHED,5.1,ok,False,False,,,a-p13,"6,44,46",11,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,30,FINISHED,1.3,ok,False,False,,,a-p13,"12,15,54",10,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,30,FINISHED,1.3,ok,False,False,,,a-p13,"12,15,54",10,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,30,FINISHED,16.7,ok,False,False,,,a-p13,"11,14,51",10,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,30,FINISHED,16.8,ok,False,False,,,a-p13,"17,47,55",8,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,30,FINISHED,13.1,ok,False,False,,,a-p13,"6,44,46",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,30,FINISHED,13.5,ok,False,False,,,a-p13,"11,14,51",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,30,FINISHED,12.6,ok,False,False,,,a-p13,"0-1,40",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,30,FINISHED,12.5,ok,False,False,,,a-p13,"16,56-57",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,30,FINISHED,4.8,ok,False,False,,,a-p13,"8-9,14,50,56-57",8,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,30,FINISHED,9.0,ok,False,False,,,a-p13,"6-7,46",9,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,30,FINISHED,4.9,ok,False,False,,,a-p13,"0-1,4,40,44-45",9,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,30,FINISHED,1.0,wrong x 4.131569e-01,True,True,,,a-p13,"0-1,4,40,44-45",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,30,FINISHED,1.0,ok,False,False,,,a-p13,"0-1,4,40,44-45",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,30,FINISHED,8.2,ok,False,False,,,a-p13,"14,50,56",10,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,31,TIMEOUT,53.0,no x error,True,True,,,a-p13,"13,52-53",11,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,31,FINISHED,5.2,ok,False,False,,,a-p13,"8-9,50",11,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,31,FINISHED,1.3,ok,False,False,,,a-p13,"11,47-48",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,31,FINISHED,1.1,ok,False,False,,,a-p13,"11,47-48",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,31,FINISHED,5.0,ok,False,False,,,a-p13,"11,47-48",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,31,FINISHED,5.2,ok,False,False,,,a-p13,"11,47-48",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,31,FINISHED,1.3,ok,False,False,,,a-p13,"13,16,53",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,31,FINISHED,1.2,ok,False,False,,,a-p13,"13,16,53",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,31,FINISHED,16.7,ok,False,False,,,a-p13,"14,45,56",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,31,FINISHED,17.1,ok,False,False,,,a-p13,"14,45,56",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,31,TIMEOUT,51.0,no x error,True,True,,,a-p13,"6-7,46,50,56-57",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,31,FINISHED,12.7,ok,False,False,,,a-p13,"13-14,53",6,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,31,FINISHED,12.5,ok,False,False,,,a-p13,"12,51-52",5,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,31,FINISHED,11.9,ok,False,False,,,a-p13,"15-16,54",5,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,31,FINISHED,12.6,ok,False,False,,,a-p13,"12,51-52",6,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,31,FINISHED,4.9,ok,False,False,,,a-p13,"12,45,47-49,51",6,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,31,FINISHED,8.5,ok,False,False,,,a-p13,"13,52-53",6,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,31,FINISHED,8.8,ok,False,False,,,a-p13,"15-16,55",6,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,31,TIMEOUT,31.0,no x error,True,True,,,a-p13,"13,15-16,52-53,55",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,31,FINISHED,1.0,ok,False,False,,,a-p13,"13,15-16,52-53,55",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,32,FINISHED,5.1,ok,False,False,,,a-p13,"16-17,56",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,32,FINISHED,5.0,ok,False,False,,,a-p13,"16-17,56",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,32,FINISHED,1.1,ok,False,False,,,a-p13,"16-17,56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,32,FINISHED,1.3,ok,False,False,,,a-p13,"16-17,56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,32,FINISHED,5.2,ok,False,False,,,a-p13,"17,56-57",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,32,FINISHED,5.0,ok,False,False,,,a-p13,"11,13,52",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,32,FINISHED,1.3,ok,False,False,,,a-p13,"11,13,52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,32,FINISHED,1.5,ok,False,False,,,a-p13,"11,13,52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,32,FINISHED,16.8,ok,False,False,,,a-p13,"6,45-46",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,32,FINISHED,16.9,ok,False,False,,,a-p13,"4-5,44",8,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,32,FINISHED,13.2,ok,False,False,,,a-p13,"11,48,52",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,32,FINISHED,12.5,ok,False,False,,,a-p13,"15-16,54",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,32,FINISHED,12.3,ok,False,False,,,a-p13,"13,17,56",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,32,FINISHED,12.9,ok,False,False,,,a-p13,"17,56-57",5,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,32,FINISHED,8.0,ok,False,False,,,a-p13,"7,47,56",5,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,32,FINISHED,8.5,ok,False,False,,,a-p13,"6,17,46",6,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,32,TIMEOUT,50.0,no x error,True,True,,,a-p13,"6-7,17,46-47,56",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,32,FINISHED,5.1,ok,False,False,,,a-p13,"14-17,54,56",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,32,FINISHED,1.0,wrong x 4.036091e-01,True,True,,,a-p13,"0-2,40-42",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,32,FINISHED,0.9,ok,False,False,,,a-p13,"11,13,48,50,52-53",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,33,FINISHED,5.3,ok,False,False,,,a-p13,"13,53,57",9,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,33,FINISHED,5.1,ok,False,False,,,a-p13,"13,53,57",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,33,FINISHED,1.2,ok,False,False,,,a-p13,8-10,7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,33,FINISHED,1.2,ok,False,False,,,a-p13,8-10,7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,33,FINISHED,5.2,ok,False,False,,,a-p13,"11,14,52",9,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,33,FINISHED,5.1,ok,False,False,,,a-p13,"15-16,56",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,33,FINISHED,1.3,ok,False,False,,,a-p13,"15-16,56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,33,FINISHED,1.2,ok,False,False,,,a-p13,"8-9,48",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,33,TIMEOUT,51.0,no x error,True,True,,,a-p13,"15-17,50,54,56",6,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,33,FINISHED,4.9,ok,False,False,,,a-p13,"8-9,11,14,48,52",6,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,33,FINISHED,17.1,ok,False,False,,,a-p13,"5,17,45",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,33,TIMEOUT,30.0,no x error,True,True,,,a-p13,"2-4,42-44",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,33,FINISHED,1.0,ok,False,False,,,a-p13,"8-9,11,14,48,52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,33,FINISHED,16.7,ok,False,False,,,a-p13,14-16,6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,33,FINISHED,12.8,ok,False,False,,,a-p13,"11,52,56",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,33,FINISHED,13.2,ok,False,False,,,a-p13,"11,52,56",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,33,FINISHED,12.7,ok,False,False,,,a-p13,"13,53,55",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,33,FINISHED,12.3,ok,False,False,,,a-p13,"11,52,56",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,33,FINISHED,9.1,ok,False,False,,,a-p13,"11,52,56",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,33,FINISHED,8.2,ok,False,False,,,a-p13,53-55,8,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,34,TIMEOUT,52.0,no x error,True,True,,,a-p13,14-16,7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,34,FINISHED,5.2,ok,False,False,,,a-p13,"16-17,56",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,34,TIMEOUT,31.0,no x error,True,True,,,a-p13,"9,48,50",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,34,FINISHED,1.2,ok,False,False,,,a-p13,"6,45-46",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,34,FINISHED,4.9,ok,False,False,,,a-p13,"16-17,56",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,34,FINISHED,5.2,ok,False,False,,,a-p13,"16-17,56",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,34,FINISHED,1.2,ok,False,False,,,a-p13,"4,44,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,34,TIMEOUT,51.0,no x error,True,True,,,a-p13,"5-6,15,45-46,55",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,34,FINISHED,1.1,ok,False,False,,,a-p13,"14-15,55",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,34,FINISHED,4.9,ok,False,False,,,a-p13,"11,13-14,50,52-53",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,34,FINISHED,16.5,ok,False,False,,,a-p13,"15-16,55",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,34,FINISHED,16.8,ok,False,False,,,a-p13,"7-8,47",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,34,FINISHED,1.0,ok,False,False,,,a-p13,"11,13-14,50,52-53",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,34,FINISHED,0.9,ok,False,False,,,a-p13,"11,13-14,50,52-53",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,34,FINISHED,13.0,ok,False,False,,,a-p13,"13-14,53",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,34,FINISHED,12.8,ok,False,False,,,a-p13,"11,50,52",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,34,FINISHED,11.4,ok,False,False,,,a-p13,"10,49,51",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,34,FINISHED,12.1,ok,False,False,,,a-p13,"12,15,54",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,34,FINISHED,8.4,ok,False,False,,,a-p13,"10,49,51",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,34,FINISHED,8.7,ok,False,False,,,a-p13,"13-14,53",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,35,FINISHED,5.3,ok,False,False,,,a-p13,"10,49,51",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,35,FINISHED,5.1,ok,False,False,,,a-p13,"10,49,51",8,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,35,FINISHED,1.1,ok,False,False,,,a-p13,"15,54-55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,35,FINISHED,1.2,ok,False,False,,,a-p13,"15-16,55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,35,FINISHED,5.1,ok,False,False,,,a-p13,"14,53-54",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,35,FINISHED,5.2,ok,False,False,,,a-p13,"15-16,55",8,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,35,TIMEOUT,51.0,no x error,True,True,,,a-p13,"12-14,51-53",6,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,35,FINISHED,4.8,ok,False,False,,,a-p13,"12-14,51-53",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,35,FINISHED,1.2,ok,False,False,,,a-p13,"15-16,55",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,35,FINISHED,1.3,ok,False,False,,,a-p13,"15-16,55",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,35,FINISHED,16.8,ok,False,False,,,a-p13,"13,52-53",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,35,TIMEOUT,31.0,no x error,True,True,,,a-p13,"0-1,12,40-41,51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,35,FINISHED,16.6,ok,False,False,,,a-p13,"14,54,56",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,35,FINISHED,1.0,ok,False,False,,,a-p13,"0-1,12,40-41,51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,35,FINISHED,12.5,ok,False,False,,,a-p13,"12,41,51",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,35,FINISHED,13.7,ok,False,False,,,a-p13,"12,41,51",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,35,FINISHED,12.5,ok,False,False,,,a-p13,"16-17,57",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,35,FINISHED,12.6,ok,False,False,,,a-p13,"7-8,47",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,35,FINISHED,7.9,ok,False,False,,,a-p13,"13,52-53",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,35,FINISHED,7.9,ok,False,False,,,a-p13,"7-8,47",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,36,TIMEOUT,52.0,no x error,True,True,,,a-p13,"11,16,51",9,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,36,FINISHED,5.1,ok,False,False,,,a-p13,"11,16,51",9,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,36,TIMEOUT,31.0,no x error,True,True,,,a-p13,"17,56-57",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,36,FINISHED,1.1,ok,False,False,,,a-p13,"17,56-57",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,36,FINISHED,5.1,ok,False,False,,,a-p13,"11,16,51",9,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,36,FINISHED,5.3,ok,False,False,,,a-p13,"17,56-57",10,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,36,FINISHED,1.1,ok,False,False,,,a-p13,"14-15,54",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,36,FINISHED,1.4,ok,False,False,,,a-p13,"17,56-57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,36,FINISHED,16.6,ok,False,False,,,a-p13,"16,53,55",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,36,FINISHED,16.7,ok,False,False,,,a-p13,"17,56-57",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,36,TIMEOUT,138.0,no x error,True,True,,,a-p13,"14-15,54",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,36,FINISHED,12.5,ok,False,False,,,a-p13,"14-15,54",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,36,FINISHED,12.6,ok,False,False,,,a-p13,"2,41-42",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,36,FINISHED,12.3,ok,False,False,,,a-p13,"15,53,55",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,36,FINISHED,8.5,ok,False,False,,,a-p13,"12,52,55",8,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,36,FINISHED,9.1,ok,False,False,,,a-p13,"11,49,51",8,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,36,FINISHED,5.0,ok,False,False,,,a-p13,"0-1,4,40,43-44",8,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,36,FINISHED,4.9,ok,False,False,,,a-p13,"0-1,4,40,43-44",9,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,36,FINISHED,1.0,ok,False,False,,,a-p13,"5,9,16,45-46,48",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,36,TIMEOUT,30.0,no x error,True,True,,,a-p13,"0-1,4,40,43-44",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,37,TIMEOUT,53.0,no x error,True,True,,,a-p13,"12,52,55",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,37,FINISHED,5.0,ok,False,False,,,a-p13,"12,52,55",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,37,TIMEOUT,31.0,no x error,True,True,,,a-p13,"11,49,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,37,FINISHED,1.4,ok,False,False,,,a-p13,"11,49,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,37,FINISHED,5.1,ok,False,False,,,a-p13,"11,49,51",7,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,37,FINISHED,5.2,ok,False,False,,,a-p13,"11,49,51",7,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,37,FINISHED,1.3,ok,False,False,,,a-p13,"12,52,55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,37,FINISHED,1.2,ok,False,False,,,a-p13,"14-15,54",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,37,FINISHED,16.9,ok,False,False,,,a-p13,"7,46-47",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,37,TIMEOUT,172.0,no x error,True,True,,,a-p13,"15-16,55",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,37,FINISHED,13.0,ok,False,False,,,a-p13,"8,10,50",5,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,37,FINISHED,11.9,ok,False,False,,,a-p13,"8,10,50",5,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,37,TIMEOUT,138.0,no x error,True,True,,,a-p13,"15-16,55",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,37,FINISHED,11.8,ok,False,False,,,a-p13,"8,10,50",6,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,37,FINISHED,8.5,ok,False,False,,,a-p13,"11,51,54",5,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,37,FINISHED,8.4,ok,False,False,,,a-p13,"11,51,54",5,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,37,TIMEOUT,51.0,no x error,True,True,,,a-p13,"12-14,52-54",4,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,37,FINISHED,4.9,ok,False,False,,,a-p13,"8,10,15-16,50,55",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,37,FINISHED,1.1,ok,False,False,,,a-p13,"8,10,12-13,50,52",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,37,TIMEOUT,31.0,no x error,True,True,,,a-p13,"9,11,48-49,51,53",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,38,FINISHED,5.1,ok,False,False,,,a-p13,"6,46,50",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,38,FINISHED,5.2,ok,False,False,,,a-p13,"17,54,57",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,38,FINISHED,1.2,ok,False,False,,,a-p13,"9-10,49",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,38,FINISHED,1.4,ok,False,False,,,a-p13,"17,54,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,38,FINISHED,5.1,ok,False,False,,,a-p13,"17,54,57",7,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,38,FINISHED,5.1,ok,False,False,,,a-p13,"13,50,52",6,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,38,FINISHED,1.2,ok,False,False,,,a-p13,"8,48,57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,38,TIMEOUT,51.0,no x error,True,True,,,a-p13,"9-10,17,49,53-54",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,38,FINISHED,1.2,ok,False,False,,,a-p13,"15-16,55",3,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,38,FINISHED,4.9,ok,False,False,,,a-p13,"6-7,45-47,57",5,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,38,FINISHED,16.3,ok,False,False,,,a-p13,"4-5,44",5,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,38,TIMEOUT,30.0,no x error,True,True,,,a-p13,"3-5,43-45",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,38,FINISHED,1.0,ok,False,False,,,a-p13,"3-5,43-45",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,38,FINISHED,17.3,ok,False,False,,,a-p13,"2,41-42",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,38,FINISHED,13.3,ok,False,False,,,a-p13,"2,41-42",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,38,FINISHED,13.0,ok,False,False,,,a-p13,"2,41-42",7,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,38,FINISHED,12.5,ok,False,False,,,a-p13,"2,41-42",6,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,38,FINISHED,11.4,ok,False,False,,,a-p13,"6-7,46",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,38,FINISHED,8.1,ok,False,False,,,a-p13,"15,47,55",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,38,FINISHED,8.2,ok,False,False,,,a-p13,"2,41-42",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,39,TIMEOUT,53.0,no x error,True,True,,,a-p13,"6-7,46",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,39,FINISHED,5.1,ok,False,False,,,a-p13,"15,55,57",10,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,39,FINISHED,1.3,ok,False,False,,,a-p13,"14,54,56",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,39,FINISHED,1.2,ok,False,False,,,a-p13,"14,54,56",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,39,FINISHED,5.1,ok,False,False,,,a-p13,"50,52,56",10,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,39,FINISHED,5.1,ok,False,False,,,a-p13,"50,52,56",10,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,39,FINISHED,1.2,ok,False,False,,,a-p13,"5,44-45",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,39,FINISHED,1.4,ok,False,False,,,a-p13,"5,44-45",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,39,FINISHED,16.5,ok,False,False,,,a-p13,"16,55,57",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,39,FINISHED,16.8,ok,False,False,,,a-p13,"7,10,47",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,39,TIMEOUT,137.0,no x error,True,True,,,a-p13,"15,54,56",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,39,FINISHED,12.7,ok,False,False,,,a-p13,"4,6,46",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,39,FINISHED,12.0,ok,False,False,,,a-p13,"16,55-56",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,39,FINISHED,12.9,ok,False,False,,,a-p13,"16,55-56",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,39,FINISHED,8.7,ok,False,False,,,a-p13,"16,55-56",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,39,FINISHED,8.6,ok,False,False,,,a-p13,"9,48,57",8,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,39,TIMEOUT,51.0,no x error,True,True,,,a-p13,"14-15,17,49-50,54",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,39,FINISHED,4.9,ok,False,False,,,a-p13,"0-2,40-42",8,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,39,FINISHED,1.0,wrong x 4.083812e-01,True,True,,,a-p13,"0-2,40-42",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,39,FINISHED,1.1,ok,False,False,,,a-p13,"11-12,16,51,55-56",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,random,40,FINISHED,5.1,ok,False,False,,,a-p13,"16,55,57",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,40,FINISHED,5.1,ok,False,False,,,a-p13,"16,55,57",7,52,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,bug,9f7c819,ninja,random,40,FINISHED,1.2,ok,False,False,,,a-p13,"0-1,40",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk12x6-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,40,FINISHED,1.2,ok,False,False,,,a-p13,"0-1,40",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,random,40,FINISHED,5.2,ok,False,False,,,a-p13,"16,55,57",7,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,40,FINISHED,5.1,ok,False,False,,,a-p13,"16,55,57",7,53,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,bug,9f7c819,ninja,random,40,FINISHED,1.1,ok,False,False,,,a-p13,"16,55,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,g20-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,40,FINISHED,1.1,ok,False,False,,,a-p13,"17,56-57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,random,40,FINISHED,16.8,ok,False,False,,,a-p13,"5,44-45",6,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,40,FINISHED,16.6,ok,False,False,,,a-p13,"6,8,46",7,171,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,random,40,TIMEOUT,50.0,no x error,True,True,,,a-p13,"13-14,16-17,53,56",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,mhd3200b-openmpi,3,openmpi,bug,9f7c819,ninja,random,40,FINISHED,13.1,ok,False,False,,,a-p13,"17,53,57",6,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,mhd3200b-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,40,FINISHED,13.0,ok,False,False,,,a-p13,"13,52-53",8,137,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,random,40,FINISHED,12.8,ok,False,False,,,a-p13,"7,10,47",8,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,random,40,FINISHED,12.7,ok,False,False,,,a-p13,"5,44-45",7,131,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,bug,9f7c819,ninja,random,40,FINISHED,8.7,ok,False,False,,,a-p13,"7,10,47",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,nos2-openmpi,3,openmpi,fix,9f7c819-barrier,ninja,random,40,FINISHED,8.8,ok,False,False,,,a-p13,"11-12,51",7,90,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,random,40,FINISHED,5.0,ok,False,False,,,a-p13,"0-2,40-42",7,50,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,random,40,FINISHED,1.0,wrong x 4.131569e-01,True,True,,,a-p13,"9-11,49-51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,random,40,FINISHED,1.0,ok,False,False,,,a-p13,"8,12,17,47-48,57",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed

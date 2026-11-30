@@ -1,0 +1,321 @@
+mpi,build,np,args,run,rc,seconds,provided,iterations,script_outcome,protocol_job,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+mpich,plain,4,-nthreads 2,1,142,4.4999,3,,truncate,uintah|cells as committed|-|plain|series|1,a-p13,"5-8,11-13,45-47,49-54",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,1,0,4.4632,,,pass,uintah|cells as committed|-|plain|series|1,a-p13,"5-8,11-13,45-47,49-54",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,1,142,7.2440,3,1,truncate,uintah|cells as committed|-|plain|series|1,a-p13,"5-8,11-13,45-47,49-54",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,1,0,4.4573,,,pass,uintah|cells as committed|-|plain|series|1,a-p13,"5-8,11-13,45-47,49-54",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,1,0,4.4338,3,1,pass,uintah|cells as committed|-|plain|series|1,a-p13,"5-8,11-13,45-47,49-54",4,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,2,-nthreads 2,1,0,4.3640,,,pass,uintah|cells as committed|-|plain|series|1,a-p13,"5-8,11-13,45-47,49-54",4,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,1,0,4.5377,0,1,pass,uintah|cells as committed|-|plain|series|1,a-p13,"5-8,11-13,45-47,49-54",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,1,0,4.4276,,,pass,uintah|cells as committed|-|plain|series|1,a-p13,"5-8,11-13,45-47,49-54",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,2,143,5.5013,3,,truncate,uintah|cells as committed|-|plain|series|2,a-p13,"5-8,11-13,45-47,49-54",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,2,0,4.4246,,,pass,uintah|cells as committed|-|plain|series|2,a-p13,"5-8,11-13,45-47,49-54",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,2,142,5.5289,3,1,truncate,uintah|cells as committed|-|plain|series|2,a-p13,"5-8,11-13,45-47,49-54",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,2,0,4.4568,,,pass,uintah|cells as committed|-|plain|series|2,a-p13,"5-8,11-13,45-47,49-54",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,2,0,4.4383,3,1,pass,uintah|cells as committed|-|plain|series|2,a-p13,"5-8,11-13,45-47,49-54",4,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,2,-nthreads 2,2,0,4.3762,,,pass,uintah|cells as committed|-|plain|series|2,a-p13,"5-8,11-13,45-47,49-54",4,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,2,0,4.5416,0,1,pass,uintah|cells as committed|-|plain|series|2,a-p13,"5-8,11-13,45-47,49-54",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,2,0,4.4439,,,pass,uintah|cells as committed|-|plain|series|2,a-p13,"5-8,11-13,45-47,49-54",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,3,142,5.6695,3,,truncate,uintah|cells as committed|-|plain|series|3,a-p13,"0-1,8,11-12,17,40,48-51,53-57",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,3,0,4.4112,,,pass,uintah|cells as committed|-|plain|series|3,a-p13,"0-1,8,11-12,17,40,48-51,53-57",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,3,143,5.6442,3,,truncate,uintah|cells as committed|-|plain|series|3,a-p13,"0-1,8,11-12,17,40,48-51,53-57",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,3,0,4.3959,,,pass,uintah|cells as committed|-|plain|series|3,a-p13,"0-1,8,11-12,17,40,48-51,53-57",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,3,142,5.4632,3,,truncate,uintah|cells as committed|-|plain|series|3,a-p13,"0-1,8,11-12,17,40,48-51,53-57",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,3,0,4.3646,,,pass,uintah|cells as committed|-|plain|series|3,a-p13,"0-1,8,11-12,17,40,48-51,53-57",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,3,0,4.5235,0,1,pass,uintah|cells as committed|-|plain|series|3,a-p13,"0-1,8,11-12,17,40,48-51,53-57",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,3,0,4.4165,,,pass,uintah|cells as committed|-|plain|series|3,a-p13,"0-1,8,11-12,17,40,48-51,53-57",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,4,15,4.6991,3,,truncate,uintah|cells as committed|-|plain|series|4,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,4,0,4.4190,,,pass,uintah|cells as committed|-|plain|series|4,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,4,142,5.6524,3,,truncate,uintah|cells as committed|-|plain|series|4,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,4,0,4.3930,,,pass,uintah|cells as committed|-|plain|series|4,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,4,142,5.4618,3,,truncate,uintah|cells as committed|-|plain|series|4,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,4,0,4.4018,,,pass,uintah|cells as committed|-|plain|series|4,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,4,0,4.5351,0,1,pass,uintah|cells as committed|-|plain|series|4,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,4,0,4.4259,,,pass,uintah|cells as committed|-|plain|series|4,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,5,143,5.6463,3,,truncate,uintah|cells as committed|-|plain|series|5,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,5,0,4.4290,,,pass,uintah|cells as committed|-|plain|series|5,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,5,143,5.6636,3,,truncate,uintah|cells as committed|-|plain|series|5,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,5,0,4.4619,,,pass,uintah|cells as committed|-|plain|series|5,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,5,142,5.4572,3,,truncate,uintah|cells as committed|-|plain|series|5,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,5,0,4.3578,,,pass,uintah|cells as committed|-|plain|series|5,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,5,0,4.5321,0,1,pass,uintah|cells as committed|-|plain|series|5,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,5,0,4.4141,,,pass,uintah|cells as committed|-|plain|series|5,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,6,142,5.6888,3,,truncate,uintah|cells as committed|-|plain|series|6,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,6,0,4.4222,,,pass,uintah|cells as committed|-|plain|series|6,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,6,142,5.6751,3,,truncate,uintah|cells as committed|-|plain|series|6,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,6,0,4.4472,,,pass,uintah|cells as committed|-|plain|series|6,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,6,142,5.4667,3,,truncate,uintah|cells as committed|-|plain|series|6,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,6,0,4.3659,,,pass,uintah|cells as committed|-|plain|series|6,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,6,0,4.5212,0,1,pass,uintah|cells as committed|-|plain|series|6,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,6,0,4.4271,,,pass,uintah|cells as committed|-|plain|series|6,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,7,142,5.4901,3,,truncate,uintah|cells as committed|-|plain|series|7,a-p13,"4-5,9,13-17,44-45,49,53-57",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,7,0,4.4153,,,pass,uintah|cells as committed|-|plain|series|7,a-p13,"4-5,9,13-17,44-45,49,53-57",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,7,142,5.4651,3,1,truncate,uintah|cells as committed|-|plain|series|7,a-p13,"4-5,9,13-17,44-45,49,53-57",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,7,0,4.4066,,,pass,uintah|cells as committed|-|plain|series|7,a-p13,"4-5,9,13-17,44-45,49,53-57",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,7,0,4.4492,3,1,pass,uintah|cells as committed|-|plain|series|7,a-p13,"4-5,9,13-17,44-45,49,53-57",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,2,-nthreads 2,7,0,4.3610,,,pass,uintah|cells as committed|-|plain|series|7,a-p13,"4-5,9,13-17,44-45,49,53-57",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,7,0,4.5052,0,1,pass,uintah|cells as committed|-|plain|series|7,a-p13,"4-5,9,13-17,44-45,49,53-57",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,7,0,4.4268,,,pass,uintah|cells as committed|-|plain|series|7,a-p13,"4-5,9,13-17,44-45,49,53-57",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,8,142,5.5191,3,1,truncate,uintah|cells as committed|-|plain|series|8,a-p13,"8-15,48-55",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,8,0,4.4248,,,pass,uintah|cells as committed|-|plain|series|8,a-p13,"8-15,48-55",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,8,143,5.5525,3,1,truncate,uintah|cells as committed|-|plain|series|8,a-p13,"8-15,48-55",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,8,0,4.4122,,,pass,uintah|cells as committed|-|plain|series|8,a-p13,"8-15,48-55",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,8,0,4.4488,3,1,pass,uintah|cells as committed|-|plain|series|8,a-p13,"8-15,48-55",3,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,2,-nthreads 2,8,0,4.3679,,,pass,uintah|cells as committed|-|plain|series|8,a-p13,"8-15,48-55",3,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,8,0,4.4959,0,1,pass,uintah|cells as committed|-|plain|series|8,a-p13,"8-15,48-55",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,8,0,4.3954,,,pass,uintah|cells as committed|-|plain|series|8,a-p13,"8-15,48-55",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,9,143,5.6168,3,,truncate,uintah|cells as committed|-|plain|series|9,a-p13,"0-7,40-47",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,9,0,4.4202,,,pass,uintah|cells as committed|-|plain|series|9,a-p13,"0-7,40-47",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,9,142,5.5659,3,,truncate,uintah|cells as committed|-|plain|series|9,a-p13,"0-7,40-47",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,9,0,4.3981,,,pass,uintah|cells as committed|-|plain|series|9,a-p13,"0-7,40-47",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,9,142,5.4537,3,,truncate,uintah|cells as committed|-|plain|series|9,a-p13,"0-7,40-47",3,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,9,0,4.3634,,,pass,uintah|cells as committed|-|plain|series|9,a-p13,"0-7,40-47",3,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,9,0,4.4952,0,1,pass,uintah|cells as committed|-|plain|series|9,a-p13,"0-7,40-47",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,9,0,4.3940,,,pass,uintah|cells as committed|-|plain|series|9,a-p13,"0-7,40-47",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,10,143,5.4942,3,1,truncate,uintah|cells as committed|-|plain|series|10,a-p13,"8-15,48-55",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,10,0,4.4043,,,pass,uintah|cells as committed|-|plain|series|10,a-p13,"8-15,48-55",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,10,142,5.4576,3,1,truncate,uintah|cells as committed|-|plain|series|10,a-p13,"8-15,48-55",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,10,0,4.3841,,,pass,uintah|cells as committed|-|plain|series|10,a-p13,"8-15,48-55",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,10,0,4.4532,3,1,pass,uintah|cells as committed|-|plain|series|10,a-p13,"8-15,48-55",3,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,2,-nthreads 2,10,0,4.3375,,,pass,uintah|cells as committed|-|plain|series|10,a-p13,"8-15,48-55",3,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,10,0,4.5214,0,1,pass,uintah|cells as committed|-|plain|series|10,a-p13,"8-15,48-55",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,10,0,4.3885,,,pass,uintah|cells as committed|-|plain|series|10,a-p13,"8-15,48-55",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,11,142,5.6784,3,,truncate,uintah|cells as committed|-|plain|series|11,a-p13,"0-7,40-47",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,11,0,4.4214,,,pass,uintah|cells as committed|-|plain|series|11,a-p13,"0-7,40-47",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,11,142,5.6066,3,,truncate,uintah|cells as committed|-|plain|series|11,a-p13,"0-7,40-47",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,11,0,4.4019,,,pass,uintah|cells as committed|-|plain|series|11,a-p13,"0-7,40-47",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,11,142,5.4604,3,,truncate,uintah|cells as committed|-|plain|series|11,a-p13,"0-7,40-47",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,11,0,4.3738,,,pass,uintah|cells as committed|-|plain|series|11,a-p13,"0-7,40-47",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,11,0,4.4845,0,1,pass,uintah|cells as committed|-|plain|series|11,a-p13,"0-7,40-47",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,11,0,4.3995,,,pass,uintah|cells as committed|-|plain|series|11,a-p13,"0-7,40-47",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,12,143,5.6131,3,,truncate,uintah|cells as committed|-|plain|series|12,a-p13,"0-3,8-11,40-43,48-51",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,12,0,4.4069,,,pass,uintah|cells as committed|-|plain|series|12,a-p13,"0-3,8-11,40-43,48-51",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,12,142,5.6066,3,,truncate,uintah|cells as committed|-|plain|series|12,a-p13,"0-3,8-11,40-43,48-51",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,12,0,4.4214,,,pass,uintah|cells as committed|-|plain|series|12,a-p13,"0-3,8-11,40-43,48-51",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,12,142,5.4631,3,,truncate,uintah|cells as committed|-|plain|series|12,a-p13,"0-3,8-11,40-43,48-51",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,12,0,4.3665,,,pass,uintah|cells as committed|-|plain|series|12,a-p13,"0-3,8-11,40-43,48-51",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,12,0,4.5316,0,1,pass,uintah|cells as committed|-|plain|series|12,a-p13,"0-3,8-11,40-43,48-51",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,12,0,4.4091,,,pass,uintah|cells as committed|-|plain|series|12,a-p13,"0-3,8-11,40-43,48-51",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,13,142,5.8616,3,,truncate,uintah|cells as committed|-|plain|series|13,a-p13,"0-6,9,40-46,49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,13,0,4.4446,,,pass,uintah|cells as committed|-|plain|series|13,a-p13,"0-6,9,40-46,49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,13,143,5.6514,3,,truncate,uintah|cells as committed|-|plain|series|13,a-p13,"0-6,9,40-46,49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,13,0,4.4003,,,pass,uintah|cells as committed|-|plain|series|13,a-p13,"0-6,9,40-46,49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,13,142,5.4614,3,,truncate,uintah|cells as committed|-|plain|series|13,a-p13,"0-6,9,40-46,49",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,13,0,4.3649,,,pass,uintah|cells as committed|-|plain|series|13,a-p13,"0-6,9,40-46,49",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,13,0,4.5606,0,1,pass,uintah|cells as committed|-|plain|series|13,a-p13,"0-6,9,40-46,49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,13,0,4.4149,,,pass,uintah|cells as committed|-|plain|series|13,a-p13,"0-6,9,40-46,49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,14,143,5.6512,3,,truncate,uintah|cells as committed|-|plain|series|14,a-p13,"0-1,4-6,8-10,40,42,44-49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,14,0,4.4090,,,pass,uintah|cells as committed|-|plain|series|14,a-p13,"0-1,4-6,8-10,40,42,44-49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,14,143,5.6558,3,,truncate,uintah|cells as committed|-|plain|series|14,a-p13,"0-1,4-6,8-10,40,42,44-49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,14,0,4.4178,,,pass,uintah|cells as committed|-|plain|series|14,a-p13,"0-1,4-6,8-10,40,42,44-49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,14,142,5.4801,3,,truncate,uintah|cells as committed|-|plain|series|14,a-p13,"0-1,4-6,8-10,40,42,44-49",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,14,0,4.3718,,,pass,uintah|cells as committed|-|plain|series|14,a-p13,"0-1,4-6,8-10,40,42,44-49",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,14,0,4.5444,0,1,pass,uintah|cells as committed|-|plain|series|14,a-p13,"0-1,4-6,8-10,40,42,44-49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,14,0,4.4332,,,pass,uintah|cells as committed|-|plain|series|14,a-p13,"0-1,4-6,8-10,40,42,44-49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,15,142,5.6511,3,,truncate,uintah|cells as committed|-|plain|series|15,a-p13,"0-6,9,40-46,48",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,15,0,4.4429,,,pass,uintah|cells as committed|-|plain|series|15,a-p13,"0-6,9,40-46,48",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,15,143,5.6460,3,,truncate,uintah|cells as committed|-|plain|series|15,a-p13,"0-6,9,40-46,48",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,15,0,4.4767,,,pass,uintah|cells as committed|-|plain|series|15,a-p13,"0-6,9,40-46,48",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,15,142,5.5621,3,1,truncate,uintah|cells as committed|-|plain|series|15,a-p13,"0-6,9,40-46,48",4,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,15,0,4.3843,,,pass,uintah|cells as committed|-|plain|series|15,a-p13,"0-6,9,40-46,48",4,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,15,0,4.5996,0,1,pass,uintah|cells as committed|-|plain|series|15,a-p13,"0-6,9,40-46,48",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,15,0,4.4233,,,pass,uintah|cells as committed|-|plain|series|15,a-p13,"0-6,9,40-46,48",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,16,143,5.6483,3,,truncate,uintah|cells as committed|-|plain|series|16,a-p13,"0-6,9,40-46,48",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,16,0,4.3950,,,pass,uintah|cells as committed|-|plain|series|16,a-p13,"0-6,9,40-46,48",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,16,143,5.6403,3,,truncate,uintah|cells as committed|-|plain|series|16,a-p13,"0-6,9,40-46,48",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,16,0,4.4211,,,pass,uintah|cells as committed|-|plain|series|16,a-p13,"0-6,9,40-46,48",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,16,142,5.4585,3,,truncate,uintah|cells as committed|-|plain|series|16,a-p13,"0-6,9,40-46,48",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,16,0,4.3804,,,pass,uintah|cells as committed|-|plain|series|16,a-p13,"0-6,9,40-46,48",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,16,0,4.5119,0,1,pass,uintah|cells as committed|-|plain|series|16,a-p13,"0-6,9,40-46,48",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,16,0,4.4344,,,pass,uintah|cells as committed|-|plain|series|16,a-p13,"0-6,9,40-46,48",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,17,143,5.6405,3,,truncate,uintah|cells as committed|-|plain|series|17,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,17,0,4.4130,,,pass,uintah|cells as committed|-|plain|series|17,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,17,143,5.6319,3,,truncate,uintah|cells as committed|-|plain|series|17,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,17,0,4.4284,,,pass,uintah|cells as committed|-|plain|series|17,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,17,142,5.4667,3,,truncate,uintah|cells as committed|-|plain|series|17,a-p13,"0-7,40-47",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,17,0,4.3650,,,pass,uintah|cells as committed|-|plain|series|17,a-p13,"0-7,40-47",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,17,0,4.5071,0,1,pass,uintah|cells as committed|-|plain|series|17,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,17,0,4.3903,,,pass,uintah|cells as committed|-|plain|series|17,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,18,142,4.4953,3,1,truncate,uintah|cells as committed|-|plain|series|18,a-p13,"5-9,12-13,43-48,51-53",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,18,0,4.4063,,,pass,uintah|cells as committed|-|plain|series|18,a-p13,"5-9,12-13,43-48,51-53",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,18,143,5.4836,3,1,truncate,uintah|cells as committed|-|plain|series|18,a-p13,"5-9,12-13,43-48,51-53",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,18,0,4.3955,,,pass,uintah|cells as committed|-|plain|series|18,a-p13,"5-9,12-13,43-48,51-53",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,18,124,45.028,3,1,hang,uintah|cells as committed|-|plain|series|18,a-p13,"5-9,12-13,43-48,51-53",4,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,18,0,4.3706,,,pass,uintah|cells as committed|-|plain|series|18,a-p13,"5-9,12-13,43-48,51-53",4,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,18,0,4.5004,0,1,pass,uintah|cells as committed|-|plain|series|18,a-p13,"5-9,12-13,43-48,51-53",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,18,0,4.3881,,,pass,uintah|cells as committed|-|plain|series|18,a-p13,"5-9,12-13,43-48,51-53",4,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,19,142,5.6407,3,,truncate,uintah|cells as committed|-|plain|series|19,a-p13,"0-7,40-47",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,19,0,4.4281,,,pass,uintah|cells as committed|-|plain|series|19,a-p13,"0-7,40-47",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,19,142,5.6033,3,,truncate,uintah|cells as committed|-|plain|series|19,a-p13,"0-7,40-47",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,19,0,4.4208,,,pass,uintah|cells as committed|-|plain|series|19,a-p13,"0-7,40-47",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,19,142,5.4640,3,,truncate,uintah|cells as committed|-|plain|series|19,a-p13,"0-7,40-47",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,19,0,4.3727,,,pass,uintah|cells as committed|-|plain|series|19,a-p13,"0-7,40-47",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,19,0,4.5520,0,1,pass,uintah|cells as committed|-|plain|series|19,a-p13,"0-7,40-47",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,19,0,4.3913,,,pass,uintah|cells as committed|-|plain|series|19,a-p13,"0-7,40-47",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,20,142,5.6706,3,,truncate,uintah|cells as committed|-|plain|series|20,a-p13,"0-3,7-10,40-43,47-50",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,20,0,4.4313,,,pass,uintah|cells as committed|-|plain|series|20,a-p13,"0-3,7-10,40-43,47-50",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,20,142,5.6197,3,,truncate,uintah|cells as committed|-|plain|series|20,a-p13,"0-3,7-10,40-43,47-50",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,20,0,4.4131,,,pass,uintah|cells as committed|-|plain|series|20,a-p13,"0-3,7-10,40-43,47-50",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,20,142,5.4464,3,,truncate,uintah|cells as committed|-|plain|series|20,a-p13,"0-3,7-10,40-43,47-50",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,20,0,4.3532,,,pass,uintah|cells as committed|-|plain|series|20,a-p13,"0-3,7-10,40-43,47-50",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,20,0,4.5043,0,1,pass,uintah|cells as committed|-|plain|series|20,a-p13,"0-3,7-10,40-43,47-50",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,20,0,4.4167,,,pass,uintah|cells as committed|-|plain|series|20,a-p13,"0-3,7-10,40-43,47-50",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,21,142,5.4771,3,1,truncate,uintah|cells as committed|-|plain|series|21,a-p13,"4,9-15,44,48-54",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,21,0,4.4127,,,pass,uintah|cells as committed|-|plain|series|21,a-p13,"4,9-15,44,48-54",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,21,142,5.4981,3,1,truncate,uintah|cells as committed|-|plain|series|21,a-p13,"4,9-15,44,48-54",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,21,0,4.4198,,,pass,uintah|cells as committed|-|plain|series|21,a-p13,"4,9-15,44,48-54",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,21,142,5.4195,3,,truncate,uintah|cells as committed|-|plain|series|21,a-p13,"4,9-15,44,48-54",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,21,0,4.3723,,,pass,uintah|cells as committed|-|plain|series|21,a-p13,"4,9-15,44,48-54",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,21,0,4.5213,0,1,pass,uintah|cells as committed|-|plain|series|21,a-p13,"4,9-15,44,48-54",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,21,0,4.3988,,,pass,uintah|cells as committed|-|plain|series|21,a-p13,"4,9-15,44,48-54",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,22,142,5.6791,3,,truncate,uintah|cells as committed|-|plain|series|22,a-p13,"0-4,6,8,10,40-45,47,49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,22,0,4.4025,,,pass,uintah|cells as committed|-|plain|series|22,a-p13,"0-4,6,8,10,40-45,47,49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,22,142,5.6232,3,,truncate,uintah|cells as committed|-|plain|series|22,a-p13,"0-4,6,8,10,40-45,47,49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,22,0,4.4086,,,pass,uintah|cells as committed|-|plain|series|22,a-p13,"0-4,6,8,10,40-45,47,49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,22,142,5.4639,3,,truncate,uintah|cells as committed|-|plain|series|22,a-p13,"0-4,6,8,10,40-45,47,49",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,22,0,4.3641,,,pass,uintah|cells as committed|-|plain|series|22,a-p13,"0-4,6,8,10,40-45,47,49",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,22,0,4.5056,0,1,pass,uintah|cells as committed|-|plain|series|22,a-p13,"0-4,6,8,10,40-45,47,49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,22,0,4.4012,,,pass,uintah|cells as committed|-|plain|series|22,a-p13,"0-4,6,8,10,40-45,47,49",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,23,142,5.4799,3,,truncate,uintah|cells as committed|-|plain|series|23,a-p13,"7-10,13-16,46-48,52-56",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,23,0,4.4299,,,pass,uintah|cells as committed|-|plain|series|23,a-p13,"7-10,13-16,46-48,52-56",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,23,142,5.5291,3,1,truncate,uintah|cells as committed|-|plain|series|23,a-p13,"7-10,13-16,46-48,52-56",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,23,0,4.4214,,,pass,uintah|cells as committed|-|plain|series|23,a-p13,"7-10,13-16,46-48,52-56",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,23,142,5.4150,3,,truncate,uintah|cells as committed|-|plain|series|23,a-p13,"7-10,13-16,46-48,52-56",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,23,0,4.3698,,,pass,uintah|cells as committed|-|plain|series|23,a-p13,"7-10,13-16,46-48,52-56",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,23,0,4.4847,0,1,pass,uintah|cells as committed|-|plain|series|23,a-p13,"7-10,13-16,46-48,52-56",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,23,0,4.4047,,,pass,uintah|cells as committed|-|plain|series|23,a-p13,"7-10,13-16,46-48,52-56",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,24,142,5.6153,3,,truncate,uintah|cells as committed|-|plain|series|24,a-p13,"0-8,40-43,45-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,24,0,4.4059,,,pass,uintah|cells as committed|-|plain|series|24,a-p13,"0-8,40-43,45-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,24,142,5.6264,3,,truncate,uintah|cells as committed|-|plain|series|24,a-p13,"0-8,40-43,45-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,24,0,4.4112,,,pass,uintah|cells as committed|-|plain|series|24,a-p13,"0-8,40-43,45-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,24,142,5.4667,3,,truncate,uintah|cells as committed|-|plain|series|24,a-p13,"0-8,40-43,45-47",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,24,0,4.3673,,,pass,uintah|cells as committed|-|plain|series|24,a-p13,"0-8,40-43,45-47",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,24,0,4.5023,0,1,pass,uintah|cells as committed|-|plain|series|24,a-p13,"0-8,40-43,45-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,24,0,4.4159,,,pass,uintah|cells as committed|-|plain|series|24,a-p13,"0-8,40-43,45-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,25,143,4.5084,3,1,truncate,uintah|cells as committed|-|plain|series|25,a-p13,"6,8-15,48-54",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,25,0,4.4302,,,pass,uintah|cells as committed|-|plain|series|25,a-p13,"6,8-15,48-54",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,25,143,5.4653,3,1,truncate,uintah|cells as committed|-|plain|series|25,a-p13,"6,8-15,48-54",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,25,0,4.4256,,,pass,uintah|cells as committed|-|plain|series|25,a-p13,"6,8-15,48-54",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,25,142,5.4087,3,,truncate,uintah|cells as committed|-|plain|series|25,a-p13,"6,8-15,48-54",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,25,0,4.3761,,,pass,uintah|cells as committed|-|plain|series|25,a-p13,"6,8-15,48-54",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,25,0,4.5170,0,1,pass,uintah|cells as committed|-|plain|series|25,a-p13,"6,8-15,48-54",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,25,0,4.4459,,,pass,uintah|cells as committed|-|plain|series|25,a-p13,"6,8-15,48-54",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,26,142,5.6557,3,,truncate,uintah|cells as committed|-|plain|series|26,a-p13,"0-3,5-9,40-42,46-49",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,26,0,4.4016,,,pass,uintah|cells as committed|-|plain|series|26,a-p13,"0-3,5-9,40-42,46-49",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,26,142,5.6090,3,,truncate,uintah|cells as committed|-|plain|series|26,a-p13,"0-3,5-9,40-42,46-49",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,26,0,4.4232,,,pass,uintah|cells as committed|-|plain|series|26,a-p13,"0-3,5-9,40-42,46-49",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,26,142,5.4747,3,,truncate,uintah|cells as committed|-|plain|series|26,a-p13,"0-3,5-9,40-42,46-49",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,26,0,4.3717,,,pass,uintah|cells as committed|-|plain|series|26,a-p13,"0-3,5-9,40-42,46-49",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,26,0,4.4917,0,1,pass,uintah|cells as committed|-|plain|series|26,a-p13,"0-3,5-9,40-42,46-49",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,26,0,4.4159,,,pass,uintah|cells as committed|-|plain|series|26,a-p13,"0-3,5-9,40-42,46-49",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,27,0,4.5573,3,1,pass,uintah|cells as committed|-|plain|series|27,a-p13,"7-8,10-13,16,41,46-48,50-52,55-56",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,-nthreads 2,27,0,4.4267,,,pass,uintah|cells as committed|-|plain|series|27,a-p13,"7-8,10-13,16,41,46-48,50-52,55-56",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,27,142,5.5385,3,1,truncate,uintah|cells as committed|-|plain|series|27,a-p13,"7-8,10-13,16,41,46-48,50-52,55-56",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,27,0,4.4209,,,pass,uintah|cells as committed|-|plain|series|27,a-p13,"7-8,10-13,16,41,46-48,50-52,55-56",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,27,142,5.4314,3,,truncate,uintah|cells as committed|-|plain|series|27,a-p13,"7-8,10-13,16,41,46-48,50-52,55-56",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,27,0,4.3717,,,pass,uintah|cells as committed|-|plain|series|27,a-p13,"7-8,10-13,16,41,46-48,50-52,55-56",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,27,0,4.5216,0,1,pass,uintah|cells as committed|-|plain|series|27,a-p13,"7-8,10-13,16,41,46-48,50-52,55-56",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,27,0,4.4061,,,pass,uintah|cells as committed|-|plain|series|27,a-p13,"7-8,10-13,16,41,46-48,50-52,55-56",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,28,143,5.6098,3,,truncate,uintah|cells as committed|-|plain|series|28,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,28,0,4.3879,,,pass,uintah|cells as committed|-|plain|series|28,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,28,142,5.6656,3,,truncate,uintah|cells as committed|-|plain|series|28,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,28,0,4.4161,,,pass,uintah|cells as committed|-|plain|series|28,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,28,142,5.4579,3,,truncate,uintah|cells as committed|-|plain|series|28,a-p13,"0-7,40-47",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,28,0,4.3562,,,pass,uintah|cells as committed|-|plain|series|28,a-p13,"0-7,40-47",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,28,0,4.4850,0,1,pass,uintah|cells as committed|-|plain|series|28,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,28,0,4.4383,,,pass,uintah|cells as committed|-|plain|series|28,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,29,142,4.4805,3,,truncate,uintah|cells as committed|-|plain|series|29,a-p13,"2-3,5,7,9-11,14,41-43,45,47-48,50-51",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,29,0,4.4990,,,pass,uintah|cells as committed|-|plain|series|29,a-p13,"2-3,5,7,9-11,14,41-43,45,47-48,50-51",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,29,142,5.4883,3,1,truncate,uintah|cells as committed|-|plain|series|29,a-p13,"2-3,5,7,9-11,14,41-43,45,47-48,50-51",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,29,0,4.4206,,,pass,uintah|cells as committed|-|plain|series|29,a-p13,"2-3,5,7,9-11,14,41-43,45,47-48,50-51",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,29,142,5.4335,3,,truncate,uintah|cells as committed|-|plain|series|29,a-p13,"2-3,5,7,9-11,14,41-43,45,47-48,50-51",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,29,0,4.3715,,,pass,uintah|cells as committed|-|plain|series|29,a-p13,"2-3,5,7,9-11,14,41-43,45,47-48,50-51",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,29,0,4.5572,0,1,pass,uintah|cells as committed|-|plain|series|29,a-p13,"2-3,5,7,9-11,14,41-43,45,47-48,50-51",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,29,0,4.4292,,,pass,uintah|cells as committed|-|plain|series|29,a-p13,"2-3,5,7,9-11,14,41-43,45,47-48,50-51",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,30,142,5.6623,3,,truncate,uintah|cells as committed|-|plain|series|30,a-p13,"0-5,11,40-45,47-48,51",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,30,0,4.4365,,,pass,uintah|cells as committed|-|plain|series|30,a-p13,"0-5,11,40-45,47-48,51",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,30,142,5.6702,3,,truncate,uintah|cells as committed|-|plain|series|30,a-p13,"0-5,11,40-45,47-48,51",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,30,0,4.4344,,,pass,uintah|cells as committed|-|plain|series|30,a-p13,"0-5,11,40-45,47-48,51",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,30,142,5.4535,3,,truncate,uintah|cells as committed|-|plain|series|30,a-p13,"0-5,11,40-45,47-48,51",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,30,0,4.3609,,,pass,uintah|cells as committed|-|plain|series|30,a-p13,"0-5,11,40-45,47-48,51",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,30,0,4.5406,0,1,pass,uintah|cells as committed|-|plain|series|30,a-p13,"0-5,11,40-45,47-48,51",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,30,0,4.4400,,,pass,uintah|cells as committed|-|plain|series|30,a-p13,"0-5,11,40-45,47-48,51",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,31,142,5.7174,3,,truncate,uintah|cells as committed|-|plain|series|31,a-p13,"0-7,11,40-44,46,50",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,31,0,4.4283,,,pass,uintah|cells as committed|-|plain|series|31,a-p13,"0-7,11,40-44,46,50",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,31,142,5.6522,3,,truncate,uintah|cells as committed|-|plain|series|31,a-p13,"0-7,11,40-44,46,50",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,31,0,4.4118,,,pass,uintah|cells as committed|-|plain|series|31,a-p13,"0-7,11,40-44,46,50",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,31,142,5.4851,3,,truncate,uintah|cells as committed|-|plain|series|31,a-p13,"0-7,11,40-44,46,50",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,31,0,4.3782,,,pass,uintah|cells as committed|-|plain|series|31,a-p13,"0-7,11,40-44,46,50",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,31,0,4.5402,0,1,pass,uintah|cells as committed|-|plain|series|31,a-p13,"0-7,11,40-44,46,50",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,31,0,4.4015,,,pass,uintah|cells as committed|-|plain|series|31,a-p13,"0-7,11,40-44,46,50",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,32,143,5.6518,3,,truncate,uintah|cells as committed|-|plain|series|32,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,32,0,4.4439,,,pass,uintah|cells as committed|-|plain|series|32,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,32,143,5.6461,3,,truncate,uintah|cells as committed|-|plain|series|32,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,32,0,4.4227,,,pass,uintah|cells as committed|-|plain|series|32,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,32,142,5.4653,3,,truncate,uintah|cells as committed|-|plain|series|32,a-p13,"0-7,40-47",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,32,0,4.3643,,,pass,uintah|cells as committed|-|plain|series|32,a-p13,"0-7,40-47",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,32,0,4.5032,0,1,pass,uintah|cells as committed|-|plain|series|32,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,32,0,4.4286,,,pass,uintah|cells as committed|-|plain|series|32,a-p13,"0-7,40-47",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,33,143,5.7129,3,,truncate,uintah|cells as committed|-|plain|series|33,a-p13,"0-4,6,13-15,40-44,50,55",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,33,0,4.4242,,,pass,uintah|cells as committed|-|plain|series|33,a-p13,"0-4,6,13-15,40-44,50,55",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,33,142,4.6970,3,,truncate,uintah|cells as committed|-|plain|series|33,a-p13,"0-4,6,13-15,40-44,50,55",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,33,0,4.4422,,,pass,uintah|cells as committed|-|plain|series|33,a-p13,"0-4,6,13-15,40-44,50,55",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,33,142,5.4808,3,,truncate,uintah|cells as committed|-|plain|series|33,a-p13,"0-4,6,13-15,40-44,50,55",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,33,0,4.3804,,,pass,uintah|cells as committed|-|plain|series|33,a-p13,"0-4,6,13-15,40-44,50,55",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,33,0,4.5166,0,1,pass,uintah|cells as committed|-|plain|series|33,a-p13,"0-4,6,13-15,40-44,50,55",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,33,0,4.4274,,,pass,uintah|cells as committed|-|plain|series|33,a-p13,"0-4,6,13-15,40-44,50,55",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,34,143,5.6611,3,,truncate,uintah|cells as committed|-|plain|series|34,a-p13,"0-6,9,40-46,48",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,34,0,4.4228,,,pass,uintah|cells as committed|-|plain|series|34,a-p13,"0-6,9,40-46,48",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,34,143,4.6451,3,,truncate,uintah|cells as committed|-|plain|series|34,a-p13,"0-6,9,40-46,48",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,34,0,4.4481,,,pass,uintah|cells as committed|-|plain|series|34,a-p13,"0-6,9,40-46,48",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,34,142,5.4654,3,,truncate,uintah|cells as committed|-|plain|series|34,a-p13,"0-6,9,40-46,48",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,34,0,4.3718,,,pass,uintah|cells as committed|-|plain|series|34,a-p13,"0-6,9,40-46,48",7,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,34,0,4.5686,0,1,pass,uintah|cells as committed|-|plain|series|34,a-p13,"0-6,9,40-46,48",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,34,0,4.4368,,,pass,uintah|cells as committed|-|plain|series|34,a-p13,"0-6,9,40-46,48",7,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,35,143,5.4978,3,,truncate,uintah|cells as committed|-|plain|series|35,a-p13,"2-6,9-11,42-46,48-50",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,35,0,4.4218,,,pass,uintah|cells as committed|-|plain|series|35,a-p13,"2-6,9-11,42-46,48-50",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,35,142,5.4695,3,,truncate,uintah|cells as committed|-|plain|series|35,a-p13,"2-6,9-11,42-46,48-50",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,35,0,4.3795,,,pass,uintah|cells as committed|-|plain|series|35,a-p13,"2-6,9-11,42-46,48-50",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,35,0,4.4569,3,1,pass,uintah|cells as committed|-|plain|series|35,a-p13,"2-6,9-11,42-46,48-50",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,2,-nthreads 2,35,0,4.3785,,,pass,uintah|cells as committed|-|plain|series|35,a-p13,"2-6,9-11,42-46,48-50",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,35,0,4.5205,0,1,pass,uintah|cells as committed|-|plain|series|35,a-p13,"2-6,9-11,42-46,48-50",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,35,0,4.4233,,,pass,uintah|cells as committed|-|plain|series|35,a-p13,"2-6,9-11,42-46,48-50",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,36,143,5.6728,3,,truncate,uintah|cells as committed|-|plain|series|36,a-p13,"0-4,9,13-15,40-43,52-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,36,0,4.4292,,,pass,uintah|cells as committed|-|plain|series|36,a-p13,"0-4,9,13-15,40-43,52-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,36,142,5.6160,3,,truncate,uintah|cells as committed|-|plain|series|36,a-p13,"0-4,9,13-15,40-43,52-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,36,0,4.4324,,,pass,uintah|cells as committed|-|plain|series|36,a-p13,"0-4,9,13-15,40-43,52-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,36,142,5.4685,3,,truncate,uintah|cells as committed|-|plain|series|36,a-p13,"0-4,9,13-15,40-43,52-54",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,36,0,4.3489,,,pass,uintah|cells as committed|-|plain|series|36,a-p13,"0-4,9,13-15,40-43,52-54",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,36,0,4.5358,0,1,pass,uintah|cells as committed|-|plain|series|36,a-p13,"0-4,9,13-15,40-43,52-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,36,0,4.4262,,,pass,uintah|cells as committed|-|plain|series|36,a-p13,"0-4,9,13-15,40-43,52-54",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,37,142,5.6589,3,,truncate,uintah|cells as committed|-|plain|series|37,a-p13,"0-7,40-47",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,37,0,4.4280,,,pass,uintah|cells as committed|-|plain|series|37,a-p13,"0-7,40-47",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,37,143,5.6286,3,,truncate,uintah|cells as committed|-|plain|series|37,a-p13,"0-7,40-47",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,37,0,4.3990,,,pass,uintah|cells as committed|-|plain|series|37,a-p13,"0-7,40-47",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,37,142,5.4769,3,,truncate,uintah|cells as committed|-|plain|series|37,a-p13,"0-7,40-47",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,37,0,4.3593,,,pass,uintah|cells as committed|-|plain|series|37,a-p13,"0-7,40-47",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,37,0,4.5177,0,1,pass,uintah|cells as committed|-|plain|series|37,a-p13,"0-7,40-47",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,37,0,4.4361,,,pass,uintah|cells as committed|-|plain|series|37,a-p13,"0-7,40-47",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,38,142,5.5187,3,,truncate,uintah|cells as committed|-|plain|series|38,a-p13,"3-4,6-7,10,13-16,43,46,50,52-55",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,38,0,4.4175,,,pass,uintah|cells as committed|-|plain|series|38,a-p13,"3-4,6-7,10,13-16,43,46,50,52-55",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,38,142,5.4767,3,,truncate,uintah|cells as committed|-|plain|series|38,a-p13,"3-4,6-7,10,13-16,43,46,50,52-55",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,38,0,4.4213,,,pass,uintah|cells as committed|-|plain|series|38,a-p13,"3-4,6-7,10,13-16,43,46,50,52-55",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,38,142,5.4091,3,,truncate,uintah|cells as committed|-|plain|series|38,a-p13,"3-4,6-7,10,13-16,43,46,50,52-55",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,38,0,4.3665,,,pass,uintah|cells as committed|-|plain|series|38,a-p13,"3-4,6-7,10,13-16,43,46,50,52-55",6,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,38,0,4.5145,0,1,pass,uintah|cells as committed|-|plain|series|38,a-p13,"3-4,6-7,10,13-16,43,46,50,52-55",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,38,0,4.4200,,,pass,uintah|cells as committed|-|plain|series|38,a-p13,"3-4,6-7,10,13-16,43,46,50,52-55",6,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,39,142,5.6669,3,,truncate,uintah|cells as committed|-|plain|series|39,a-p13,"0-4,6,8-9,13,40-41,43,46,48,50,52",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,39,0,4.4278,,,pass,uintah|cells as committed|-|plain|series|39,a-p13,"0-4,6,8-9,13,40-41,43,46,48,50,52",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,39,143,5.6527,3,,truncate,uintah|cells as committed|-|plain|series|39,a-p13,"0-4,6,8-9,13,40-41,43,46,48,50,52",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,39,0,4.4449,,,pass,uintah|cells as committed|-|plain|series|39,a-p13,"0-4,6,8-9,13,40-41,43,46,48,50,52",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,39,142,5.4711,3,,truncate,uintah|cells as committed|-|plain|series|39,a-p13,"0-4,6,8-9,13,40-41,43,46,48,50,52",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,39,0,4.3895,,,pass,uintah|cells as committed|-|plain|series|39,a-p13,"0-4,6,8-9,13,40-41,43,46,48,50,52",5,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,39,0,4.5490,0,1,pass,uintah|cells as committed|-|plain|series|39,a-p13,"0-4,6,8-9,13,40-41,43,46,48,50,52",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,39,0,4.5295,,,pass,uintah|cells as committed|-|plain|series|39,a-p13,"0-4,6,8-9,13,40-41,43,46,48,50,52",5,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 2,40,142,5.6961,3,,truncate,uintah|cells as committed|-|plain|series|40,a-p13,"0-7,40-47",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 2,40,0,4.4249,,,pass,uintah|cells as committed|-|plain|series|40,a-p13,"0-7,40-47",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,-nthreads 4,40,142,5.6371,3,,truncate,uintah|cells as committed|-|plain|series|40,a-p13,"0-7,40-47",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,4,-nthreads 4,40,0,4.3782,,,pass,uintah|cells as committed|-|plain|series|40,a-p13,"0-7,40-47",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,2,-nthreads 2,40,142,5.4312,3,,truncate,uintah|cells as committed|-|plain|series|40,a-p13,"0-7,40-47",3,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mpich,fix,2,-nthreads 2,40,0,4.3676,,,pass,uintah|cells as committed|-|plain|series|40,a-p13,"0-7,40-47",3,44,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,plain,4,mpi-scheduler,40,0,4.4776,0,1,pass,uintah|cells as committed|-|plain|series|40,a-p13,"0-7,40-47",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mpich,fix,4,mpi-scheduler,40,0,4.4249,,,pass,uintah|cells as committed|-|plain|series|40,a-p13,"0-7,40-47",3,45,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed

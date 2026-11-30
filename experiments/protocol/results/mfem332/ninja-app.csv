@@ -1,0 +1,161 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,1,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"3-4,44-45",10,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,1,FINISHED,0.6,ok,False,False,,,a-p13,"3-4,44-45",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,1,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"3-4,9,16,44-45,49,52",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,1,FINISHED,0.6,ok,False,False,,,a-p13,"3-4,9,16,44-45,49,52",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,2,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"2,40,42,47",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,2,FINISHED,0.6,ok,False,False,,,a-p13,"2,40,42,47",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,2,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"2,9-10,12,40,42,47-48",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,2,FINISHED,0.6,ok,False,False,,,a-p13,"0,2-4,7,40,42,47",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,3,FINISHED,0.6,ok,False,False,,,a-p13,"7-8,47,55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,3,FINISHED,0.6,ok,False,False,,,a-p13,"7-8,47,55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,3,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"5-6,11,45-46,49-51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,3,FINISHED,0.6,ok,False,False,,,a-p13,"5-6,11,45-46,49-51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,4,FINISHED,0.6,ok,False,False,,,a-p13,"17,55-57",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,4,FINISHED,0.6,ok,False,False,,,a-p13,"17,55-57",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,4,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"3-4,17,43-44,55-57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,4,FINISHED,0.6,ok,False,False,,,a-p13,"3-4,17,43-44,55-57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,5,FINISHED,0.5,ok,False,False,,,a-p13,"44,50,54-55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,5,FINISHED,0.6,ok,False,False,,,a-p13,"44,50,54-55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,5,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"12-13,17,51,53,55-57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,5,FINISHED,0.6,ok,False,False,,,a-p13,"12-13,17,51,53,55-57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,6,FINISHED,0.6,ok,False,False,,,a-p13,"4,12,43,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,6,FINISHED,0.5,ok,False,False,,,a-p13,"4,12,43,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,6,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"11,14-17,55-57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,6,FINISHED,0.6,ok,False,False,,,a-p13,"4,11-12,14-15,43,51,55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,7,FINISHED,0.6,ok,False,False,,,a-p13,"10,50,53-54",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,7,FINISHED,0.6,ok,False,False,,,a-p13,"10,50,53-54",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,7,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"3,5-6,16,44-46,56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,7,FINISHED,0.6,ok,False,False,,,a-p13,"3,5-6,16,44-46,56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,8,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,40-41",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,8,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,40-41",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,8,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"3-4,12,41,43-44,48,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,8,FINISHED,0.6,ok,False,False,,,a-p13,"3-4,12,41,43-44,48,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,9,FINISHED,0.6,ok,False,False,,,a-p13,"11-12,15,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,9,FINISHED,0.6,ok,False,False,,,a-p13,"11-12,15,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,9,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"10-13,15,50-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,9,FINISHED,0.6,ok,False,False,,,a-p13,"10-13,15,50-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,10,FINISHED,0.6,ok,False,False,,,a-p13,"13,15,54-55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,10,FINISHED,0.5,ok,False,False,,,a-p13,"13,15,54-55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,10,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"9,13-15,49,53-55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,10,FINISHED,0.6,ok,False,False,,,a-p13,"9,13-15,49,53-55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,11,FINISHED,0.6,ok,False,False,,,a-p13,"11,13,51,57",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,11,FINISHED,0.6,ok,False,False,,,a-p13,"10-11,50-51",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,11,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"8-11,48-51",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,11,FINISHED,0.6,ok,False,False,,,a-p13,"8-11,48-51",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,12,FINISHED,0.6,ok,False,False,,,a-p13,"14-15,54-55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,12,FINISHED,0.6,ok,False,False,,,a-p13,"14-15,54-55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,12,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"9,11-13,49-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,12,FINISHED,0.7,ok,False,False,,,a-p13,"9,11-13,49-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,13,FINISHED,0.6,ok,False,False,,,a-p13,"15-16,55-56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,13,FINISHED,0.6,ok,False,False,,,a-p13,"2-3,42-43",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,13,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"2-5,42-45",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,13,FINISHED,0.6,ok,False,False,,,a-p13,"9-11,15-16,49-50,55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,14,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,40-41",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,14,FINISHED,0.5,ok,False,False,,,a-p13,"10,14,53-54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,14,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"6,8,10,14,45-47,53",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,14,FINISHED,0.6,ok,False,False,,,a-p13,"6,8-9,45-49",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,15,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"8-9,47-48",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,15,FINISHED,0.5,ok,False,False,,,a-p13,"17,54-56",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,15,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"0-1,4-5,40,42-44",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,15,FINISHED,0.7,ok,False,False,,,a-p13,"0-1,4-5,40,42-44",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,16,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"16,52,54,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,16,FINISHED,0.6,ok,False,False,,,a-p13,"16,55-57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,16,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"3,5-6,9,43,45-46,48",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,16,FINISHED,0.6,ok,False,False,,,a-p13,"6,9,11,45-46,48,51-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,17,FINISHED,0.6,ok,False,False,,,a-p13,"7-8,47,52",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,17,FINISHED,0.6,ok,False,False,,,a-p13,"7-8,47,52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,17,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"0-3,40-43",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,17,FINISHED,0.6,ok,False,False,,,a-p13,"0-3,40-43",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,18,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,40-41",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,18,FINISHED,0.6,ok,False,False,,,a-p13,"14-15,53-54",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,18,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"2-3,10-11,42-43,49-50",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,18,FINISHED,0.7,ok,False,False,,,a-p13,"0-1,5-6,40-41,45-46",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,19,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"8,13,45,47",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,19,FINISHED,0.6,ok,False,False,,,a-p13,"7,15-16,54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,19,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"8-9,12-13,48,51-53",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,19,FINISHED,0.6,ok,False,False,,,a-p13,"8-9,12-13,48,51-53",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,20,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,40-41",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,20,FINISHED,0.6,ok,False,False,,,a-p13,"16-17,56-57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,20,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"0-3,40-43",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,20,FINISHED,0.6,ok,False,False,,,a-p13,"0-3,40-43",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,21,FINISHED,0.6,ok,False,False,,,a-p13,"4-5,44-45",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,21,FINISHED,0.6,ok,False,False,,,a-p13,"13,52-53,55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,21,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"4-6,44-46,53,55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,21,FINISHED,0.7,ok,False,False,,,a-p13,"0-3,40-43",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,22,FINISHED,0.6,ok,False,False,,,a-p13,"7-8,47,53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,22,FINISHED,0.5,ok,False,False,,,a-p13,"11,14,50,53",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,22,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"0-1,14-15,40,42,54-55",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,22,FINISHED,0.6,ok,False,False,,,a-p13,"8,10-11,14,49-50,53-54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,23,FINISHED,0.6,ok,False,False,,,a-p13,"8,14,17,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,23,FINISHED,0.6,ok,False,False,,,a-p13,"8,14,17,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,23,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"14-17,53-56",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,23,FINISHED,0.6,ok,False,False,,,a-p13,"14-17,53-56",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,24,FINISHED,0.6,ok,False,False,,,a-p13,"11-12,51,56",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,24,FINISHED,0.6,ok,False,False,,,a-p13,"15-16,55-56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,24,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"0-3,40-43",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,24,FINISHED,0.7,ok,False,False,,,a-p13,"0-3,40-43",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,25,FINISHED,0.6,ok,False,False,,,a-p13,"14-15,54,56",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,25,FINISHED,0.6,ok,False,False,,,a-p13,"8-9,48,57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,25,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"12-15,52-55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,25,FINISHED,0.6,ok,False,False,,,a-p13,"14-17,53-56",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,26,FINISHED,0.6,ok,False,False,,,a-p13,"13-14,52-53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,26,FINISHED,0.6,ok,False,False,,,a-p13,"13-14,53,56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,26,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"6,9,12,46-48,51-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,26,FINISHED,0.6,ok,False,False,,,a-p13,"14-17,53-56",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,27,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"11-12,50-51",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,27,FINISHED,0.5,ok,False,False,,,a-p13,"11-12,50-51",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,27,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"11-12,14-15,51,54-55,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,27,FINISHED,0.6,ok,False,False,,,a-p13,"11-12,14-15,51,54-55,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,28,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,40,52",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,28,FINISHED,0.6,ok,False,False,,,a-p13,"11-12,48,51",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,28,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"0-3,40-43",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,28,FINISHED,0.6,ok,False,False,,,a-p13,"4-5,8,10-11,44,48,50",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,29,FINISHED,0.6,ok,False,False,,,a-p13,"6-7,46-47",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,29,FINISHED,0.6,ok,False,False,,,a-p13,"13-14,52-53",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,29,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"12-14,17,49,51,53-54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,29,FINISHED,0.6,ok,False,False,,,a-p13,"12-14,17,49,51,53-54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,30,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"3,5,42-43",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,30,FINISHED,0.6,ok,False,False,,,a-p13,"9,14,48,51",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,30,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"2,7,9-11,41,48,50",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,30,FINISHED,0.6,ok,False,False,,,a-p13,"6,8,11,14,44,46,50-51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,31,FINISHED,0.6,ok,False,False,,,a-p13,"14-15,45,56",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,31,FINISHED,0.6,ok,False,False,,,a-p13,"12,14,52,54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,31,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"6-7,11-12,46,50-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,31,FINISHED,0.6,ok,False,False,,,a-p13,"6-7,11-12,46,50-52",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,32,FINISHED,0.6,ok,False,False,,,a-p13,"11,13,17,52",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,32,FINISHED,0.6,ok,False,False,,,a-p13,"6-7,45-46",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,32,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"6-7,14-16,46-47,54",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,32,FINISHED,0.7,ok,False,False,,,a-p13,"3-5,43-45,50,53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,33,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"15-17,56",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,33,FINISHED,0.6,ok,False,False,,,a-p13,"15-17,56",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,33,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"2-5,42-45",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,33,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,6-7,40-41,46-47",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,34,FINISHED,0.6,ok,False,False,,,a-p13,"15-16,55-56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,34,FINISHED,0.6,ok,False,False,,,a-p13,"11,50,52,57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,34,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"11,13-15,52-53,55,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,34,FINISHED,0.6,ok,False,False,,,a-p13,"9,11,13-14,48,50,52-53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,35,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"10,49,51,53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,35,FINISHED,0.6,ok,False,False,,,a-p13,"10,49,51,53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,35,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"9-12,49-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,35,FINISHED,0.6,ok,False,False,,,a-p13,"9-12,49-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,36,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,7,40",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,36,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,7,40",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,36,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"0-1,4-5,40,43-45",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,36,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,4-5,40,43-45",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,37,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"13-14,52-53",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,37,FINISHED,0.5,ok,False,False,,,a-p13,"13-14,52-53",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,37,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"0-3,40-43",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,37,FINISHED,0.6,ok,False,False,,,a-p13,"7,13-14,46-47,52-54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,38,FINISHED,0.6,ok,False,False,,,a-p13,"8-9,48-49",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,38,FINISHED,0.5,ok,False,False,,,a-p13,"7,10,45,47",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,38,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"0-3,40-43",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,38,FINISHED,0.6,ok,False,False,,,a-p13,"0-3,40-43",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,39,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"15-16,54-55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,39,FINISHED,0.6,ok,False,False,,,a-p13,"15-16,54-55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,39,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"2,4,6,14,41-42,46,50",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,39,FINISHED,0.6,ok,False,False,,,a-p13,"14-16,50,54-57",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,ninja,app,40,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"13,52-53,56",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,ninja,app,40,FINISHED,0.6,ok,False,False,,,a-p13,"0-1,40,55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,ninja,app,40,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,a-p13,"0-3,40-43",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+mfem332,np8,8,openmpi,fix,3.4,ninja,app,40,FINISHED,0.6,ok,False,False,,,a-p13,"0-3,40-43",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed

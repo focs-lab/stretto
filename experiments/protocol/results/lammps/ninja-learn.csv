@@ -1,0 +1,9 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+lammps,np4,4,openmpi,bug,3a2da51a,ninja,learn,0,FINISHED,0.6,ok,False,False,,"{""learn"": ""attempt 1, 4/4 ranks wrote a file""}",a-p13,"9,13,50,53",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4,4,openmpi,fix,411c069b,ninja,learn,0,FINISHED,0.6,ok,False,False,,"{""learn"": ""attempt 1, 4/4 ranks wrote a file""}",a-p13,"9,13,50,53",7,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4-eager0,4,openmpi,fix,411c069b,ninja,learn,0,FINISHED,0.6,ok,False,False,,"{""learn"": ""attempt 1, 4/4 ranks wrote a file""}",a-p13,"9,13,50,53",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,bug,3a2da51a,ninja,learn,0,FINISHED,0.6,ok,False,False,,"{""learn"": ""attempt 1, 8/8 ranks wrote a file""}",a-p13,"9,13-14,16-17,50,53-54",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8,8,openmpi,fix,411c069b,ninja,learn,0,FINISHED,0.6,ok,False,False,,"{""learn"": ""attempt 1, 8/8 ranks wrote a file""}",a-p13,"4,9,12,44-45,50-52",4,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np8-eager0,8,openmpi,fix,411c069b,ninja,learn,0,FINISHED,0.8,ok,False,False,,"{""learn"": ""attempt 1, 8/8 ranks wrote a file""}",a-p13,"0-2,17,40-42,57",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+lammps,np4-eager0,4,openmpi,bug,3a2da51a,ninja,learn,0,TIMEOUT,1801.0,no 'Total wall time',True,True,learning run TIMEOUT,,a-p13,"11,15,55-56",6,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+lammps,np8-eager0,8,openmpi,bug,3a2da51a,ninja,learn,0,TIMEOUT,1801.0,no 'Total wall time',True,True,learning run TIMEOUT,,a-p13,"4,9,12,44-45,50-52",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure

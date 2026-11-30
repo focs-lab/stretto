@@ -1,0 +1,81 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,1,FINISHED,6.2,113 lines differ,True,True,,,a-p13,"2,40,42,53",16,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,1,FINISHED,6.1,ok,False,False,,,a-p13,"2,40,42,53",16,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,2,FINISHED,6.2,70 lines differ,True,True,,,a-p13,"49-51,53",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,2,FINISHED,6.3,ok,False,False,,,a-p13,"9,12,55,57",8,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,3,FINISHED,6.2,67 lines differ,True,True,,,a-p13,"15-17,56",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,3,FINISHED,6.1,ok,False,False,,,a-p13,"9-10,48,56",8,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,4,FINISHED,6.0,63 lines differ,True,True,,,a-p13,"6,45-46,56",7,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,4,FINISHED,6.1,ok,False,False,,,a-p13,"12-13,52,56",6,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,5,FINISHED,6.2,104 lines differ,True,True,,,a-p13,"8,49,53-54",8,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,5,FINISHED,5.9,ok,False,False,,,a-p13,"8,49,53-54",8,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,6,FINISHED,6.1,50 lines differ,True,True,,,a-p13,53-56,7,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,6,FINISHED,6.0,ok,False,False,,,a-p13,"12-13,51-52",6,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,7,FINISHED,6.2,110 lines differ,True,True,,,a-p13,"0-1,8,40",7,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,7,FINISHED,6.1,ok,False,False,,,a-p13,"0-1,8,40",7,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,8,FINISHED,6.1,87 lines differ,True,True,,,a-p13,"3,5,44-45",7,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,8,FINISHED,6.3,ok,False,False,,,a-p13,"3,5,44-45",7,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,9,FINISHED,6.1,77 lines differ,True,True,,,a-p13,"3-4,41,43",8,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,9,FINISHED,6.2,ok,False,False,,,a-p13,"3-4,41,43",8,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,10,FINISHED,5.9,56 lines differ,True,True,,,a-p13,"6,46,54-55",7,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,10,FINISHED,6.0,ok,False,False,,,a-p13,"6,46,54-55",7,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,11,FINISHED,6.2,66 lines differ,True,True,,,a-p13,"13,15,54-55",7,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,11,FINISHED,6.3,ok,False,False,,,a-p13,"16-17,56-57",7,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,12,FINISHED,6.1,79 lines differ,True,True,,,a-p13,"8,13,48,54",6,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,12,FINISHED,6.0,ok,False,False,,,a-p13,"8,13,48,54",6,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,13,FINISHED,6.0,81 lines differ,True,True,,,a-p13,"3,8,43,48",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,13,FINISHED,6.4,ok,False,False,,,a-p13,"3,8,43,48",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,14,FINISHED,6.1,60 lines differ,True,True,,,a-p13,"14,17,53-54",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,14,FINISHED,6.1,ok,False,False,,,a-p13,"4,43-44,57",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,15,FINISHED,6.2,117 lines differ,True,True,,,a-p13,"5-6,45-46",7,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,15,FINISHED,5.8,ok,False,False,,,a-p13,"5-6,45-46",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,16,FINISHED,6.1,67 lines differ,True,True,,,a-p13,"14-15,54,57",6,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,16,FINISHED,6.3,ok,False,False,,,a-p13,"14-15,54,57",6,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,17,FINISHED,6.1,26 lines differ,True,True,,,a-p13,"2-3,42-43",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,17,FINISHED,6.1,ok,False,False,,,a-p13,"0-1,40-41",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,18,FINISHED,6.1,35 lines differ,True,True,,,a-p13,"0-1,40-41",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,18,FINISHED,6.1,ok,False,False,,,a-p13,"5-6,45-46",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,19,FINISHED,6.1,91 lines differ,True,True,,,a-p13,"0-1,3,40",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,19,FINISHED,5.8,ok,False,False,,,a-p13,"2,41-42,51",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,20,FINISHED,6.0,122 lines differ,True,True,,,a-p13,"11-12,17,50",6,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,20,FINISHED,6.0,ok,False,False,,,a-p13,"16-17,55-56",6,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,21,FINISHED,6.2,111 lines differ,True,True,,,a-p13,"2,10,42,49",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,21,FINISHED,6.1,ok,False,False,,,a-p13,"0-1,40-41",8,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,22,FINISHED,6.1,80 lines differ,True,True,,,a-p13,"0-1,40,55",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,22,FINISHED,6.3,ok,False,False,,,a-p13,"0-1,40,55",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,23,FINISHED,6.0,41 lines differ,True,True,,,a-p13,"3,17,43,57",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,23,FINISHED,6.0,ok,False,False,,,a-p13,"6,8,45,47",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,24,FINISHED,6.0,50 lines differ,True,True,,,a-p13,"9-10,48,52",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,24,FINISHED,6.1,ok,False,False,,,a-p13,"15-16,55-56",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,25,FINISHED,6.1,50 lines differ,True,True,,,a-p13,"0-1,40-41",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,25,FINISHED,6.2,ok,False,False,,,a-p13,"7-8,46-47",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,26,FINISHED,6.0,25 lines differ,True,True,,,a-p13,"15,54-55,57",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,26,FINISHED,5.9,ok,False,False,,,a-p13,"15,54-55,57",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,27,FINISHED,6.1,25 lines differ,True,True,,,a-p13,"9,11,48,51",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,27,FINISHED,6.2,ok,False,False,,,a-p13,"9,11,48,51",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,28,FINISHED,6.1,46 lines differ,True,True,,,a-p13,"6,13,48,52",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,28,FINISHED,6.1,ok,False,False,,,a-p13,"6,13,48,52",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,29,FINISHED,6.5,75 lines differ,True,True,,,a-p13,"6-7,46-47",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,29,FINISHED,6.1,ok,False,False,,,a-p13,"6-7,46-47",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,30,FINISHED,6.1,91 lines differ,True,True,,,a-p13,"3,5,42-43",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,30,FINISHED,6.3,ok,False,False,,,a-p13,"9,48-49,51",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,31,FINISHED,6.2,60 lines differ,True,True,,,a-p13,"11,13,51-52",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,31,FINISHED,6.0,ok,False,False,,,a-p13,"11,13,51-52",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,32,FINISHED,5.9,58 lines differ,True,True,,,a-p13,"45,47-48,56",6,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,32,FINISHED,6.2,ok,False,False,,,a-p13,"13,17,52-53",6,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,33,FINISHED,6.1,87 lines differ,True,True,,,a-p13,"2,8-9,42",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,33,FINISHED,6.3,ok,False,False,,,a-p13,"3-4,43-44",8,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,34,FINISHED,6.0,58 lines differ,True,True,,,a-p13,"2,16,42,57",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,34,FINISHED,5.7,ok,False,False,,,a-p13,"6,13-14,50",8,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,35,FINISHED,6.0,57 lines differ,True,True,,,a-p13,"6,11,46,50",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,35,FINISHED,6.0,ok,False,False,,,a-p13,"6,11,46,50",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,36,FINISHED,6.2,50 lines differ,True,True,,,a-p13,"16-17,56-57",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,36,FINISHED,6.0,ok,False,False,,,a-p13,"4-5,43-44",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,37,FINISHED,6.2,51 lines differ,True,True,,,a-p13,"3,9,14,54",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,37,FINISHED,6.4,ok,False,False,,,a-p13,"3,9,14,54",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,38,FINISHED,6.1,63 lines differ,True,True,,,a-p13,"7,17,47,57",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,38,FINISHED,6.1,ok,False,False,,,a-p13,"5-6,45-46",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,39,FINISHED,6.0,75 lines differ,True,True,,,a-p13,"13-14,52-53",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,39,FINISHED,6.5,ok,False,False,,,a-p13,"13-14,52-53",9,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+dealii,np4,4,mpich,bug,9.3.0-rc1,ninja,random,40,FINISHED,6.2,58 lines differ,True,True,,,a-p13,"4,6,46,56",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+dealii,np4,4,mpich,fix,9.3.0,ninja,random,40,FINISHED,6.2,ok,False,False,,,a-p13,"4,6,46,56",10,65,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed

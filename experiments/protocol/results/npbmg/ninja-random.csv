@@ -1,0 +1,161 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,1,FINISHED,12.6,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,1,FINISHED,13.1,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,2,APP-ERROR:-6,13.1,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,2,FINISHED,12.9,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,3,FINISHED,12.8,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,3,FINISHED,13.1,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,4,TIMEOUT,138.0,ok,False,False,timeout,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,4,FINISHED,12.9,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,5,FINISHED,13.0,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,5,FINISHED,13.0,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,6,TIMEOUT,138.0,norm 0.530771885480E-04,False,False,timeout,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,6,FINISHED,13.3,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,7,FINISHED,13.4,norm 0.530771151935E-04,True,True,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,7,FINISHED,12.7,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,8,APP-ERROR:-6,12.8,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,8,FINISHED,12.9,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,9,FINISHED,12.9,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,9,FINISHED,12.9,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,10,FINISHED,13.2,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,10,APP-ERROR:-6,13.3,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,11,FINISHED,12.6,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,11,FINISHED,13.5,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,12,APP-ERROR:-6,13.1,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,12,APP-ERROR:-6,13.0,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,13,FINISHED,13.0,norm 0.530771112069E-04,True,True,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,13,FINISHED,13.3,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,14,FINISHED,13.2,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,14,FINISHED,13.3,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,15,FINISHED,13.1,norm 0.530763951454E-04,True,True,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,15,FINISHED,12.9,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,16,FINISHED,13.0,norm 0.530772441285E-04,True,True,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,16,TIMEOUT,138.0,ok,False,False,timeout,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,17,FINISHED,12.8,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,17,FINISHED,13.1,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,18,FINISHED,13.2,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,18,FINISHED,13.1,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,19,FINISHED,13.1,norm 0.530772105488E-04,True,True,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,19,FINISHED,13.2,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,20,APP-ERROR:-6,12.9,norm 0.530765346807E-04,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,20,FINISHED,13.1,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,21,FINISHED,13.1,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,21,FINISHED,13.2,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,22,FINISHED,13.1,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,22,FINISHED,13.5,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,23,FINISHED,13.2,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,23,FINISHED,13.0,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,24,FINISHED,13.0,norm 0.530772030288E-04,True,True,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,24,FINISHED,13.0,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,25,FINISHED,12.8,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,25,FINISHED,13.3,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,26,FINISHED,13.0,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,26,FINISHED,13.1,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,27,APP-ERROR:-6,13.0,norm 0.530772884130E-04,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,27,FINISHED,13.3,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,28,FINISHED,13.0,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,28,FINISHED,13.0,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,29,FINISHED,12.3,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,29,FINISHED,13.3,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,30,FINISHED,13.1,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,30,FINISHED,12.6,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,31,APP-ERROR:-6,12.8,norm 0.530769395745E-04,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,31,APP-ERROR:-6,13.0,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,32,FINISHED,13.4,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,32,APP-ERROR:-6,12.7,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,33,FINISHED,13.1,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,33,APP-ERROR:-6,13.4,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,34,APP-ERROR:-6,12.9,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,34,FINISHED,13.3,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,35,FINISHED,13.2,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,35,APP-ERROR:-6,13.2,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,36,FINISHED,12.6,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,36,FINISHED,13.1,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,37,TIMEOUT,138.0,ok,False,False,timeout,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,37,FINISHED,13.1,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,38,APP-ERROR:-6,12.8,ok,False,False,APP-ERROR:-6,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,38,FINISHED,13.2,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,39,FINISHED,13.0,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,39,FINISHED,13.3,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,bug,2.4.1,ninja,random,40,FINISHED,13.2,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,40,FINISHED,13.4,ok,False,False,,,a-p13,"0-15,40-55",1,138,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,1,FINISHED,12.0,ok,False,False,,,a-p13,"3-4,7,9,12-14,44-46,49-54",7,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,1,FINISHED,12.3,ok,False,False,,,a-p13,"3-4,7,9,12-14,44-46,49-54",7,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,2,FINISHED,12.4,ok,False,False,,,a-p13,"5-8,11-13,45-47,49-54",4,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,2,FINISHED,12.0,ok,False,False,,,a-p13,"5-8,11-13,45-47,49-54",4,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,3,FINISHED,12.4,norm 0.530768971583E-04,True,True,,,a-p13,"0-1,8,11-12,17,40,48-51,53-57",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,3,FINISHED,12.1,ok,False,False,,,a-p13,"0-1,8,11-12,17,40,48-51,53-57",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,4,FINISHED,12.5,ok,False,False,,,a-p13,"0-1,8,11-12,17,40,48-51,53-57",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,4,FINISHED,11.8,ok,False,False,,,a-p13,"0-1,8,11-12,17,40,48-51,53-57",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,5,FINISHED,11.9,ok,False,False,,,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,5,FINISHED,11.7,ok,False,False,,,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,6,FINISHED,11.5,ok,False,False,,,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,6,FINISHED,11.7,ok,False,False,,,a-p13,"0-3,8-10,40-42,44,48-50,53-54",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,7,FINISHED,12.2,ok,False,False,,,a-p13,"4-5,9,13-17,44-45,49,53-57",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,7,FINISHED,12.0,ok,False,False,,,a-p13,"4-5,9,13-17,44-45,49,53-57",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,8,FINISHED,11.9,norm 0.530770672583E-04,True,True,,,a-p13,"0-1,3-5,7-9,40-41,43-45,47-49",3,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,8,FINISHED,12.0,ok,False,False,,,a-p13,"2,6,10-15,42,46,50-55",2,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,9,FINISHED,11.7,norm 0.530770558003E-04,True,True,,,a-p13,"0-7,40-47",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,9,FINISHED,12.1,ok,False,False,,,a-p13,"8-12,15-17,48-52,54-56",3,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,10,FINISHED,12.2,ok,False,False,,,a-p13,"0-7,40-47",3,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,10,FINISHED,12.4,ok,False,False,,,a-p13,"8-15,48-55",3,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,11,FINISHED,11.9,ok,False,False,,,a-p13,"0-7,40-47",6,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,11,FINISHED,11.8,ok,False,False,,,a-p13,"0-7,40-47",6,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,12,FINISHED,12.3,ok,False,False,,,a-p13,"0-7,40-47",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,12,FINISHED,12.3,ok,False,False,,,a-p13,"0-7,40-47",3,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,13,FINISHED,11.9,ok,False,False,,,a-p13,"2-6,9-11,14,42-46,49-50",6,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,13,FINISHED,11.6,ok,False,False,,,a-p13,"2-6,9-11,14,42-46,49-50",6,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,14,FINISHED,12.1,ok,False,False,,,a-p13,"4-6,8-10,14-15,44-49,53-54",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,14,FINISHED,11.9,ok,False,False,,,a-p13,"4-6,8-10,12,42,44-49,51,53",7,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,15,FINISHED,11.9,ok,False,False,,,a-p13,"0-1,4-5,9-10,12,14,16,40,42-44,48-49,53",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,15,FINISHED,11.8,ok,False,False,,,a-p13,"0-1,4-6,9-10,40,42-46,48-50",7,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,16,FINISHED,11.7,norm 0.530773066903E-04,True,True,,,a-p13,"0-6,9,40-46,48",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,16,FINISHED,11.9,ok,False,False,,,a-p13,"7-8,11,13-17,47,51-57",3,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,17,FINISHED,11.6,ok,False,False,,,a-p13,"0-7,40-47",7,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,17,FINISHED,11.7,ok,False,False,,,a-p13,"0-7,40-47",6,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,18,FINISHED,12.3,ok,False,False,,,a-p13,"2-3,8-11,14-16,42-43,48-50,54-55",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,18,FINISHED,11.8,ok,False,False,,,a-p13,"0-3,5,8-10,40-43,45,47-49",7,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,19,FINISHED,11.3,ok,False,False,,,a-p13,"0-7,40-47",6,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,19,FINISHED,12.1,ok,False,False,,,a-p13,"0-7,40-47",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,20,FINISHED,12.2,ok,False,False,,,a-p13,"0-3,10-12,15,40-43,49-51,55",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,20,FINISHED,12.2,ok,False,False,,,a-p13,"0-3,7-10,40-43,47-50",4,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,21,FINISHED,12.0,ok,False,False,,,a-p13,"0-3,5-8,40-43,45-48",6,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,21,FINISHED,12.1,ok,False,False,,,a-p13,"0-3,5-8,40-43,45-48",4,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,22,FINISHED,11.7,ok,False,False,,,a-p13,"0-1,3,6,8,10-12,40,42-43,45,47,49-51",6,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,22,FINISHED,12.4,ok,False,False,,,a-p13,"0-1,3,6,8,10-12,40,42-43,45,47,49-51",6,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,23,FINISHED,11.9,ok,False,False,,,a-p13,"5-8,13-16,45-48,53-56",4,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,23,FINISHED,11.9,ok,False,False,,,a-p13,"0-3,5-8,40-43,45-48",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,24,FINISHED,11.6,ok,False,False,,,a-p13,"4-12,45-48,50-52",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,24,FINISHED,11.3,ok,False,False,,,a-p13,"0-8,40-43,45-47",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,25,FINISHED,11.9,ok,False,False,,,a-p13,"8-11,13-16,48-51,53-56",4,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,25,FINISHED,12.3,ok,False,False,,,a-p13,"8-15,48-55",3,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,26,FINISHED,11.8,ok,False,False,,,a-p13,"0-3,5,13-16,40-42,53-56",4,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,26,FINISHED,11.9,ok,False,False,,,a-p13,"0-3,5-9,40-42,46-48,51",4,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,27,FINISHED,12.1,norm 0.530767499662E-04,True,True,,,a-p13,"6-9,11-12,14-15,46-48,50-51,54-55,57",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,27,FINISHED,11.9,ok,False,False,,,a-p13,"2-9,42-49",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,28,FINISHED,11.8,ok,False,False,,,a-p13,"0-6,8,40-46,48",6,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,28,FINISHED,12.3,ok,False,False,,,a-p13,"0-7,40-47",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,29,FINISHED,12.0,norm 0.530769409277E-04,True,True,,,a-p13,"0-1,4-5,9,12-14,40-41,44-45,49,51-53",6,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,29,FINISHED,11.7,ok,False,False,,,a-p13,"0-1,4-9,40-41,43-48",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,30,FINISHED,12.0,ok,False,False,,,a-p13,"0-5,11,40-44,47-48,51-52",7,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,30,FINISHED,12.0,ok,False,False,,,a-p13,"0-5,11,40-45,47-48,51",6,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,31,FINISHED,12.0,ok,False,False,,,a-p13,"0-7,11,40-44,46,50",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,31,FINISHED,11.7,ok,False,False,,,a-p13,"0-7,11,40-44,46,50",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,32,FINISHED,12.3,ok,False,False,,,a-p13,"3-5,11,13-16,43-45,48,50,52-54",4,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,32,FINISHED,11.4,ok,False,False,,,a-p13,"3-7,11,13,43-48,50,52-53",4,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,33,FINISHED,11.7,ok,False,False,,,a-p13,"0-4,6-7,40-44,46-47,50,54",6,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,33,FINISHED,12.3,ok,False,False,,,a-p13,"0-4,6-7,40-44,46-47,50,54",7,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,34,FINISHED,12.0,ok,False,False,,,a-p13,"0-6,9,40-46,48",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,34,FINISHED,12.0,ok,False,False,,,a-p13,"0-6,9,40-46,48",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,35,FINISHED,11.4,norm 0.530769483722E-04,True,True,,,a-p13,"9-16,48-55",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,35,FINISHED,12.6,ok,False,False,,,a-p13,"2-6,9-11,42-46,48-50",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,36,FINISHED,11.8,ok,False,False,,,a-p13,"0-1,4-7,11-13,40,43-45,47,51-52",6,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,36,FINISHED,12.0,ok,False,False,,,a-p13,"0-1,4-7,11-13,40,43-45,47,51-52",7,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,37,FINISHED,12.2,ok,False,False,,,a-p13,"4-7,9,12-14,44-49,52-53",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,37,FINISHED,12.1,ok,False,False,,,a-p13,"0-7,40-47",5,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,38,FINISHED,11.9,norm 0.530766557393E-04,True,True,,,a-p13,"8-14,17,48-54,57",3,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,38,FINISHED,12.0,ok,False,False,,,a-p13,"0-7,40-47",3,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,39,FINISHED,11.2,ok,False,False,,,a-p13,"0-3,8-9,14-15,40-43,48-50,54",7,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,39,FINISHED,12.1,ok,False,False,,,a-p13,"0-3,8-9,14-15,40-43,48-50,54",6,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+npbmg,np16,16,mpich,bug,2.4.1,ninja,random,40,FINISHED,12.1,norm 0.530774204695E-04,True,True,,,a-p13,"0-4,6,8-9,40-43,46,48-50",7,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+npbmg,np16,16,mpich,fix,3.3.1,ninja,random,40,FINISHED,11.9,ok,False,False,,,a-p13,"0-4,6,8-9,40-43,46,48-50",7,123,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed

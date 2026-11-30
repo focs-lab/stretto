@@ -1,0 +1,161 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,1,FINISHED,0.5,ok,False,False,,,a-p13,"3-4,44-45",10,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,1,FINISHED,0.5,ok,False,False,,,a-p13,"9,16,49,52",10,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,1,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"3-4,9,16,44-45,49,52",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,1,FINISHED,0.5,ok,False,False,,,a-p13,"3-4,9,44-45,49-51",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,2,FINISHED,0.5,ok,False,False,,,a-p13,"2,40,42,47",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,2,FINISHED,0.5,ok,False,False,,,a-p13,"2,40,42,47",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,2,FINISHED,0.6,ok,False,False,,,a-p13,"2,9-10,12,40,42,47-48",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,2,FINISHED,0.5,ok,False,False,,,a-p13,"0,2-4,7,40,42,47",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,3,FINISHED,0.5,ok,False,False,,,a-p13,"7-8,47,55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,3,FINISHED,0.5,ok,False,False,,,a-p13,"7-8,47,55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,3,APP-ERROR:1,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"5-6,11,45-46,49-51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,3,FINISHED,0.5,ok,False,False,,,a-p13,"5-6,11,45-46,49-51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,4,FINISHED,0.5,ok,False,False,,,a-p13,"3-4,43-44",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,4,FINISHED,0.5,ok,False,False,,,a-p13,"17,55-57",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,4,FINISHED,0.5,ok,False,False,,,a-p13,"3-4,17,43-44,55-57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,4,FINISHED,0.5,ok,False,False,,,a-p13,"3-4,17,43-44,55-57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,5,FINISHED,0.4,ok,False,False,,,a-p13,"44,50,54-55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,5,FINISHED,0.5,ok,False,False,,,a-p13,"44,50,54-55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,5,APP-ERROR:1,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"12-13,17,51,53,55-57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,5,FINISHED,0.5,ok,False,False,,,a-p13,"12-13,17,51,53,55-57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,6,FINISHED,0.5,ok,False,False,,,a-p13,"4,12,43,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,6,FINISHED,0.5,ok,False,False,,,a-p13,"4,12,43,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,6,FINISHED,0.5,ok,False,False,,,a-p13,"4,11-12,14-15,43,51,55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,6,FINISHED,0.5,ok,False,False,,,a-p13,"4,11-12,14-15,43,51,55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,7,FINISHED,0.4,ok,False,False,,,a-p13,"10,50,53-54",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,7,FINISHED,0.5,ok,False,False,,,a-p13,"10,50,53-54",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,7,APP-ERROR:1,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"3,5-6,16,44-46,56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,7,FINISHED,0.5,ok,False,False,,,a-p13,"3,5-6,16,44-46,56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,8,FINISHED,0.5,ok,False,False,,,a-p13,"0-1,40-41",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,8,FINISHED,0.5,ok,False,False,,,a-p13,"0-1,40-41",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,8,APP-ERROR:1,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"3-4,12,41,43-44,48,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,8,FINISHED,0.5,ok,False,False,,,a-p13,"3-4,12,41,43-44,48,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,9,FINISHED,0.5,ok,False,False,,,a-p13,"11-12,15,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,9,FINISHED,0.5,ok,False,False,,,a-p13,"11-12,15,51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,9,APP-ERROR:1,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"10-13,15,50-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,9,FINISHED,0.5,ok,False,False,,,a-p13,"10-13,15,50-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,10,FINISHED,0.5,ok,False,False,,,a-p13,"13,15,54-55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,10,FINISHED,0.5,ok,False,False,,,a-p13,"13,15,54-55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,10,APP-ERROR:1,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"9,13-15,49,53-55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,10,FINISHED,0.5,ok,False,False,,,a-p13,"7-8,10-11,47-48,50-51",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,11,FINISHED,0.5,ok,False,False,,,a-p13,"11,13,51,57",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,11,FINISHED,0.5,ok,False,False,,,a-p13,"10-11,50-51",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,11,APP-ERROR:1,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"12-15,52-55",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,11,FINISHED,0.5,ok,False,False,,,a-p13,"8-11,48-51",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,12,FINISHED,0.5,ok,False,False,,,a-p13,"14-15,54-55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,12,FINISHED,0.5,ok,False,False,,,a-p13,"13,15,53,55",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,12,FINISHED,0.5,ok,False,False,,,a-p13,"9,11-13,49-52",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,12,FINISHED,0.5,ok,False,False,,,a-p13,"0-3,40-43",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,13,FINISHED,0.5,ok,False,False,,,a-p13,"15-16,55-56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,13,FINISHED,0.5,ok,False,False,,,a-p13,"4-5,44-45",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,13,FINISHED,0.6,ok,False,False,,,a-p13,"2-5,42-45",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,13,FINISHED,0.5,ok,False,False,,,a-p13,"9-11,15-16,49-50,55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,14,MPI-ERROR:MPI_ERR_TRUNCATE,0.4,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"6,9,45-46",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,plain,-,14,FINISHED,0.5,ok,False,False,,,a-p13,"10,14,53-54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,14,FINISHED,0.5,ok,False,False,,,a-p13,"6,8-9,45-49",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,14,FINISHED,0.5,ok,False,False,,,a-p13,"6,8-9,45-49",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,15,FINISHED,0.5,ok,False,False,,,a-p13,"14,53-55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,15,FINISHED,0.5,ok,False,False,,,a-p13,"7,14,53,57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,15,FINISHED,0.5,ok,False,False,,,a-p13,"0-1,4-5,40,42-44",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,15,FINISHED,0.5,ok,False,False,,,a-p13,"0-1,4-5,40,42-44",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,16,FINISHED,0.5,ok,False,False,,,a-p13,"11,51-52,57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,16,FINISHED,0.6,ok,False,False,,,a-p13,"16,55-57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,16,FINISHED,0.5,ok,False,False,,,a-p13,"6,9,11,45-46,48,51-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,16,FINISHED,0.5,ok,False,False,,,a-p13,"6,9,11,45-46,48,51-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,17,FINISHED,0.5,ok,False,False,,,a-p13,"7-8,47,52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,17,FINISHED,0.5,ok,False,False,,,a-p13,"7-8,47,57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,17,FINISHED,0.5,ok,False,False,,,a-p13,"0-3,40-43",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,17,FINISHED,0.5,ok,False,False,,,a-p13,"0-3,40-43",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,18,FINISHED,0.4,ok,False,False,,,a-p13,"14,51,53-54",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,18,FINISHED,0.5,ok,False,False,,,a-p13,"14-15,53-54",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,18,FINISHED,0.5,ok,False,False,,,a-p13,"2-3,10-11,42-43,49-50",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,18,FINISHED,0.5,ok,False,False,,,a-p13,"0-1,5-6,40-41,45-46",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,19,FINISHED,0.5,ok,False,False,,,a-p13,"7,15-16,54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,19,FINISHED,0.5,ok,False,False,,,a-p13,"7,15-16,54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,19,FINISHED,0.5,ok,False,False,,,a-p13,"8-9,12-13,48,51-53",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,19,FINISHED,0.5,ok,False,False,,,a-p13,"5-7,43-47",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,20,FINISHED,0.6,ok,False,False,,,a-p13,"16-17,55-56",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,20,FINISHED,0.5,ok,False,False,,,a-p13,"4-5,44,57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,20,FINISHED,0.5,ok,False,False,,,a-p13,"0-3,40-43",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,20,FINISHED,0.5,ok,False,False,,,a-p13,"0-3,40-43",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,21,FINISHED,0.5,ok,False,False,,,a-p13,"13,52-53,55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,21,FINISHED,0.4,ok,False,False,,,a-p13,"13,52-53,55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,21,FINISHED,0.5,ok,False,False,,,a-p13,"4-7,44-47",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,21,FINISHED,0.6,ok,False,False,,,a-p13,"6-7,10-11,45-47,51",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,22,FINISHED,0.5,ok,False,False,,,a-p13,"7-8,47,53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,22,FINISHED,0.5,ok,False,False,,,a-p13,"11,14,50,53",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,22,APP-ERROR:1,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"7-8,10-11,46-47,49-50",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,22,FINISHED,0.6,ok,False,False,,,a-p13,"8,10-11,14,49-50,53-54",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,23,FINISHED,0.5,ok,False,False,,,a-p13,"8,14,17,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,23,FINISHED,0.5,ok,False,False,,,a-p13,"8,14,17,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,23,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"14-17,53-56",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,23,FINISHED,0.5,ok,False,False,,,a-p13,"14-17,53-56",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,24,MPI-ERROR:MPI_ERR_TRUNCATE,0.4,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"4,9-10,48",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,plain,-,24,FINISHED,0.5,ok,False,False,,,a-p13,"10,15-16,55",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,24,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"0-3,40-43",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,24,FINISHED,0.5,ok,False,False,,,a-p13,"4-6,9-10,45,48,50",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,25,FINISHED,0.5,ok,False,False,,,a-p13,"14-15,54,56",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,25,FINISHED,0.5,ok,False,False,,,a-p13,"13,52-53,57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,25,APP-ERROR:1,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"14-17,53-56",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,25,FINISHED,0.5,ok,False,False,,,a-p13,"14-17,53-56",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,26,FINISHED,0.5,ok,False,False,,,a-p13,"13-14,53,56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,26,FINISHED,0.5,ok,False,False,,,a-p13,"15-16,55,57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,26,FINISHED,0.5,ok,False,False,,,a-p13,"14-17,53-56",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,26,FINISHED,0.5,ok,False,False,,,a-p13,"14-17,53-56",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,27,FINISHED,0.4,ok,False,False,,,a-p13,"11-12,50-51",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,27,FINISHED,0.5,ok,False,False,,,a-p13,"11-12,50-51",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,27,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"11-12,14-15,51,54-55,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,27,FINISHED,0.5,ok,False,False,,,a-p13,"11-12,14-15,51,54-55,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,28,FINISHED,0.5,ok,False,False,,,a-p13,"11-12,48,51",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,28,FINISHED,0.5,ok,False,False,,,a-p13,"7-8,46-47",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,28,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"6-7,12,45-47,51-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,28,FINISHED,0.5,ok,False,False,,,a-p13,"4-5,8,10-11,44,48,50",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,29,FINISHED,0.5,ok,False,False,,,a-p13,"15-16,55-56",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,29,FINISHED,0.5,ok,False,False,,,a-p13,"13-14,53-54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,29,FINISHED,0.5,ok,False,False,,,a-p13,"12-14,17,49,51,53-54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,29,FINISHED,0.5,ok,False,False,,,a-p13,"12-14,17,49,51,53-54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,30,FINISHED,0.5,ok,False,False,,,a-p13,"9,45,47-48",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,30,FINISHED,0.5,ok,False,False,,,a-p13,"9,14,48,51",9,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,30,MPI-ERROR:MPI_ERR_TRUNCATE,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"6,8,11,14,44,46,50-51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,30,FINISHED,0.5,ok,False,False,,,a-p13,"6,8,11,14,44,46,50-51",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,31,FINISHED,0.4,ok,False,False,,,a-p13,"12,14,52,54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,31,FINISHED,0.5,ok,False,False,,,a-p13,"12,14,52,54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,31,APP-ERROR:1,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"6-7,11-12,46,50-52",4,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,31,FINISHED,0.5,ok,False,False,,,a-p13,"6-7,11-12,46,50-52",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,32,FINISHED,0.5,ok,False,False,,,a-p13,"11,13,17,52",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,32,FINISHED,0.5,ok,False,False,,,a-p13,"11,13,17,52",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,32,APP-ERROR:1,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"6-7,14-16,46-47,54",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,32,FINISHED,0.5,ok,False,False,,,a-p13,"3-5,43-45,50,53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,33,FINISHED,0.5,ok,False,False,,,a-p13,"15-17,56",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,33,FINISHED,0.5,ok,False,False,,,a-p13,"15-17,56",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,33,FINISHED,0.5,ok,False,False,,,a-p13,"8-9,15-16,48,50,54,56",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,33,FINISHED,0.6,ok,False,False,,,a-p13,"2-5,42-45",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,34,MPI-ERROR:MPI_ERR_TRUNCATE,0.4,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"6,13,46,53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,plain,-,34,FINISHED,0.5,ok,False,False,,,a-p13,"16-17,56-57",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,34,FINISHED,0.5,ok,False,False,,,a-p13,"11,13-15,52-53,55,57",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,34,FINISHED,0.5,ok,False,False,,,a-p13,"9,11,13-14,48,50,52-53",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,35,FINISHED,0.5,ok,False,False,,,a-p13,"10,49,51,53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,35,FINISHED,0.5,ok,False,False,,,a-p13,"10,49,51,53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,35,APP-ERROR:1,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"9-12,49-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,35,FINISHED,0.5,ok,False,False,,,a-p13,"9-12,49-52",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,36,MPI-ERROR:MPI_ERR_TRUNCATE,0.4,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"13,17,52-53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np4,4,openmpi,fix,3.4,plain,-,36,FINISHED,0.5,ok,False,False,,,a-p13,"13,17,52-53",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,36,APP-ERROR:1,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"0-1,4-5,40,43-45",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,36,FINISHED,0.5,ok,False,False,,,a-p13,"6-7,11-13,47,51-52",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,37,FINISHED,0.5,ok,False,False,,,a-p13,"13-14,52-53",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,37,FINISHED,0.5,ok,False,False,,,a-p13,"11-12,49,51",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,37,FINISHED,0.5,ok,False,False,,,a-p13,"7,13-14,46-47,52-54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,37,FINISHED,0.5,ok,False,False,,,a-p13,"7,13-14,46-47,52-54",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,38,FINISHED,0.5,ok,False,False,,,a-p13,"8-9,48-49",5,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,38,FINISHED,0.5,ok,False,False,,,a-p13,"8-9,48-49",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,38,APP-ERROR:1,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"0-3,40-43",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,38,FINISHED,0.5,ok,False,False,,,a-p13,"6-8,45-48,50",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,39,FINISHED,0.5,ok,False,False,,,a-p13,"15-16,54-55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,39,FINISHED,0.5,ok,False,False,,,a-p13,"15-16,54-55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,39,APP-ERROR:1,0.5,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',True,True,,,a-p13,"0-3,40-43",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,observed-reported
+mfem332,np8,8,openmpi,fix,3.4,plain,-,39,FINISHED,0.6,ok,False,False,,,a-p13,"0-3,40-43",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,bug,3.3.2,plain,-,40,FINISHED,0.5,ok,False,False,,,a-p13,"13,52-53,56",8,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np4,4,openmpi,fix,3.4,plain,-,40,FINISHED,0.5,ok,False,False,,,a-p13,"0-1,40,55",6,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,bug,3.3.2,plain,-,40,FINISHED,0.5,ok,False,False,,,a-p13,"0-3,40-43",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed
+mfem332,np8,8,openmpi,fix,3.4,plain,-,40,FINISHED,0.5,ok,False,False,,,a-p13,"4,6,8-9,46,48-50",7,30,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,missed

@@ -1,0 +1,2 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+qeelph,np3,3,mpich,fix,615e40c-spintags,must,warmup,0,TIMEOUT,1801.0,ok,False,False,timeout,"{""must"": ""MUST_ERROR_COLLECTIVE_CALL_MISMATCH(MPI_Gatherv)*1;MUST_ERROR_DATATYPE_NULL(MPI_Gatherv)*4;MUST_ERROR_LEAK_COMM(MPI_Comm_split)*1;MUST_WARNING_INTEGER_ZERO(MPI_Gatherv)*4"", ""must_layout"": ""distributed, fan-in 4""}",a-p13,"13-14,16,53-54",5,1800,,b4946e30c0549fe94e0e0f644cfd6a9b65ef070e,,tool-failure

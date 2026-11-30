@@ -1,0 +1,2 @@
+subject,traces,pooled,distinct,replayed,sampled,trace_set,protocol_job,host,cpus,jobs,timeout,seed,commit,superseded,outcome
+parsec,5,75,75,40,True,run01 run02 run03 run04 run05,parsec|the bug's replay cell|bug|stretto|replay-enumerate|0,a-p13,"0-1,8-9,40,48",3,0,20261124,4eda63f1b18aa6f084ce9328c3a2301fa1039a9f,,
