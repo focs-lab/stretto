@@ -66,6 +66,9 @@ FIELDS = ["subject", "config", "np", "mpi", "version", "label", "tool", "setting
 # the image's MPICH is built for PMIx, which its own Hydra launcher does not provide (an MPICH program
 # under mpiexec.hydra starts as a singleton, "rank 0 (of 1)"); MUST's mustrun is pointed at it too
 LAUNCHER = "/usr/bin/mpirun.openmpi"
+# MUST's installs, one per MPI library (experiments/protocol/must/Dockerfile; on a cluster without
+# containers experiments/cluster/must.sh's, which experiments/cluster/job.py sets)
+MUST_ROOT = "/opt/must"
 
 
 # MUST's distributed layout, as the earlier MUST campaigns ran it, with its fan-in given: at 8 ranks
@@ -364,8 +367,10 @@ def one(a):
             os.makedirs(cache, exist_ok=True)
             env["XDG_CACHE_HOME"] = cache
             layout, detail["must_layout"] = must_layout(np)
-            cmd = [os.path.join("/opt/must", mpi, "bin", "mustrun"), "-np", str(np), "--must:mpiexec", LAUNCHER] \
+            cmd = [os.path.join(MUST_ROOT, mpi, "bin", "mustrun"), "-np", str(np), "--must:mpiexec", LAUNCHER] \
                 + layout + ["--must:output", "json"]
+            if not os.path.isfile(cmd[0]):
+                raise SystemExit("HARNESS-ERROR: %s is missing" % cmd[0])
             if s.get("fortran"):
                 cmd += ["--must:language", "fortran"]
             for k, v in subjects_mod.env_of(s, a.config).items():
