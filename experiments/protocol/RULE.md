@@ -511,4 +511,18 @@ already seen. They are declared deviations under 1.7 and 1.8. None leaves a run 
     - `mbi/openmpi-stretto-L2` runs in full again at the fix's commit, on the experiment
       machine, with the shim built in the experiment image. Its rows carry that commit.
     - No other block re-executes, so nothing else is affected.
+44. **Two MBI blocks shared one work directory (1.8; 30 Nov 2026).** `run_mbi.py` builds, traces
+    and analyses each program in `--work`, whose default is one directory of the repository per
+    corpus, `experiments/results/mbi`. The harness did not pass `--work`. In the counted phase,
+    pass *i* of `mbi/openmpi-stretto-traced` and pass *i* of `mbi/openmpi-stretto-L2` started
+    together, for each of the 10 passes (the journal), so two runs of a program could write the
+    same trace directory. The rerun of amendment 43 put all 10 L2 passes side by side and
+    stopped on it: traces missing or half written, with analyses crashing.
+    - This is a harness failure under 1.8. Both blocks' rows are superseded, the traced block's
+      too, since nothing in its rows shows which of its traces were overwritten.
+    - From the fix on, every suite job of Stretto passes `--work <its job directory>/work`.
+    - Both blocks run in full again at the fix's commit, on the experiment machine. Their rows carry
+      that commit.
+    - `mbb/openmpi-stretto-traced` ran alone in its directory (the journal shows no other job in it),
+      and its rows are kept.
 

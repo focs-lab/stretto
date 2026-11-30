@@ -45,6 +45,10 @@ Declared deviations (RULE.md, Section 14, 25 to 29 Nov 2026, during the counted 
   L2 block decided nothing (`l2` empty in every row). Its rows are superseded, and it runs again
   at the fix's commit with the shim built (below, "After the campaign: amendment 43").
 
+- Amendment 44 (30 Nov 2026). MBI's traced and L2 blocks ran pass for pass at the same time in
+  one work directory of the repository, `experiments/results/mbi`. Both are superseded and run
+  again with a work directory per job (below, "After the campaign: amendment 44").
+
 A change to a tool during the campaign is listed here with its
 date and reason, and every block it can affect is run again (RULE.md, Section 1.7). A block
 replaced for a harness failure is named here, and its rows stay in its table with `superseded`
@@ -495,6 +499,28 @@ mkdir -p $S/superseded-43/rows $S/superseded-43/suites && mv $S/rows/mbi_openmpi
 # 2. the block (--dry-run first)
 python3 experiments/protocol/schedule.py --state $S --results $R --commit $STRETTO_COMMIT \
   --blocks '^mbi/openmpi-stretto-L2$'
+```
+
+The rerun of 30 Nov at ceae678ef047 stopped on amendment 44: all 10 passes ran at once in one
+work directory, and none wrote a row.
+
+### After the campaign: amendment 44
+
+`mbi/openmpi-stretto-traced` and `mbi/openmpi-stretto-L2` run again from a copy at the fix's
+commit, with the shim of amendment 43 built there as above. Each job works in its own directory.
+
+```bash
+export MACHINE=a-p13 STRETTO_COMMIT=<the fix's commit, 12 hex digits>    # the copy's COMMIT
+R=~/protocol/campaign/results S=~/protocol/campaign/state
+why="amendment 44: pass for pass at the same time as the L2 block, in one work directory"
+python3 experiments/protocol/rows.py supersede $R/mbi/openmpi-stretto-traced.csv superseded= "$why"
+mkdir -p $S/superseded-44/rows $S/superseded-44/suites && mv $S/rows/mbi_openmpi-stretto-traced $S/superseded-44/rows/ &&
+  mv $S/suites/mbi-openmpi/stretto-traced-* $S/superseded-44/suites/
+# the L2 block's rows are superseded already (amendment 43); the state of its failed rerun goes aside too
+mkdir -p $S/superseded-44/rerun-43 && mv $S/rows/mbi_openmpi-stretto-L2 $S/superseded-44/rerun-43/ &&
+  mv $S/suites/mbi-openmpi/stretto-L2-reexecution-* $S/superseded-44/rerun-43/
+python3 experiments/protocol/schedule.py --state $S --results $R --commit $STRETTO_COMMIT \
+  --blocks '^mbi/openmpi-stretto-(traced|L2)$'
 ```
 
 ## Smoke test

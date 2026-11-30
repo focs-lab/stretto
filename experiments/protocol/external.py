@@ -189,8 +189,10 @@ def suite_spec(j, ctx):
     if tool == "stretto":
         if suite in ("mbi", "mbb"):
             rerun = " --rerun" if setting == "L2-reexecution" else ""
-            s["cmd"] = ("python3 experiments/mbi/run_mbi.py --corpus %s --out %s/%s.csv --jobs %d --timeout %d --select %s%s"
-                        % (suite, jd, suite, jobs, T, regex("name"), rerun))
+            # each job its own work directory (amendment 44): run_mbi.py's default is one directory of
+            # the repository per corpus, which two jobs at once would share, builds and traces included
+            s["cmd"] = ("python3 experiments/mbi/run_mbi.py --corpus %s --out %s/%s.csv --work %s/work --jobs %d --timeout %d "
+                        "--select %s%s" % (suite, jd, suite, jd, jobs, T, regex("name"), rerun))
             s["src"], s["kind"] = "%s/%s.csv" % (jd, suite), "corpus"
         elif suite == "corrbench":
             s["cmd"] = ("REPS=1 TIMEOUT=%d python3 experiments/corrbench/run.py --mpi %s --select %s --jobs %d "

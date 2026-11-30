@@ -175,6 +175,11 @@ class External(unittest.TestCase):
         s = self.ex.spec(dict(j, tool="stretto", setting="traced"), self.ctx)
         self.assertIn("run_mbi.py --corpus mbi", s["cmd"])
         self.assertEqual(s["needs"], [])
+        # two jobs at once never share a work directory (amendment 44)
+        work = s["cmd"].split("--work ")[1].split()[0]
+        self.assertTrue(work.startswith(s["cmd"].split("--out ")[1].split("/mbi.csv")[0]))
+        l2 = self.ex.spec(dict(j, tool="stretto", setting="L2-reexecution", run=4), self.ctx)
+        self.assertNotEqual(work, l2["cmd"].split("--work ")[1].split()[0])
         s = self.ex.spec(dict(j, tool="must", setting="1.11.2"), self.ctx)
         self.assertEqual((s["image"], s["kind"]), ("m", "must"))
 

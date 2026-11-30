@@ -340,7 +340,8 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--max-states", type=int, default=30000, help="explorer state cap per forced alternative")
     ap.add_argument("--corpus", default="mbi", choices=sorted(CORPORA))
     ap.add_argument("--out", default=None)
-    ap.add_argument("--work", default=None, help="directory for the programs' builds, traces and logs (default: next to the table)")
+    ap.add_argument("--work", default=None, help="directory for the programs' builds, traces and logs (default: experiments/results/<corpus>, "
+                    "shared by every run that takes the default)")
     ap.add_argument("--replay-only", action="store_true", help="redo the replays of the selected programs from their kept traces")
     ap.add_argument("--replays-out", default=None,
                     help="with --replay-only: write the new replays of the selected programs to this CSV and leave the table "
