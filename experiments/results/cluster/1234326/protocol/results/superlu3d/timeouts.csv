@@ -1,0 +1,6 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+superlu3d,blk8x10-mpich,must,1.11.2,10,1.4,30,0,FINISHED=10,7b4a552,
+superlu3d,blk8x10-mpich,ninja,app,10,2.4,30,0,SIGNAL:11=10,7b4a552,
+superlu3d,blk8x10-mpich,ninja,nonoise,10,0.4,30,0,FINISHED=10,7b4a552,
+superlu3d,blk8x10-mpich,ninja,random,10,0.9,30,0,FINISHED=10,7b4a552,
+superlu3d,blk8x10-mpich,ninja,system,10,0.4,30,0,FINISHED=10,7b4a552,

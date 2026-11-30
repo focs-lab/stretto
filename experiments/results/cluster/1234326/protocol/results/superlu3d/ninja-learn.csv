@@ -1,0 +1,3 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+superlu3d,blk8x10-mpich,6,mpich,bug,9f7c819,ninja,learn,0,FINISHED,0.4,ok,False,False,,"{""learn"": ""attempt 1, 6/6 ranks wrote a file""}",soc-cluster,"3-5,67-69",1,1800,,7b4a552,,missed,2,3,block,slurm,1234326
+superlu3d,blk8x10-mpich,6,mpich,fix,9f7c819-barrier,ninja,learn,0,FINISHED,0.4,ok,False,False,,"{""learn"": ""attempt 1, 6/6 ranks wrote a file""}",soc-cluster,"3-5,67-69",1,1800,,7b4a552,,missed,2,3,block,slurm,1234326

@@ -1,0 +1,21 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,nonoise,1,FINISHED,0.6,wrong x 3.699773e-01,True,True,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,observed-reported,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,nonoise,2,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,nonoise,3,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,nonoise,4,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,nonoise,5,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,nonoise,6,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,nonoise,7,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,nonoise,8,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,nonoise,9,FINISHED,0.6,wrong x 4.036091e-01,True,True,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,observed-reported,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,bug,9f7c819,ninja,nonoise,10,FINISHED,0.6,wrong x 3.699773e-01,True,True,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,observed-reported,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,nonoise,1,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,nonoise,2,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,nonoise,3,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,nonoise,4,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,nonoise,5,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,nonoise,6,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,nonoise,7,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,nonoise,8,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,nonoise,9,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327
+superlu3d,blk8x10-openmpi,6,openmpi,fix,9f7c819-barrier,ninja,nonoise,10,FINISHED,0.6,ok,False,False,,,soc-cluster,"6-8,70-72",1,30,,7b4a552,,missed,2,3,block,slurm,1234327

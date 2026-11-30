@@ -1,0 +1,9 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+superlu3d,nos2-mpich,3,mpich,bug,9f7c819,ninja,learn,0,FINISHED,0.5,ok,False,False,,"{""learn"": ""attempt 1, 3/3 ranks wrote a file""}",soc-cluster,"9,73",1,1800,,7b4a552,,missed,3,1,block,slurm,1234324
+superlu3d,nos2-mpich,3,mpich,fix,9f7c819-barrier,ninja,learn,0,FINISHED,0.5,ok,False,False,,"{""learn"": ""attempt 1, 3/3 ranks wrote a file""}",soc-cluster,"9,73",1,1800,,7b4a552,,missed,3,1,block,slurm,1234324
+superlu3d,mhd3200b-mpich,3,mpich,bug,9f7c819,ninja,learn,0,FINISHED,0.8,ok,False,False,,"{""learn"": ""attempt 1, 3/3 ranks wrote a file""}",soc-cluster,"9,73",1,1800,,7b4a552,,missed,3,1,block,slurm,1234324
+superlu3d,mhd3200b-mpich,3,mpich,fix,9f7c819-barrier,ninja,learn,0,FINISHED,0.8,ok,False,False,,"{""learn"": ""attempt 1, 3/3 ranks wrote a file""}",soc-cluster,"9,73",1,1800,,7b4a552,,missed,3,1,block,slurm,1234324
+superlu3d,blk12x6-mpich,3,mpich,bug,9f7c819,ninja,learn,0,FINISHED,0.4,ok,False,False,,"{""learn"": ""attempt 1, 3/3 ranks wrote a file""}",soc-cluster,"9,73",1,1800,,7b4a552,,missed,3,1,block,slurm,1234324
+superlu3d,blk12x6-mpich,3,mpich,fix,9f7c819-barrier,ninja,learn,0,FINISHED,0.4,ok,False,False,,"{""learn"": ""attempt 1, 3/3 ranks wrote a file""}",soc-cluster,"9,73",1,1800,,7b4a552,,missed,3,1,block,slurm,1234324
+superlu3d,g20-mpich,3,mpich,bug,9f7c819,ninja,learn,0,FINISHED,0.4,ok,False,False,,"{""learn"": ""attempt 1, 3/3 ranks wrote a file""}",soc-cluster,"9,73",1,1800,,7b4a552,,missed,3,1,block,slurm,1234324
+superlu3d,g20-mpich,3,mpich,fix,9f7c819-barrier,ninja,learn,0,FINISHED,0.4,ok,False,False,,"{""learn"": ""attempt 1, 3/3 ranks wrote a file""}",soc-cluster,"9,73",1,1800,,7b4a552,,missed,3,1,block,slurm,1234324

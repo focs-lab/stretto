@@ -1,0 +1,1643 @@
+job 1234324 on xcni[5-7], 2 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	cray_shasta 	pmix 	pmi2 specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-30T18:37:13Z)
+xcni5 shared
+xcni6 shared
+xcni7 shared
+== prereq (2026-11-30T18:37:13Z)
+superlu3d nos2-mpich bug ninja learn run 0: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja learn: FINISHED
+superlu3d nos2-mpich fix ninja learn run 0: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja learn: FINISHED
+superlu3d nos2-mpich fix must warmup run 0: FINISHED 65.9 s ok -> missed
+superlu3d nos2-mpich fix must warmup: FINISHED
+superlu3d mhd3200b-mpich bug ninja learn run 0: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja learn: FINISHED
+superlu3d mhd3200b-mpich fix ninja learn run 0: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja learn: FINISHED
+superlu3d mhd3200b-mpich fix must warmup run 0: FINISHED 2.4 s ok -> missed
+superlu3d mhd3200b-mpich fix must warmup: FINISHED
+superlu3d blk12x6-mpich bug ninja learn run 0: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja learn: FINISHED
+superlu3d blk12x6-mpich fix ninja learn run 0: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja learn: FINISHED
+superlu3d blk12x6-mpich fix must warmup run 0: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix must warmup: FINISHED
+superlu3d g20-mpich bug ninja learn run 0: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja learn: FINISHED
+superlu3d g20-mpich fix ninja learn run 0: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja learn: FINISHED
+superlu3d g20-mpich fix must warmup run 0: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix must warmup: FINISHED
+== calibrate (2026-11-30T18:38:30Z)
+superlu3d nos2-mpich fix ninja random run 1: FINISHED 8.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 2: FINISHED 9.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 3: FINISHED 8.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 4: FINISHED 8.4 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 5: FINISHED 8.8 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 6: FINISHED 8.9 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 7: FINISHED 8.6 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 8: FINISHED 8.7 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 9: FINISHED 8.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 10: FINISHED 8.6 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 1: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 2: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 3: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 4: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 5: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 6: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 7: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 8: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 9: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 10: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 1: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja app run 2: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja app run 3: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja app run 4: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja app run 5: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja app run 6: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja app run 7: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja app run 8: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja app run 9: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja app run 10: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja nonoise run 1: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja nonoise run 2: FINISHED 0.4 s ok -> missed
+superlu3d nos2-mpich fix ninja nonoise run 3: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja nonoise run 4: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja nonoise run 5: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja nonoise run 6: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja nonoise run 7: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja nonoise run 8: FINISHED 0.4 s ok -> missed
+superlu3d nos2-mpich fix ninja nonoise run 9: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja nonoise run 10: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 1: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 2: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 3: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 4: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 5: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 6: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 7: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 8: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 9: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 10: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich must 1.11.2: slowest 1.5 s -> T 30
+superlu3d nos2-mpich ninja app: slowest 3.5 s -> T 35
+superlu3d nos2-mpich ninja nonoise: slowest 0.5 s -> T 30
+superlu3d nos2-mpich ninja random: slowest 9.5 s -> T 95
+superlu3d nos2-mpich ninja system: slowest 0.5 s -> T 30
+superlu3d mhd3200b-mpich fix ninja random run 1: FINISHED 13.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 2: FINISHED 13.5 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 3: FINISHED 13.4 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 4: FINISHED 14.0 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 5: FINISHED 13.4 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 6: FINISHED 13.1 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 7: FINISHED 13.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 8: FINISHED 12.9 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 9: FINISHED 13.1 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 10: FINISHED 13.5 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 1: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 2: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 3: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 4: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 5: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 6: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 7: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 8: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 9: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 10: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 1: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja app run 2: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja app run 3: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja app run 4: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja app run 5: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja app run 6: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja app run 7: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja app run 8: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja app run 9: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja app run 10: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja nonoise run 1: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja nonoise run 2: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja nonoise run 3: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja nonoise run 4: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja nonoise run 5: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja nonoise run 6: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja nonoise run 7: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja nonoise run 8: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja nonoise run 9: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja nonoise run 10: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 1: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 2: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 3: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 4: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 5: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 6: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 7: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 8: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 9: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 10: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich must 1.11.2: slowest 2.3 s -> T 30
+superlu3d mhd3200b-mpich ninja app: slowest 3.8 s -> T 38
+superlu3d mhd3200b-mpich ninja nonoise: slowest 0.8 s -> T 30
+superlu3d mhd3200b-mpich ninja random: slowest 14.0 s -> T 140
+superlu3d mhd3200b-mpich ninja system: slowest 0.8 s -> T 30
+superlu3d nos2-mpich must 1.11.2: slowest 1.5 s -> T 30
+superlu3d nos2-mpich ninja app: slowest 3.5 s -> T 35
+superlu3d nos2-mpich ninja nonoise: slowest 0.5 s -> T 30
+superlu3d nos2-mpich ninja random: slowest 9.5 s -> T 95
+superlu3d nos2-mpich ninja system: slowest 0.5 s -> T 30
+superlu3d blk12x6-mpich fix ninja random run 1: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 2: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 3: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 4: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 5: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 6: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 7: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 8: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 9: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 10: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 1: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 2: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 3: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 4: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 5: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 6: FINISHED 0.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 7: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 8: FINISHED 0.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 9: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 10: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 1: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja app run 2: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja app run 3: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja app run 4: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja app run 5: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja app run 6: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja app run 7: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja app run 8: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja app run 9: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja app run 10: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja nonoise run 1: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja nonoise run 2: FINISHED 0.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja nonoise run 3: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja nonoise run 4: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja nonoise run 5: FINISHED 0.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja nonoise run 6: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja nonoise run 7: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja nonoise run 8: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja nonoise run 9: FINISHED 0.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja nonoise run 10: FINISHED 0.3 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 1: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 2: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 3: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 4: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 5: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 6: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 7: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 8: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 9: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 10: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich must 1.11.2: slowest 1.3 s -> T 30
+superlu3d blk12x6-mpich ninja app: slowest 3.4 s -> T 34
+superlu3d blk12x6-mpich ninja nonoise: slowest 0.4 s -> T 30
+superlu3d blk12x6-mpich ninja random: slowest 1.2 s -> T 30
+superlu3d blk12x6-mpich ninja system: slowest 0.4 s -> T 30
+superlu3d mhd3200b-mpich must 1.11.2: slowest 2.3 s -> T 30
+superlu3d mhd3200b-mpich ninja app: slowest 3.8 s -> T 38
+superlu3d mhd3200b-mpich ninja nonoise: slowest 0.8 s -> T 30
+superlu3d mhd3200b-mpich ninja random: slowest 14.0 s -> T 140
+superlu3d mhd3200b-mpich ninja system: slowest 0.8 s -> T 30
+superlu3d nos2-mpich must 1.11.2: slowest 1.5 s -> T 30
+superlu3d nos2-mpich ninja app: slowest 3.5 s -> T 35
+superlu3d nos2-mpich ninja nonoise: slowest 0.5 s -> T 30
+superlu3d nos2-mpich ninja random: slowest 9.5 s -> T 95
+superlu3d nos2-mpich ninja system: slowest 0.5 s -> T 30
+superlu3d g20-mpich fix ninja random run 1: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich fix ninja random run 2: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja random run 3: FINISHED 0.9 s ok -> missed
+superlu3d g20-mpich fix ninja random run 4: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix ninja random run 5: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja random run 6: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich fix ninja random run 7: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja random run 8: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja random run 9: FINISHED 0.8 s ok -> missed
+superlu3d g20-mpich fix ninja random run 10: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich fix ninja system run 1: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja system run 2: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja system run 3: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja system run 4: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja system run 5: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja system run 6: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja system run 7: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja system run 8: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja system run 9: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja system run 10: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja app run 1: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja app run 2: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja app run 3: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja app run 4: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja app run 5: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja app run 6: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja app run 7: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja app run 8: SIGNAL:11 4.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja app run 9: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja app run 10: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja nonoise run 1: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja nonoise run 2: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja nonoise run 3: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja nonoise run 4: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja nonoise run 5: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja nonoise run 6: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja nonoise run 7: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja nonoise run 8: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja nonoise run 9: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja nonoise run 10: FINISHED 0.5 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 1: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 2: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 3: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 4: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 5: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 6: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 7: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 8: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 9: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 10: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich must 1.11.2: slowest 1.3 s -> T 30
+superlu3d blk12x6-mpich ninja app: slowest 3.4 s -> T 34
+superlu3d blk12x6-mpich ninja nonoise: slowest 0.4 s -> T 30
+superlu3d blk12x6-mpich ninja random: slowest 1.2 s -> T 30
+superlu3d blk12x6-mpich ninja system: slowest 0.4 s -> T 30
+superlu3d g20-mpich must 1.11.2: slowest 1.3 s -> T 30
+superlu3d g20-mpich ninja app: slowest 4.4 s -> T 44
+superlu3d g20-mpich ninja nonoise: slowest 0.5 s -> T 30
+superlu3d g20-mpich ninja random: slowest 1.2 s -> T 30
+superlu3d g20-mpich ninja system: slowest 0.4 s -> T 30
+superlu3d mhd3200b-mpich must 1.11.2: slowest 2.3 s -> T 30
+superlu3d mhd3200b-mpich ninja app: slowest 3.8 s -> T 38
+superlu3d mhd3200b-mpich ninja nonoise: slowest 0.8 s -> T 30
+superlu3d mhd3200b-mpich ninja random: slowest 14.0 s -> T 140
+superlu3d mhd3200b-mpich ninja system: slowest 0.8 s -> T 30
+superlu3d nos2-mpich must 1.11.2: slowest 1.5 s -> T 30
+superlu3d nos2-mpich ninja app: slowest 3.5 s -> T 35
+superlu3d nos2-mpich ninja nonoise: slowest 0.5 s -> T 30
+superlu3d nos2-mpich ninja random: slowest 9.5 s -> T 95
+superlu3d nos2-mpich ninja system: slowest 0.5 s -> T 30
+== subjects (2026-11-30T18:46:51Z)
+superlu3d nos2-mpich bug ninja random run 1: TIMEOUT 97.0 s no x error -> observed-reported
+superlu3d nos2-mpich bug ninja system run 1: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 1: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug ninja nonoise run 1: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug must 1.11.2 run 1: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 2: FINISHED 8.5 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 2: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 2: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug ninja nonoise run 2: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug must 1.11.2 run 2: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 3: FINISHED 8.9 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 3: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 3: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug ninja nonoise run 3: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug must 1.11.2 run 3: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 4: FINISHED 9.4 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 4: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 4: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug ninja nonoise run 4: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug must 1.11.2 run 4: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 5: FINISHED 8.9 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 5: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 5: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug ninja nonoise run 5: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug must 1.11.2 run 5: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 6: TIMEOUT 97.0 s no x error -> observed-reported
+superlu3d nos2-mpich bug ninja system run 6: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 6: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug ninja nonoise run 6: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug must 1.11.2 run 6: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 7: FINISHED 8.7 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 7: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 7: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug ninja nonoise run 7: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug must 1.11.2 run 7: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 8: FINISHED 9.2 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 8: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 8: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug ninja nonoise run 8: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug must 1.11.2 run 8: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 9: FINISHED 8.4 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 9: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 9: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug ninja nonoise run 9: FINISHED 0.4 s ok -> missed
+superlu3d nos2-mpich bug must 1.11.2 run 9: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 10: TIMEOUT 97.0 s no x error -> observed-reported
+superlu3d nos2-mpich bug ninja system run 10: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 10: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug ninja nonoise run 10: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug must 1.11.2 run 10: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 11: FINISHED 8.8 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 11: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 11: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 11: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 12: FINISHED 9.6 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 12: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 12: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 12: FINISHED 1.6 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 13: FINISHED 8.0 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 13: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 13: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 13: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 14: FINISHED 8.9 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 14: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-mpich bug ninja app run 14: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 14: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 15: FINISHED 8.9 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 15: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 15: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 15: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 16: FINISHED 8.6 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 16: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 16: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 16: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 17: FINISHED 8.6 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 17: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 17: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 17: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 18: FINISHED 9.5 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 18: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 18: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 18: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 19: TIMEOUT 97.0 s no x error -> observed-reported
+superlu3d nos2-mpich bug ninja system run 19: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 19: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 19: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 20: FINISHED 8.7 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 20: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 20: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 20: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 21: FINISHED 9.2 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 21: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 21: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 21: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 22: FINISHED 8.7 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 22: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 22: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 22: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 23: FINISHED 8.7 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 23: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 23: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 23: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 24: FINISHED 8.0 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 24: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 24: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 24: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 25: TIMEOUT 97.0 s no x error -> observed-reported
+superlu3d nos2-mpich bug ninja system run 25: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 25: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 25: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 26: FINISHED 9.3 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 26: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 26: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 26: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 27: TIMEOUT 97.0 s no x error -> observed-reported
+superlu3d nos2-mpich bug ninja system run 27: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 27: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 27: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 28: TIMEOUT 97.0 s no x error -> observed-reported
+superlu3d nos2-mpich bug ninja system run 28: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 28: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 28: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 29: FINISHED 9.0 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 29: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 29: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 29: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 30: FINISHED 9.0 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 30: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 30: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 30: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 31: FINISHED 8.3 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 31: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 31: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 31: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 32: FINISHED 9.2 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 32: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 32: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 32: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 33: FINISHED 9.1 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 33: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 33: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 33: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 34: FINISHED 8.8 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 34: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 34: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 34: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 35: FINISHED 9.5 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 35: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 35: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 35: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 36: FINISHED 9.1 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 36: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 36: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 36: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 37: FINISHED 9.3 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 37: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 37: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 37: FINISHED 1.6 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 38: FINISHED 8.7 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 38: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 38: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 38: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 39: TIMEOUT 97.0 s no x error -> observed-reported
+superlu3d nos2-mpich bug ninja system run 39: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 39: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 39: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich bug ninja random run 40: FINISHED 8.8 s ok -> missed
+superlu3d nos2-mpich bug ninja system run 40: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich bug ninja app run 40: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich bug must 1.11.2 run 40: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 1: FINISHED 9.3 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 1: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 1: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja nonoise run 1: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 1: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 2: FINISHED 8.5 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 2: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 2: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja nonoise run 2: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 2: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 3: FINISHED 8.9 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 3: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 3: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja nonoise run 3: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 3: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 4: FINISHED 8.7 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 4: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 4: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja nonoise run 4: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 4: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 5: FINISHED 8.5 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 5: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 5: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja nonoise run 5: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 5: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 6: FINISHED 9.2 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 6: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 6: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja nonoise run 6: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 6: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 7: FINISHED 8.4 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 7: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 7: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja nonoise run 7: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 7: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 8: FINISHED 8.8 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 8: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 8: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja nonoise run 8: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 8: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 9: FINISHED 9.2 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 9: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 9: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja nonoise run 9: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 9: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 10: FINISHED 8.5 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 10: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 10: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix ninja nonoise run 10: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix must 1.11.2 run 10: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 11: FINISHED 8.6 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 11: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 11: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 11: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 12: FINISHED 9.2 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 12: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 12: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 12: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 13: FINISHED 9.2 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 13: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 13: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 13: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 14: FINISHED 8.9 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 14: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 14: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 14: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 15: FINISHED 8.9 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 15: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 15: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 15: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 16: FINISHED 8.5 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 16: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 16: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 16: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 17: FINISHED 8.7 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 17: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 17: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 17: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 18: FINISHED 8.0 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 18: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 18: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 18: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 19: FINISHED 8.8 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 19: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 19: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 19: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 20: FINISHED 9.0 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 20: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 20: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 20: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 21: FINISHED 9.1 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 21: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 21: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 21: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 22: FINISHED 8.4 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 22: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 22: SIGNAL:11 3.6 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 22: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 23: FINISHED 9.5 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 23: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 23: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 23: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 24: FINISHED 8.8 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 24: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 24: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 24: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 25: FINISHED 8.2 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 25: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 25: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 25: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 26: FINISHED 8.7 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 26: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 26: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 26: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 27: FINISHED 8.6 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 27: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 27: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 27: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 28: FINISHED 8.9 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 28: FINISHED 0.4 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 28: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 28: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 29: FINISHED 8.6 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 29: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 29: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 29: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 30: FINISHED 8.8 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 30: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 30: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 30: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 31: FINISHED 9.2 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 31: FINISHED 0.4 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 31: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 31: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 32: FINISHED 9.0 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 32: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 32: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 32: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 33: FINISHED 9.2 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 33: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 33: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 33: FINISHED 1.4 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 34: FINISHED 8.9 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 34: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 34: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 34: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 35: FINISHED 7.9 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 35: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 35: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 35: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 36: FINISHED 8.6 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 36: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 36: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 36: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 37: FINISHED 8.6 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 37: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 37: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 37: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 38: FINISHED 9.3 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 38: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 38: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 38: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 39: FINISHED 8.4 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 39: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 39: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 39: FINISHED 1.5 s ok -> missed
+superlu3d nos2-mpich fix ninja random run 40: FINISHED 9.1 s ok -> missed
+superlu3d nos2-mpich fix ninja system run 40: FINISHED 0.5 s ok -> missed
+superlu3d nos2-mpich fix ninja app run 40: SIGNAL:11 3.5 s no x error -> tool-failure
+superlu3d nos2-mpich fix must 1.11.2 run 40: FINISHED 1.4 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 1: FINISHED 13.9 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 1: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 1: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug ninja nonoise run 1: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug must 1.11.2 run 1: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 2: FINISHED 13.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 2: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 2: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug ninja nonoise run 2: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug must 1.11.2 run 2: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 3: FINISHED 13.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 3: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 3: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug ninja nonoise run 3: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug must 1.11.2 run 3: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 4: FINISHED 13.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 4: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 4: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug ninja nonoise run 4: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug must 1.11.2 run 4: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 5: FINISHED 13.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 5: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 5: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug ninja nonoise run 5: FINISHED 0.7 s ok -> missed
+superlu3d mhd3200b-mpich bug must 1.11.2 run 5: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 6: TIMEOUT 142.0 s no x error -> observed-reported
+superlu3d mhd3200b-mpich bug ninja system run 6: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 6: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug ninja nonoise run 6: FINISHED 0.7 s ok -> missed
+superlu3d mhd3200b-mpich bug must 1.11.2 run 6: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 7: TIMEOUT 142.0 s no x error -> observed-reported
+superlu3d mhd3200b-mpich bug ninja system run 7: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 7: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug ninja nonoise run 7: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug must 1.11.2 run 7: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 8: FINISHED 13.1 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 8: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 8: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug ninja nonoise run 8: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug must 1.11.2 run 8: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 9: FINISHED 13.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 9: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 9: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug ninja nonoise run 9: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug must 1.11.2 run 9: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 10: FINISHED 13.5 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 10: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 10: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug ninja nonoise run 10: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug must 1.11.2 run 10: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 11: FINISHED 13.5 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 11: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 11: SIGNAL:11 3.9 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 11: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 12: FINISHED 13.5 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 12: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 12: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 12: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 13: FINISHED 12.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 13: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 13: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 13: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 14: FINISHED 12.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 14: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 14: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 14: FINISHED 2.4 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 15: FINISHED 13.5 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 15: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 15: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 15: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 16: FINISHED 12.9 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 16: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 16: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 16: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 17: FINISHED 13.1 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 17: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 17: SIGNAL:11 3.9 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 17: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 18: FINISHED 13.5 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 18: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 18: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 18: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 19: FINISHED 12.9 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 19: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 19: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 19: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 20: FINISHED 13.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 20: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 20: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 20: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 21: TIMEOUT 142.0 s no x error -> observed-reported
+superlu3d mhd3200b-mpich bug ninja system run 21: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 21: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 21: FINISHED 2.4 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 22: FINISHED 13.0 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 22: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 22: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 22: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 23: TIMEOUT 142.0 s no x error -> observed-reported
+superlu3d mhd3200b-mpich bug ninja system run 23: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 23: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 23: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 24: FINISHED 13.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 24: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 24: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 24: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 25: FINISHED 12.7 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 25: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 25: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 25: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 26: FINISHED 13.3 s wrong x 1.001524e+00 -> observed-reported
+superlu3d mhd3200b-mpich bug ninja system run 26: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 26: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 26: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 27: FINISHED 13.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 27: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 27: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 27: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 28: FINISHED 13.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 28: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 28: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 28: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 29: FINISHED 13.5 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 29: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 29: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 29: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 30: FINISHED 13.5 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 30: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 30: SIGNAL:11 3.9 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 30: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 31: TIMEOUT 142.0 s no x error -> observed-reported
+superlu3d mhd3200b-mpich bug ninja system run 31: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 31: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 31: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 32: FINISHED 13.0 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 32: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 32: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 32: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 33: FINISHED 13.4 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 33: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 33: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 33: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 34: TIMEOUT 142.0 s no x error -> observed-reported
+superlu3d mhd3200b-mpich bug ninja system run 34: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 34: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 34: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 35: TIMEOUT 142.0 s no x error -> observed-reported
+superlu3d mhd3200b-mpich bug ninja system run 35: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 35: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 35: FINISHED 2.4 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 36: TIMEOUT 142.0 s no x error -> observed-reported
+superlu3d mhd3200b-mpich bug ninja system run 36: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 36: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 36: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 37: FINISHED 12.9 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 37: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 37: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 37: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 38: TIMEOUT 142.0 s no x error -> observed-reported
+superlu3d mhd3200b-mpich bug ninja system run 38: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 38: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 38: FINISHED 2.4 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 39: FINISHED 13.5 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 39: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 39: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 39: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja random run 40: FINISHED 13.2 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja system run 40: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich bug ninja app run 40: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich bug must 1.11.2 run 40: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 1: FINISHED 13.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 1: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 1: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja nonoise run 1: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 1: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 2: FINISHED 13.6 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 2: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 2: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja nonoise run 2: FINISHED 0.7 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 2: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 3: FINISHED 13.2 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 3: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 3: SIGNAL:11 3.9 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja nonoise run 3: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 3: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 4: FINISHED 13.2 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 4: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 4: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja nonoise run 4: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 4: FINISHED 2.4 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 5: FINISHED 12.7 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 5: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 5: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja nonoise run 5: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 5: FINISHED 2.4 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 6: FINISHED 13.4 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 6: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 6: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja nonoise run 6: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 6: FINISHED 2.4 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 7: FINISHED 13.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 7: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 7: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja nonoise run 7: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 7: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 8: FINISHED 13.7 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 8: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 8: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja nonoise run 8: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 8: FINISHED 2.4 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 9: FINISHED 13.0 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 9: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 9: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja nonoise run 9: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 9: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 10: FINISHED 12.7 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 10: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 10: SIGNAL:11 3.9 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix ninja nonoise run 10: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix must 1.11.2 run 10: FINISHED 2.4 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 11: FINISHED 13.5 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 11: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 11: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 11: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 12: FINISHED 13.4 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 12: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 12: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 12: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 13: FINISHED 12.9 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 13: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 13: SIGNAL:11 4.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 13: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 14: FINISHED 13.4 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 14: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 14: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 14: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 15: FINISHED 12.9 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 15: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 15: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 15: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 16: FINISHED 13.0 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 16: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 16: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 16: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 17: FINISHED 13.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 17: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 17: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 17: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 18: FINISHED 13.5 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 18: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 18: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 18: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 19: FINISHED 13.2 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 19: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 19: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 19: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 20: FINISHED 13.7 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 20: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 20: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 20: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 21: FINISHED 13.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 21: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 21: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 21: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 22: FINISHED 13.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 22: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 22: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 22: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 23: FINISHED 12.9 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 23: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 23: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 23: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 24: FINISHED 13.1 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 24: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 24: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 24: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 25: FINISHED 13.5 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 25: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 25: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 25: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 26: FINISHED 12.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 26: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 26: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 26: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 27: FINISHED 13.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 27: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 27: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 27: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 28: FINISHED 13.0 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 28: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 28: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 28: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 29: FINISHED 13.1 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 29: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 29: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 29: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 30: FINISHED 13.6 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 30: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 30: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 30: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 31: FINISHED 13.5 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 31: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 31: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 31: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 32: FINISHED 12.9 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 32: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 32: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 32: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 33: FINISHED 13.4 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 33: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 33: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 33: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 34: FINISHED 12.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 34: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 34: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 34: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 35: FINISHED 13.7 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 35: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 35: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 35: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 36: FINISHED 12.9 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 36: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 36: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 36: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 37: FINISHED 13.4 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 37: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 37: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 37: FINISHED 2.4 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 38: FINISHED 12.6 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 38: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 38: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 38: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 39: FINISHED 13.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 39: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 39: SIGNAL:11 3.9 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 39: FINISHED 2.3 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja random run 40: FINISHED 13.7 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja system run 40: FINISHED 0.8 s ok -> missed
+superlu3d mhd3200b-mpich fix ninja app run 40: SIGNAL:11 3.8 s no x error -> tool-failure
+superlu3d mhd3200b-mpich fix must 1.11.2 run 40: FINISHED 2.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 1: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 1: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 1: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug ninja nonoise run 1: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug must 1.11.2 run 1: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 2: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich bug ninja system run 2: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja app run 2: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug ninja nonoise run 2: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug must 1.11.2 run 2: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 3: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich bug ninja system run 3: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja app run 3: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug ninja nonoise run 3: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug must 1.11.2 run 3: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 4: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich bug ninja system run 4: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja app run 4: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug ninja nonoise run 4: FINISHED 0.3 s ok -> missed
+superlu3d blk12x6-mpich bug must 1.11.2 run 4: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 5: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich bug ninja system run 5: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 5: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug ninja nonoise run 5: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug must 1.11.2 run 5: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 6: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich bug ninja system run 6: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja app run 6: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug ninja nonoise run 6: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug must 1.11.2 run 6: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 7: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 7: FINISHED 0.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 7: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug ninja nonoise run 7: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug must 1.11.2 run 7: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 8: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 8: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 8: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug ninja nonoise run 8: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug must 1.11.2 run 8: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 9: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 9: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 9: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug ninja nonoise run 9: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug must 1.11.2 run 9: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 10: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 10: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 10: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug ninja nonoise run 10: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug must 1.11.2 run 10: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 11: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 11: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 11: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 11: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 12: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 12: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 12: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 12: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 13: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 13: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 13: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 13: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 14: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 14: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja app run 14: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 14: FINISHED 1.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 15: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 15: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 15: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 15: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 16: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich bug ninja system run 16: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 16: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 16: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 17: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 17: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 17: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 17: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 18: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 18: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 18: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 18: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 19: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 19: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja app run 19: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 19: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 20: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 20: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 20: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 20: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 21: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 21: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 21: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 21: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 22: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 22: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 22: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 22: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 23: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich bug ninja system run 23: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 23: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 23: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 24: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 24: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 24: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 24: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 25: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 25: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja app run 25: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 25: FINISHED 1.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 26: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja system run 26: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 26: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 26: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 27: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 27: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja app run 27: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 27: FINISHED 1.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 28: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich bug ninja system run 28: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 28: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 28: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 29: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich bug ninja system run 29: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja app run 29: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 29: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 30: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 30: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja app run 30: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 30: FINISHED 1.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 31: FINISHED 0.9 s ok -> missed
+superlu3d blk12x6-mpich bug ninja system run 31: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 31: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 31: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 32: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 32: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja app run 32: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 32: FINISHED 1.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 33: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 33: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 33: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 33: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 34: FINISHED 0.9 s ok -> missed
+superlu3d blk12x6-mpich bug ninja system run 34: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja app run 34: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 34: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 35: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich bug ninja system run 35: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 35: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 35: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 36: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 36: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 36: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 36: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 37: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 37: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja app run 37: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 37: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 38: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich bug ninja system run 38: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 38: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 38: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 39: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja system run 39: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-mpich bug ninja app run 39: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 39: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich bug ninja random run 40: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich bug ninja system run 40: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich bug ninja app run 40: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich bug must 1.11.2 run 40: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 1: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 1: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 1: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja nonoise run 1: FINISHED 0.3 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 1: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 2: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 2: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 2: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja nonoise run 2: FINISHED 0.3 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 2: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 3: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 3: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 3: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja nonoise run 3: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 3: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 4: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 4: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 4: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja nonoise run 4: FINISHED 0.3 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 4: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 5: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 5: FINISHED 0.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 5: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja nonoise run 5: FINISHED 0.3 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 5: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 6: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 6: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 6: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja nonoise run 6: FINISHED 0.3 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 6: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 7: FINISHED 0.9 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 7: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 7: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja nonoise run 7: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 7: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 8: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 8: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 8: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja nonoise run 8: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 8: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 9: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 9: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 9: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja nonoise run 9: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 9: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 10: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 10: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 10: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix ninja nonoise run 10: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix must 1.11.2 run 10: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 11: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 11: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 11: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 11: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 12: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 12: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 12: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 12: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 13: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 13: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 13: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 13: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 14: FINISHED 0.9 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 14: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 14: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 14: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 15: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 15: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 15: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 15: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 16: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 16: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 16: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 16: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 17: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 17: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 17: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 17: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 18: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 18: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 18: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 18: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 19: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 19: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 19: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 19: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 20: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 20: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 20: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 20: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 21: FINISHED 0.9 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 21: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 21: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 21: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 22: FINISHED 0.8 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 22: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 22: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 22: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 23: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 23: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 23: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 23: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 24: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 24: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 24: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 24: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 25: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 25: FINISHED 0.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 25: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 25: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 26: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 26: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 26: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 26: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 27: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 27: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 27: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 27: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 28: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 28: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 28: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 28: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 29: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 29: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 29: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 29: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 30: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 30: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 30: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 30: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 31: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 31: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 31: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 31: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 32: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 32: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 32: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 32: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 33: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 33: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 33: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 33: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 34: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 34: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 34: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 34: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 35: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 35: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 35: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 35: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 36: FINISHED 1.0 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 36: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 36: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 36: FINISHED 1.2 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 37: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 37: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 37: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 37: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 38: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 38: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 38: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 38: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 39: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 39: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 39: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 39: FINISHED 1.3 s ok -> missed
+superlu3d blk12x6-mpich fix ninja random run 40: FINISHED 1.1 s ok -> missed
+superlu3d blk12x6-mpich fix ninja system run 40: FINISHED 0.4 s ok -> missed
+superlu3d blk12x6-mpich fix ninja app run 40: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d blk12x6-mpich fix must 1.11.2 run 40: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 1: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 1: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug ninja app run 1: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug ninja nonoise run 1: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug must 1.11.2 run 1: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 2: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 2: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug ninja app run 2: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug ninja nonoise run 2: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug must 1.11.2 run 2: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 3: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 3: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug ninja app run 3: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug ninja nonoise run 3: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug must 1.11.2 run 3: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 4: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 4: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug ninja app run 4: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug ninja nonoise run 4: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug must 1.11.2 run 4: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 5: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 5: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 5: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug ninja nonoise run 5: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug must 1.11.2 run 5: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 6: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 6: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 6: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug ninja nonoise run 6: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug must 1.11.2 run 6: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 7: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 7: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 7: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug ninja nonoise run 7: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug must 1.11.2 run 7: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 8: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 8: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 8: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug ninja nonoise run 8: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug must 1.11.2 run 8: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 9: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 9: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 9: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug ninja nonoise run 9: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug must 1.11.2 run 9: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 10: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 10: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 10: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug ninja nonoise run 10: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug must 1.11.2 run 10: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 11: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 11: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 11: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 11: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 12: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich bug ninja system run 12: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 12: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 12: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 13: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich bug ninja system run 13: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 13: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 13: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 14: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 14: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 14: SIGNAL:11 4.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 14: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 15: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich bug ninja system run 15: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 15: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 15: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 16: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 16: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 16: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 16: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 17: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 17: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug ninja app run 17: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 17: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 18: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 18: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug ninja app run 18: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 18: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 19: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 19: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug ninja app run 19: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 19: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich bug ninja random run 20: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 20: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug ninja app run 20: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 20: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 21: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 21: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 21: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 21: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 22: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 22: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug ninja app run 22: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 22: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 23: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 23: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug ninja app run 23: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 23: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich bug ninja random run 24: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 24: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 24: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 24: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich bug ninja random run 25: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 25: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 25: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 25: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 26: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 26: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug ninja app run 26: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 26: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 27: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich bug ninja system run 27: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 27: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 27: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 28: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 28: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 28: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 28: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 29: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 29: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 29: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 29: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 30: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 30: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug ninja app run 30: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 30: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 31: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 31: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 31: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 31: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich bug ninja random run 32: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 32: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 32: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 32: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 33: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich bug ninja system run 33: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 33: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 33: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 34: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 34: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 34: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 34: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 35: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 35: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 35: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 35: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 36: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 36: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 36: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 36: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 37: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 37: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 37: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 37: FINISHED 1.4 s ok -> missed
+superlu3d g20-mpich bug ninja random run 38: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich bug ninja system run 38: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 38: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 38: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 39: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich bug ninja system run 39: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich bug ninja app run 39: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 39: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich bug ninja random run 40: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich bug ninja system run 40: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich bug ninja app run 40: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich bug must 1.11.2 run 40: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 1: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich fix ninja system run 1: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 1: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja nonoise run 1: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 1: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 2: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix ninja system run 2: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 2: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja nonoise run 2: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 2: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 3: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich fix ninja system run 3: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja app run 3: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja nonoise run 3: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 3: FINISHED 1.4 s ok -> missed
+superlu3d g20-mpich fix ninja random run 4: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix ninja system run 4: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 4: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja nonoise run 4: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 4: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 5: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 5: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 5: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja nonoise run 5: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 5: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 6: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 6: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 6: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja nonoise run 6: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 6: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 7: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix ninja system run 7: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja app run 7: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja nonoise run 7: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 7: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 8: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich fix ninja system run 8: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 8: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja nonoise run 8: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 8: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 9: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 9: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 9: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja nonoise run 9: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 9: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 10: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich fix ninja system run 10: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 10: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix ninja nonoise run 10: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix must 1.11.2 run 10: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 11: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 11: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 11: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 11: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 12: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix ninja system run 12: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 12: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 12: FINISHED 1.4 s ok -> missed
+superlu3d g20-mpich fix ninja random run 13: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 13: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 13: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 13: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 14: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix ninja system run 14: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 14: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 14: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 15: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix ninja system run 15: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 15: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 15: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 16: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich fix ninja system run 16: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 16: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 16: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 17: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich fix ninja system run 17: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 17: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 17: FINISHED 1.4 s ok -> missed
+superlu3d g20-mpich fix ninja random run 18: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich fix ninja system run 18: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 18: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 18: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 19: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 19: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 19: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 19: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 20: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix ninja system run 20: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 20: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 20: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 21: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix ninja system run 21: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 21: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 21: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 22: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 22: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 22: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 22: FINISHED 1.4 s ok -> missed
+superlu3d g20-mpich fix ninja random run 23: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix ninja system run 23: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 23: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 23: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 24: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 24: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 24: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 24: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 25: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich fix ninja system run 25: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja app run 25: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 25: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 26: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 26: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 26: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 26: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 27: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 27: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja app run 27: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 27: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 28: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich fix ninja system run 28: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 28: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 28: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix ninja random run 29: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 29: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 29: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 29: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 30: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 30: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 30: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 30: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 31: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix ninja system run 31: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 31: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 31: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 32: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 32: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 32: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 32: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 33: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix ninja system run 33: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 33: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 33: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 34: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 34: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 34: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 34: FINISHED 1.4 s ok -> missed
+superlu3d g20-mpich fix ninja random run 35: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 35: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 35: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 35: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 36: FINISHED 1.0 s ok -> missed
+superlu3d g20-mpich fix ninja system run 36: FINISHED 0.3 s ok -> missed
+superlu3d g20-mpich fix ninja app run 36: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 36: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix ninja random run 37: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 37: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 37: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 37: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 38: FINISHED 0.9 s ok -> missed
+superlu3d g20-mpich fix ninja system run 38: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 38: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 38: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 39: FINISHED 1.2 s ok -> missed
+superlu3d g20-mpich fix ninja system run 39: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 39: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 39: FINISHED 1.3 s ok -> missed
+superlu3d g20-mpich fix ninja random run 40: FINISHED 1.1 s ok -> missed
+superlu3d g20-mpich fix ninja system run 40: FINISHED 0.4 s ok -> missed
+superlu3d g20-mpich fix ninja app run 40: SIGNAL:11 3.4 s no x error -> tool-failure
+superlu3d g20-mpich fix must 1.11.2 run 40: FINISHED 1.2 s ok -> missed

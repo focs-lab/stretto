@@ -1,0 +1,6 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+superlu3d,blk8x10-openmpi,must,1.11.2,10,1.5,30,0,FINISHED=10,7b4a552,
+superlu3d,blk8x10-openmpi,ninja,app,10,2.6,30,0,SIGNAL:11=10,7b4a552,
+superlu3d,blk8x10-openmpi,ninja,nonoise,10,0.6,30,0,FINISHED=10,7b4a552,
+superlu3d,blk8x10-openmpi,ninja,random,10,1.0,30,0,FINISHED=10,7b4a552,
+superlu3d,blk8x10-openmpi,ninja,system,10,0.6,30,0,FINISHED=10,7b4a552,
