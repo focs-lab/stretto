@@ -60,15 +60,23 @@ horizon, cost) is in [`docs/model.md`](docs/model.md).
 <!-- results:begin -->
 <!-- Written by experiments/tables.py from experiments/results/; do not edit by hand. -->
 
-**Labelled benchmarks.** One traced run per program, against MUST (a runtime checker that
-judges the run it sees) and stress testing with random delays.
+**Labelled benchmarks.** The uniform campaign's suites (`experiments/protocol/RULE.md`): 10 passes
+of one run per program for each tool, or up to 30 runs per program for the testing tools, against
+MUST 1.11.2 (a runtime checker that judges the run it sees), random delays and NINJA's noise.
 
 <p align="center"><img src="docs/figures/f1.svg" width="760" alt="F1 on MBI and MPI-BugBench"></p>
 
-| corpus | programs | Stretto, one run | false positives | MUST 1.9.2 | stress testing |
-|---|---:|---:|---:|---:|---:|
-| MBI (message races, probes, buffering) | 115 | **0.98** | 0 | 0.81–0.87 | 0.90, 0.97 with the eager limit forced down |
-| MPI-BugBench level 2 | 388 | **0.95**, 0.99 with the buffer guard | 4 | 0.94–0.94 | 0.88, 0.98 forced down, on its 365 call-ordering and correct programs (Stretto 0.99 on them) |
+| corpus | programs | Stretto, one run | false reports | with L2 | MUST 1.11.2, one run | random delays, up to 30 runs |
+|---|---:|---:|---:|---:|---:|---:|
+| MBI (message races, probes, buffering) | 115 | **0.97** | 0 | **1.00** | 0.84 | 0.90 |
+| MPI-BugBench level 2 | 388 | **0.95** | 0 | | 0.94 | 0.84 |
+
+On MBI Stretto finds 61 of the 65 labelled errors in every
+pass, and 65 with L2 by re-execution, with no false report; MUST finds
+48 to 56 per pass with 6 false reports. Its
+lead over a run of delays and over MUST is significant; over delays with 30 runs per program it is
+12 errors against 4 (p = 0.077),
+not significant. The earlier campaigns' details follow.
 
 Every MBI error that stress testing never exposes (12 programs, the
 buffering-dependent deadlocks) is predicted from a run that finished. With Open MPI's eager limit

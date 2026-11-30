@@ -94,21 +94,20 @@ def readme(root: str, num: dict) -> None:
     figs = os.path.join(root, "docs", "figures")
     v = lambda k: value(num, k)    # noqa: E731
     t = lambda k: text(num, k)     # noqa: E731
-    bars(os.path.join(figs, "f1.svg"), "F1 score on labelled MPI benchmarks (higher is better)", [
-        (f"MBI: message races, probes, buffering ({t('nMBIprogs')} programs)", [
-            ("Stretto, one run", v("MBIfoneunion"), BLUE),
-            ("MUST 1.9.2", v("MBIfoneMUST"), GREY),
-            ("MUST, a timeout or crash as an error", v("MBIfoneMUSTsym"), GREY),
-            (f"stress testing, up to {t('nMBIStressRuns')} runs", v("MBIfonestress"), ORANGE),
-            ("stress, eager limit forced down", v("MBIfonestresseager"), ORANGE)]),
-        (f"MPI-BugBench level 2 ({t('nMBBprogs')} programs)", [
-            ("Stretto, one run", v("MBBfoneunion"), BLUE),
-            ("Stretto with the buffer guard", v("MBBfoneguard"), BLUE),
-            ("MUST 1.9.2", v("MBBfoneMUST"), GREY),
-            ("MUST, a timeout or crash as an error", v("MBBfoneMUSTsym"), GREY),
-            (f"Stretto, on the {t('nMBBStressProgs')} stress-tested",v("MBBfoneunionstress"), BLUE),
-            (f"stress testing, up to {t('nMBBStressRuns')} runs", v("MBBfonestress"), ORANGE),
-            ("stress, eager limit forced down", v("MBBfonestresseager"), ORANGE)]),
+    # the uniform campaign (E12): a mean over 10 passes of one run per program, or up to 30 runs
+    bars(os.path.join(figs, "f1.svg"), "F1 score on labelled MPI benchmarks, mean of 10 passes (higher is better)", [
+        (f"MBI: message races, probes, buffering ({t('CampMBIPrograms')} programs)", [
+            ("Stretto, one traced run", v("CampMBIStrettoFOneMean"), BLUE),
+            ("Stretto with L2 by re-execution", v("CampMBIStrettoLtwoFOneMean"), BLUE),
+            ("MUST 1.11.2, one run", v("CampMBIMustFOneMean"), GREY),
+            ("random delays, one run", v("CampMBIDelaysFOneMean"), ORANGE),
+            ("random delays, up to 30 runs", v("CampMBIDelaysBudgetFOneMean"), ORANGE),
+            ("NINJA random noise, up to 30 runs", v("CampMBINinjaRandomBudgetFOneMean"), ORANGE)]),
+        (f"MPI-BugBench level 2 ({t('CampMBBPrograms')} programs)", [
+            ("Stretto, one traced run", v("CampMBBStrettoFOneMean"), BLUE),
+            ("MUST 1.11.2, one run", v("CampMBBMustFOneMean"), GREY),
+            ("random delays, up to 30 runs", v("CampMBBDelaysBudgetFOneMean"), ORANGE),
+            ("NINJA random noise, up to 30 runs", v("CampMBBNinjaRandomBudgetFOneMean"), ORANGE)]),
     ])
     fractions(os.path.join(figs, "hypre.svg"), "HYPRE 2.10.1, ParaSails: a documented hang, predicted from one run", [
         ("Traced runs that predict it", "one clean run each, 4 and 8 processes", v("nHypreExposed"), v("nHypreTraced"), BLUE),
@@ -298,15 +297,23 @@ stand when a confirmation needs that too."""
     block = f"""<!-- results:begin -->
 <!-- Written by experiments/tables.py from experiments/results/; do not edit by hand. -->
 
-**Labelled benchmarks.** One traced run per program, against MUST (a runtime checker that
-judges the run it sees) and stress testing with random delays.
+**Labelled benchmarks.** The uniform campaign's suites (`experiments/protocol/RULE.md`): 10 passes
+of one run per program for each tool, or up to 30 runs per program for the testing tools, against
+MUST 1.11.2 (a runtime checker that judges the run it sees), random delays and NINJA's noise.
 
 <p align="center"><img src="docs/figures/f1.svg" width="760" alt="F1 on MBI and MPI-BugBench"></p>
 
-| corpus | programs | Stretto, one run | false positives | MUST 1.9.2 | stress testing |
-|---|---:|---:|---:|---:|---:|
-| MBI (message races, probes, buffering) | {t('nMBIprogs')} | **{t('MBIfoneunion')}** | {t('nMBIfp')} | {t('MBIfoneMUST')}–{t('MBIfoneMUSTsym')} | {t('MBIfonestress')}, {t('MBIfonestresseager')} with the eager limit forced down |
-| MPI-BugBench level 2 | {t('nMBBprogs')} | **{t('MBBfoneunion')}**, {t('MBBfoneguard')} with the buffer guard | {t('nMBBfp')} | {t('MBBfoneMUST')}–{t('MBBfoneMUSTsym')} | {t('MBBfonestress')}, {t('MBBfonestresseager')} forced down, on its {t('nMBBStressProgs')} call-ordering and correct programs (Stretto {t('MBBfoneunionstress')} on them) |
+| corpus | programs | Stretto, one run | false reports | with L2 | MUST 1.11.2, one run | random delays, up to 30 runs |
+|---|---:|---:|---:|---:|---:|---:|
+| MBI (message races, probes, buffering) | {t('CampMBIPrograms')} | **{t('CampMBIStrettoFOneMean')}** | {t('CampMBIStrettoFPMax')} | **{t('CampMBIStrettoLtwoFOneMean')}** | {t('CampMBIMustFOneMean')} | {t('CampMBIDelaysBudgetFOneMean')} |
+| MPI-BugBench level 2 | {t('CampMBBPrograms')} | **{t('CampMBBStrettoFOneMean')}** | {t('CampMBBStrettoFPMax')} | | {t('CampMBBMustFOneMean')} | {t('CampMBBDelaysBudgetFOneMean')} |
+
+On MBI Stretto finds {t('CampMBIStrettoFoundMin')} of the {t('CampMBIErrors')} labelled errors in every
+pass, and {t('CampMBIStrettoLtwoFoundMin')} with L2 by re-execution, with no false report; MUST finds
+{t('CampMBIMustFoundMin')} to {t('CampMBIMustFoundMax')} per pass with {t('CampMBIMustFPMin')} false reports. Its
+lead over a run of delays and over MUST is significant; over delays with 30 runs per program it is
+{t('CampMBISignDelaysBudgetStretto')} errors against {t('CampMBISignDelaysBudgetOther')} (p = {t('CampMBISignDelaysBudgetP').replace(chr(92) + 'cdot10^{', 'e').rstrip('}')}),
+not significant. The earlier campaigns' details follow.
 
 Every MBI error that stress testing never exposes ({t('nMBIStressPredMissed')} programs, the
 buffering-dependent deadlocks) is predicted from a run that finished. With Open MPI's eager limit
