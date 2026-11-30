@@ -1,0 +1,6 @@
+job 1225330 on xcnf8, 1 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	cray_shasta 	pmi2 	pmix specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-29T14:56:55Z)
+xcnf8 shared
+== scaleanalyse (2026-11-29T14:56:55Z)
+amg,256,openmpi,MPI-ERROR:MPI_ERR_OTHER,45508825,,,,rc=124,,1225326,1225330,xcnf8,4a3e383

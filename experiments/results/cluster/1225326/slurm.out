@@ -1,0 +1,26 @@
+job 1225326 on xcni[5-6], 128 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	cray_shasta 	pmix 	pmi2 specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-29T14:49:46Z)
+xcni5 shared
+xcni6 shared
+== scaleruns (2026-11-29T14:49:47Z)
+amg-np128 plain run 1: FINISHED 1.4 s ok=True
+amg-np128 plain run 2: FINISHED 1.4 s ok=True
+amg-np128 plain run 3: FINISHED 1.4 s ok=True
+amg-np128 plain run 4: FINISHED 1.4 s ok=True
+amg-np128 plain run 5: FINISHED 1.4 s ok=True
+amg-np128 traced run 1: FINISHED 1.5 s ok=True ranks traced 128/128
+amg-np128 traced run 2: FINISHED 1.6 s ok=True ranks traced /128
+amg-np128 traced run 3: FINISHED 1.7 s ok=True ranks traced /128
+amg-np128 traced run 4: FINISHED 1.8 s ok=True ranks traced /128
+amg-np128 traced run 5: FINISHED 1.8 s ok=True ranks traced /128
+amg-np256 plain run 1: FINISHED 3.4 s ok=True
+amg-np256 plain run 2: MPI-ERROR:MPI_ERR_OTHER 5.3 s ok=False
+amg-np256 plain run 3: MPI-ERROR:MPI_ERR_OTHER 5.9 s ok=False
+amg-np256 plain run 4: MPI-ERROR:MPI_ERR_OTHER 4.8 s ok=False
+amg-np256 plain run 5: APP-ERROR:1 31.7 s ok=False
+amg-np256 traced run 1: MPI-ERROR:MPI_ERR_OTHER 6.3 s ok=False ranks traced 256/256
+amg-np256 traced run 2: FINISHED 3.1 s ok=True ranks traced /256
+amg-np256 traced run 3: FINISHED 3.4 s ok=True ranks traced /256
+amg-np256 traced run 4: FINISHED 3.5 s ok=True ranks traced /256
+amg-np256 traced run 5: MPI-ERROR:MPI_ERR_OTHER 6.5 s ok=False ranks traced /256

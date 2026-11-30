@@ -1,0 +1,11 @@
+finding,cls,pin,site,pins,replay,matched,run_valid,violation,control,control_matched,control_valid,control_violation,commit
+"iprobe(68, 2105) src=ANY tag=1000 could observe send(117, 3347)->68 tag=1000 16B instead of send(38, 3229)->68 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=68:343:117,amg+0x9fa96,,,,,,,,,,4a3e383
+"iprobe(125, 3146) src=ANY tag=1000 could observe send(55, 2971)->125 tag=1000 16B instead of send(94, 3354)->125 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=125:222:55,amg+0x9fa96,,,,,,,,,,4a3e383
+"iprobe(48, 149) src=ANY tag=2000 could return true with send(81, 56)->48 tag=2000 128B instead of false",probe-flip,STRETTO_PIN_FLIP=48:157:81@0:2000:9fa96:0,amg+0x9fa96,,,,,,,,,,4a3e383
+"iprobe(73, 1594) src=ANY tag=1000 could observe send(104, 2210)->73 tag=1000 16B instead of send(25, 2154)->73 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=73:435:104,amg+0x9fa96,,,,,,,,,,4a3e383
+"iprobe(109, 2468) src=ANY tag=2000 could observe send(110, 2173)->109 tag=2000 64B instead of send(86, 3295)->109 tag=2000 48B",probe-alt,STRETTO_PIN_PROBE=109:278:110,amg+0x9fa96,,,,,,,,,,4a3e383
+"iprobe(126, 3702) src=ANY tag=1000 could observe send(91, 4216)->126 tag=1000 16B instead of send(45, 5383)->126 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=126:321:91,amg+0x9fa96,,,,,,,,,,4a3e383
+"iprobe(1, 6771) src=ANY tag=1000 could observe send(113, 5488)->1 tag=1000 16B instead of send(50, 7717)->1 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=1:461:113,amg+0x9fa96,,,,,,,,,,4a3e383
+"iprobe(47, 1827) src=ANY tag=2000 could observe send(92, 3360)->47 tag=2000 16B instead of send(53, 4999)->47 tag=2000 56B",probe-alt,STRETTO_PIN_PROBE=47:375:92,amg+0x9fa96,,,,,,,,,,4a3e383
+"iprobe(50, 1536) src=ANY tag=1000 could observe send(104, 2200)->50 tag=1000 16B instead of send(26, 2286)->50 tag=1000 16B",probe-alt,STRETTO_PIN_PROBE=50:467:104,amg+0x9fa96,,,,,,,,,,4a3e383
+"iprobe(40, 2082) src=ANY tag=2000 could observe send(96, 1650)->40 tag=2000 64B instead of send(75, 4852)->40 tag=2000 56B",probe-alt,STRETTO_PIN_PROBE=40:386:96,amg+0x9fa96,,,,,,,,,,4a3e383
