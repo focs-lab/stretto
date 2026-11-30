@@ -111,7 +111,7 @@ MPICH subjects need a launch that starts the image's MPICH across nodes (below).
 | tool | across nodes | expected difference from one node |
 |---|---|---|
 | Stretto (trace, analysis, replay) | as on one node; traces collected from the nodes | other observed runs, the same predicted bug; B judged per path |
-| MUST 1.11.2 | `mustrun --must:mpiexec <launcher>`; its tool processes need task slots beside the ranks | `run.py must_layout` counts the 36 run threads of one node: per node the layout's processes must fit the node's tasks (a cluster block); `mustrun` under `srun-mpirun` is untried |
+| MUST 1.11.2 | `mustrun --must:mpiexec <launcher>`; its tool processes need task slots beside the ranks: `job.py` maps the ranks and MUST's tool processes together in blocks over the nodes (`plan.must_procs`), and the submission asks for their slots | `run.py must_layout` still decides the layout by the 36 run threads of one node, so a configuration takes the layout it took on a-p13 (distributed at fan-in 4, centralised at 32 ranks); `mustrun` under `srun-mpirun` is untried |
 | NINJA (random, system, app) | preloaded on every rank; the learning run's files are in the run's directory, on the shared home | its noise adds to a larger latency: rates may rise or fall |
 | random delays (D50) | unchanged | the same |
 
@@ -271,10 +271,9 @@ chain as plain batch jobs:
 | <subject>-np<N>[-<mpi>] | long, xcni, nodes x ranks per node = N, 4 GB per rank | every configuration of that count and library, supplementary rows too: `calibrate` (10 runs of the fixed version per tool setting, `calibrate.py derive`), `subjects` (40 runs per tool and version at that T, then every distinct alternative's replay and control, replays.py's sample of 40 where there are more) |
 | collect | normal, 1 CPU, after all others | `collect.sh`, one commit, a push to `cluster-runs` |
 
-- **Tools.** Plain runs, random delays (D50) and Stretto's traced runs and replays: the ones that
-  run without the image. NINJA's library and MUST 1.11.2 are built in the experiment image only
-  (`experiments/ninja/build.sh`, `experiments/protocol/must/`), and the cluster has no container
-  runtime: their columns are not run here.
+- **Tools.** By default plain runs, random delays (D50) and Stretto's traced runs and replays:
+  the ones that need no build of their own. NINJA's and MUST's columns are a series of their own
+  (below, "NINJA and MUST without the image").
 - **Placement.** `run.py` maps by hardware thread, which fills the first node's slots before the
   next: a program of fewer ranks than the job's slots would not leave the first node. `job.py
   protocol` maps instead in blocks of ceil(N / nodes) consecutive ranks per node, each rank still
@@ -305,7 +304,7 @@ BigMPI) and checks its sha256, and the compute nodes reach GitHub (job 1218791).
 | deal.II 9.3.0 `RemotePointEvaluation` | MPICH | `MPICH_BIN`; the judge runs deal.II's `normalize.pl` (perl) | second series |
 | Quantum ESPRESSO `elph_prt` | MPICH | `MPICH_BIN`; needs the reference BLAS and LAPACK (`libblas.so.3`, `liblapack.so.3`, Ubuntu's libblas3 and liblapack3 3.12.0 in the image), which the probe did not look for | once a node is seen to have them, or with `BLAS_LIBRARIES`/`LAPACK_LIBRARIES` naming copies and their directory on the runtime path |
 
-None of the twelve needs the image to build; the columns that do are NINJA's and MUST's.
+None of the twelve needs the image to build; NINJA and MUST are built natively too (below).
 
 **In the emulation** (`experiments/cluster/emulate/test.sh protocol`, 29 Nov 2026, from a clone,
 the chain pinned at its commit; HYPRE 2.10.1 and 3.2.0 at 4 ranks, SuperLU_DIST's blk12x6 under
@@ -327,6 +326,69 @@ ESPRESSO follow as a second. From a login node, in the checkout on `cluster-runs
 git pull -q --ff-only && DRY=1 experiments/cluster/submit-protocol.sh     # the sbatch lines only
 experiments/cluster/submit-protocol.sh
 ```
+
+## NINJA and MUST without the image
+
+The cluster has no container runtime, and NINJA's library and MUST 1.11.2 were built only inside
+the experiment image. `job.sh buildtools` builds both natively, in a job of its own (long, 1 xcni,
+16 CPUs, 64 GB, 8 h), as the image builds them:
+
+- **NINJA.** `experiments/ninja/build.sh` itself, at the same commit (v1.0.2) with every repair
+  and the campaign's `libninja-fixed-all.so`, against the system's Open MPI and `mpich.sh`'s MPICH
+  (`OPENMPI_BIN`, `MPICH_BIN`), into the pinned worktree's `third_party/ninja/<mpi>/`, where
+  `run.py` loads it.
+- **MUST.** `experiments/cluster/must.sh` runs the image's `configure-must.sh` unchanged (clang 18,
+  Release, TypeART, ThreadSanitizer support, Fortran, the prebuilt layouts) against the same two
+  libraries, into `MUST_PREFIX/<mpi>` (default `$HOME/opt/must-1.11.2`), which `job.py` gives
+  `run.py` (`STRETTO_MUST_ROOT`, the image's `/opt/must` otherwise). The nodes' clang 18.1.3, LLVM
+  18 with its CMake files, CMake 3.28.3 and libxml2 2.9.14 are the image's versions; the script
+  checks for them first and names what is missing. The nodes have no elfutils headers: those of
+  the image (libdw-dev, libelf-dev 0.190-1.1ubuntu0.1) are unpacked without root from the image's
+  Ubuntu snapshot, checked by SHA256, as `mpich.sh` does for MPICH, and so are the development
+  files LLVM's CMake files ask for (zstd, libffi, ncurses, zlib) where a node lacks them: a node
+  with `llvm-18-dev` need not have `libzstd-dev`, which the image gets with elfutils'. MUST's stack traces read the
+  call sites' files and lines through libdw, and `run.py` judges a report by them, so the build
+  stops if CMake did not find libdw. ThreadSanitizer's runtime (libclang-rt-18-dev) serves only
+  MUST's ThreadSanitizer mode, which no application cell uses; the script reports its absence.
+
+Each configuration's job then runs, before its calibration, NINJA's learning run of each version
+(the application-centric mode starts from its files) and MUST's warm-up (its layout), each at the
+calibration's cap (`job.py protocol-prereq`, as `schedule.py` orders them on one machine); then the
+calibration and 40 runs per setting and version, NINJA's no-noise check 10 times (RULE.md 2.4).
+MUST's tool processes run beside the ranks in the same blocks over the nodes. On a-p13 these
+columns took 0.2 to 3.6 h per configuration; each job's limit is the configuration's estimate plus
+2 h (4 h for HYPRE 2.10.1, whose appendix row `ninja:random-1.2s` takes minutes a run). From a
+login node, in the checkout on `cluster-runs`:
+
+```bash
+TOOLS="ninja:random ninja:system ninja:app ninja:nonoise must:1.11.2" DRY=1 experiments/cluster/submit-protocol.sh
+TOOLS="ninja:random ninja:system ninja:app ninja:nonoise must:1.11.2" experiments/cluster/submit-protocol.sh
+```
+
+The jobs are named `stretto-pt-*` and run no replays (no traced runs); the subjects' builds of the
+first series are reused. Without `TOOLS` the submission is the first series' as before (its DRY
+output unchanged, 30 Nov 2026).
+
+**Tested** (30 Nov 2026, on a-p13, in containers of the emulation's image, whose nodes have the
+cluster's compilers and no elfutils headers; the two-node emulation itself needs a cgroup tree
+that a-p13's container host does not give, so `test.sh tools` runs where `run.sh` does):
+
+- `ninja/build.sh` with `mpich.sh`-style wrappers built every library for both MPIs.
+- `must.sh` unpacked elfutils' and zstd's development packages from the snapshot (the node's
+  `llvm-18-dev` came without `libzstd-dev`, which LLVM's CMake files ask for), and built and
+  installed MUST for both MPIs with libdw, 7 prebuilt layouts each, as many as the image has.
+  - In a fresh build tree the parallel `install-prebuilds` failed for every layout, twice. Run
+    again from a clean prebuild directory, it passed; `must.sh` does that, one layout at a time,
+    and checks the count.
+  - A two-rank type mismatch's report names `exchange` at `mm.c:5` and `main` at `mm.c:7`.
+- On one node, outside Slurm (`job.py setup --hosts`), HYPRE 2.10.1 at 4 ranks:
+  - `protocol-prereq` ran both versions' learning runs and MUST's warm-up;
+  - `protocol-calibrate` derived T for the four NINJA settings and MUST;
+  - one run of each setting and version finished.
+  - MUST took the campaign's layout (distributed, fan-in 4) and wrote the warnings of every
+    campaign run of that cell on a-p13, by call and count, in 6.7 s against 6.9 s there.
+- Not tested here: the chain under Slurm across two nodes, the slots MUST's tool processes take
+  there (`job.py`'s unit test covers the mapping), and `srun-mpirun` with `mustrun`.
 
 ## The two-node emulation
 

@@ -49,6 +49,9 @@ Declared deviations (RULE.md, Section 14, 25 to 29 Nov 2026, during the counted 
   one work directory of the repository, `experiments/results/mbi`. Both are superseded and run
   again with a work directory per job (below, "After the campaign: amendment 44").
 
+- Amendment 45 (30 Nov 2026). Not a change to the campaign on a-p13: the cluster's replication
+  builds NINJA and MUST natively and places MUST's tool processes beside the ranks across nodes.
+
 A change to a tool during the campaign is listed here with its
 date and reason, and every block it can affect is run again (RULE.md, Section 1.7). A block
 replaced for a harness failure is named here, and its rows stay in its table with `superseded`
@@ -72,6 +75,14 @@ The other builds of the thread campaigns, MUST-vc's and the L1+L replays' are th
 campaigns' own, where [machine-a-p13.env](machine-a-p13.env) says they are (DLA-Future and
 PaRSEC: experiments/atomics' builds; Uintah for MPICH: experiments/uintah's; MUST-vc's work
 directory). A block whose build is not there logs `missing-build` and runs nothing.
+
+On the SoC cluster, which has no container runtime, the cluster's replication of the protocol
+(docs/cluster.md, "The protocol across nodes") builds NINJA and MUST natively with the same
+scripts and configuration: `experiments/ninja/build.sh` against the system's Open MPI and
+`experiments/cluster/mpich.sh`'s MPICH, and `experiments/cluster/must.sh`, which runs
+[must/configure-must.sh](must/configure-must.sh) into a prefix of its own, with elfutils' headers
+unpacked from the image's snapshot (amendment 45; docs/cluster.md, "NINJA and MUST without the
+image").
 
 **The surviving builds, checked against their campaigns (amendment 18; a-p13, 24 Nov 2026, inside
 a container with the work directories mounted read-only).** Each build's log names the sources it

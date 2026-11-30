@@ -525,4 +525,24 @@ already seen. They are declared deviations under 1.7 and 1.8. None leaves a run 
       that commit.
     - `mbb/openmpi-stretto-traced` ran alone in its directory (the journal shows no other job in it),
       and its rows are kept.
+45. **NINJA and MUST on the cluster (30 Nov 2026).** This amendment does not change the campaign
+    on the experiment machine. It fixes how the cluster's replication of this protocol
+    (docs/cluster.md, "The protocol across nodes") adds NINJA's and MUST's columns, since the
+    cluster runs no containers and the image cannot be used there.
+    - Builds. NINJA comes from `experiments/ninja/build.sh`, at the same commit and with the same
+      repairs. MUST 1.11.2 comes from the image's `configure-must.sh`, with the same flags and the
+      same compiler (clang 18.1.3). Both are built against the system's Open MPI 4.1.6 and the
+      image's MPICH 4.2.0 packages unpacked by `mpich.sh`. MUST's build dependencies are the
+      nodes' own, at the image's versions. elfutils' headers, which the nodes lack, are the
+      image's version unpacked from its snapshot, so MUST's stack traces carry files and lines as
+      in the image, and its reports are judged by the same call sites. A build without libdw
+      stops. LLVM's development dependencies that a node lacks come from the snapshot the same
+      way.
+    - Prerequisites. Each configuration's NINJA learning runs and MUST warm-up run before its
+      calibration, as `schedule.py` orders them.
+    - Placement. MUST's tool processes run beside the ranks, in the same blocks over the nodes,
+      and the job asks for their slots. The layout is chosen as on the experiment machine, so each
+      configuration takes the layout it took there.
+    - Every other rule (N, T, outcomes, judges) is the campaign's. The cluster's cells are compared
+      with the experiment machine's, not pooled with them.
 
