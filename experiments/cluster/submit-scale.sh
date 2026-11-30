@@ -47,7 +47,11 @@ O_BUILD=(-p normal -N 1 --ntasks-per-node 4 -c 8 --mem 64G -t 01:30:00)   # modu
 # every hardware thread of two xcni nodes (the QOS's 256 CPUs, so no other job shares their
 # processors); --exclusive is not permitted for users, and DefMemPerCPU times 128 exceeds a node
 O_RUNS=(-p long -N 2 --ntasks-per-node 128 --mem 200G -t 04:00:00)
-O_ANALYSE=(-p long -C xcnf -N 1 --ntasks-per-node 1 -c 4 --mem 500G -t "${ANALYSE_TIME:-1-00:00:00}")
+O_ANALYSE=(-p long -C xcnf -N 1 --ntasks-per-node 1 -c 4 -t "${ANALYSE_TIME:-1-00:00:00}")
+# an analysis is one process: its memory by application, from E11b's peaks at 256 ranks (LU 102 GB,
+# HYPRE 0.7 GB; MG 1.1 GB at 128; AMG 24.6 GB at 128, unmeasured above), with room to spare. The
+# partition grants CPUs by memory, and --mem 500G held 64 of them for one process.
+analyse_mem() { [ "${EMULATE:-0}" = 1 ] && return; case $1 in lu) echo 160G;; amg) echo 500G;; *) echo 32G;; esac; }
 O_REPLAYS=(-p long -N 2 --ntasks-per-node 128 --mem 200G -t 12:00:00)        # the trace is loaded again
 O_S3MG=(-N 4 --ntasks-per-node 8 --mem-per-cpu 2G -t 02:30:00)
 O_S3HY=(-p long -N 4 --ntasks-per-node 2 --mem-per-cpu 2G -t 08:00:00)
@@ -76,8 +80,9 @@ ids+=("$build"); echo "build      $build"
 for app in $APPS; do
     runs=$(sub "stretto-scale-$app" APP="$app" STEPS="setup scaleruns" RUNS=5 -- "${O_RUNS[@]}" --dependency=afterok:"$build")
     ids+=("$runs")
+    mem="${ANALYSE_MEM:-$(analyse_mem "$app")}"
     an=$(sub "stretto-scale-$app-analyse" APP="$app" STEPS="setup scaleanalyse" FROM="$R/build/cluster/$runs" \
-         -- "${O_ANALYSE[@]}" --dependency=afterany:"$runs")
+         -- "${O_ANALYSE[@]}" ${mem:+--mem "$mem"} --dependency=afterany:"$runs")
     ids+=("$an")
     # NPB LU and MG 3.3.1 have no wildcard receive or probe, so no alternatives: a replays job of
     # theirs would hold two nodes for nothing (an empty job, which the cluster's rules forbid)
