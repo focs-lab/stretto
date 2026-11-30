@@ -283,9 +283,9 @@ analysis grows from {t('ScaleHypreSixteenTime')} to {t('ScaleHypreSixtyFourTime'
 **Across nodes.** On two nodes of a cluster, up to {t('nClusterNpMax')} ranks, {t('nClusterSampleMatched')} of {t('nClusterSample')} sampled replays
 matched their pins and {t('nClusterSampleFinished')} finished, as did {t('nClusterSampleControls')} controls. With NPB MG's ranks spread over
 four nodes, {t('nClusterMgFourPlainSeen')} of {t('nClusterMgFourPlain')} plain runs showed its bug, every traced run predicted it, and
-{t('nClusterMgFourConfirmed')} of {t('nClusterMgFourReplays')} replays confirmed it. MG's analysis took {t('ClusterMgBugSixtyFourTime')} s at 64 ranks and more than
-6 h at 128: each of its receives is a nonblocking wildcard, which the generic check judges at every
-threshold. {t('nClusterRunsDied')} of {t('nClusterRuns')} runs died as MPI started, all at 128 or 256 ranks.
+{t('nClusterMgFourConfirmed')} of {t('nClusterMgFourReplays')} replays confirmed it. MG's analysis took {t('ClusterMgBugSixtyFourTime')} s at 64 ranks and did not end
+within 12 h at 256: each of its receives is a nonblocking wildcard, which the generic check judges at every
+threshold. AMG's took {t('ClusterAMGHundredTwentyEightTime')} s at 128 ranks. {t('nClusterRunsDied')} of {t('nClusterRuns')} runs did not finish, all at 128 or 256 ranks.
 """
     valid = ""
     if v("nValidReplays"):

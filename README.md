@@ -208,9 +208,9 @@ analysis grows from 1 to 21 s; LU's, with no wildcards, 6.6-fold with its
 **Across nodes.** On two nodes of a cluster, up to 256 ranks, 109 of 109 sampled replays
 matched their pins and 109 finished, as did 109 controls. With NPB MG's ranks spread over
 four nodes, 1 of 5 plain runs showed its bug, every traced run predicted it, and
-9 of 10 replays confirmed it. MG's analysis took 12 470 s at 64 ranks and more than
-6 h at 128: each of its receives is a nonblocking wildcard, which the generic check judges at every
-threshold. 13 of 245 runs died as MPI started, all at 128 or 256 ranks.
+9 of 10 replays confirmed it. MG's analysis took 12 470 s at 64 ranks and did not end
+within 12 h at 256: each of its receives is a nonblocking wildcard, which the generic check judges at every
+threshold. AMG's took 7 423 s at 128 ranks. 12 of 250 runs did not finish, all at 128 or 256 ranks.
 
 Full tables: [`docs/results.md`](docs/results.md). Every bug found, latent bugs, sites shown safe and
 the tool's own defects: [`docs/findings.md`](docs/findings.md).

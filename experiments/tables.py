@@ -3774,16 +3774,26 @@ def cluster():
     if not jobs:
         return "## E11b: across nodes\n\n_no results_\n"
     alloc = {os.path.basename(os.path.dirname(p)): json.load(open(p)) for p in jobs}
-    rs = [r for p in sorted(glob.glob(os.path.join(d, "*", "scale.csv"))) for r in rows(p)]
-    runs = {}                                    # (app, np) -> runs.csv rows
-    for p in glob.glob(os.path.join(d, "*", "*-np*", "runs.csv")):
-        app, np_ = os.path.basename(os.path.dirname(p)).rsplit("-np", 1)
-        runs[app, int(np_)] = rows(p)
-    samples = {}                                 # (app, np) -> the replays job's rows
-    for p in glob.glob(os.path.join(d, "*", "samples", "*-np*.csv")):
-        if not p.endswith("-plan.csv"):
-            app, np_ = os.path.basename(p)[:-4].rsplit("-np", 1)
-            samples[app, int(np_)] = rows(p)
+    job_of = lambda p: int(os.path.relpath(p, d).split(os.sep)[0])     # noqa: E731
+    superseded = collections.defaultdict(set)    # (app, np) -> older jobs a re-run replaced
+
+    replacing = set()                            # the jobs of those re-runs
+
+    def newest(paths, key):
+        """(app, np) -> the rows of the newest job's file: a re-run of a cell replaces it."""
+        out, by = {}, {}
+        for p in sorted(paths, key=job_of):
+            k = key(p)
+            if k in by:
+                superseded[k].add(by[k])
+                replacing.add(job_of(p))
+            out[k], by[k] = rows(p), job_of(p)
+        return out
+    runs = newest(glob.glob(os.path.join(d, "*", "*-np*", "runs.csv")),
+                  lambda p: (lambda a, n: (a, int(n)))(*os.path.basename(os.path.dirname(p)).rsplit("-np", 1)))
+    samples = newest([p for p in glob.glob(os.path.join(d, "*", "samples", "*-np*.csv")) if not p.endswith("-plan.csv")],
+                     lambda p: (lambda a, n: (a, int(n)))(*os.path.basename(p)[:-4].rsplit("-np", 1)))
+    rs = [r for p in sorted(glob.glob(os.path.join(d, "*", "scale.csv")), key=job_of) for r in rows(p)]
     med = lambda xs: f"{statistics.median(xs):.1f}" if xs else "-"     # noqa: E731
     some = lambda s, f: f(s) if s else "-"                                # noqa: E731
 
@@ -3794,7 +3804,7 @@ def cluster():
            "E11's applications and NPB MG's documented bug with its fix (class A) on two nodes of a cluster (64 cores and",
            "128 hardware threads each, all allocated, the switch shared; `experiments/cluster/submit-scale.sh`, docs/cluster.md).",
            "Per application and process count: 5 plain and 5 traced runs, np / 2 consecutive ranks per node; the kept trace",
-           "analysed in one process on a third node under `/usr/bin/time` (`--no-sp`, at most 6 h per analysis); 10 of its",
+           "analysed in one process on a third node under `/usr/bin/time` (`--no-sp`, at most 6 h per analysis, 12 h in the re-runs); 10 of its",
            "alternatives sampled and replayed with the pins of their horizon and a control. Run times are medians of the runs",
            "that finished, by the harness's clock (0.1 s), MPI's start included; at 256 ranks two ranks share a core. A",
            "*judged* replay is one whose own trace was judged a run of the program without the pins (E8c; a trace over",
@@ -3803,7 +3813,19 @@ def cluster():
            "| wildcard receives | probes | findings by class | analysis (s) | peak memory (GB) | replays | pins matched "
            "| finished | judged runs | controls finished |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
-    an = {(r["app"], int(r["np"])): r for r in rs}
+    an = {}
+    for r in rs:                                 # rs in job order: the newest analysis of a cell wins
+        k = (r["app"], int(r["np"]))
+        if k in an:
+            superseded[k].add(int(an[k]["analysis_job"]))
+            replacing.add(int(r["analysis_job"]))
+        an[k] = r
+
+    def limit(r):
+        """The analysis's time limit, in hours: the column when scale.sh wrote one, else the
+        ANALYSE_TIMEOUT its series was submitted with (6 h for the first, 12 h for the re-runs from 1225326)."""
+        s = r.get("analysis_limit_s") or (43200 if int(r["analysis_job"]) >= 1225326 else 21600)
+        return f"{int(s) / 3600:g} h"
     gaps = []
     for app, key, label in CLUSTER_APPS:
         for np_ in sorted(n for a, n in runs if a == app):
@@ -3816,13 +3838,22 @@ def cluster():
                 gaps.append(f"{label} at {np_}, no trace that every rank wrote")
                 cells = ["none"] + ["-"] * 6
             else:
-                c, done = classes(r), r["analysis_s"] not in ("", "rc=124")
+                c, rc = classes(r), (r["analysis_s"][3:] if r["analysis_s"].startswith("rc=") else "")
+                done = r["analysis_s"] != "" and not rc
                 cells = [r["traced_run"], r["records"], r["wildcard_receives"] or "-", r["probes"] or "-",
                          ", ".join(f"{k} {v}" for k, v in sorted(c.items(), key=lambda kv: -kv[1])) or ("none" if done else "-"),
-                         r["analysis_s"] if done else "over 6 h",
-                         f"{int(r['peak_kb']) * 1024 / 1e9:.1f}" if done else "-"]
-                if not done:
-                    gaps.append(f"{label} at {np_}, the analysis ran past 6 h")
+                         r["analysis_s"] if done else f"over {limit(r)}" if rc == "124" else "not kept" if rc == "1" else f"exited {rc}",
+                         f"{int(r['peak_kb']) * 1024 / 1e9:.1f}" if done or (rc and r["peak_kb"]) else "-"]
+                if rc == "124" or not r["analysis_s"]:
+                    gaps.append(f"{label} at {np_}, the analysis ran past {limit(r)}")
+                elif rc == "1":
+                    # before scale.sh took it as success, status 1 (an error class reported) dropped the time and the sample
+                    gaps.append(f"{label} at {np_}, the analysis's time and its sample (it reported an error class, status 1, "
+                                "which scale.sh then took for a failure)")
+                elif rc:
+                    gaps.append(f"{label} at {np_}, the analysis exited with status {rc}")
+                elif c and not s:
+                    gaps.append(f"{label} at {np_}, the replays of its sample (not run yet)")
                 elif c and len(s) < 10:
                     gaps.append(f"{label} at {np_}, {10 - len(s)} of the 10 sampled replays (the forced run died as MPI started)")
                 if done:
@@ -3847,13 +3878,28 @@ def cluster():
     num("nClusterSampleControls", sum(x.get("control") == "FINISHED" for x in every))
     big = sum(int(x["np"]) >= 128 for x in died)
     num("nClusterRunsDiedBig", big)
+    old = sorted({j for v in superseded.values() for j in v})
+    new = sorted(replacing)
+    # runs that finished but took over five times the cell's fastest run
+    slow = {k: [x for x in v if x["result"] == "FINISHED" and float(x["seconds"]) > 5 * min(
+                float(y["seconds"]) for y in v if y["result"] == "FINISHED")] for k, v in runs.items()}
+    slow = {k: v for k, v in slow.items() if v}
     out += ["", f"Runs that did not finish: {len(died)} of {len(allruns)}, "
-            + ("all" if big == len(died) else f"{big} of them") + " at 128 or 256 ranks, each as MPI started (MPICH's UCX "
-            "timing out connections between the nodes, status 15; Open MPI's TCP connections reset, `MPI_ERR_OTHER`). "
-            "The series kept each application's first traced run; AMG's at 128 ranks was one of those, its trace that of a run "
-            "that never computed, and at 256 ranks copying the first run's traces off the nodes failed as such a launch "
-            "does and ended the traced runs (both handled since: the first run that every rank traced is kept, and a copy "
-            "is tried again). AMG's replays at 64 ranks were not judged: each one's trace is over 200 MB. "
+            + ("all" if big == len(died) else f"{big} of them") + " at 128 or 256 ranks (MPICH's UCX "
+            "timing out connections between the nodes, status 15; Open MPI's TCP connections reset, `MPI_ERR_OTHER`; "
+            "other statuses as the table gives them). "
+            + (f"Jobs {', '.join(map(str, new))} re-ran the cells the first series lost, with the first traced run whose "
+               f"every rank wrote its trace kept and a copy of the traces tried again; their rows replace those of jobs "
+               f"{', '.join(map(str, old))}. " if old else "")
+            + "".join(f"{lab} at {n} ranks kept a trace of a run that ended in {an[a, n]['traced_run']}. "
+                      for a, _, lab in CLUSTER_APPS for n in sorted(m for b, m in an if b == a)
+                      if an[a, n]["traced_run"] != "FINISHED")
+            + "".join(f"{lab} at {n} ranks: {len(slow[a, n])} of its runs that finished took "
+                      + " to ".join(sorted({f"{f(float(x['seconds']) for x in slow[a, n]):.0f}" for f in (min, max)}, key=float)) + " s "
+                      f"({', '.join(sorted({x['tool'] for x in slow[a, n]}))}), the others about "
+                      f"{min(float(x['seconds']) for x in runs[a, n] if x['result'] == 'FINISHED'):.0f} s. "
+                      for a, _, lab in CLUSTER_APPS for n in sorted(m for b, m in slow if b == a))
+            + "AMG's replays at 64 ranks were not judged: each one's trace is over 200 MB. "
             "Not measured: " + "; ".join(gaps) + ". "
             f"Sampled replays: {len(every)}; with every pin matched: {sum(x.get('matched') == 'True' for x in every)}; "
             f"finished: {sum(x.get('replay') == 'FINISHED' for x in every)}; controls finished: "

@@ -2481,11 +2481,11 @@ own runs, so the traces differ a little): analysis time, peak memory and time pe
 E11's applications and NPB MG's documented bug with its fix (class A) on two nodes of a cluster (64 cores and
 128 hardware threads each, all allocated, the switch shared; `experiments/cluster/submit-scale.sh`, docs/cluster.md).
 Per application and process count: 5 plain and 5 traced runs, np / 2 consecutive ranks per node; the kept trace
-analysed in one process on a third node under `/usr/bin/time` (`--no-sp`, at most 6 h per analysis); 10 of its
+analysed in one process on a third node under `/usr/bin/time` (`--no-sp`, at most 6 h per analysis, 12 h in the re-runs); 10 of its
 alternatives sampled and replayed with the pins of their horizon and a control. Run times are medians of the runs
 that finished, by the harness's clock (0.1 s), MPI's start included; at 256 ranks two ranks share a core. A
 *judged* replay is one whose own trace was judged a run of the program without the pins (E8c; a trace over
-200 MB is not judged). Rows by code commit: 4eda63f (23).
+200 MB is not judged). Rows by code commit: 4eda63f (23), 4a3e383 (4).
 
 | application | processes | plain (s) | traced (s) | runs that did not finish | kept trace | records | wildcard receives | probes | findings by class | analysis (s) | peak memory (GB) | replays | pins matched | finished | judged runs | controls finished |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -2497,8 +2497,8 @@ that finished, by the harness's clock (0.1 s), MPI's start included; at 256 rank
 | AMG | 16 | 0.7 | 0.6 | none | FINISHED | 334645 | 103 | 28608 | probe-alt 16934, probe-flip 5271, probe-unflip 3506, test-flip 419, 1f 10 | 58.69 | 1.0 | 10 | 10 | 10 | 10 | 10 |
 | AMG | 32 | 0.7 | 0.7 | none | FINISHED | 959402 | 209 | 78499 | probe-alt 91578, probe-flip 16152, probe-unflip 10878, test-flip 868, 1f 16 | 261.60 | 3.1 | 10 | 10 | 10 | 10 | 10 |
 | AMG | 64 | 1.1 | 1.1 | none | FINISHED | 2790013 | 497 | 238920 | probe-alt 501881, probe-flip 59430, probe-unflip 32563, test-flip 1764, 1f 66 | 1480.00 | 9.5 | 10 | 10 | 10 | 0 | 10 |
-| AMG | 128 | 1.6 | 1.8 | MPI-ERROR:MPI_ERR_OTHER 2 | MPI-ERROR:MPI_ERR_OTHER | 103512333 | - | - | - | over 6 h | - | - | - | - | - | - |
-| AMG | 256 | 3.2 | - | MPI-ERROR:MPI_ERR_OTHER 4 | none | - | - | - | - | - | - | - | - | - | - | - |
+| AMG | 128 | 1.4 | 1.7 | none | FINISHED | 6468408 | 1040 | 570256 | probe-alt 1879924, probe-flip 169494, probe-unflip 85584, test-flip 3556, 1f 154 | 7423.46 | 24.6 | - | - | - | - | - |
+| AMG | 256 | 3.4 | 3.4 | APP-ERROR:1 1, MPI-ERROR:MPI_ERR_OTHER 5 | MPI-ERROR:MPI_ERR_OTHER | 45508825 | - | - | - | over 12 h | - | - | - | - | - | - |
 | NPB LU, class A | 16 | 1.7 | 1.9 | none | FINISHED | 3049940 | 0 | 0 | none | 99.10 | 5.4 | - | - | - | - | - |
 | NPB LU, class A | 32 | 1.3 | 1.5 | none | FINISHED | 6608024 | 0 | 0 | none | 222.50 | 11.4 | - | - | - | - | - |
 | NPB LU, class A | 64 | 1.4 | 1.6 | none | FINISHED | 14232316 | 0 | 0 | none | 488.04 | 24.1 | - | - | - | - | - |
@@ -2507,15 +2507,15 @@ that finished, by the harness's clock (0.1 s), MPI's start included; at 256 rank
 | NPB MG 2.4.1, class A | 16 | 0.5 | 0.5 | none | FINISHED | 58544 | 11024 | 0 | 1f 160 | 179.39 | 0.1 | 10 | 10 | 10 | 10 | 10 |
 | NPB MG 2.4.1, class A | 32 | 0.6 | 0.5 | none | FINISHED | 115488 | 21728 | 0 | 1f 320 | 1297.13 | 0.2 | 10 | 10 | 10 | 10 | 10 |
 | NPB MG 2.4.1, class A | 64 | 0.8 | 0.8 | none | FINISHED | 230176 | 43296 | 0 | 1f 480 | 12470.16 | 0.5 | 10 | 10 | 10 | 10 | 10 |
-| NPB MG 2.4.1, class A | 128 | 1.8 | 1.7 | none | FINISHED | 430752 | - | - | - | over 6 h | - | - | - | - | - | - |
-| NPB MG 2.4.1, class A | 256 | 3.1 | 3.1 | APP-ERROR:15 1 | none | - | - | - | - | - | - | - | - | - | - | - |
+| NPB MG 2.4.1, class A | 128 | 1.8 | 1.7 | none | FINISHED | 430752 | 80672 | 0 | 1f 1686, 2-buffering 1 | not kept | 1.1 | - | - | - | - | - |
+| NPB MG 2.4.1, class A | 256 | 3.1 | 40.8 | none | FINISHED | 833504 | - | - | - | over 12 h | - | - | - | - | - | - |
 | NPB MG 3.3.1, class A | 16 | 0.5 | 0.5 | none | FINISHED | 58576 | 0 | 0 | none | 1.54 | 0.1 | - | - | - | - | - |
 | NPB MG 3.3.1, class A | 32 | 0.6 | 0.5 | none | FINISHED | 115552 | 0 | 0 | none | 3.37 | 0.2 | - | - | - | - | - |
 | NPB MG 3.3.1, class A | 64 | 0.8 | 0.8 | none | FINISHED | 230304 | 0 | 0 | none | 7.06 | 0.4 | - | - | - | - | - |
 | NPB MG 3.3.1, class A | 128 | 1.8 | 1.8 | none | FINISHED | 431008 | 0 | 0 | none | 14.24 | 0.7 | - | - | - | - | - |
 | NPB MG 3.3.1, class A | 256 | 3.0 | 3.0 | APP-ERROR:15 2 | FINISHED | 834016 | 0 | 0 | none | 28.44 | 1.4 | - | - | - | - | - |
 
-Runs that did not finish: 13 of 245, all at 128 or 256 ranks, each as MPI started (MPICH's UCX timing out connections between the nodes, status 15; Open MPI's TCP connections reset, `MPI_ERR_OTHER`). The series kept each application's first traced run; AMG's at 128 ranks was one of those, its trace that of a run that never computed, and at 256 ranks copying the first run's traces off the nodes failed as such a launch does and ended the traced runs (both handled since: the first run that every rank traced is kept, and a copy is tried again). AMG's replays at 64 ranks were not judged: each one's trace is over 200 MB. Not measured: HYPRE 2.10.1, ParaSails at 256, 1 of the 10 sampled replays (the forced run died as MPI started); AMG at 128, the analysis ran past 6 h; AMG at 256, no trace that every rank wrote; NPB MG 2.4.1, class A at 128, the analysis ran past 6 h; NPB MG 2.4.1, class A at 256, no trace that every rank wrote. Sampled replays: 109; with every pin matched: 109; finished: 109; controls finished: 109. NPB MG posts every receive as a nonblocking `MPI_ANY_SOURCE`, so each 1f alternative is judged by the generic check at each threshold, and its analysis grows about as the alternatives times the trace.
+Runs that did not finish: 12 of 250, all at 128 or 256 ranks (MPICH's UCX timing out connections between the nodes, status 15; Open MPI's TCP connections reset, `MPI_ERR_OTHER`; other statuses as the table gives them). Jobs 1225326, 1225327, 1225328, 1225329 re-ran the cells the first series lost, with the first traced run whose every rank wrote its trace kept and a copy of the traces tried again; their rows replace those of jobs 1218795, 1218796, 1218801, 1218802. AMG at 256 ranks kept a trace of a run that ended in MPI-ERROR:MPI_ERR_OTHER. HYPRE 2.10.1, ParaSails at 256 ranks: 1 of its runs that finished took 22 s (traced), the others about 3 s. NPB MG 2.4.1, class A at 256 ranks: 5 of its runs that finished took 41 to 74 s (plain, traced), the others about 3 s. NPB MG 3.3.1, class A at 128 ranks: 2 of its runs that finished took 37 to 71 s (plain), the others about 2 s. AMG's replays at 64 ranks were not judged: each one's trace is over 200 MB. Not measured: HYPRE 2.10.1, ParaSails at 256, 1 of the 10 sampled replays (the forced run died as MPI started); AMG at 128, the replays of its sample (not run yet); AMG at 256, the analysis ran past 12 h; NPB MG 2.4.1, class A at 128, the analysis's time and its sample (it reported an error class, status 1, which scale.sh then took for a failure); NPB MG 2.4.1, class A at 256, the analysis ran past 12 h. Sampled replays: 109; with every pin matched: 109; finished: 109; controls finished: 109. NPB MG posts every receive as a nonblocking `MPI_ANY_SOURCE`, so each 1f alternative is judged by the generic check at each threshold, and its analysis grows about as the alternatives times the trace.
 
 The campaign's protocol on the cluster (`run.py` and `replays.py` as on one machine: 5 runs per
 tool and version, 10 sampled distinct alternatives replayed with controls); a run *observes* the bug
