@@ -1,0 +1,34 @@
+{
+ "machine": "soc-cluster",
+ "scheduler": "slurm",
+ "job": "1233447",
+ "nodes": [
+  "xcni5"
+ ],
+ "ppn": 1,
+ "hostfile": "",
+ "tmp": "./build/cluster/src/7c04da4a708a/build/cluster/1233447/tmp",
+ "local": "/tmp",
+ "launcher": "mpirun",
+ "pmi": "pmix",
+ "runtime": "native",
+ "mpirun": "/usr/bin/mpirun",
+ "node_exec": "",
+ "mpich_prefix": "~/opt/mpich-4.2.0-ubuntu",
+ "net": "192.168.48.0/21",
+ "net_iface": "enp225s0f0np0",
+ "versions": {
+  "openmpi": "mpirun (Open MPI) 4.1.6",
+  "mpich": "MPICH Version:      4.2.0",
+  "srun": "slurm 26.05.2",
+  "python": "3.12.3"
+ },
+ "commit": "7c04da4",
+ "pinned": "7c04da4a708a103cd0e4750f975c8220f7273611",
+ "checkout": "./build/cluster/src/7c04da4a708a",
+ "image": {},
+ "created": "2026-12-01T00:50:35+0800",
+ "probe": [
+  "xcni5 shared"
+ ]
+}
