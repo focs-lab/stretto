@@ -45,7 +45,7 @@ make -s -j"$JOBS" -C tracer MPI="$MPI" MPICC="$MPICC" CC="$CC"
 make -s -j"$JOBS" -C replay MPI="$MPI" MPICC="$MPICC"
 make -s -j"$JOBS" -C rerun MPI="$MPI" MPICC="$MPICC" || echo "modules.sh: the re-execution shim did not build (L2 by re-execution only)" >&2
 make -s -j"$JOBS" -C idioms MPI="$MPI" MPICC="$MPICC"
-ls -l "tracer/bin/$MPI/libstretto-trace.so" "replay/bin/$MPI/libstretto-pin.so"
+ls -go "tracer/bin/$MPI/libstretto-trace.so" "replay/bin/$MPI/libstretto-pin.so"
 # the analysis on a trace of this build: idiom 04 on one node
 d="$(mktemp -d)"
 "$(mpirun_of)" -np 3 env LD_PRELOAD="$R/tracer/bin/$MPI/libstretto-trace.so" STRETTO_TRACE_DIR="$d" \

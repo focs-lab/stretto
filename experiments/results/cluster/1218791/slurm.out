@@ -6,23 +6,23 @@ xcni0 shared
 MPI family openmpi, wrapper /usr/bin/mpicc.openmpi (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0), C compiler /usr/bin/gcc
 launcher: /usr/bin/mpirun (mpirun (Open MPI) 4.1.6)
 python 3.12.3
--rwxr-xr-x 1 paznikov rstaff  703664 Nov 28 15:05 replay/bin/openmpi/libstretto-pin.so
--rwxr-xr-x 1 paznikov rstaff 1243592 Nov 28 15:05 tracer/bin/openmpi/libstretto-trace.so
+-rwxr-xr-x 1  703664 Nov 28 15:05 replay/bin/openmpi/libstretto-pin.so
+-rwxr-xr-x 1 1243592 Nov 28 15:05 tracer/bin/openmpi/libstretto-trace.so
               - replay: STRETTO_PIN=0:0:2
 findings by call site of the changed receive or probe (1 sites):
   main+0x138b: L1+SP:1c 1, L1+SP:1d 1, L1:1f 1
 MPI family mpich, wrapper ~/opt/mpich-4.2.0-ubuntu/bin/mpicc.mpich (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0), C compiler /usr/bin/gcc
 launcher: /usr/bin/mpirun (mpirun (Open MPI) 4.1.6)
 python 3.12.3
--rwxr-xr-x 1 paznikov rstaff  913568 Nov 28 15:05 replay/bin/mpich/libstretto-pin.so
--rwxr-xr-x 1 paznikov rstaff 1507848 Nov 28 15:05 tracer/bin/mpich/libstretto-trace.so
+-rwxr-xr-x 1  913568 Nov 28 15:05 replay/bin/mpich/libstretto-pin.so
+-rwxr-xr-x 1 1507848 Nov 28 15:05 tracer/bin/mpich/libstretto-trace.so
               - replay: STRETTO_PIN=0:0:2
 findings by call site of the changed receive or probe (1 sites):
   main+0x137c: L1+SP:1c 1, L1+SP:1d 1, L1:1f 1
 Cloning into 'study/apps/AMG'...
 Updating files:  51% (75/146)Updating files:  52% (76/146)Updating files:  53% (78/146)Updating files:  54% (79/146)Updating files:  55% (81/146)Updating files:  56% (82/146)Updating files:  57% (84/146)Updating files:  58% (85/146)Updating files:  59% (87/146)Updating files:  60% (88/146)Updating files:  61% (90/146)Updating files:  62% (91/146)Updating files:  63% (92/146)Updating files:  64% (94/146)Updating files:  65% (95/146)Updating files:  66% (97/146)Updating files:  67% (98/146)Updating files:  68% (100/146)Updating files:  69% (101/146)Updating files:  70% (103/146)Updating files:  71% (104/146)Updating files:  72% (106/146)Updating files:  73% (107/146)Updating files:  74% (109/146)Updating files:  75% (110/146)Updating files:  76% (111/146)Updating files:  77% (113/146)Updating files:  78% (114/146)Updating files:  79% (116/146)Updating files:  80% (117/146)Updating files:  81% (119/146)Updating files:  82% (120/146)Updating files:  83% (122/146)Updating files:  84% (123/146)Updating files:  85% (125/146)Updating files:  86% (126/146)Updating files:  87% (128/146)Updating files:  88% (129/146)Updating files:  89% (130/146)Updating files:  90% (132/146)Updating files:  91% (133/146)Updating files:  92% (135/146)Updating files:  93% (136/146)Updating files:  94% (138/146)Updating files:  95% (139/146)Updating files:  96% (141/146)Updating files:  97% (142/146)Updating files:  98% (144/146)Updating files:  99% (145/146)Updating files: 100% (146/146)Updating files: 100% (146/146), done.
 study/apps/AMG at 3ada8a1
--rwxr-xr-x 1 paznikov rstaff 816648 Nov 28 22:22 test/amg
+-rwxr-xr-x 1 816648 Nov 28 22:22 test/amg
 NPB3.4.3.tar.gz: OK
 1
 NPB2.4.1.tar.gz: OK

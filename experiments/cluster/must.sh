@@ -137,4 +137,4 @@ for m in ${MPIS:-openmpi mpich}; do
         || { echo "must.sh: the $m build found no libdw" >&2; exit 1; }
 done
 rm -rf "$WORK"
-for m in ${MPIS:-openmpi mpich}; do ls -l "$PREFIX/$m/bin/mustrun"; done
+for m in ${MPIS:-openmpi mpich}; do ls -go "$PREFIX/$m/bin/mustrun"; done
