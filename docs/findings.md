@@ -745,6 +745,34 @@ them, and the thread campaigns whose traces were gone traced again. Evidence:
 - **Not rechecked:** the campaigns whose traces were deleted (Uintah's, MADNESS's and StarPU's
   scans, SLATE's cells of 30 Oct); the sweep's traces were re-analysed when it was merged.
 
+## The uniform campaign (25 Nov to 30 Nov)
+
+One rule for every tool and subject, fixed before the first run
+([experiments/protocol/RULE.md](../experiments/protocol/RULE.md)): 40 runs per configuration and
+version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. Tables:
+[docs/results.md](results.md), E12; the cluster's replication, E12b.
+
+- **What held.** Stretto reveals every application bug in nearly every traced run (MFEM's in 67 of
+  80, the others 73 to 320 of as many), with no finding on any fix. MBI: 61 of 65 at L1 in every
+  pass, 65 of 65 with L2 by re-execution, no false report.
+- **What changed.** On MBI the lead over random delays with 30 runs per program is 12 against 4,
+  p = 0.077, no longer significant. MPI-BugBench: Stretto and MUST score alike (212 and 213). On
+  CorrBench's OpenMP programs Stretto finds 20 to 23 of 59 per pass with 3 false reports, and MUST
+  with ThreadSanitizer about as many. Replays confirm PaRSEC's race in 35 of 40 sampled
+  alternatives, SLATE's in 7 of 40 and DLA-Future's in none.
+- **Other tools.** MUST fails on every run of PETSc's `ex2` and of MFEM's driver. Under MUST,
+  stempy's race strikes in 79 of 80 runs, against none of 80 plain ones.
+- **Harness defects found by reading the tables**, each declared and rerun:
+  - amendment 42: MUST-vc runs whose program died were counted as missed;
+  - amendment 43: the re-execution shim was never built, so L2 decided nothing in any of 1 150
+    rows;
+  - amendment 44: MBI's traced and L2 blocks shared one work directory and ran pass for pass at
+    once. Rerun apart, the traced block gives the same 61 of 65.
+- **Across nodes** (E11b, E12b). One trace analysed on the cluster gives the server's records,
+  wildcards and 1f findings for LU, AMG and HYPRE. The protocol's first cells there, 42 of them at
+  5 runs each, differ from the experiment machine's in none. AMG's replays at 128 ranks on two
+  nodes left a probe pin unmatched in 3 of 10, where every replay up to 64 ranks matched.
+
 ## Not yet traced
 
 PFLOTRAN (perturbation inversion, needs three or more process groups) and SPECFEM3D (HDF5 I/O
