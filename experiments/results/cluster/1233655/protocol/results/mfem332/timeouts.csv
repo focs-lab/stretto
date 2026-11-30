@@ -1,0 +1,6 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+mfem332,np8,must,1.11.2,10,33.2,332,0,CRASHED=10,7b4a552,
+mfem332,np8,ninja,app,10,0.6,30,0,FINISHED=10,7b4a552,
+mfem332,np8,ninja,nonoise,10,0.6,30,0,FINISHED=10,7b4a552,
+mfem332,np8,ninja,random,10,1.4,30,0,FINISHED=10,7b4a552,
+mfem332,np8,ninja,system,10,0.6,30,0,FINISHED=10,7b4a552,

@@ -1,0 +1,81 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,1,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,2,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,3,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,4,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,5,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,6,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,7,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,8,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,9,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,10,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,11,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,12,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,13,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,14,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,15,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,16,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,17,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,18,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,19,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,20,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,21,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,22,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,23,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,24,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,25,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,26,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,27,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,28,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,29,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,30,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,31,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,32,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,33,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,34,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,35,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,36,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,37,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,38,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,39,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,bug,3.3.5,ninja,app,40,NO-LEARNING-RUN,0.0,,False,False,no learning run finished,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,1,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,2,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,3,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,4,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,5,SIGNAL:11,2.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,6,SIGNAL:11,2.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,7,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,8,SIGNAL:11,2.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,9,SIGNAL:11,2.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,10,SIGNAL:11,2.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,11,SIGNAL:11,2.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,12,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,13,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,14,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,15,SIGNAL:11,2.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,16,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,17,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,18,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,19,SIGNAL:11,2.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,20,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,21,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,22,SIGNAL:11,2.7,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,23,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,24,SIGNAL:11,2.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,25,SIGNAL:11,2.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,26,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,27,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,28,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,29,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,30,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,31,SIGNAL:11,2.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,32,SIGNAL:11,2.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,33,SIGNAL:11,2.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,34,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,35,SIGNAL:11,2.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,36,SIGNAL:11,2.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,37,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,38,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,39,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653
+stempy,np8,8,openmpi,fix,3.3.6,ninja,app,40,SIGNAL:11,3.6,no 'gather ok',False,False,SIGNAL:11,,soc-cluster,"48-50,112-114",1,30,,7b4a552,,tool-failure,2,4,block,slurm,1233653

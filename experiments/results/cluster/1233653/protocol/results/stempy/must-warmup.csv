@@ -1,0 +1,2 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+stempy,np8,8,openmpi,fix,3.3.6,must,warmup,0,FINISHED,60.8,ok,False,False,,"{""must"": """", ""must_layout"": ""distributed, fan-in 4""}",soc-cluster,"48-50,112-114",1,1800,,7b4a552,,missed,2,4,block,slurm,1233653

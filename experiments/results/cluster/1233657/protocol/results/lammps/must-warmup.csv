@@ -1,0 +1,3 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+lammps,np8,8,openmpi,fix,411c069b,must,warmup,0,FINISHED,67.0,ok,False,False,,"{""must"": ""MUST_WARNING_INTEGER_ZERO(MPI_Irecv)*1;MUST_WARNING_INTEGER_ZERO(MPI_Send)*1"", ""must_layout"": ""distributed, fan-in 4""}",soc-cluster,"26-28,90-92",1,1800,,7b4a552,,missed,2,4,block,slurm,1233657
+lammps,np8-eager0,8,openmpi,fix,411c069b,must,warmup,0,FINISHED,2.2,ok,False,False,,"{""must"": ""MUST_WARNING_INTEGER_ZERO(MPI_Irecv)*1;MUST_WARNING_INTEGER_ZERO(MPI_Send)*1"", ""must_layout"": ""distributed, fan-in 4""}",soc-cluster,"26-28,90-92",1,1800,,7b4a552,,missed,2,4,block,slurm,1233657

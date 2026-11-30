@@ -1,0 +1,3 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+hypre3,np8,8,openmpi,bug,3.2.0,ninja,learn,0,FINISHED,0.7,ok,False,False,,"{""learn"": ""attempt 1, 8/8 ranks wrote a file""}",soc-cluster,"42-44,106-108",1,1800,,7b4a552,,missed,2,4,block,slurm,1233651
+hypre3,np8,8,openmpi,fix,3.2.0-fix,ninja,learn,0,FINISHED,0.6,ok,False,False,,"{""learn"": ""attempt 1, 8/8 ranks wrote a file""}",soc-cluster,"42-44,106-108",1,1800,,7b4a552,,missed,2,4,block,slurm,1233651

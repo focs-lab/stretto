@@ -1,0 +1,51 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,1,FINISHED,8.7,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,2,FINISHED,9.3,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,3,FINISHED,9.1,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,4,FINISHED,8.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,5,FINISHED,9.0,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,6,FINISHED,8.3,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,7,FINISHED,8.9,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,8,FINISHED,8.5,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,9,FINISHED,8.7,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,random,10,FINISHED,8.9,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,1,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,2,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,3,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,4,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,5,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,6,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,7,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,8,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,9,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,system,10,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,1,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,2,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,3,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,4,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,5,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,6,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,7,FINISHED,0.7,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,8,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,9,FINISHED,0.7,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,app,10,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,1,FINISHED,0.5,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,2,FINISHED,0.5,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,3,FINISHED,0.5,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,4,FINISHED,0.5,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,5,FINISHED,0.5,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,6,FINISHED,0.6,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,7,FINISHED,0.5,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,8,FINISHED,0.5,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,9,FINISHED,0.5,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,nonoise,10,FINISHED,0.5,ok,False,False,,,soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,1,rc=2,4.6,no norm,False,False,rc=2,"{""must"": ""no-report"", ""must_layout"": ""centralised""}",soc-cluster,"19-27,83-91",1,1800,,7b4a552,,tool-failure,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,2,rc=2,4.6,no norm,False,False,rc=2,"{""must"": ""no-report"", ""must_layout"": ""centralised""}",soc-cluster,"19-27,83-91",1,1800,,7b4a552,,tool-failure,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,3,rc=2,4.6,no norm,False,False,rc=2,"{""must"": ""no-report"", ""must_layout"": ""centralised""}",soc-cluster,"19-27,83-91",1,1800,,7b4a552,,tool-failure,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,4,rc=2,4.6,no norm,False,False,rc=2,"{""must"": ""no-report"", ""must_layout"": ""centralised""}",soc-cluster,"19-27,83-91",1,1800,,7b4a552,,tool-failure,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,5,rc=2,4.7,no norm,False,False,rc=2,"{""must"": ""no-report"", ""must_layout"": ""centralised""}",soc-cluster,"19-27,83-91",1,1800,,7b4a552,,tool-failure,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,6,rc=2,4.7,no norm,False,False,rc=2,"{""must"": ""no-report"", ""must_layout"": ""centralised""}",soc-cluster,"19-27,83-91",1,1800,,7b4a552,,tool-failure,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,7,rc=2,4.6,no norm,False,False,rc=2,"{""must"": ""no-report"", ""must_layout"": ""centralised""}",soc-cluster,"19-27,83-91",1,1800,,7b4a552,,tool-failure,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,8,rc=2,4.6,no norm,False,False,rc=2,"{""must"": ""no-report"", ""must_layout"": ""centralised""}",soc-cluster,"19-27,83-91",1,1800,,7b4a552,,tool-failure,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,9,rc=2,4.6,no norm,False,False,rc=2,"{""must"": ""no-report"", ""must_layout"": ""centralised""}",soc-cluster,"19-27,83-91",1,1800,,7b4a552,,tool-failure,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,must,1.11.2,10,rc=2,4.6,no norm,False,False,rc=2,"{""must"": ""no-report"", ""must_layout"": ""centralised""}",soc-cluster,"19-27,83-91",1,1800,,7b4a552,,tool-failure,2,16,block,slurm,1233647

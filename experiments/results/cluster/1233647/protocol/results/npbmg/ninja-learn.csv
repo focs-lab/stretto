@@ -1,0 +1,3 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+npbmg,np32,32,mpich,bug,2.4.1,ninja,learn,0,FINISHED,0.5,ok,False,False,,"{""learn"": ""attempt 1, 32/32 ranks wrote a file""}",soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647
+npbmg,np32,32,mpich,fix,3.3.1,ninja,learn,0,FINISHED,0.6,ok,False,False,,"{""learn"": ""attempt 1, 32/32 ranks wrote a file""}",soc-cluster,"19-27,83-91",1,1800,,7b4a552,,missed,2,16,block,slurm,1233647

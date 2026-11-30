@@ -1,0 +1,81 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,1,TIMEOUT,32.0,no 'Final Relative Residual Norm',True,True,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,observed-reported,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,2,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,3,FINISHED,1.4,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,4,TIMEOUT,32.0,no 'Final Relative Residual Norm',True,True,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,observed-reported,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,5,FINISHED,1.4,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,6,TIMEOUT,32.0,no 'Final Relative Residual Norm',True,True,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,observed-reported,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,7,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,8,FINISHED,1.3,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,9,TIMEOUT,32.0,no 'Final Relative Residual Norm',True,True,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,observed-reported,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,10,TIMEOUT,32.0,no 'Final Relative Residual Norm',True,True,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,observed-reported,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,11,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,12,FINISHED,1.8,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,13,FINISHED,1.7,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,14,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,15,TIMEOUT,32.0,no 'Final Relative Residual Norm',True,True,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,observed-reported,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,16,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,17,FINISHED,1.4,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,18,FINISHED,1.8,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,19,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,20,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,21,FINISHED,1.3,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,22,FINISHED,1.7,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,23,FINISHED,1.3,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,24,FINISHED,1.4,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,25,FINISHED,1.5,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,26,FINISHED,1.7,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,27,FINISHED,1.5,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,28,FINISHED,1.4,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,29,FINISHED,1.7,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,30,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,31,FINISHED,1.5,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,32,FINISHED,1.7,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,33,TIMEOUT,32.0,no 'Final Relative Residual Norm',True,True,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,observed-reported,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,34,TIMEOUT,32.0,no 'Final Relative Residual Norm',True,True,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,observed-reported,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,35,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,36,FINISHED,1.5,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,37,TIMEOUT,32.0,no 'Final Relative Residual Norm',True,True,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,observed-reported,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,38,TIMEOUT,32.0,no 'Final Relative Residual Norm',True,True,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,observed-reported,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,39,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,bug,3.2.0,ninja,random,40,FINISHED,1.4,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,1,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,2,FINISHED,1.8,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,3,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,4,FINISHED,1.5,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,5,FINISHED,1.5,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,6,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,7,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,8,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,9,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,10,FINISHED,1.4,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,11,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,12,FINISHED,1.7,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,13,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,14,FINISHED,1.4,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,15,FINISHED,1.5,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,16,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,17,FINISHED,1.5,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,18,FINISHED,1.7,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,19,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,20,FINISHED,1.4,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,21,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,22,FINISHED,1.4,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,23,FINISHED,1.8,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,24,FINISHED,1.4,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,25,FINISHED,1.5,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,26,FINISHED,1.7,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,27,FINISHED,1.5,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,28,FINISHED,1.4,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,29,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,30,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,31,FINISHED,1.8,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,32,FINISHED,1.7,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,33,FINISHED,1.7,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,34,FINISHED,1.4,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,35,FINISHED,1.8,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,36,FINISHED,1.5,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,37,FINISHED,1.5,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,38,FINISHED,1.3,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,39,FINISHED,1.6,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650
+hypre3,np4,4,openmpi,fix,3.2.0-fix,ninja,random,40,FINISHED,1.5,ok,False,False,,,soc-cluster,"40-41,104-105",1,30,,7b4a552,,missed,2,2,block,slurm,1233650

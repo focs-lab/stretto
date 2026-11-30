@@ -1,0 +1,21 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+npbmg,np16,16,mpich,bug,2.4.1,ninja,nonoise,1,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,bug,2.4.1,ninja,nonoise,2,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,bug,2.4.1,ninja,nonoise,3,FINISHED,0.4,norm 0.530767581371E-04,True,True,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,observed-reported,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,bug,2.4.1,ninja,nonoise,4,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,bug,2.4.1,ninja,nonoise,5,FINISHED,0.5,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,bug,2.4.1,ninja,nonoise,6,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,bug,2.4.1,ninja,nonoise,7,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,bug,2.4.1,ninja,nonoise,8,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,bug,2.4.1,ninja,nonoise,9,FINISHED,0.4,norm 0.530763168880E-04,True,True,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,observed-reported,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,bug,2.4.1,ninja,nonoise,10,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,1,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,2,FINISHED,0.5,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,3,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,4,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,5,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,6,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,7,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,8,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,9,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646
+npbmg,np16,16,mpich,fix,3.3.1,ninja,nonoise,10,FINISHED,0.4,ok,False,False,,,soc-cluster,"13-18,77-82",1,30,,7b4a552,,missed,2,8,block,slurm,1233646

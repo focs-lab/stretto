@@ -1,0 +1,6 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+hypre3,np8,must,1.11.2,10,1.5,30,0,FINISHED=10,7b4a552,
+hypre3,np8,ninja,app,10,0.6,30,0,FINISHED=10,7b4a552,
+hypre3,np8,ninja,nonoise,10,0.6,30,0,FINISHED=10,7b4a552,
+hypre3,np8,ninja,random,10,2.3,30,0,FINISHED=10,7b4a552,
+hypre3,np8,ninja,system,10,0.7,30,0,FINISHED=10,7b4a552,

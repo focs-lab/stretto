@@ -1,0 +1,2 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+npbmg,np32,32,mpich,fix,3.3.1,must,warmup,0,rc=2,66.3,no norm,False,False,rc=2,"{""must"": ""no-report"", ""must_layout"": ""centralised""}",soc-cluster,"19-27,83-91",1,1800,,7b4a552,,tool-failure,2,16,block,slurm,1233647

@@ -1,0 +1,409 @@
+job 1233647 on xcni[7-8], 17 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	pmi2 	pmix 	cray_shasta specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-30T17:58:42Z)
+xcni7 shared
+xcni8 shared
+== prereq (2026-11-30T17:58:42Z)
+npbmg np32 bug ninja learn run 0: FINISHED 0.5 s ok -> missed
+npbmg np32 bug ninja learn: FINISHED
+npbmg np32 fix ninja learn run 0: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja learn: FINISHED
+npbmg np32 fix must warmup run 0: rc=2 66.3 s no norm -> tool-failure
+npbmg np32 fix must warmup: rc=2 (rc=2)
+== calibrate (2026-11-30T17:59:50Z)
+npbmg np32 fix ninja random run 1: FINISHED 8.7 s ok -> missed
+npbmg np32 fix ninja random run 2: FINISHED 9.3 s ok -> missed
+npbmg np32 fix ninja random run 3: FINISHED 9.1 s ok -> missed
+npbmg np32 fix ninja random run 4: FINISHED 8.6 s ok -> missed
+npbmg np32 fix ninja random run 5: FINISHED 9.0 s ok -> missed
+npbmg np32 fix ninja random run 6: FINISHED 8.3 s ok -> missed
+npbmg np32 fix ninja random run 7: FINISHED 8.9 s ok -> missed
+npbmg np32 fix ninja random run 8: FINISHED 8.5 s ok -> missed
+npbmg np32 fix ninja random run 9: FINISHED 8.7 s ok -> missed
+npbmg np32 fix ninja random run 10: FINISHED 8.9 s ok -> missed
+npbmg np32 fix ninja system run 1: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja system run 2: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja system run 3: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja system run 4: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja system run 5: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja system run 6: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja system run 7: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja system run 8: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja system run 9: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja system run 10: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 1: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 2: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 3: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 4: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 5: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 6: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 7: FINISHED 0.7 s ok -> missed
+npbmg np32 fix ninja app run 8: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 9: FINISHED 0.7 s ok -> missed
+npbmg np32 fix ninja app run 10: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja nonoise run 1: FINISHED 0.5 s ok -> missed
+npbmg np32 fix ninja nonoise run 2: FINISHED 0.5 s ok -> missed
+npbmg np32 fix ninja nonoise run 3: FINISHED 0.5 s ok -> missed
+npbmg np32 fix ninja nonoise run 4: FINISHED 0.5 s ok -> missed
+npbmg np32 fix ninja nonoise run 5: FINISHED 0.5 s ok -> missed
+npbmg np32 fix ninja nonoise run 6: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja nonoise run 7: FINISHED 0.5 s ok -> missed
+npbmg np32 fix ninja nonoise run 8: FINISHED 0.5 s ok -> missed
+npbmg np32 fix ninja nonoise run 9: FINISHED 0.5 s ok -> missed
+npbmg np32 fix ninja nonoise run 10: FINISHED 0.5 s ok -> missed
+npbmg np32 fix must 1.11.2 run 1: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 fix must 1.11.2 run 2: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 fix must 1.11.2 run 3: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 fix must 1.11.2 run 4: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 fix must 1.11.2 run 5: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix must 1.11.2 run 6: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix must 1.11.2 run 7: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 fix must 1.11.2 run 8: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 fix must 1.11.2 run 9: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 fix must 1.11.2 run 10: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 must 1.11.2: slowest 4.7 s -> T 47
+npbmg np32 ninja app: slowest 0.7 s -> T 30
+npbmg np32 ninja nonoise: slowest 0.6 s -> T 30
+npbmg np32 ninja random: slowest 9.3 s -> T 93
+npbmg np32 ninja system: slowest 0.6 s -> T 30
+== subjects (2026-11-30T18:02:27Z)
+npbmg np32 bug ninja random run 1: FINISHED 9.0 s norm 0.530771141732E-04 -> observed-reported
+npbmg np32 bug ninja system run 1: FINISHED 0.5 s ok -> missed
+npbmg np32 bug ninja app run 1: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja nonoise run 1: FINISHED 0.5 s ok -> missed
+npbmg np32 bug must 1.11.2 run 1: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 2: FINISHED 8.9 s norm 0.530770860501E-04 -> observed-reported
+npbmg np32 bug ninja system run 2: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 2: FINISHED 0.6 s norm 0.530765513638E-04 -> observed-reported
+npbmg np32 bug ninja nonoise run 2: FINISHED 0.5 s ok -> missed
+npbmg np32 bug must 1.11.2 run 2: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 bug ninja random run 3: FINISHED 8.3 s norm 0.530771151935E-04 -> observed-reported
+npbmg np32 bug ninja system run 3: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 3: FINISHED 0.6 s norm 0.531392125999E-04 -> observed-reported
+npbmg np32 bug ninja nonoise run 3: FINISHED 0.5 s ok -> missed
+npbmg np32 bug must 1.11.2 run 3: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 bug ninja random run 4: FINISHED 9.1 s ok -> missed
+npbmg np32 bug ninja system run 4: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 4: FINISHED 0.6 s norm 0.530980794957E-04 -> observed-reported
+npbmg np32 bug ninja nonoise run 4: FINISHED 0.5 s ok -> missed
+npbmg np32 bug must 1.11.2 run 4: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 5: FINISHED 8.4 s ok -> missed
+npbmg np32 bug ninja system run 5: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 5: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja nonoise run 5: FINISHED 0.5 s ok -> missed
+npbmg np32 bug must 1.11.2 run 5: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 bug ninja random run 6: FINISHED 8.6 s ok -> missed
+npbmg np32 bug ninja system run 6: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 6: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja nonoise run 6: FINISHED 0.5 s ok -> missed
+npbmg np32 bug must 1.11.2 run 6: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 bug ninja random run 7: FINISHED 8.7 s ok -> missed
+npbmg np32 bug ninja system run 7: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 7: FINISHED 0.7 s ok -> missed
+npbmg np32 bug ninja nonoise run 7: FINISHED 0.5 s ok -> missed
+npbmg np32 bug must 1.11.2 run 7: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 bug ninja random run 8: FINISHED 8.8 s norm 0.530776688335E-04 -> observed-reported
+npbmg np32 bug ninja system run 8: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 8: FINISHED 0.7 s norm 0.530769977976E-04 -> observed-reported
+npbmg np32 bug ninja nonoise run 8: FINISHED 0.5 s norm 0.530765446069E-04 -> observed-reported
+npbmg np32 bug must 1.11.2 run 8: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 bug ninja random run 9: FINISHED 8.8 s ok -> missed
+npbmg np32 bug ninja system run 9: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 9: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja nonoise run 9: FINISHED 0.5 s ok -> missed
+npbmg np32 bug must 1.11.2 run 9: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 10: FINISHED 8.9 s ok -> missed
+npbmg np32 bug ninja system run 10: FINISHED 0.5 s ok -> missed
+npbmg np32 bug ninja app run 10: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja nonoise run 10: FINISHED 0.5 s ok -> missed
+npbmg np32 bug must 1.11.2 run 10: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 bug ninja random run 11: FINISHED 8.6 s ok -> missed
+npbmg np32 bug ninja system run 11: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 11: FINISHED 0.6 s norm 0.530775197372E-04 -> observed-reported
+npbmg np32 bug must 1.11.2 run 11: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 12: FINISHED 9.3 s ok -> missed
+npbmg np32 bug ninja system run 12: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 12: FINISHED 0.6 s ok -> missed
+npbmg np32 bug must 1.11.2 run 12: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 13: FINISHED 8.5 s ok -> missed
+npbmg np32 bug ninja system run 13: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 13: FINISHED 0.7 s norm 0.530768054946E-04 -> observed-reported
+npbmg np32 bug must 1.11.2 run 13: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 14: FINISHED 8.3 s norm 0.530785141569E-04 -> observed-reported
+npbmg np32 bug ninja system run 14: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 14: FINISHED 0.7 s norm 0.530770933350E-04 -> observed-reported
+npbmg np32 bug must 1.11.2 run 14: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 15: FINISHED 8.6 s norm 0.530770273985E-04 -> observed-reported
+npbmg np32 bug ninja system run 15: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 15: FINISHED 0.7 s norm 0.530771757448E-04 -> observed-reported
+npbmg np32 bug must 1.11.2 run 15: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 16: FINISHED 8.6 s ok -> missed
+npbmg np32 bug ninja system run 16: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 16: FINISHED 0.6 s norm 0.530772604351E-04 -> observed-reported
+npbmg np32 bug must 1.11.2 run 16: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 17: FINISHED 8.7 s norm 0.530771885480E-04 -> observed-reported
+npbmg np32 bug ninja system run 17: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 17: FINISHED 0.6 s ok -> missed
+npbmg np32 bug must 1.11.2 run 17: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 18: FINISHED 8.7 s norm 0.530771885480E-04 -> observed-reported
+npbmg np32 bug ninja system run 18: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 18: FINISHED 0.6 s ok -> missed
+npbmg np32 bug must 1.11.2 run 18: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 bug ninja random run 19: FINISHED 8.8 s norm 0.530758772004E-04 -> observed-reported
+npbmg np32 bug ninja system run 19: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 19: FINISHED 0.6 s ok -> missed
+npbmg np32 bug must 1.11.2 run 19: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 20: FINISHED 9.1 s norm 0.530772710044E-04 -> observed-reported
+npbmg np32 bug ninja system run 20: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 20: FINISHED 0.6 s ok -> missed
+npbmg np32 bug must 1.11.2 run 20: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 21: FINISHED 8.4 s norm 0.530771332383E-04 -> observed-reported
+npbmg np32 bug ninja system run 21: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 21: FINISHED 0.6 s ok -> missed
+npbmg np32 bug must 1.11.2 run 21: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 22: FINISHED 8.7 s ok -> missed
+npbmg np32 bug ninja system run 22: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 22: FINISHED 0.6 s ok -> missed
+npbmg np32 bug must 1.11.2 run 22: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 23: FINISHED 8.3 s norm 0.530759009119E-04 -> observed-reported
+npbmg np32 bug ninja system run 23: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 23: FINISHED 0.6 s norm 0.530762549091E-04 -> observed-reported
+npbmg np32 bug must 1.11.2 run 23: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 24: FINISHED 9.1 s ok -> missed
+npbmg np32 bug ninja system run 24: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 24: FINISHED 0.6 s ok -> missed
+npbmg np32 bug must 1.11.2 run 24: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 25: FINISHED 8.8 s norm 0.530774997482E-04 -> observed-reported
+npbmg np32 bug ninja system run 25: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 25: FINISHED 0.7 s ok -> missed
+npbmg np32 bug must 1.11.2 run 25: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 26: FINISHED 8.4 s ok -> missed
+npbmg np32 bug ninja system run 26: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 26: FINISHED 0.6 s norm 0.530765274185E-04 -> observed-reported
+npbmg np32 bug must 1.11.2 run 26: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 bug ninja random run 27: FINISHED 8.6 s ok -> missed
+npbmg np32 bug ninja system run 27: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 27: FINISHED 0.7 s norm 0.530772276536E-04 -> observed-reported
+npbmg np32 bug must 1.11.2 run 27: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 28: FINISHED 8.7 s ok -> missed
+npbmg np32 bug ninja system run 28: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 28: FINISHED 0.7 s ok -> missed
+npbmg np32 bug must 1.11.2 run 28: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 29: FINISHED 9.1 s ok -> missed
+npbmg np32 bug ninja system run 29: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 29: FINISHED 0.7 s ok -> missed
+npbmg np32 bug must 1.11.2 run 29: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 30: FINISHED 8.8 s norm 0.530769231909E-04 -> observed-reported
+npbmg np32 bug ninja system run 30: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 30: FINISHED 0.6 s ok -> missed
+npbmg np32 bug must 1.11.2 run 30: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 bug ninja random run 31: FINISHED 9.3 s ok -> missed
+npbmg np32 bug ninja system run 31: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 31: FINISHED 0.6 s ok -> missed
+npbmg np32 bug must 1.11.2 run 31: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 32: FINISHED 9.2 s ok -> missed
+npbmg np32 bug ninja system run 32: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 32: FINISHED 0.7 s norm 0.530763930174E-04 -> observed-reported
+npbmg np32 bug must 1.11.2 run 32: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 33: FINISHED 9.0 s norm 0.530770223022E-04 -> observed-reported
+npbmg np32 bug ninja system run 33: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 33: FINISHED 0.7 s norm 0.530779627139E-04 -> observed-reported
+npbmg np32 bug must 1.11.2 run 33: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 34: FINISHED 8.4 s ok -> missed
+npbmg np32 bug ninja system run 34: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 34: FINISHED 0.6 s norm 0.530777970254E-04 -> observed-reported
+npbmg np32 bug must 1.11.2 run 34: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 35: FINISHED 8.9 s norm 0.530772441285E-04 -> observed-reported
+npbmg np32 bug ninja system run 35: FINISHED 0.6 s norm 0.530739198907E-04 -> observed-reported
+npbmg np32 bug ninja app run 35: FINISHED 0.7 s ok -> missed
+npbmg np32 bug must 1.11.2 run 35: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 36: FINISHED 8.8 s ok -> missed
+npbmg np32 bug ninja system run 36: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 36: FINISHED 0.6 s norm 0.530767615607E-04 -> observed-reported
+npbmg np32 bug must 1.11.2 run 36: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 37: FINISHED 8.8 s ok -> missed
+npbmg np32 bug ninja system run 37: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 37: FINISHED 0.7 s ok -> missed
+npbmg np32 bug must 1.11.2 run 37: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 bug ninja random run 38: FINISHED 8.2 s norm 0.530772884130E-04 -> observed-reported
+npbmg np32 bug ninja system run 38: FINISHED 0.5 s ok -> missed
+npbmg np32 bug ninja app run 38: FINISHED 0.7 s ok -> missed
+npbmg np32 bug must 1.11.2 run 38: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 bug ninja random run 39: FINISHED 8.9 s ok -> missed
+npbmg np32 bug ninja system run 39: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 39: FINISHED 0.6 s norm 0.530776121995E-04 -> observed-reported
+npbmg np32 bug must 1.11.2 run 39: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 bug ninja random run 40: FINISHED 8.6 s norm 0.530774940687E-04 -> observed-reported
+npbmg np32 bug ninja system run 40: FINISHED 0.6 s ok -> missed
+npbmg np32 bug ninja app run 40: FINISHED 0.6 s norm 0.530771757448E-04 -> observed-reported
+npbmg np32 bug must 1.11.2 run 40: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 1: FINISHED 8.9 s ok -> missed
+npbmg np32 fix ninja system run 1: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 1: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja nonoise run 1: FINISHED 0.5 s ok -> missed
+npbmg np32 fix must 1.11.2 run 1: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 2: FINISHED 8.4 s ok -> missed
+npbmg np32 fix ninja system run 2: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 2: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja nonoise run 2: FINISHED 0.5 s ok -> missed
+npbmg np32 fix must 1.11.2 run 2: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 3: FINISHED 8.0 s ok -> missed
+npbmg np32 fix ninja system run 3: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 3: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja nonoise run 3: FINISHED 0.5 s ok -> missed
+npbmg np32 fix must 1.11.2 run 3: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 fix ninja random run 4: FINISHED 9.1 s ok -> missed
+npbmg np32 fix ninja system run 4: FINISHED 0.5 s ok -> missed
+npbmg np32 fix ninja app run 4: FINISHED 0.7 s ok -> missed
+npbmg np32 fix ninja nonoise run 4: FINISHED 0.5 s ok -> missed
+npbmg np32 fix must 1.11.2 run 4: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 5: FINISHED 8.5 s ok -> missed
+npbmg np32 fix ninja system run 5: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 5: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja nonoise run 5: FINISHED 0.5 s ok -> missed
+npbmg np32 fix must 1.11.2 run 5: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 6: FINISHED 8.4 s ok -> missed
+npbmg np32 fix ninja system run 6: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 6: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja nonoise run 6: FINISHED 0.5 s ok -> missed
+npbmg np32 fix must 1.11.2 run 6: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 7: FINISHED 8.5 s ok -> missed
+npbmg np32 fix ninja system run 7: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 7: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja nonoise run 7: FINISHED 0.5 s ok -> missed
+npbmg np32 fix must 1.11.2 run 7: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 8: FINISHED 9.1 s ok -> missed
+npbmg np32 fix ninja system run 8: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 8: FINISHED 0.7 s ok -> missed
+npbmg np32 fix ninja nonoise run 8: FINISHED 0.5 s ok -> missed
+npbmg np32 fix must 1.11.2 run 8: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 9: FINISHED 8.8 s ok -> missed
+npbmg np32 fix ninja system run 9: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 9: FINISHED 0.7 s ok -> missed
+npbmg np32 fix ninja nonoise run 9: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 9: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 10: FINISHED 8.8 s ok -> missed
+npbmg np32 fix ninja system run 10: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 10: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja nonoise run 10: FINISHED 0.5 s ok -> missed
+npbmg np32 fix must 1.11.2 run 10: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 fix ninja random run 11: FINISHED 8.7 s ok -> missed
+npbmg np32 fix ninja system run 11: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 11: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 11: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 12: FINISHED 8.7 s ok -> missed
+npbmg np32 fix ninja system run 12: FINISHED 0.7 s ok -> missed
+npbmg np32 fix ninja app run 12: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 12: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 13: FINISHED 9.1 s ok -> missed
+npbmg np32 fix ninja system run 13: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 13: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 13: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 14: FINISHED 8.5 s ok -> missed
+npbmg np32 fix ninja system run 14: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 14: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 14: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 15: FINISHED 8.7 s ok -> missed
+npbmg np32 fix ninja system run 15: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 15: FINISHED 0.7 s ok -> missed
+npbmg np32 fix must 1.11.2 run 15: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 16: FINISHED 8.4 s ok -> missed
+npbmg np32 fix ninja system run 16: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 16: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 16: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 17: FINISHED 8.9 s ok -> missed
+npbmg np32 fix ninja system run 17: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 17: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 17: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 18: FINISHED 8.4 s ok -> missed
+npbmg np32 fix ninja system run 18: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 18: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 18: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 19: FINISHED 8.5 s ok -> missed
+npbmg np32 fix ninja system run 19: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 19: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 19: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 20: FINISHED 9.0 s ok -> missed
+npbmg np32 fix ninja system run 20: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 20: FINISHED 0.7 s ok -> missed
+npbmg np32 fix must 1.11.2 run 20: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 21: FINISHED 8.7 s ok -> missed
+npbmg np32 fix ninja system run 21: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 21: FINISHED 0.7 s ok -> missed
+npbmg np32 fix must 1.11.2 run 21: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 22: FINISHED 8.8 s ok -> missed
+npbmg np32 fix ninja system run 22: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 22: FINISHED 0.7 s ok -> missed
+npbmg np32 fix must 1.11.2 run 22: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 23: FINISHED 8.7 s ok -> missed
+npbmg np32 fix ninja system run 23: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 23: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 23: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 24: FINISHED 8.4 s ok -> missed
+npbmg np32 fix ninja system run 24: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 24: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 24: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 25: FINISHED 8.6 s ok -> missed
+npbmg np32 fix ninja system run 25: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 25: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 25: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 26: FINISHED 8.3 s ok -> missed
+npbmg np32 fix ninja system run 26: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 26: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 26: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 27: FINISHED 9.1 s ok -> missed
+npbmg np32 fix ninja system run 27: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 27: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 27: rc=2 4.6 s no norm -> tool-failure
+npbmg np32 fix ninja random run 28: FINISHED 8.8 s ok -> missed
+npbmg np32 fix ninja system run 28: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 28: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 28: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 29: FINISHED 8.6 s ok -> missed
+npbmg np32 fix ninja system run 29: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 29: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 29: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 30: FINISHED 8.8 s ok -> missed
+npbmg np32 fix ninja system run 30: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 30: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 30: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 31: FINISHED 8.6 s ok -> missed
+npbmg np32 fix ninja system run 31: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 31: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 31: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 32: FINISHED 8.6 s ok -> missed
+npbmg np32 fix ninja system run 32: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 32: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 32: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 33: FINISHED 8.0 s ok -> missed
+npbmg np32 fix ninja system run 33: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 33: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 33: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 34: FINISHED 8.5 s ok -> missed
+npbmg np32 fix ninja system run 34: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 34: FINISHED 0.7 s ok -> missed
+npbmg np32 fix must 1.11.2 run 34: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 35: FINISHED 8.7 s ok -> missed
+npbmg np32 fix ninja system run 35: FINISHED 0.5 s ok -> missed
+npbmg np32 fix ninja app run 35: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 35: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 36: FINISHED 8.4 s ok -> missed
+npbmg np32 fix ninja system run 36: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 36: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 36: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 37: FINISHED 9.1 s ok -> missed
+npbmg np32 fix ninja system run 37: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 37: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 37: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 38: FINISHED 8.6 s ok -> missed
+npbmg np32 fix ninja system run 38: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 38: FINISHED 0.7 s ok -> missed
+npbmg np32 fix must 1.11.2 run 38: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 39: FINISHED 8.6 s ok -> missed
+npbmg np32 fix ninja system run 39: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 39: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 39: rc=2 4.7 s no norm -> tool-failure
+npbmg np32 fix ninja random run 40: FINISHED 8.6 s ok -> missed
+npbmg np32 fix ninja system run 40: FINISHED 0.6 s ok -> missed
+npbmg np32 fix ninja app run 40: FINISHED 0.6 s ok -> missed
+npbmg np32 fix must 1.11.2 run 40: rc=2 4.7 s no norm -> tool-failure

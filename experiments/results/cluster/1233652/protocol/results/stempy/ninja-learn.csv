@@ -1,0 +1,3 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+stempy,np4,4,openmpi,bug,3.3.5,ninja,learn,0,FINISHED,0.5,ok,False,False,,"{""learn"": ""attempt 3, 4/4 ranks wrote a file""}",soc-cluster,"45-46,109-110",1,1800,,7b4a552,,missed,2,2,block,slurm,1233652
+stempy,np4,4,openmpi,fix,3.3.6,ninja,learn,0,FINISHED,0.5,ok,False,False,,"{""learn"": ""attempt 1, 4/4 ranks wrote a file""}",soc-cluster,"45-46,109-110",1,1800,,7b4a552,,missed,2,2,block,slurm,1233652

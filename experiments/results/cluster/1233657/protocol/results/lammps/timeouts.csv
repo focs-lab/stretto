@@ -1,0 +1,11 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+lammps,np8,must,1.11.2,10,2.2,30,0,FINISHED=10,7b4a552,
+lammps,np8,ninja,app,10,0.7,30,0,FINISHED=10,7b4a552,
+lammps,np8,ninja,nonoise,10,0.6,30,0,FINISHED=10,7b4a552,
+lammps,np8,ninja,random,10,3.3,33,0,FINISHED=10,7b4a552,
+lammps,np8,ninja,system,10,0.6,30,0,FINISHED=10,7b4a552,
+lammps,np8-eager0,must,1.11.2,10,2.2,30,0,FINISHED=10,7b4a552,
+lammps,np8-eager0,ninja,app,10,0.7,30,0,FINISHED=10,7b4a552,
+lammps,np8-eager0,ninja,nonoise,10,0.6,30,0,FINISHED=10,7b4a552,
+lammps,np8-eager0,ninja,random,10,3.5,35,0,FINISHED=10,7b4a552,
+lammps,np8-eager0,ninja,system,10,0.7,30,0,FINISHED=10,7b4a552,

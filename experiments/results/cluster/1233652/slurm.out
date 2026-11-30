@@ -1,0 +1,409 @@
+job 1233652 on xcni[5-6], 3 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	cray_shasta 	pmix 	pmi2 specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-30T17:45:55Z)
+xcni5 shared
+xcni6 shared
+== prereq (2026-11-30T17:45:55Z)
+stempy np4 bug ninja learn run 0: FINISHED 0.5 s ok -> missed
+stempy np4 bug ninja learn: FINISHED
+stempy np4 fix ninja learn run 0: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja learn: FINISHED
+stempy np4 fix must warmup run 0: FINISHED 60.4 s ok -> missed
+stempy np4 fix must warmup: FINISHED
+== calibrate (2026-11-30T17:47:01Z)
+stempy np4 fix ninja random run 1: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja random run 2: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja random run 3: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja random run 4: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja random run 5: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja random run 6: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja random run 7: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja random run 8: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja random run 9: FINISHED 0.7 s ok -> missed
+stempy np4 fix ninja random run 10: FINISHED 0.7 s ok -> missed
+stempy np4 fix ninja system run 1: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 2: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 3: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 4: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 5: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 6: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 7: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 8: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 9: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 10: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 1: SIGNAL:11 2.5 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja app run 2: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja app run 3: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja app run 4: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja app run 5: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja app run 6: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja app run 7: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja app run 8: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja app run 9: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja app run 10: SIGNAL:11 2.5 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja nonoise run 1: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja nonoise run 2: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja nonoise run 3: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja nonoise run 4: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja nonoise run 5: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja nonoise run 6: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja nonoise run 7: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja nonoise run 8: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja nonoise run 9: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja nonoise run 10: FINISHED 0.6 s ok -> missed
+stempy np4 fix must 1.11.2 run 1: FINISHED 1.1 s ok -> missed
+stempy np4 fix must 1.11.2 run 2: FINISHED 1.1 s ok -> missed
+stempy np4 fix must 1.11.2 run 3: FINISHED 1.2 s ok -> missed
+stempy np4 fix must 1.11.2 run 4: FINISHED 1.1 s ok -> missed
+stempy np4 fix must 1.11.2 run 5: FINISHED 1.1 s ok -> missed
+stempy np4 fix must 1.11.2 run 6: FINISHED 1.2 s ok -> missed
+stempy np4 fix must 1.11.2 run 7: FINISHED 1.1 s ok -> missed
+stempy np4 fix must 1.11.2 run 8: FINISHED 1.2 s ok -> missed
+stempy np4 fix must 1.11.2 run 9: FINISHED 1.1 s ok -> missed
+stempy np4 fix must 1.11.2 run 10: FINISHED 1.1 s ok -> missed
+stempy np4 must 1.11.2: slowest 1.2 s -> T 30
+stempy np4 ninja app: slowest 3.6 s -> T 36
+stempy np4 ninja nonoise: slowest 0.6 s -> T 30
+stempy np4 ninja random: slowest 0.7 s -> T 30
+stempy np4 ninja system: slowest 0.6 s -> T 30
+== subjects (2026-11-30T17:48:01Z)
+stempy np4 bug ninja random run 1: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 1: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 1: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug ninja nonoise run 1: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 1: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 2: FINISHED 0.6 s ok -> missed
+stempy np4 bug ninja system run 2: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 2: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug ninja nonoise run 2: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 2: FINISHED 4.2 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 3: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 3: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 3: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 bug ninja nonoise run 3: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 3: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 4: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 4: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 4: APP-ERROR:3 0.6 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja nonoise run 4: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 4: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 5: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 5: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 5: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug ninja nonoise run 5: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 5: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 6: FINISHED 0.6 s ok -> missed
+stempy np4 bug ninja system run 6: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 6: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug ninja nonoise run 6: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 6: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 7: FINISHED 0.5 s ok -> missed
+stempy np4 bug ninja system run 7: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 7: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 bug ninja nonoise run 7: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 7: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 8: FINISHED 0.6 s ok -> missed
+stempy np4 bug ninja system run 8: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 8: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug ninja nonoise run 8: FINISHED 0.5 s ok -> missed
+stempy np4 bug must 1.11.2 run 8: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 9: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 9: FINISHED 0.5 s ok -> missed
+stempy np4 bug ninja app run 9: APP-ERROR:3 0.6 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja nonoise run 9: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 9: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 10: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 10: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 10: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug ninja nonoise run 10: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 10: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 11: FINISHED 0.6 s ok -> missed
+stempy np4 bug ninja system run 11: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 11: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 11: FINISHED 4.2 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 12: FINISHED 0.5 s ok -> missed
+stempy np4 bug ninja system run 12: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 12: APP-ERROR:3 0.6 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 12: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 13: FINISHED 0.6 s ok -> missed
+stempy np4 bug ninja system run 13: FINISHED 0.5 s ok -> missed
+stempy np4 bug ninja app run 13: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 13: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 14: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 14: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 14: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 14: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 15: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 15: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 15: APP-ERROR:3 0.6 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 15: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 16: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 16: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 16: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 16: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 17: APP-ERROR:3 1.6 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 17: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 17: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 17: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 18: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 18: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 18: APP-ERROR:3 0.6 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 18: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 19: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 19: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 19: APP-ERROR:3 0.6 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 19: FINISHED 4.2 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 20: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 20: FINISHED 0.6 s ok -> missed
+stempy np4 bug ninja app run 20: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 20: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 21: FINISHED 0.6 s ok -> missed
+stempy np4 bug ninja system run 21: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 21: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 21: FINISHED 4.2 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 22: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 22: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 22: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 22: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 23: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 23: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 23: APP-ERROR:3 0.5 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 23: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 24: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 24: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 24: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 24: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 25: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 25: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 25: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 25: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 26: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 26: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 26: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 26: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 27: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 27: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 27: APP-ERROR:3 0.6 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 27: FINISHED 4.2 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 28: FINISHED 0.6 s ok -> missed
+stempy np4 bug ninja system run 28: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 28: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 28: FINISHED 4.2 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 29: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 29: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 29: APP-ERROR:3 0.6 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 29: FINISHED 4.2 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 30: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 30: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 30: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 30: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 31: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 31: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 31: APP-ERROR:3 0.6 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 31: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 32: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 32: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 32: APP-ERROR:3 0.6 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 32: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 33: FINISHED 0.6 s ok -> missed
+stempy np4 bug ninja system run 33: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 33: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 33: FINISHED 4.2 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 34: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 34: FINISHED 0.6 s ok -> missed
+stempy np4 bug ninja app run 34: APP-ERROR:3 1.6 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 34: FINISHED 4.2 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 35: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 35: FINISHED 0.6 s ok -> missed
+stempy np4 bug ninja app run 35: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 35: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 36: APP-ERROR:3 1.6 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 36: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 36: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 36: FINISHED 4.2 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 37: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 37: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 37: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 37: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 38: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 38: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 38: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 38: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 39: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 39: FINISHED 0.6 s ok -> missed
+stempy np4 bug ninja app run 39: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 bug must 1.11.2 run 39: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja random run 40: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja system run 40: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug ninja app run 40: APP-ERROR:3 0.6 s no 'gather ok' -> observed-reported
+stempy np4 bug must 1.11.2 run 40: FINISHED 4.1 s no 'gather ok' -> observed-reported
+stempy np4 fix ninja random run 1: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 1: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 1: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja nonoise run 1: FINISHED 0.5 s ok -> missed
+stempy np4 fix must 1.11.2 run 1: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 2: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 2: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 2: SIGNAL:11 3.5 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja nonoise run 2: FINISHED 0.6 s ok -> missed
+stempy np4 fix must 1.11.2 run 2: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 3: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 3: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 3: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja nonoise run 3: FINISHED 0.6 s ok -> missed
+stempy np4 fix must 1.11.2 run 3: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 4: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 4: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 4: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja nonoise run 4: FINISHED 0.5 s ok -> missed
+stempy np4 fix must 1.11.2 run 4: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 5: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 5: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 5: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja nonoise run 5: FINISHED 0.5 s ok -> missed
+stempy np4 fix must 1.11.2 run 5: FINISHED 1.2 s ok -> missed
+stempy np4 fix ninja random run 6: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 6: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 6: SIGNAL:11 1.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja nonoise run 6: FINISHED 0.6 s ok -> missed
+stempy np4 fix must 1.11.2 run 6: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 7: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 7: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 7: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja nonoise run 7: FINISHED 0.6 s ok -> missed
+stempy np4 fix must 1.11.2 run 7: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 8: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 8: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 8: SIGNAL:11 1.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja nonoise run 8: FINISHED 0.6 s ok -> missed
+stempy np4 fix must 1.11.2 run 8: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 9: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 9: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 9: SIGNAL:11 2.5 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja nonoise run 9: FINISHED 0.6 s ok -> missed
+stempy np4 fix must 1.11.2 run 9: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 10: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 10: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 10: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix ninja nonoise run 10: FINISHED 0.5 s ok -> missed
+stempy np4 fix must 1.11.2 run 10: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 11: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 11: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 11: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 11: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 12: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 12: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 12: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 12: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 13: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 13: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 13: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 13: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 14: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 14: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 14: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 14: FINISHED 1.2 s ok -> missed
+stempy np4 fix ninja random run 15: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 15: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 15: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 15: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 16: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 16: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 16: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 16: FINISHED 1.2 s ok -> missed
+stempy np4 fix ninja random run 17: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 17: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 17: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 17: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 18: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 18: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 18: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 18: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 19: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 19: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 19: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 19: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 20: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 20: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 20: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 20: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 21: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 21: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 21: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 21: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 22: FINISHED 0.7 s ok -> missed
+stempy np4 fix ninja system run 22: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 22: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 22: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 23: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 23: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 23: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 23: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 24: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 24: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 24: SIGNAL:11 3.5 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 24: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 25: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 25: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 25: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 25: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 26: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 26: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 26: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 26: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 27: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 27: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 27: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 27: FINISHED 1.2 s ok -> missed
+stempy np4 fix ninja random run 28: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 28: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 28: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 28: FINISHED 1.2 s ok -> missed
+stempy np4 fix ninja random run 29: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 29: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 29: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 29: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 30: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 30: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 30: SIGNAL:11 3.5 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 30: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 31: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 31: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 31: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 31: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 32: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 32: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 32: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 32: FINISHED 1.2 s ok -> missed
+stempy np4 fix ninja random run 33: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 33: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 33: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 33: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 34: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 34: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 34: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 34: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 35: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 35: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 35: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 35: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 36: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 36: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 36: SIGNAL:11 2.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 36: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 37: FINISHED 0.7 s ok -> missed
+stempy np4 fix ninja system run 37: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 37: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 37: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 38: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 38: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja app run 38: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 38: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 39: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja system run 39: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 39: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 39: FINISHED 1.1 s ok -> missed
+stempy np4 fix ninja random run 40: FINISHED 0.6 s ok -> missed
+stempy np4 fix ninja system run 40: FINISHED 0.5 s ok -> missed
+stempy np4 fix ninja app run 40: SIGNAL:11 3.6 s no 'gather ok' -> tool-failure
+stempy np4 fix must 1.11.2 run 40: FINISHED 1.2 s ok -> missed

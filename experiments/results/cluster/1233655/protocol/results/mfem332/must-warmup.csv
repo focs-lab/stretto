@@ -1,0 +1,2 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+mfem332,np8,8,openmpi,fix,3.4,must,warmup,0,CRASHED,93.7,no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok',False,False,CRASHED,"{""must"": ""no-report"", ""must_layout"": ""distributed, fan-in 4""}",soc-cluster,"21-23,85-87",1,1800,,7b4a552,,tool-failure,2,4,block,slurm,1233655

@@ -1,0 +1,5 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+lammps,np8,8,openmpi,bug,3a2da51a,ninja,learn,0,FINISHED,0.6,ok,False,False,,"{""learn"": ""attempt 1, 8/8 ranks wrote a file""}",soc-cluster,"26-28,90-92",1,1800,,7b4a552,,missed,2,4,block,slurm,1233657
+lammps,np8,8,openmpi,fix,411c069b,ninja,learn,0,FINISHED,0.6,ok,False,False,,"{""learn"": ""attempt 1, 8/8 ranks wrote a file""}",soc-cluster,"26-28,90-92",1,1800,,7b4a552,,missed,2,4,block,slurm,1233657
+lammps,np8-eager0,8,openmpi,bug,3a2da51a,ninja,learn,0,TIMEOUT,1802.0,no 'Total wall time',True,True,learning run TIMEOUT,,soc-cluster,"26-28,90-92",1,1800,,7b4a552,,tool-failure,2,4,block,slurm,1233657
+lammps,np8-eager0,8,openmpi,fix,411c069b,ninja,learn,0,FINISHED,0.6,ok,False,False,,"{""learn"": ""attempt 1, 8/8 ranks wrote a file""}",soc-cluster,"26-28,90-92",1,1800,,7b4a552,,missed,2,4,block,slurm,1233657
