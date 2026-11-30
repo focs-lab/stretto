@@ -82,7 +82,7 @@ if [ "$EMU" = 1 ]; then
     SUBJECTS="${EMU_SUBJECTS:-hypre hypre3 superlu3d}"; CONFIGS="${EMU_CONFIGS:-^(np4|blk12x6-mpich)$}"
     JOB_NODES=2; MAXN=2
     pre="$R/build/cluster-emulate/mpich-prefix"; mkdir -p "$pre/bin"
-    for w in mpicc.mpich mpicxx.mpich mpifort.mpich mpif77.mpich mpif90.mpich mpichversion; do
+    for w in mpicc.mpich mpicxx.mpich mpifort.mpich mpif77.mpich mpif90.mpich mpichversion mpiexec.hydra; do
         ln -sf "/usr/bin/${w/mpif[79]?.mpich/mpifort.mpich}" "$pre/bin/$w"
     done
     export RUNS="${EMU_RUNS:-2}" REPLAYS=4 CAL_RUNS=3 CAL_CAP=300 MPICH_PREFIX="$pre" NET=eth0 LOCAL=/scratch \
@@ -191,9 +191,9 @@ while read -r s np mpi n configs built per_mpi procs; do
     [ "$with_must" = 1 ] && ppn=$(( ppn > (procs + nodes - 1) / nodes ? ppn : (procs + nodes - 1) / nodes ))
     name="$P-$s-np$np"; [ "$per_mpi" = 1 ] && name="$name-$mpi"
     h=$(hours_of "$s" "$np")
-    # NINJA's and MUST's columns: five settings and the prerequisites, MUST's runs slower; HYPRE
-    # 2.10.1's 1.2 s noise takes minutes a run
-    [ "$needs_tools" = 1 ] && h=$(( 2 * h + 2 )) && [ "$s" = hypre ] && h=$(( h + 8 ))
+    # NINJA's and MUST's columns: on the experiment machine they took 0.2 to 3.6 h per configuration
+    # (HYPRE 2.10.1 at 8 ranks the longest, its 1.2 s noise included); the nodes add a launch to each
+    [ "$needs_tools" = 1 ] && h=$(( h + 2 )) && [ "$s" = hypre ] && h=$(( h + 2 ))
     plan+=("$name $nodes $ppn $(limit $(( n * h ))) $built $s $np $mpi $configs")
 done <<< "$groups"
 
