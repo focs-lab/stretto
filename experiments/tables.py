@@ -3929,7 +3929,9 @@ def cluster():
             if not os.path.isdir(p):
                 continue
             pl, dl, tr, rp = (rows(os.path.join(p, f + ".csv")) for f in ("plain", "delays-D50", "stretto-traced", "stretto-replay"))
-            seen = lambda xs: sum(x["outcome"] == "observed-reported" for x in xs if x["version"] == "bug")   # noqa: E731
+            if not (pl or tr):
+                continue        # a job of NINJA's and MUST's columns only (E12b compares them)
+            seen =lambda xs: sum(x["outcome"] == "observed-reported" for x in xs if x["version"] == "bug")   # noqa: E731
             bug = lambda xs: sum(x["version"] == "bug" for x in xs)                                           # noqa: E731
             pred = lambda v: sum(x["outcome"] == "predicted" for x in tr if x["version"] == v)               # noqa: E731
             v = collections.Counter(x["outcome"] for x in rp)
@@ -4439,6 +4441,27 @@ def cluster_vs_campaign() -> str:
     num("nClusterCampJobs", len({x[0] for x in cells}))
     out += ["", f"Compared: {len(cells)} cells and {len(reps)} replay rows of {len({x[2] for x in cells})} subjects in "
             f"{len({x[0] for x in cells})} jobs; differing after Holm's correction: {differ}."]
+    # per tool setting over the bug versions: revealing runs on each, and the differing cells' direction
+    by = collections.defaultdict(lambda: [0, 0, 0, 0, 0, 0])
+    for i, (job, layout, subj, k, c, a, p) in enumerate(cells):
+        t = by[f"{k[2]} {k[3]}"]
+        if k[1] == "bug":
+            t[0] += c.k; t[1] += c.n; t[2] += a.k; t[3] += a.n
+        if adj[i] < 0.05:
+            t[4 if c.k / c.n > a.k / a.n else 5] += 1
+    out += ["", "| tool | bug runs revealing it, cluster | experiment machine | cells higher on the cluster | lower |",
+            "|---|---|---|---|---|"]
+    for t, (kc, nc, ka, na, up, down) in sorted(by.items()):
+        out.append(f"| {t} | {kc}/{nc} | {ka}/{na} | {up} | {down} |")
+    for t, mac in (("ninja random", "NinjaRandom"), ("ninja system", "NinjaSystem"), ("ninja nonoise", "NinjaNonoise"),
+                   ("ninja app", "NinjaApp"), ("must 1.11.2", "Must")):
+        if t in by:
+            kc, nc, ka, na, up, down = by[t]
+            num(f"nClusterCamp{mac}K", kc); num(f"nClusterCamp{mac}N", nc)
+            num(f"nClusterCamp{mac}HereK", ka); num(f"nClusterCamp{mac}HereN", na)
+    num("nClusterCampHigher", sum(v[4] for v in by.values()))
+    num("nClusterCampLower", sum(v[5] for v in by.values()))
+    num("nClusterCampFixRevealing", sum(c.k for x in cells for c in [x[4]] if x[3][1] == "fix"))
     return "\n".join(out) + "\n"
 
 

@@ -286,6 +286,14 @@ four nodes, {t('nClusterMgFourPlainSeen')} of {t('nClusterMgFourPlain')} plain r
 within 12 h at 256: each of its receives is a nonblocking wildcard, which the generic check judges at every
 threshold. AMG's took {t('ClusterAMGHundredTwentyEightTime')} s at 128 ranks. {t('nClusterRunsDied')} of {t('nClusterRuns')} runs did not finish, all at 128 or 256 ranks.
 """
+    if v("nClusterCampNinjaRandomN"):
+        across += f"""
+The campaign's NINJA and MUST columns on 2 or 3 nodes: {t('nClusterCampDiffer')} of {t('nClusterCampCells')} cells differ from one machine's
+after Holm's correction, {t('nClusterCampHigher')} of them higher on the nodes, and no fixed version reveals anything. NINJA's random
+noise revealed {t('nClusterCampNinjaRandomK')} of {t('nClusterCampNinjaRandomN')} bug runs there against {t('nClusterCampNinjaRandomHereK')} on one machine, its no-noise check
+{t('nClusterCampNinjaNonoiseK')} of {t('nClusterCampNinjaNonoiseN')} against {t('nClusterCampNinjaNonoiseHereK')}: on these subjects NINJA's rates on one machine understate it
+across nodes ([docs/results.md](docs/results.md), E12b; the nodes' plain rates are still running).
+"""
     valid = ""
     if v("nValidReplays"):
         valid = f"""

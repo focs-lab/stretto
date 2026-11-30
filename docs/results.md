@@ -3141,7 +3141,7 @@ node); the experiment machine runs every rank on one node. The cluster runs a la
 campaign's frozen one: its code differs in the multi-node tooling (the tracer records each rank's node, the
 replay library shares its pin file), in amendments 38, 41, 43 and 44, and in a faster profile check whose
 reports are byte-identical (01be866).
-Rows by code commit: ca5b216 (120), 4eda63f (90).
+Rows by code commit: 7b4a552 (9680), ca5b216 (120), 4eda63f (90).
 
 | job | layout | subject | configuration | version | tool | cluster | experiment machine | p | Holm |
 |---|---|---|---|---|---|---|---|---|---|
@@ -3187,6 +3187,290 @@ Rows by code commit: ca5b216 (120), 4eda63f (90).
 | 1218808 | 4 x 2 | hypre3 | np8 | fix | delays D50 | 0/5 | 0/40 | 1 | 1 |
 | 1218808 | 4 x 2 | hypre3 | np8 | fix | plain - | 0/5 | 0/40 | 1 | 1 |
 | 1218808 | 4 x 2 | hypre3 | np8 | fix | stretto traced | 0/5 | 0/40 | 1 | 1 |
+| 1233646 | 2 x 11 | npbmg | np16 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233646 | 2 x 11 | npbmg | np16 | bug | ninja app | 14/40 | 9/40 | 0.32 | 1 |
+| 1233646 | 2 x 11 | npbmg | np16 | bug | ninja nonoise | 2/10 | 0/10 | 0.47 | 1 |
+| 1233646 | 2 x 11 | npbmg | np16 | bug | ninja random | 8/40 | 9/40 | 1 | 1 |
+| 1233646 | 2 x 11 | npbmg | np16 | bug | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233646 | 2 x 11 | npbmg | np16 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233646 | 2 x 11 | npbmg | np16 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233646 | 2 x 11 | npbmg | np16 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233646 | 2 x 11 | npbmg | np16 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233646 | 2 x 11 | npbmg | np16 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233647 | 2 x 17 | npbmg | np32 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233647 | 2 x 17 | npbmg | np32 | bug | ninja app | 18/40 | 11/40 | 0.16 | 1 |
+| 1233647 | 2 x 17 | npbmg | np32 | bug | ninja nonoise | 1/10 | 0/10 | 1 | 1 |
+| 1233647 | 2 x 17 | npbmg | np32 | bug | ninja random | 18/40 | 9/40 | 0.058 | 1 |
+| 1233647 | 2 x 17 | npbmg | np32 | bug | ninja system | 1/40 | 0/40 | 1 | 1 |
+| 1233647 | 2 x 17 | npbmg | np32 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233647 | 2 x 17 | npbmg | np32 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233647 | 2 x 17 | npbmg | np32 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233647 | 2 x 17 | npbmg | np32 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233647 | 2 x 17 | npbmg | np32 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233648 | 2 x 3 | hypre | np4 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233648 | 2 x 3 | hypre | np4 | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233648 | 2 x 3 | hypre | np4 | bug | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233648 | 2 x 3 | hypre | np4 | bug | ninja random | 4/40 | 2/40 | 0.68 | 1 |
+| 1233648 | 2 x 3 | hypre | np4 | bug | ninja random-1.2s | 3/40 | 3/40 | 1 | 1 |
+| 1233648 | 2 x 3 | hypre | np4 | bug | ninja system | 1/40 | 0/40 | 1 | 1 |
+| 1233648 | 2 x 3 | hypre | np4 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233648 | 2 x 3 | hypre | np4 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233648 | 2 x 3 | hypre | np4 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233648 | 2 x 3 | hypre | np4 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233648 | 2 x 3 | hypre | np4 | fix | ninja random-1.2s | 0/40 | 0/40 | 1 | 1 |
+| 1233648 | 2 x 3 | hypre | np4 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233649 | 2 x 6 | hypre | np8 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233649 | 2 x 6 | hypre | np8 | bug | ninja app | 28/40 | 24/40 | 0.48 | 1 |
+| 1233649 | 2 x 6 | hypre | np8 | bug | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233649 | 2 x 6 | hypre | np8 | bug | ninja random | 11/40 | 12/40 | 1 | 1 |
+| 1233649 | 2 x 6 | hypre | np8 | bug | ninja random-1.2s | 9/40 | 16/40 | 0.15 | 1 |
+| 1233649 | 2 x 6 | hypre | np8 | bug | ninja system | 1/40 | 5/40 | 0.20 | 1 |
+| 1233649 | 2 x 6 | hypre | np8 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233649 | 2 x 6 | hypre | np8 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233649 | 2 x 6 | hypre | np8 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233649 | 2 x 6 | hypre | np8 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233649 | 2 x 6 | hypre | np8 | fix | ninja random-1.2s | 0/40 | 0/40 | 1 | 1 |
+| 1233649 | 2 x 6 | hypre | np8 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233650 | 2 x 3 | hypre3 | np4 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233650 | 2 x 3 | hypre3 | np4 | bug | ninja app | 9/40 | 14/40 | 0.32 | 1 |
+| 1233650 | 2 x 3 | hypre3 | np4 | bug | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233650 | 2 x 3 | hypre3 | np4 | bug | ninja random | 10/40 | 10/40 | 1 | 1 |
+| 1233650 | 2 x 3 | hypre3 | np4 | bug | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233650 | 2 x 3 | hypre3 | np4 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233650 | 2 x 3 | hypre3 | np4 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233650 | 2 x 3 | hypre3 | np4 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233650 | 2 x 3 | hypre3 | np4 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233650 | 2 x 3 | hypre3 | np4 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233651 | 2 x 6 | hypre3 | np8 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233651 | 2 x 6 | hypre3 | np8 | bug | ninja app | 4/40 | 32/40 | 2.0e-10 | 6.5e-8 |
+| 1233651 | 2 x 6 | hypre3 | np8 | bug | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233651 | 2 x 6 | hypre3 | np8 | bug | ninja random | 16/40 | 12/40 | 0.48 | 1 |
+| 1233651 | 2 x 6 | hypre3 | np8 | bug | ninja system | 0/40 | 4/40 | 0.12 | 1 |
+| 1233651 | 2 x 6 | hypre3 | np8 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233651 | 2 x 6 | hypre3 | np8 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233651 | 2 x 6 | hypre3 | np8 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233651 | 2 x 6 | hypre3 | np8 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233651 | 2 x 6 | hypre3 | np8 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233652 | 2 x 3 | stempy | np4 | bug | must 1.11.2 | 40/40 | 39/40 | 1 | 1 |
+| 1233652 | 2 x 3 | stempy | np4 | bug | ninja app | 14/40 | 5/40 | 0.034 | 1 |
+| 1233652 | 2 x 3 | stempy | np4 | bug | ninja nonoise | 9/10 | 0/10 | 0.00012 | 0.038 |
+| 1233652 | 2 x 3 | stempy | np4 | bug | ninja random | 30/40 | 9/40 | 0.0000048 | 0.0016 |
+| 1233652 | 2 x 3 | stempy | np4 | bug | ninja system | 34/40 | 3/40 | 8.9e-13 | 2.9e-10 |
+| 1233652 | 2 x 3 | stempy | np4 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233652 | 2 x 3 | stempy | np4 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233652 | 2 x 3 | stempy | np4 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233652 | 2 x 3 | stempy | np4 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233652 | 2 x 3 | stempy | np4 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233653 | 2 x 6 | stempy | np8 | bug | must 1.11.2 | 40/40 | 40/40 | 1 | 1 |
+| 1233653 | 2 x 6 | stempy | np8 | bug | ninja app | 0/40 | 35/40 | 2.3e-17 | 7.5e-15 |
+| 1233653 | 2 x 6 | stempy | np8 | bug | ninja nonoise | 9/10 | 1/10 | 0.0011 | 0.35 |
+| 1233653 | 2 x 6 | stempy | np8 | bug | ninja random | 33/40 | 14/40 | 0.000030 | 0.0097 |
+| 1233653 | 2 x 6 | stempy | np8 | bug | ninja system | 21/40 | 12/40 | 0.069 | 1 |
+| 1233653 | 2 x 6 | stempy | np8 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233653 | 2 x 6 | stempy | np8 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233653 | 2 x 6 | stempy | np8 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233653 | 2 x 6 | stempy | np8 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233653 | 2 x 6 | stempy | np8 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233654 | 2 x 3 | mfem332 | np4 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233654 | 2 x 3 | mfem332 | np4 | bug | ninja app | 16/40 | 12/40 | 0.48 | 1 |
+| 1233654 | 2 x 3 | mfem332 | np4 | bug | ninja nonoise | 0/10 | 3/10 | 0.21 | 1 |
+| 1233654 | 2 x 3 | mfem332 | np4 | bug | ninja random | 8/40 | 16/40 | 0.087 | 1 |
+| 1233654 | 2 x 3 | mfem332 | np4 | bug | ninja system | 5/40 | 14/40 | 0.034 | 1 |
+| 1233654 | 2 x 3 | mfem332 | np4 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233654 | 2 x 3 | mfem332 | np4 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233654 | 2 x 3 | mfem332 | np4 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233654 | 2 x 3 | mfem332 | np4 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233654 | 2 x 3 | mfem332 | np4 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233655 | 2 x 6 | mfem332 | np8 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233655 | 2 x 6 | mfem332 | np8 | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233655 | 2 x 6 | mfem332 | np8 | bug | ninja nonoise | 10/10 | 10/10 | 1 | 1 |
+| 1233655 | 2 x 6 | mfem332 | np8 | bug | ninja random | 30/40 | 29/40 | 1 | 1 |
+| 1233655 | 2 x 6 | mfem332 | np8 | bug | ninja system | 28/40 | 36/40 | 0.048 | 1 |
+| 1233655 | 2 x 6 | mfem332 | np8 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233655 | 2 x 6 | mfem332 | np8 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233655 | 2 x 6 | mfem332 | np8 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233655 | 2 x 6 | mfem332 | np8 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233655 | 2 x 6 | mfem332 | np8 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4 | bug | must 1.11.2 | 40/40 | 40/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4 | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4 | bug | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4 | bug | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4 | bug | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4-eager0 | bug | must 1.11.2 | 40/40 | 40/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4-eager0 | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4-eager0 | bug | ninja nonoise | 10/10 | 10/10 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4-eager0 | bug | ninja random | 40/40 | 40/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4-eager0 | bug | ninja system | 40/40 | 40/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4-eager0 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4-eager0 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4-eager0 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4-eager0 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233656 | 2 x 3 | lammps | np4-eager0 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8 | bug | must 1.11.2 | 40/40 | 40/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8 | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8 | bug | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8 | bug | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8 | bug | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8-eager0 | bug | must 1.11.2 | 40/40 | 40/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8-eager0 | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8-eager0 | bug | ninja nonoise | 10/10 | 10/10 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8-eager0 | bug | ninja random | 40/40 | 40/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8-eager0 | bug | ninja system | 40/40 | 40/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8-eager0 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8-eager0 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8-eager0 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8-eager0 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233657 | 2 x 6 | lammps | np8-eager0 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233658 | 3 x 2 | cabana | np3 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233658 | 3 x 2 | cabana | np3 | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233658 | 3 x 2 | cabana | np3 | bug | ninja nonoise | 10/10 | 0/10 | 0.000011 | 0.0035 |
+| 1233658 | 3 x 2 | cabana | np3 | bug | ninja random | 36/40 | 5/40 | 1.2e-12 | 3.8e-10 |
+| 1233658 | 3 x 2 | cabana | np3 | bug | ninja system | 40/40 | 0/40 | 1.9e-23 | 6.2e-21 |
+| 1233658 | 3 x 2 | cabana | np3 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233658 | 3 x 2 | cabana | np3 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233658 | 3 x 2 | cabana | np3 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233658 | 3 x 2 | cabana | np3 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233658 | 3 x 2 | cabana | np3 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja nonoise | 10/10 | 0/10 | 0.000011 | 0.0035 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja random | 35/40 | 10/40 | 2.0e-8 | 0.0000065 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja system | 40/40 | 6/40 | 1.7e-16 | 5.7e-14 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4 | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4 | bug | ninja nonoise | 2/10 | 0/10 | 0.47 | 1 |
+| 1233659 | 2 x 3 | cabana | np4 | bug | ninja random | 18/40 | 17/40 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4 | bug | ninja system | 5/40 | 0/40 | 0.055 | 1 |
+| 1233659 | 2 x 3 | cabana | np4 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4-repeat2 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4-repeat2 | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4-repeat2 | bug | ninja nonoise | 1/10 | 0/10 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4-repeat2 | bug | ninja random | 30/40 | 22/40 | 0.10 | 1 |
+| 1233659 | 2 x 3 | cabana | np4-repeat2 | bug | ninja system | 12/40 | 8/40 | 0.44 | 1 |
+| 1233659 | 2 x 3 | cabana | np4-repeat2 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4-repeat2 | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4-repeat2 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4-repeat2 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1233659 | 2 x 3 | cabana | np4-repeat2 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | bug | ninja nonoise | 6/10 | 0/10 | 0.011 | 1 |
+| 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | bug | ninja random | 25/40 | 14/40 | 0.025 | 1 |
+| 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | bug | ninja system | 14/40 | 1/40 | 0.00029 | 0.093 |
+| 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | g20-mpich | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | g20-mpich | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | g20-mpich | bug | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | g20-mpich | bug | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | g20-mpich | bug | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | g20-mpich | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | g20-mpich | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | g20-mpich | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | g20-mpich | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | g20-mpich | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | mhd3200b-mpich | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | mhd3200b-mpich | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | mhd3200b-mpich | bug | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | mhd3200b-mpich | bug | ninja random | 10/40 | 3/40 | 0.066 | 1 |
+| 1234324 | 3 x 2 | superlu3d | mhd3200b-mpich | bug | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | mhd3200b-mpich | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | mhd3200b-mpich | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | mhd3200b-mpich | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | mhd3200b-mpich | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | mhd3200b-mpich | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | nos2-mpich | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | nos2-mpich | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | nos2-mpich | bug | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | nos2-mpich | bug | ninja random | 8/40 | 3/40 | 0.19 | 1 |
+| 1234324 | 3 x 2 | superlu3d | nos2-mpich | bug | ninja system | 1/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | nos2-mpich | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | nos2-mpich | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | nos2-mpich | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | nos2-mpich | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1234324 | 3 x 2 | superlu3d | nos2-mpich | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | blk12x6-openmpi | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | blk12x6-openmpi | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | blk12x6-openmpi | bug | ninja nonoise | 3/10 | 0/10 | 0.21 | 1 |
+| 1234325 | 3 x 2 | superlu3d | blk12x6-openmpi | bug | ninja random | 30/40 | 19/40 | 0.021 | 1 |
+| 1234325 | 3 x 2 | superlu3d | blk12x6-openmpi | bug | ninja system | 17/40 | 8/40 | 0.053 | 1 |
+| 1234325 | 3 x 2 | superlu3d | blk12x6-openmpi | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | blk12x6-openmpi | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | blk12x6-openmpi | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | blk12x6-openmpi | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | blk12x6-openmpi | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | g20-openmpi | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | g20-openmpi | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | g20-openmpi | bug | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | g20-openmpi | bug | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | g20-openmpi | bug | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | g20-openmpi | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | g20-openmpi | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | g20-openmpi | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | g20-openmpi | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | g20-openmpi | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | mhd3200b-openmpi | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | mhd3200b-openmpi | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | mhd3200b-openmpi | bug | ninja nonoise | 1/10 | 0/10 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | mhd3200b-openmpi | bug | ninja random | 9/40 | 5/40 | 0.38 | 1 |
+| 1234325 | 3 x 2 | superlu3d | mhd3200b-openmpi | bug | ninja system | 2/40 | 0/40 | 0.49 | 1 |
+| 1234325 | 3 x 2 | superlu3d | mhd3200b-openmpi | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | mhd3200b-openmpi | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | mhd3200b-openmpi | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | mhd3200b-openmpi | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | mhd3200b-openmpi | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | nos2-openmpi | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | nos2-openmpi | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | nos2-openmpi | bug | ninja nonoise | 2/10 | 0/10 | 0.47 | 1 |
+| 1234325 | 3 x 2 | superlu3d | nos2-openmpi | bug | ninja random | 10/40 | 4/40 | 0.14 | 1 |
+| 1234325 | 3 x 2 | superlu3d | nos2-openmpi | bug | ninja system | 3/40 | 0/40 | 0.24 | 1 |
+| 1234325 | 3 x 2 | superlu3d | nos2-openmpi | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | nos2-openmpi | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | nos2-openmpi | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | nos2-openmpi | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1234325 | 3 x 2 | superlu3d | nos2-openmpi | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | must 1.11.2 | 40/40 | 5/40 | 2.3e-17 | 7.5e-15 |
+| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja nonoise | 9/10 | 0/10 | 0.00012 | 0.038 |
+| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja random | 39/40 | 33/40 | 0.057 | 1 |
+| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja system | 33/40 | 2/40 | 5.1e-13 | 1.7e-10 |
+| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
+| 1234327 | 2 x 5 | superlu3d | blk8x10-openmpi | bug | must 1.11.2 | 0/40 | 4/40 | 0.12 | 1 |
+| 1234327 | 2 x 5 | superlu3d | blk8x10-openmpi | bug | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234327 | 2 x 5 | superlu3d | blk8x10-openmpi | bug | ninja nonoise | 3/10 | 3/10 | 1 | 1 |
+| 1234327 | 2 x 5 | superlu3d | blk8x10-openmpi | bug | ninja random | 36/40 | 35/40 | 1 | 1 |
+| 1234327 | 2 x 5 | superlu3d | blk8x10-openmpi | bug | ninja system | 13/40 | 23/40 | 0.042 | 1 |
+| 1234327 | 2 x 5 | superlu3d | blk8x10-openmpi | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
+| 1234327 | 2 x 5 | superlu3d | blk8x10-openmpi | fix | ninja app | 0/40 | 0/40 | 1 | 1 |
+| 1234327 | 2 x 5 | superlu3d | blk8x10-openmpi | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
+| 1234327 | 2 x 5 | superlu3d | blk8x10-openmpi | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
+| 1234327 | 2 x 5 | superlu3d | blk8x10-openmpi | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
 
 Replays: the alternatives each job replayed and those confirmed (pins matched, the symptom, a correct
 control), against the campaign's replays of that configuration.
@@ -3200,7 +3484,19 @@ control), against the campaign's replays of that configuration.
 | 1218808 | 4 x 2 | hypre | np8 | 10/10 | 40/40 | 1 | 1 |
 | 1218808 | 4 x 2 | hypre3 | np8 | 6/6 | 34/34 | 1 | 1 |
 
-Compared: 42 cells and 6 replay rows of 3 subjects in 5 jobs; differing after Holm's correction: 0.
+Compared: 326 cells and 6 replay rows of 8 subjects in 23 jobs; differing after Holm's correction: 15.
+
+| tool | bug runs revealing it, cluster | experiment machine | cells higher on the cluster | lower |
+|---|---|---|---|---|
+| delays D50 | 4/35 | 27/280 | 0 | 0 |
+| must 1.11.2 | 280/1120 | 248/1120 | 1 | 0 |
+| ninja app | 103/1120 | 142/1120 | 0 | 2 |
+| ninja nonoise | 98/280 | 37/280 | 4 | 0 |
+| ninja random | 534/1120 | 372/1120 | 4 | 0 |
+| ninja random-1.2s | 12/80 | 19/80 | 0 | 0 |
+| ninja system | 351/1120 | 202/1120 | 4 | 0 |
+| plain - | 1/35 | 2/280 | 0 | 0 |
+| stretto traced | 35/35 | 280/280 | 0 | 0 |
 
 ## Statistics
 
