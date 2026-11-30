@@ -1,0 +1,341 @@
+/w/third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.S.32
+status -6
+--- stdout
+
+
+ NAS Parallel Benchmarks 2.4 -- MG Benchmark
+
+ No input file. Using compiled defaults 
+ Size:   32x  32x  32  (class S)
+ Iterations:   4
+ Number of processes:    32
+
+ Initialization time:           0.025 seconds
+
+ Benchmark completed 
+ VERIFICATION SUCCESSFUL 
+ L2 Norm is   0.530750933735E-04
+ Error is    -0.197668377556E-08
+
+
+ MG Benchmark Completed.
+ Class           =                        S
+ Size            =             32x  32x  32
+ Iterations      =                        4
+ Time in seconds =                     0.04
+ Total processes =                       32
+ Compiled procs  =                       32
+ Mop/s total     =                   170.37
+ Mop/s/process   =                     5.32
+ Operation type  =           floating point
+ Verification    =               SUCCESSFUL
+ Version         =                    2.4.1
+ Compile date    =              24 Nov 2026
+
+ Compile options:
+    MPIF77       = /usr/bin/mpifort.mpich
+    FLINK        = $(MPIF77)
+    FMPI_LIB     = (none)
+    FMPI_INC     = (none)
+    FFLAGS       = -O2 -fallow-argument-mismatch -std=legacy
+    FLINKFLAGS   = -O2
+    RAND         = randi8
+
+
+ Please send the results of this run to:
+
+ NPB Development Team 
+ Internet: npb@nas.nasa.gov
+ 
+ If email is not available, send this to:
+
+ MS T27A-1
+ NASA Ames Research Center
+ Moffett Field, CA  94035-1000
+
+ Fax: 650-604-3957
+
+
+
+--- stderr
+2 (world 22) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 16: matched widx=260 src=18 id=0:2100:6330d
+[stretto-pin] rank 16: matched widx=261 src=22 id=0:2300:6330d
+[stretto-pin] rank 16: applied widx=262 src=24 (world 24) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 16: applied widx=263 src=8 (world 8) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 16: matched widx=262 src=24 id=0:3100:6330d
+[stretto-pin] rank 16: matched widx=263 src=8 id=0:3300:6330d
+[stretto-pin] rank 16: applied widx=264 src=17 (world 17) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 16: applied widx=265 src=17 (world 17) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 16: matched widx=264 src=17 id=0:1100:6330d
+[stretto-pin] rank 16: matched widx=265 src=17 id=0:1300:6330d
+[stretto-pin] rank 16: applied widx=266 src=18 (world 18) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 16: applied widx=267 src=22 (world 22) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 16: matched widx=266 src=18 id=0:2100:6330d
+[stretto-pin] rank 16: matched widx=267 src=22 id=0:2300:6330d
+[stretto-pin] rank 10: applied widx=282 src=11 (world 11) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 10: applied widx=283 src=11 (world 11) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 10: matched widx=282 src=11 id=0:1100:6330d
+[stretto-pin] rank 10: matched widx=283 src=11 id=0:1300:6330d
+[stretto-pin] rank 10: applied widx=284 src=12 (world 12) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 10: applied widx=285 src=8 (world 8) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 10: matched widx=284 src=12 id=0:2100:6330d
+[stretto-pin] rank 10: matched widx=285 src=8 id=0:2300:6330d
+[stretto-pin] rank 10: applied widx=286 src=18 (world 18) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 10: applied widx=287 src=2 (world 2) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 10: matched widx=286 src=18 id=0:3100:6330d
+[stretto-pin] rank 10: matched widx=287 src=2 id=0:3300:6330d
+[stretto-pin] rank 10: applied widx=288 src=11 (world 11) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 10: applied widx=289 src=11 (world 11) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 10: matched widx=288 src=11 id=0:1100:6330d
+[stretto-pin] rank 10: matched widx=289 src=11 id=0:1300:6330d
+[stretto-pin] rank 10: applied widx=290 src=12 (world 12) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 10: applied widx=291 src=8 (world 8) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 10: matched widx=290 src=12 id=0:2100:6330d
+[stretto-pin] rank 10: matched widx=291 src=8 id=0:2300:6330d
+[stretto-pin] rank 10: applied widx=292 src=18 (world 18) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 10: applied widx=293 src=2 (world 2) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 10: matched widx=292 src=18 id=0:3100:6330d
+[stretto-pin] rank 10: matched widx=293 src=2 id=0:3300:6330d
+[stretto-pin] rank 15: matched widx=280 src=23 id=0:3100:6330d
+[stretto-pin] rank 15: matched widx=281 src=7 id=0:3300:6330d
+[stretto-pin] rank 15: applied widx=282 src=14 (world 14) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 15: applied widx=283 src=14 (world 14) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 15: matched widx=282 src=14 id=0:1100:6330d
+[stretto-pin] rank 15: matched widx=283 src=14 id=0:1300:6330d
+[stretto-pin] rank 15: applied widx=284 src=9 (world 9) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 15: applied widx=285 src=13 (world 13) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 15: matched widx=284 src=9 id=0:2100:6330d
+[stretto-pin] rank 15: matched widx=285 src=13 id=0:2300:6330d
+[stretto-pin] rank 15: applied widx=286 src=23 (world 23) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 15: applied widx=287 src=7 (world 7) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 15: matched widx=286 src=23 id=0:3100:6330d
+[stretto-pin] rank 15: matched widx=287 src=7 id=0:3300:6330d
+[stretto-pin] rank 15: applied widx=288 src=14 (world 14) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 15: applied widx=289 src=14 (world 14) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 15: matched widx=288 src=14 id=0:1100:6330d
+[stretto-pin] rank 15: matched widx=289 src=14 id=0:1300:6330d
+[stretto-pin] rank 15: applied widx=290 src=9 (world 9) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 15: applied widx=291 src=13 (world 13) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 15: matched widx=290 src=9 id=0:2100:6330d
+[stretto-pin] rank 15: matched widx=291 src=13 id=0:2300:6330d
+[stretto-pin] rank 15: applied widx=292 src=23 (world 23) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 15: applied widx=293 src=7 (world 7) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 15: matched widx=292 src=23 id=0:3100:6330d
+[stretto-pin] rank 15: matched widx=293 src=7 id=0:3300:6330d
+[stretto-pin] rank 15: applied widx=294 src=14 (world 14) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 15: applied widx=295 src=14 (world 14) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 15: matched widx=294 src=14 id=0:1100:6330d
+[stretto-pin] rank 15: matched widx=295 src=14 id=0:1300:6330d
+[stretto-pin] rank 15: applied widx=296 src=11 (world 11) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 15: applied widx=297 src=11 (world 11) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 15: matched widx=296 src=11 id=0:2100:6330d
+[stretto-pin] rank 15: matched widx=297 src=11 id=0:2300:6330d
+[stretto-pin] rank 19: matched widx=250 src=27 id=0:3100:6330d
+[stretto-pin] rank 19: matched widx=251 src=11 id=0:3300:6330d
+[stretto-pin] rank 19: applied widx=252 src=18 (world 18) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 19: applied widx=253 src=18 (world 18) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 19: matched widx=252 src=18 id=0:1100:6330d
+[stretto-pin] rank 19: matched widx=253 src=18 id=0:1300:6330d
+[stretto-pin] rank 19: applied widx=254 src=21 (world 21) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 19: applied widx=255 src=17 (world 17) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 19: matched widx=254 src=21 id=0:2100:6330d
+[stretto-pin] rank 19: matched widx=255 src=17 id=0:2300:6330d
+[stretto-pin] rank 19: applied widx=256 src=27 (world 27) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 19: applied widx=257 src=11 (world 11) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 19: matched widx=256 src=27 id=0:3100:6330d
+[stretto-pin] rank 19: matched widx=257 src=11 id=0:3300:6330d
+[stretto-pin] rank 19: applied widx=258 src=18 (world 18) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 19: applied widx=259 src=18 (world 18) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 19: matched widx=258 src=18 id=0:1100:6330d
+[stretto-pin] rank 19: matched widx=259 src=18 id=0:1300:6330d
+[stretto-pin] rank 5: matched widx=254 src=7 id=0:2100:6330d
+[stretto-pin] rank 5: matched widx=255 src=3 id=0:2300:6330d
+[stretto-pin] rank 5: applied widx=256 src=13 (world 13) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 5: applied widx=257 src=29 (world 29) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 5: matched widx=256 src=13 id=0:3100:6330d
+[stretto-pin] rank 5: matched widx=257 src=29 id=0:3300:6330d
+[stretto-pin] rank 5: applied widx=258 src=4 (world 4) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 5: applied widx=259 src=4 (world 4) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 5: matched widx=258 src=4 id=0:1100:6330d
+[stretto-pin] rank 5: matched widx=259 src=4 id=0:1300:6330d
+[stretto-pin] rank 5: applied widx=260 src=7 (world 7) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 5: applied widx=261 src=3 (world 3) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 5: matched widx=260 src=7 id=0:2100:6330d
+[stretto-pin] rank 5: matched widx=261 src=3 id=0:2300:6330d
+[stretto-pin] rank 5: applied widx=262 src=13 (world 13) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 5: applied widx=263 src=29 (world 29) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 5: matched widx=262 src=13 id=0:3100:6330d
+[stretto-pin] rank 5: matched widx=263 src=29 id=0:3300:6330d
+[stretto-pin] rank 5: applied widx=264 src=4 (world 4) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 5: applied widx=265 src=4 (world 4) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 5: matched widx=264 src=4 id=0:1100:6330d
+[stretto-pin] rank 5: matched widx=265 src=4 id=0:1300:6330d
+[stretto-pin] rank 5: applied widx=266 src=7 (world 7) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 5: applied widx=267 src=3 (world 3) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 5: matched widx=266 src=7 id=0:2100:6330d
+[stretto-pin] rank 5: matched widx=267 src=3 id=0:2300:6330d
+[stretto-pin] rank 6: matched widx=246 src=7 id=0:1100:6330d
+[stretto-pin] rank 6: matched widx=247 src=7 id=0:1300:6330d
+[stretto-pin] rank 6: applied widx=248 src=0 (world 0) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 6: applied widx=249 src=4 (world 4) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 6: matched widx=248 src=0 id=0:2100:6330d
+[stretto-pin] rank 6: matched widx=249 src=4 id=0:2300:6330d
+[stretto-pin] rank 6: applied widx=250 src=14 (world 14) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 6: applied widx=251 src=30 (world 30) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 6: matched widx=250 src=14 id=0:3100:6330d
+[stretto-pin] rank 6: matched widx=251 src=30 id=0:3300:6330d
+[stretto-pin] rank 6: applied widx=252 src=7 (world 7) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 6: applied widx=253 src=7 (world 7) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 6: matched widx=252 src=7 id=0:1100:6330d
+[stretto-pin] rank 6: matched widx=253 src=7 id=0:1300:6330d
+[stretto-pin] rank 6: applied widx=254 src=0 (world 0) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 6: applied widx=255 src=4 (world 4) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 6: matched widx=254 src=0 id=0:2100:6330d
+[stretto-pin] rank 6: matched widx=255 src=4 id=0:2300:6330d
+[stretto-pin] rank 6: applied widx=256 src=14 (world 14) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 6: applied widx=257 src=30 (world 30) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 6: matched widx=256 src=14 id=0:3100:6330d
+[stretto-pin] rank 6: matched widx=257 src=30 id=0:3300:6330d
+[stretto-pin] rank 6: applied widx=258 src=7 (world 7) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 6: applied widx=259 src=7 (world 7) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 6: matched widx=258 src=7 id=0:1100:6330d
+[stretto-pin] rank 6: matched widx=259 src=7 id=0:1300:6330d
+[stretto-pin] rank 6: applied widx=260 src=0 (world 0) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 6: applied widx=261 src=4 (world 4) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 6: matched widx=260 src=0 id=0:2100:6330d
+[stretto-pin] rank 6: matched widx=261 src=4 id=0:2300:6330d
+[stretto-pin] rank 6: applied widx=262 src=14 (world 14) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 6: applied widx=263 src=30 (world 30) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 6: matched widx=262 src=14 id=0:3100:6330d
+[stretto-pin] rank 6: matched widx=263 src=30 id=0:3300:6330d
+[stretto-pin] rank 6: applied widx=264 src=14 (world 14) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 6: applied widx=265 src=30 (world 30) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 27: applied widx=281 src=19 (world 19) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 27: matched widx=280 src=3 id=0:3100:6330d
+[stretto-pin] rank 27: matched widx=281 src=19 id=0:3300:6330d
+[stretto-pin] rank 27: applied widx=282 src=26 (world 26) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 27: applied widx=283 src=26 (world 26) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 27: matched widx=282 src=26 id=0:1100:6330d
+[stretto-pin] rank 27: matched widx=283 src=26 id=0:1300:6330d
+[stretto-pin] rank 27: applied widx=284 src=29 (world 29) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 27: applied widx=285 src=25 (world 25) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 27: matched widx=284 src=29 id=0:2100:6330d
+[stretto-pin] rank 27: matched widx=285 src=25 id=0:2300:6330d
+[stretto-pin] rank 27: applied widx=286 src=3 (world 3) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 27: applied widx=287 src=19 (world 19) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 27: matched widx=286 src=3 id=0:3100:6330d
+[stretto-pin] rank 27: matched widx=287 src=19 id=0:3300:6330d
+[stretto-pin] rank 27: applied widx=288 src=26 (world 26) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 27: applied widx=289 src=26 (world 26) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 27: matched widx=288 src=26 id=0:1100:6330d
+[stretto-pin] rank 27: matched widx=289 src=26 id=0:1300:6330d
+[stretto-pin] rank 7: matched widx=245 src=31 id=0:3300:6330d
+[stretto-pin] rank 7: applied widx=246 src=6 (world 6) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 7: applied widx=247 src=6 (world 6) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 7: matched widx=246 src=6 id=0:1100:6330d
+[stretto-pin] rank 7: matched widx=247 src=6 id=0:1300:6330d
+[stretto-pin] rank 7: applied widx=248 src=1 (world 1) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 7: applied widx=249 src=5 (world 5) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 7: matched widx=248 src=1 id=0:2100:6330d
+[stretto-pin] rank 7: matched widx=249 src=5 id=0:2300:6330d
+[stretto-pin] rank 7: applied widx=250 src=15 (world 15) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 7: applied widx=251 src=31 (world 31) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 7: matched widx=250 src=15 id=0:3100:6330d
+[stretto-pin] rank 7: matched widx=251 src=31 id=0:3300:6330d
+[stretto-pin] rank 7: applied widx=252 src=6 (world 6) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 7: applied widx=253 src=6 (world 6) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 7: matched widx=252 src=6 id=0:1100:6330d
+[stretto-pin] rank 7: matched widx=253 src=6 id=0:1300:6330d
+[stretto-pin] rank 7: applied widx=254 src=1 (world 1) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 7: applied widx=255 src=5 (world 5) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 7: matched widx=254 src=1 id=0:2100:6330d
+[stretto-pin] rank 7: matched widx=255 src=5 id=0:2300:6330d
+[stretto-pin] rank 7: applied widx=256 src=15 (world 15) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 7: applied widx=257 src=31 (world 31) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 7: matched widx=256 src=15 id=0:3100:6330d
+[stretto-pin] rank 7: matched widx=257 src=31 id=0:3300:6330d
+[stretto-pin] rank 7: applied widx=258 src=6 (world 6) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 7: applied widx=259 src=6 (world 6) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 7: matched widx=258 src=6 id=0:1100:6330d
+[stretto-pin] rank 7: matched widx=259 src=6 id=0:1300:6330d
+[stretto-pin] rank 7: applied widx=260 src=1 (world 1) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 7: applied widx=261 src=5 (world 5) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 7: matched widx=260 src=1 id=0:2100:6330d
+[stretto-pin] rank 7: matched widx=261 src=5 id=0:2300:6330d
+[stretto-pin] rank 7: applied widx=262 src=15 (world 15) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 7: applied widx=263 src=31 (world 31) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 7: matched widx=262 src=15 id=0:3100:6330d
+[stretto-pin] rank 7: matched widx=263 src=31 id=0:3300:6330d
+[stretto-pin] rank 7: applied widx=264 src=15 (world 15) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 7: applied widx=265 src=31 (world 31) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 31: applied widx=275 src=23 (world 23) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 31: matched widx=274 src=7 id=0:3100:6330d
+[stretto-pin] rank 31: matched widx=275 src=23 id=0:3300:6330d
+[stretto-pin] rank 31: applied widx=276 src=30 (world 30) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 31: applied widx=277 src=30 (world 30) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 31: matched widx=276 src=30 id=0:1100:6330d
+[stretto-pin] rank 31: matched widx=277 src=30 id=0:1300:6330d
+[stretto-pin] rank 31: applied widx=278 src=25 (world 25) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 31: applied widx=279 src=29 (world 29) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 31: matched widx=278 src=25 id=0:2100:6330d
+[stretto-pin] rank 31: matched widx=279 src=29 id=0:2300:6330d
+[stretto-pin] rank 31: applied widx=280 src=7 (world 7) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 31: applied widx=281 src=23 (world 23) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 31: matched widx=280 src=7 id=0:3100:6330d
+[stretto-pin] rank 31: matched widx=281 src=23 id=0:3300:6330d
+[stretto-pin] rank 31: applied widx=282 src=30 (world 30) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 31: applied widx=283 src=30 (world 30) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 31: matched widx=282 src=30 id=0:1100:6330d
+[stretto-pin] rank 31: matched widx=283 src=30 id=0:1300:6330d
+[stretto-pin] rank 31: applied widx=284 src=25 (world 25) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 31: applied widx=285 src=29 (world 29) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 31: matched widx=284 src=25 id=0:2100:6330d
+[stretto-pin] rank 31: matched widx=285 src=29 id=0:2300:6330d
+[stretto-pin] rank 31: applied widx=286 src=7 (world 7) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 31: applied widx=287 src=23 (world 23) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 31: matched widx=286 src=7 id=0:3100:6330d
+[stretto-pin] rank 31: matched widx=287 src=23 id=0:3300:6330d
+[stretto-pin] rank 31: applied widx=288 src=30 (world 30) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 31: applied widx=289 src=30 (world 30) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 31: matched widx=288 src=30 id=0:1100:6330d
+[stretto-pin] rank 31: matched widx=289 src=30 id=0:1300:6330d
+[stretto-pin] rank 31: applied widx=290 src=25 (world 25) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 31: applied widx=291 src=29 (world 29) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 31: matched widx=290 src=25 id=0:2100:6330d
+[stretto-pin] rank 31: matched widx=291 src=29 id=0:2300:6330d
+[stretto-pin] rank 31: applied widx=292 src=7 (world 7) tag=3100 id=0:3100:6330d
+[stretto-pin] rank 31: applied widx=293 src=23 (world 23) tag=3300 id=0:3300:6330d
+[stretto-pin] rank 31: matched widx=292 src=7 id=0:3100:6330d
+[stretto-pin] rank 31: matched widx=293 src=23 id=0:3300:6330d
+[stretto-pin] rank 31: applied widx=294 src=30 (world 30) tag=1100 id=0:1100:6330d
+[stretto-pin] rank 31: applied widx=295 src=30 (world 30) tag=1300 id=0:1300:6330d
+[stretto-pin] rank 31: matched widx=294 src=30 id=0:1100:6330d
+[stretto-pin] rank 31: matched widx=295 src=30 id=0:1300:6330d
+[stretto-pin] rank 31: applied widx=296 src=27 (world 27) tag=2100 id=0:2100:6330d
+[stretto-pin] rank 31: applied widx=297 src=27 (world 27) tag=2300 id=0:2300:6330d
+[stretto-pin] rank 31: matched widx=296 src=27 id=0:2100:6330d
+[stretto-pin] rank 31: matched widx=297 src=27 id=0:2300:6330d
+[stretto-pin] rank 23: matched widx=264 src=31 id=0:3100:6330d
+[stretto-pin] rank 23: matched widx=265 src=15 id=0:3300:6330d
+[stretto-pin] rank 22: matched widx=264 src=30 id=0:3100:6330d
+[stretto-pin] rank 22: matched widx=265 src=14 id=0:3300:6330d
+[stretto-pin] rank 6: matched widx=264 src=14 id=0:3100:6330d
+[stretto-pin] rank 7: matched widx=264 src=15 id=0:3100:6330d
+[stretto-pin] rank 7: matched widx=265 src=31 id=0:3300:6330d
+[stretto-pin] rank 6: matched widx=265 src=30 id=0:3300:6330d
+[a-p13:00009] 29 more processes have sent help message help-orte-odls-default.txt / memory not bound
+tcache_thread_shutdown(): unaligned tcache chunk detected
+[a-p13:00009] *** Process received signal ***
+[a-p13:00009] Signal: Aborted (6)
+[a-p13:00009] Signal code:  (-6)
+[a-p13:00009] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x7fd5f99e1330]
+[a-p13:00009] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x7fd5f9a3ac0c]
+[a-p13:00009] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x7fd5f99e127e]
+[a-p13:00009] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x7fd5f99c48ff]
+[a-p13:00009] [ 4] /lib/x86_64-linux-gnu/libc.so.6(+0x297b6)[0x7fd5f99c57b6]
+[a-p13:00009] [ 5] /lib/x86_64-linux-gnu/libc.so.6(+0xa90d5)[0x7fd5f9a450d5]
+[a-p13:00009] [ 6] /lib/x86_64-linux-gnu/libc.so.6(+0xae11c)[0x7fd5f9a4a11c]
+[a-p13:00009] [ 7] /lib/x86_64-linux-gnu/libc.so.6(+0x9c975)[0x7fd5f9a38975]
+[a-p13:00009] [ 8] /lib/x86_64-linux-gnu/libc.so.6(__clone+0x44)[0x7fd5f9ac5cc4]
+[a-p13:00009] *** End of error message ***

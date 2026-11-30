@@ -1,0 +1,99 @@
+/usr/bin/mpirun.openmpi -np 32 -x LD_PRELOAD=/w/tracer/bin/mpich/libstretto-trace.so -x STRETTO_TRACE_DIR=/tmp/protocol-trace-q71aqwxd /w/third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.S.32
+status -6
+--- stdout
+
+
+ NAS Parallel Benchmarks 2.4 -- MG Benchmark
+
+ No input file. Using compiled defaults 
+ Size:   32x  32x  32  (class S)
+ Iterations:   4
+ Number of processes:    32
+
+ Initialization time:           0.006 seconds
+
+ Benchmark completed 
+ VERIFICATION SUCCESSFUL 
+ L2 Norm is   0.530770700573E-04
+ Error is     0.488907417155E-16
+
+
+ MG Benchmark Completed.
+ Class           =                        S
+ Size            =             32x  32x  32
+ Iterations      =                        4
+ Time in seconds =                     0.01
+ Total processes =                       32
+ Compiled procs  =                       32
+ Mop/s total     =                   795.76
+ Mop/s/process   =                    24.87
+ Operation type  =           floating point
+ Verification    =               SUCCESSFUL
+ Version         =                    2.4.1
+ Compile date    =              24 Nov 2026
+
+ Compile options:
+    MPIF77       = /usr/bin/mpifort.mpich
+    FLINK        = $(MPIF77)
+    FMPI_LIB     = (none)
+    FMPI_INC     = (none)
+    FFLAGS       = -O2 -fallow-argument-mismatch -std=legacy
+    FLINKFLAGS   = -O2
+    RAND         = randi8
+
+
+ Please send the results of this run to:
+
+ NPB Development Team 
+ Internet: npb@nas.nasa.gov
+ 
+ If email is not available, send this to:
+
+ MS T27A-1
+ NASA Ames Research Center
+ Moffett Field, CA  94035-1000
+
+ Fax: 650-604-3957
+
+
+
+--- stderr
+[a-p13:00009] 2 more processes have sent help message help-orte-odls-default.txt / memory not bound
+[a-p13:00009] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+--------------------------------------------------------------------------
+WARNING: Open MPI tried to bind a process but failed.  This is a
+warning only; your job will continue, though performance may
+be degraded.
+
+  Local host:        a-p13
+  Application name:  /w/third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.S.32
+  Error message:     failed to bind memory
+  Location:          ../../../../../../orte/mca/rtc/hwloc/rtc_hwloc.c:447
+
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+WARNING: Open MPI tried to bind a process but failed.  This is a
+warning only; your job will continue, though performance may
+be degraded.
+
+  Local host:        a-p13
+  Application name:  /w/third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.S.32
+  Error message:     failed to bind memory
+  Location:          ../../../../../../orte/mca/rtc/hwloc/rtc_hwloc.c:447
+
+--------------------------------------------------------------------------
+[a-p13:00009] 29 more processes have sent help message help-orte-odls-default.txt / memory not bound
+tcache_thread_shutdown(): unaligned tcache chunk detected
+[a-p13:00009] *** Process received signal ***
+[a-p13:00009] Signal: Aborted (6)
+[a-p13:00009] Signal code:  (-6)
+[a-p13:00009] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x7effd2d15330]
+[a-p13:00009] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x7effd2d6ec0c]
+[a-p13:00009] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x7effd2d1527e]
+[a-p13:00009] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x7effd2cf88ff]
+[a-p13:00009] [ 4] /lib/x86_64-linux-gnu/libc.so.6(+0x297b6)[0x7effd2cf97b6]
+[a-p13:00009] [ 5] /lib/x86_64-linux-gnu/libc.so.6(+0xa90d5)[0x7effd2d790d5]
+[a-p13:00009] [ 6] /lib/x86_64-linux-gnu/libc.so.6(+0xae11c)[0x7effd2d7e11c]
+[a-p13:00009] [ 7] /lib/x86_64-linux-gnu/libc.so.6(+0x9c975)[0x7effd2d6c975]
+[a-p13:00009] [ 8] /lib/x86_64-linux-gnu/libc.so.6(__clone+0x44)[0x7effd2df9cc4]
+[a-p13:00009] *** End of error message ***

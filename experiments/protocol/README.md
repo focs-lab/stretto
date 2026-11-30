@@ -10,7 +10,11 @@ Declared deviations (RULE.md, Section 14, 25 to 29 Nov 2026, during the counted 
 
 - Amendment 35. On NPB MG at 32 ranks under MPICH, Open MPI's launcher sometimes aborts in
   glibc's heap check after the program has ended normally. Those rows are reclassified by
-  `tables.py` from their kept outputs. The raw rows are unchanged.
+  `tables.py` from their kept outputs. The raw rows are unchanged. The kept outputs it reads are
+  `results/outputs-35/`: the 63 outputs of the campaign in which glibc reported an unaligned
+  tcache chunk. 61 carry the signature after the program's normal end and qualify; 2 runs of NPB
+  MG at 32 ranks (a plain run and a NINJA run of the bug) report `malloc(): unaligned tcache chunk
+  detected` instead, and stay tool failures (`experiments/campaign.py`).
 - Amendment 36. The `mustvc/calibrate-uintah` and `mustvc/uintah` blocks ran without `/src`
   mounted, so Uintah stopped at parsing its input. Both are superseded and run again after the
   campaign. MUST-vc on DLA-Future in the Open MPI image is added and runs at the same time.

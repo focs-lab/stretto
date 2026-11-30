@@ -1,0 +1,110 @@
+/usr/bin/mpirun.openmpi -np 32 -x LD_PRELOAD=/w/replay/bin/mpich/libstretto-pin.so -x STRETTO_SEND_DELAY_MS=0:0,1:50,2:1,3:5,4:0,5:0,6:1,7:0,8:5,9:0,10:5,11:0,12:0,13:5,14:0,15:50,16:0,17:0,18:0,19:1,20:0,21:0,22:20,23:0,24:0,25:5,26:0,27:20,28:5,29:0,30:1,31:20 -x STRETTO_RECV_DELAY_MS=0:20,1:0,2:5,3:0,4:20,5:0,6:0,7:1,8:0,9:20,10:20,11:0,12:50,13:50,14:1,15:50,16:0,17:0,18:50,19:0,20:0,21:0,22:5,23:20,24:0,25:1,26:20,27:0,28:50,29:0,30:20,31:20 /w/third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.S.32
+status -6
+--- stdout
+
+
+ NAS Parallel Benchmarks 2.4 -- MG Benchmark
+
+ No input file. Using compiled defaults 
+ Size:   32x  32x  32  (class S)
+ Iterations:   4
+ Number of processes:    32
+
+ Initialization time:          10.416 seconds
+
+ Benchmark completed 
+ VERIFICATION SUCCESSFUL 
+ L2 Norm is   0.530770700573E-04
+ Error is     0.488907417155E-16
+
+
+ MG Benchmark Completed.
+ Class           =                        S
+ Size            =             32x  32x  32
+ Iterations      =                        4
+ Time in seconds =                    35.05
+ Total processes =                       32
+ Compiled procs  =                       32
+ Mop/s total     =                     0.22
+ Mop/s/process   =                     0.01
+ Operation type  =           floating point
+ Verification    =               SUCCESSFUL
+ Version         =                    2.4.1
+ Compile date    =              24 Nov 2026
+
+ Compile options:
+    MPIF77       = /usr/bin/mpifort.mpich
+    FLINK        = $(MPIF77)
+    FMPI_LIB     = (none)
+    FMPI_INC     = (none)
+    FFLAGS       = -O2 -fallow-argument-mismatch -std=legacy
+    FLINKFLAGS   = -O2
+    RAND         = randi8
+
+
+ Please send the results of this run to:
+
+ NPB Development Team 
+ Internet: npb@nas.nasa.gov
+ 
+ If email is not available, send this to:
+
+ MS T27A-1
+ NASA Ames Research Center
+ Moffett Field, CA  94035-1000
+
+ Fax: 650-604-3957
+
+
+
+--- stderr
+--------------------------------------------------------------------------
+WARNING: Open MPI tried to bind a process but failed.  This is a
+warning only; your job will continue, though performance may
+be degraded.
+
+  Local host:        a-p13
+  Application name:  /w/third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.S.32
+  Error message:     failed to bind memory
+  Location:          ../../../../../../orte/mca/rtc/hwloc/rtc_hwloc.c:447
+
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+WARNING: Open MPI tried to bind a process but failed.  This is a
+warning only; your job will continue, though performance may
+be degraded.
+
+  Local host:        a-p13
+  Application name:  /w/third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.S.32
+  Error message:     failed to bind memory
+  Location:          ../../../../../../orte/mca/rtc/hwloc/rtc_hwloc.c:447
+
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+WARNING: Open MPI tried to bind a process but failed.  This is a
+warning only; your job will continue, though performance may
+be degraded.
+
+  Local host:        a-p13
+  Application name:  /w/third_party/apps/npb-mg/NPB2.4.1/NPB2.4-MPI/bin/mg.S.32
+  Error message:     failed to bind memory
+  Location:          ../../../../../../orte/mca/rtc/hwloc/rtc_hwloc.c:447
+
+--------------------------------------------------------------------------
+[a-p13:00008] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+[stretto-pin] rank 0: loaded (replay library)
+[a-p13:00008] 29 more processes have sent help message help-orte-odls-default.txt / memory not bound
+tcache_thread_shutdown(): unaligned tcache chunk detected
+[a-p13:00008] *** Process received signal ***
+[a-p13:00008] Signal: Aborted (6)
+[a-p13:00008] Signal code:  (-6)
+[a-p13:00008] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x7f73f1a7d330]
+[a-p13:00008] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x7f73f1ad6c0c]
+[a-p13:00008] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x7f73f1a7d27e]
+[a-p13:00008] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x7f73f1a608ff]
+[a-p13:00008] [ 4] /lib/x86_64-linux-gnu/libc.so.6(+0x297b6)[0x7f73f1a617b6]
+[a-p13:00008] [ 5] /lib/x86_64-linux-gnu/libc.so.6(+0xa90d5)[0x7f73f1ae10d5]
+[a-p13:00008] [ 6] /lib/x86_64-linux-gnu/libc.so.6(+0xae11c)[0x7f73f1ae611c]
+[a-p13:00008] [ 7] /lib/x86_64-linux-gnu/libc.so.6(+0x9c975)[0x7f73f1ad4975]
+[a-p13:00008] [ 8] /lib/x86_64-linux-gnu/libc.so.6(__clone+0x44)[0x7f73f1b61cc4]
+[a-p13:00008] *** End of error message ***
