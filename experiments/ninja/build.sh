@@ -15,10 +15,16 @@
 #           (test/ninja_test_hypre_parasails.c, MPICH), which as shipped exits unless it runs
 #           on 64 processes: a copy with that check removed runs on 4 and 8, where its
 #           destination lists keep the ranks below the communicator size
+# Outside the image (a cluster without containers, experiments/cluster/job.sh buildtools), the MPI
+# wrappers come from the environment; unset, they are the image's:
+#   OPENMPI_BIN  the directory of mpicxx.openmpi (default /usr/bin)
+#   MPICH_BIN    the directory of mpicxx.mpich and mpicc.mpich (default /usr/bin; experiments/cluster/
+#                mpich.sh's PREFIX/bin on the cluster)
 # usage: experiments/ninja/build.sh [fetch|build|all]
 set -euo pipefail
 R="$(cd "$(dirname "$0")/../.." && pwd)"
 N="${NINJA_DIR:-$R/third_party/ninja}"
+OPENMPI_BIN="${OPENMPI_BIN:-/usr/bin}"; MPICH_BIN="${MPICH_BIN:-/usr/bin}"
 COMMIT=09b21ffaab880fcb9b185bf8a320da57dda2995f   # tag v1.0.2
 SOURCES="ninj.cpp ninj_fc.cpp ninj_thread.cpp nin_util.cpp nin_mpi_util.cpp mst_io.cpp"
 
@@ -93,17 +99,18 @@ step_build() {
     [ "$(diff "$N/src/src/ninj.cpp" "$N/fixed-all-src/ninj.cpp" | grep -c '^>')" = 9 ]
     for mpi in mpich openmpi; do
         mkdir -p "$N/$mpi"
-        (cd "$N/src/src" && /usr/bin/mpicxx.$mpi -O2 -g -fPIC -shared -std=c++0x -pthread -w -I. \
+        local bin=$OPENMPI_BIN; [ "$mpi" = mpich ] && bin=$MPICH_BIN
+        (cd "$N/src/src" && "$bin/mpicxx.$mpi" -O2 -g -fPIC -shared -std=c++0x -pthread -w -I. \
              -o "$N/$mpi/libninja.so" $SOURCES -lstdc++)
-        (cd "$N/fixed-src" && /usr/bin/mpicxx.$mpi -O2 -g -fPIC -shared -std=c++0x -pthread -w -I. \
+        (cd "$N/fixed-src" && "$bin/mpicxx.$mpi" -O2 -g -fPIC -shared -std=c++0x -pthread -w -I. \
              -o "$N/$mpi/libninja-fixed.so" $SOURCES -lstdc++)
-        (cd "$N/fixed-some-src" && /usr/bin/mpicxx.$mpi -O2 -g -fPIC -shared -std=c++0x -pthread -w -I. \
+        (cd "$N/fixed-some-src" && "$bin/mpicxx.$mpi" -O2 -g -fPIC -shared -std=c++0x -pthread -w -I. \
              -o "$N/$mpi/libninja-fixed-some.so" $SOURCES -lstdc++)
-        (cd "$N/fixed-some-testall-src" && /usr/bin/mpicxx.$mpi -O2 -g -fPIC -shared -std=c++0x -pthread -w -I. \
+        (cd "$N/fixed-some-testall-src" && "$bin/mpicxx.$mpi" -O2 -g -fPIC -shared -std=c++0x -pthread -w -I. \
              -o "$N/$mpi/libninja-fixed-some-testall.so" $SOURCES -lstdc++)
-        (cd "$N/fixed-any-src" && /usr/bin/mpicxx.$mpi -O2 -g -fPIC -shared -std=c++0x -pthread -w -I. \
+        (cd "$N/fixed-any-src" && "$bin/mpicxx.$mpi" -O2 -g -fPIC -shared -std=c++0x -pthread -w -I. \
              -o "$N/$mpi/libninja-fixed-any.so" $SOURCES -lstdc++)
-        (cd "$N/fixed-all-src" && /usr/bin/mpicxx.$mpi -O2 -g -fPIC -shared -std=c++0x -pthread -w -I. \
+        (cd "$N/fixed-all-src" && "$bin/mpicxx.$mpi" -O2 -g -fPIC -shared -std=c++0x -pthread -w -I. \
              -o "$N/$mpi/libninja-fixed-all.so" $SOURCES -lstdc++)
         echo "built $N/$mpi/libninja.so, libninja-fixed.so, libninja-fixed-some.so, libninja-fixed-some-testall.so," \
              "libninja-fixed-any.so and libninja-fixed-all.so"
@@ -117,7 +124,7 @@ step_build() {
     sed 's|^#define ENABLE_HANG$|/* #define ENABLE_HANG */|' "$out/parasails_anysize.c" > "$out/parasails_anysize_fixed.c"
     grep -q 'if (0) {' "$out/parasails_anysize.c" && grep -q '^/\* #define ENABLE_HANG \*/$' "$out/parasails_anysize_fixed.c"
     for f in "$t/ninja_test_hypre_parasails.c" "$out/parasails_anysize.c" "$out/parasails_anysize_fixed.c"; do
-        /usr/bin/mpicc.mpich -O2 -g -I"$t" -o "$out/$(basename "$f" .c)" "$f" "$t/ninja_test_util.c" -lm
+        "$MPICH_BIN/mpicc.mpich" -O2 -g -I"$t" -o "$out/$(basename "$f" .c)" "$f" "$t/ninja_test_util.c" -lm
     done
     echo "built $out/ninja_test_hypre_parasails (as shipped), $out/parasails_anysize and $out/parasails_anysize_fixed"
 }
