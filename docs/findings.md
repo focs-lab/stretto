@@ -769,9 +769,17 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   - amendment 44: MBI's traced and L2 blocks shared one work directory and ran pass for pass at
     once. Rerun apart, the traced block gives the same 61 of 65.
 - **Across nodes** (E11b, E12b). One trace analysed on the cluster gives the server's records,
-  wildcards and 1f findings for LU, AMG and HYPRE. The protocol's first cells there, 42 of them at
-  5 runs each, differ from the experiment machine's in none. AMG's replays at 128 ranks on two
-  nodes left a probe pin unmatched in 3 of 10, where every replay up to 64 ranks matched.
+  wildcards and 1f findings for LU, AMG and HYPRE. AMG's replays at 128 ranks on two nodes left a
+  probe pin unmatched in 3 of 10, where every replay up to 64 ranks matched. NINJA's and MUST's
+  columns of 8 subjects ran there on 2 or 3 nodes (1 Dec; MUST built natively, its release URL now
+  a landing page): 15 of 326 cells differ after Holm's correction, all bug versions, no fixed one
+  revealing anything. 13 are higher on the nodes: NINJA reveals Cabana at 3 ranks 36 and 40 of
+  40 times (5 and 0 on one machine), and even its no-noise check 10 of 10; stempy at 4 ranks and
+  SuperLU_DIST's blk8x10 likewise, MUST that one 40 of 40 (5). NINJA's application mode is lower
+  on stempy and HYPRE 3.2.0 at 8 ranks. Over all bug cells NINJA random reveals 534 of 1 120 runs
+  there against 372. The nodes' own plain rates (collect 1228904) are pending; until then the
+  single-machine comparison of RQ2 understates NINJA across nodes; Stretto's traced runs there
+  predicted all 35 bug runs measured so far.
 
 ## Not yet traced
 
