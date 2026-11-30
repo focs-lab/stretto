@@ -114,6 +114,15 @@ def p_text(p: float) -> str:
     return f"{mantissa}e{int(exponent)}"
 
 
+def p_tex(p: float) -> str:
+    """p_text for a macro set in math mode: 9.1e-13 as 9.1\\cdot10^{-13}."""
+    t = p_text(p)
+    if "e" not in t:
+        return t
+    mantissa, exponent = t.split("e")
+    return f"{mantissa}\\cdot10^{{{exponent}}}"
+
+
 def bound_text(x: float) -> str:
     """A bound of an interval of proportions as text: an exact 0 or 1 as such, any other with as
     many decimals, at least two, as give its distance to 0 or 1, whichever is nearer, two
@@ -4103,7 +4112,7 @@ def _camp_applications(C, kept) -> list:
             if par is not None:
                 p = C.fisher(c.k, c.n - c.k, par.k, par.n - par.k)
                 serial_rows.append(f"| {label} | {cfg} | {c.k}/{c.n} | {par.k}/{par.n} | {p_text(p)} |")
-                num(f"Camp{key}SerialP", p_text(p))
+                num(f"Camp{key}SerialP", p_tex(p))
     num("CampAmendThirtyFiveMoved", moved35)
     out += ["", "False alarms on the fixed version (pooled over the main configurations; RULE.md Section 3: F without the",
             "bug), every tool:", "", "| bug | " + " | ".join(CAMP_LABEL[lbl] for _, _, lbl in C.MAIN) + " |", "|---|" + "---|" * len(C.MAIN)]
@@ -4165,7 +4174,7 @@ def _camp_threads(C) -> list:
             if k in par:
                 p = C.fisher(c.k, c.n - c.k, par[k].k, par[k].n - par[k].k)
                 out += ["", f"Concurrency check: {k[0]} alone {c.k}/{c.n}, in parallel {par[k].k}/{par[k].n}, Fisher's p = {p_text(p)}."]
-                num(f"Camp{app.title()}SerialP", p_text(p))
+                num(f"Camp{app.title()}SerialP", p_tex(p))
         modes = [m for m in ("after", "before", "yield", "both") if os.path.exists(os.path.join(R, app, f"replay-{m}.csv"))]
         if modes:
             alts = C.read(f"{app}/replay-alternatives")
@@ -4200,7 +4209,7 @@ def _camp_threads(C) -> list:
         if k in par:
             p = C.fisher(c.k, c.n - c.k, par[k].k, par[k].n - par[k].k)
             out += ["", f"Concurrency check: {k[0]} alone {c.k}/{c.n}, in parallel {par[k].k}/{par[k].n}, Fisher's p = {p_text(p)}."]
-            num("CampUintahSerialP", p_text(p))
+            num("CampUintahSerialP", p_tex(p))
     # MUST-vc
     out += ["", "#### MUST's vector-clock checks", "",
             "Each cell once without MUST-vc (native) and once with it, in the artifact's MPICH image, DLA-Future also in its",
@@ -4304,7 +4313,7 @@ def _camp_suites(C) -> list:
             p = sign_test(s_only, o_only)
             num(f"Camp{key}Sign{tk}Stretto", s_only)
             num(f"Camp{key}Sign{tk}Other", o_only)
-            num(f"Camp{key}Sign{tk}P", p_text(p))
+            num(f"Camp{key}Sign{tk}P", p_tex(p))
             tests.append(f"{tk}: {s_only} only Stretto, {o_only} only the other, p = {p_text(p)}")
         # over the passes: per program the passes that reveal it, Stretto's against MUST's and the delays'
         for b, tk in ((must, "Must"), ("delays-D50", "Delays")):
@@ -4313,7 +4322,7 @@ def _camp_suites(C) -> list:
             d = [a[p][2] - o[p][2] for p in a if p in o and a[p][0] and a[p][1] == o[p][1]]
             if d:
                 p = paired_permutation(d)
-                num(f"Camp{key}Perm{tk}P", p_text(p))
+                num(f"Camp{key}Perm{tk}P", p_tex(p))
                 tests.append(f"over the passes, {tk}: paired permutation p = {p_text(p)} "
                              f"({sum(x > 0 for x in d)} labelled errors more often with Stretto, {sum(x < 0 for x in d)} less)")
         if st:
