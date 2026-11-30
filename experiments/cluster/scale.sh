@@ -93,6 +93,8 @@ PY
         /usr/bin/timeout -k 30 "${ANALYSE_TIMEOUT:-21600}" "${TIMER[@]}" -o "$log.time" \
             "$PYTHON" -m stretto analyze --no-sp "$tdir" > "$log.report" 2> "$log.err" || rc=$?
         t=$(tail -1 "$log.time" 2> /dev/null || true)
+        # analyze exits 1 when it reports an error class (cli.py), 2 or 3 when it failed
+        if [ $rc = 1 ]; then rc=0; fi
         [ $rc = 0 ] || t="rc=$rc ${t#* }"
         # "trace: N ranks, S sends, R receives, W wildcard receives, P probes, ..."
         head=$(grep -m1 "^trace:" "$log.report" || true)
@@ -100,8 +102,8 @@ PY
         wild=$(echo "$head" | sed -n 's/.* \([0-9]*\) wildcard receives.*/\1/p')
         probes=$(echo "$head" | sed -n 's/.* \([0-9]*\) probes.*/\1/p')
         finds=$( (grep -o '^\[ *[0-9a-z-]* *\]' "$log.report" || true) | tr -d '[] ' | sort | uniq -c | awk '{printf "%s %s;", $2, $1}')
-        [ -f "$OUT/scale.csv" ] || echo "app,np,mpi,traced_run,records,wildcard_receives,probes,findings,analysis_s,peak_kb,runs_job,analysis_job,analysis_node,commit" > "$OUT/scale.csv"
-        echo "$APP,$np,$MPI,$run,$recs,${wild:-},${probes:-},${finds%;},${t% *},${t#* },$(basename "$FROM"),$JOBID,$(hostname -s),$STRETTO_COMMIT" \
+        [ -f "$OUT/scale.csv" ] || echo "app,np,mpi,traced_run,records,wildcard_receives,probes,findings,analysis_s,peak_kb,runs_job,analysis_job,analysis_node,commit,analysis_limit_s" > "$OUT/scale.csv"
+        echo "$APP,$np,$MPI,$run,$recs,${wild:-},${probes:-},${finds%;},${t% *},${t#* },$(basename "$FROM"),$JOBID,$(hostname -s),$STRETTO_COMMIT,${ANALYSE_TIMEOUT:-21600}" \
             | tee -a "$OUT/scale.csv"
         if [ $rc = 0 ] && [ "${wild:-0}${probes:-0}" != 00 ]; then
             /usr/bin/timeout -k 30 "${ANALYSE_TIMEOUT:-21600}" \
