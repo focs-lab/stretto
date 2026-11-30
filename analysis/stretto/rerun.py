@@ -126,6 +126,11 @@ class ShimRunner:
                  timeout: float = 20, cwd: Optional[str] = None, lib: Optional[str] = None):
         self.exe, self.args, self.np, self.mpi, self.timeout, self.cwd = os.path.abspath(exe), list(args), np, mpi, timeout, cwd
         self.lib = os.path.abspath(lib or os.path.join(ROOT, "rerun", "bin", mpi, "libstretto-rerun.so"))
+        if not os.path.isfile(self.lib):
+            # ld.so ignores a preload it cannot open: every rank would then run without the shim,
+            # write no log and read as "unknown", an L2 that silently decides nothing
+            from .confirm import HarnessError
+            raise HarnessError(f"{self.lib} is missing (make -C rerun MPI={mpi})")
         self.runs = 0
         self._setarch: Optional[List[str]] = None
 

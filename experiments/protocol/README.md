@@ -41,6 +41,10 @@ Declared deviations (RULE.md, Section 14, 25 to 29 Nov 2026, during the counted 
   a tool failure. `tables.py` reclassifies those rows from `script_outcome`: all 160 MUST-vc rows of
   `mustvc/dlaf-openmpi`, 3 of `mustvc/dlaf` and 37 of `mustvc/parsec`.
 
+- Amendment 43 (30 Nov 2026). The re-execution shim (`make -C rerun`) was never built, so MBI's
+  L2 block decided nothing (`l2` empty in every row). Its rows are superseded, and it runs again
+  at the fix's commit with the shim built (below, "After the campaign: amendment 43").
+
 A change to a tool during the campaign is listed here with its
 date and reason, and every block it can affect is run again (RULE.md, Section 1.7). A block
 replaced for a harness failure is named here, and its rows stay in its table with `superseded`
@@ -54,6 +58,7 @@ set (Section 1.8; `rows.py supersede`).
 | MUST 1.11.2 against both MPI libraries, Fortran on | [must/build.sh](must/build.sh) (`FROM stretto-exp:24.04`, clang 18 of the same archive snapshot) | `stretto-must-u:24.04`, `/opt/must/mpich`, `/opt/must/openmpi` |
 | NINJA with every repair of the earlier campaigns | `experiments/ninja/build.sh build` | `third_party/ninja/<mpi>/libninja-fixed-all.so` |
 | the tracer, its stub runtime and the replay library | `make -C tracer`, `make -C replay` (both MPIs) | `tracer/bin/`, `replay/bin/<mpi>/` |
+| the re-execution shim of L2 (amendment 43) | `make -C rerun` (both MPIs) | `rerun/bin/<mpi>/libstretto-rerun.so` |
 | every application subject, bug and fix | [build_subjects.sh](build_subjects.sh), each subject's own `fetch` and `build` steps | `third_party/apps/<subject>/` |
 | the suites' programs | `build_subjects.sh suites`: `third_party/fetch.sh corpora`, MPI-CorrBench at a05644b | `study/apps/MBI`, `third_party/mpi-bugbench`, `third_party/corrbench` |
 | SLATE (both MPIs), Uintah for Open MPI | [build_threads.sh](build_threads.sh) `slate`, `uintah openmpi` | the machine's `SLATE_HOME`, `UINTAH_MOUNTS` |
@@ -470,6 +475,27 @@ runs of the two cells reached the 1 800 s cap, while the same runs without MUST 
 Both cells are `cannot-run` (amendment 34), and the 40 counted jobs wrote only those rows.
 `mustvc/dlaf-openmpi` calibrated to T = 330 s and 234 s (30 s without MUST), and its 40 counted
 jobs ran with no harness error.
+
+### After the campaign: amendment 43
+
+`mbi/openmpi-stretto-L2` runs again, with the shim built, from a copy of the repository at the
+fix's commit. The other blocks are not touched.
+
+```bash
+export MACHINE=a-p13 STRETTO_COMMIT=<the fix's commit, 12 hex digits>    # the copy's COMMIT
+R=~/protocol/campaign/results S=~/protocol/campaign/state
+# in the copy, inside stretto-exp:24.04 on the campaign's processors: the tracer and the shim
+docker run --rm --ulimit core=0 --cpuset-cpus 0-7,40-47 -v "$PWD:/w" -w /w stretto-exp:24.04 \
+  bash -c 'make -C tracer MPI=openmpi && make -C rerun MPI=openmpi'
+# 1. the block's rows superseded, its state aside
+why="amendment 43: the re-execution shim was not built, so L2 decided nothing"
+python3 experiments/protocol/rows.py supersede $R/mbi/openmpi-stretto-L2.csv superseded= "$why"
+mkdir -p $S/superseded-43/rows $S/superseded-43/suites && mv $S/rows/mbi_openmpi-stretto-L2 $S/superseded-43/rows/ &&
+  mv $S/suites/mbi-openmpi/stretto-L2-reexecution-* $S/superseded-43/suites/
+# 2. the block (--dry-run first)
+python3 experiments/protocol/schedule.py --state $S --results $R --commit $STRETTO_COMMIT \
+  --blocks '^mbi/openmpi-stretto-L2$'
+```
 
 ## Smoke test
 

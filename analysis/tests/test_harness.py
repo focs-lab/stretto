@@ -186,6 +186,13 @@ class MbiWithReexecution(unittest.TestCase):
             self.assertNotIn("l2", plain)
             self.assertEqual(plain["levels"], row["levels"].replace("L2:1e", "").strip())
 
+    def test_a_missing_shim_is_a_harness_error(self):
+        """Without rerun/bin/<mpi>/libstretto-rerun.so ld.so would run every rank unshimmed, each
+        writing no log: L2 would decide nothing and read as a row without L2 claims."""
+        from stretto import confirm, rerun
+        with self.assertRaises(confirm.HarnessError):
+            rerun.ShimRunner("/bin/true", lib="/nonexistent/libstretto-rerun.so")
+
     def test_run_mbi_rerun_needs_out(self):
         import tempfile
         run_mbi = module("experiments/mbi/run_mbi.py", "run_mbi_rerun_out")

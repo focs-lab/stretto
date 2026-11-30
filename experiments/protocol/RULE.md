@@ -497,3 +497,18 @@ already seen. They are declared deviations under 1.7 and 1.8. None leaves a run 
       the number of rows moved beside each cell; the counts without this amendment go to the
       appendix.
     - No run is repeated: the rows hold everything the rule needs.
+43. **The re-execution shim was never built (1.8; 30 Nov 2026).** `mbi/openmpi-stretto-L2` runs
+    MBI with L2 by re-execution, which preloads `rerun/bin/openmpi/libstretto-rerun.so` into each
+    re-executed rank. The README's list of builds named the tracer and the replay library but not
+    the shim, and no copy of the repository on the experiment machine had it. ld.so ignores a
+    preload it cannot open, so every re-execution ran without the shim and wrote no log
+    (`rerun_unreliable`: "the shim wrote no log"). L2 then decided nothing: the `l2` column is
+    empty in all 1 150 rows, and the row repeated the L1 one (61 of 65).
+    - This is a harness failure under 1.8, found when the tables were read. The block's rows are
+      superseded.
+    - From the fix on, the re-execution runner refuses to start without its shim, as the replays
+      already do without their library. The README lists the shim among the builds.
+    - `mbi/openmpi-stretto-L2` runs in full again at the fix's commit, on the experiment
+      machine, with the shim built in the experiment image. Its rows carry that commit.
+    - No other block re-executes, so nothing else is affected.
+
