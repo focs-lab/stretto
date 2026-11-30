@@ -113,7 +113,9 @@ step_buildtools() {
     if [ "$have" = 1 ]; then
         echo "MUST built in $MUST_PREFIX"
     else
-        PREFIX="$MUST_PREFIX" JOBS="$MAKE_JOBS" experiments/cluster/must.sh
+        # 8 make jobs, as the image's build: MUST's prebuilt layouts compile large generated sources,
+        # and 16 at once outgrew 40 GB in a test
+        PREFIX="$MUST_PREFIX" JOBS=8 experiments/cluster/must.sh
     fi
 }
 step_buildsubjects() {

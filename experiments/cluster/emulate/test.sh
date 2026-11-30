@@ -22,8 +22,13 @@
 #            (the repository must be a git checkout the nodes can read): tools, the subjects'
 #            builds where missing, per subject and process count the calibration, counted runs
 #            and replays, collect; then each job's tables (experiments/protocol/summary.py)
+#   tools    the same chain with NINJA's and MUST's columns (TOOLS, default every NINJA mode and MUST
+#            1.11.2) on HYPRE 2.10.1 at 4 ranks (EMU_SUBJECTS, EMU_CONFIGS): the native build of
+#            NINJA and of MUST (experiments/cluster/must.sh, elfutils' headers from the snapshot, as
+#            the nodes have none), the learning runs and MUST's warm-up, the calibration and runs
 # Output: OUT (default build/cluster-emulate), under the repository.
-# usage: experiments/cluster/emulate/test.sh [build matrix srun mpirun bimpl scale protocol]   (default: all but scale and protocol)
+# usage: experiments/cluster/emulate/test.sh [build matrix srun mpirun bimpl scale protocol tools]
+#        (default: all but scale, protocol and tools)
 set -euo pipefail
 R="$(cd "$(dirname "$0")/../../.." && pwd)"; cd "$R"
 OUT="${OUT:-$R/build/cluster-emulate}"
@@ -82,7 +87,7 @@ step_protocol() {
     # the chain of submit-protocol.sh, as from a login node, then every job's tables when the queue is empty
     local ids j
     EMULATE=1 experiments/cluster/submit-protocol.sh | tee "$OUT/protocol-submit.txt"
-    ids=$(grep -oE '^((tools|build|collect) +)?[0-9]+' "$OUT/protocol-submit.txt" | grep -oE '[0-9]+$' | paste -sd,)
+    ids=$(grep -oE '^((tools|buildtools|build|collect) +)?[0-9]+' "$OUT/protocol-submit.txt" | grep -oE '[0-9]+$' | paste -sd,)
     [ -n "$ids" ] || return 1
     while [ -n "$(squeue -h -j "$ids" -o %i 2> /dev/null)" ]; do sleep 20; done
     for j in ${ids//,/ }; do
@@ -93,6 +98,10 @@ step_protocol() {
         [ -d "build/cluster/$j/protocol/results" ] || continue
         echo "== job $j"; python3 experiments/protocol/summary.py --results "build/cluster/$j/protocol/results" || true
     done
+}
+step_tools() {
+    EMU_SUBJECTS="${EMU_SUBJECTS:-hypre}" EMU_CONFIGS="${EMU_CONFIGS:-^np4$}" \
+        TOOLS="${TOOLS:-ninja:random ninja:system ninja:app ninja:nonoise must:1.11.2}" step_protocol
 }
 step_bimpl() {
     submit bimpl LAUNCHER=mpirun RUNTIME=native MPIS="${BIMPL_MPIS:-openmpi mpich}" STEPS="setup bimpl"
