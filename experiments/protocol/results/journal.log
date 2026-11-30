@@ -51812,3 +51812,67 @@
 2026-11-29T14:53:19Z end mustvc/dlaf-openmpi dlaf_the_thread_bug_s_cells_-_mustvc_vector-clock_39 8 rows missed=6;observed-reported=2
 2026-11-29T14:53:28Z end mustvc/dlaf-openmpi dlaf_the_thread_bug_s_cells_-_mustvc_vector-clock_40 8 rows missed=6;observed-reported=2
 2026-11-29T14:53:29Z finished: 0 left
+2026-11-30T03:27:04Z 10 jobs, 0 done, 10 to run
+2026-11-30T03:27:14Z 10 jobs, 0 done, 10 to run
+2026-11-30T03:27:14Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_1 cpus=0-1,40-41 jobs=1 T=30
+2026-11-30T03:27:14Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_2 cpus=2-3,42-43 jobs=2 T=30
+2026-11-30T03:27:14Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_3 cpus=4-5,44-45 jobs=3 T=30
+2026-11-30T03:27:14Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_4 cpus=6-7,46-47 jobs=4 T=30
+2026-11-30T03:27:14Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_5 cpus=8-9,48-49 jobs=5 T=30
+2026-11-30T03:27:14Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_6 cpus=10-11,50-51 jobs=6 T=30
+2026-11-30T03:27:14Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_7 cpus=12-13,52-53 jobs=7 T=30
+2026-11-30T03:27:14Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_8 cpus=14-15,54-55 jobs=8 T=30
+2026-11-30T03:27:14Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_9 cpus=16-17,56-57 jobs=9 T=30
+2026-11-30T03:51:02Z harness-error mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_9 rc=1: no row (status 1): [115/115] ParamMatching_Tag_Ssend_Recv_ok                    FINISHED | the analysis crashed on 2 program(s) (CRASH; tracebacks in their analysis.err): MessageRace_Irecv_Isend_nok, MessageRace_Loop_Isend_Irecv_nok | wrote /state/suites/mbi-openmpi/stretto-L2-reexecution-09/mbi.csv (115 rows)
+2026-11-30T03:51:03Z harness-error mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_1 rc=1: no row (status 1): [115/115] ParamMatching_Tag_Ssend_Recv_ok                    FINISHED | the analysis crashed on 6 program(s) (CRASH; tracebacks in their analysis.err): CallOrdering_Probe_Irecv_Isend_nok, CallOrdering_Probe_Irecv_Isend_ok, MessageRace_Allreduce_Send_Irecv_nok, MessageRace_Loop_Isend_Irecv_ok, Messag
+2026-11-30T03:51:03Z harness-error mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_8 rc=1: no row (status 1): [115/115] ParamMatching_Tag_Ssend_Recv_ok                    FINISHED | the analysis crashed on 3 program(s) (CRASH; tracebacks in their analysis.err): CallOrdering_Probe_Irecv_Send_nok, CallOrdering_Probe_Recv_Isend_nok, CallOrdering_Probe_Recv_Send_nok | wrote /state/suites/mbi-openmpi/stretto-L2-
+2026-11-30T03:51:27Z harness-error mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_4 rc=1: a harness error of its own (rc=1): os.makedirs(tracedir) | File "<frozen os>", line 225, in makedirs | FileExistsError: [Errno 17] File exists: '/w/experiments/results/mbi/CallOrdering_Probe_Irecv_Isend_nok/trace'
+2026-11-30T03:51:43Z harness-error mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_6 rc=1: a harness error of its own (rc=1): os.makedirs(tracedir) | File "<frozen os>", line 225, in makedirs | FileExistsError: [Errno 17] File exists: '/w/experiments/results/mbi/CallOrdering_Probe_Irecv_Isend_nok/trace'
+2026-11-30T03:52:39Z harness-error mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_7 rc=1: no row (status 1): [115/115] ParamMatching_Tag_Ssend_Recv_ok                    FINISHED | the analysis crashed on 1 program(s) (CRASH; tracebacks in their analysis.err): MessageRace_Allgatherv_Send_Irecv_nok | wrote /state/suites/mbi-openmpi/stretto-L2-reexecution-07/mbi.csv (115 rows)
+2026-11-30T03:52:45Z harness-error mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_2 rc=1: no row (status 1): [115/115] ParamMatching_Tag_Ssend_Recv_ok                    FINISHED | the analysis crashed on 3 program(s) (CRASH; tracebacks in their analysis.err): CallOrdering_Probe_Irecv_Isend_ok, CallOrdering_Probe_Irecv_Send_ok, MessageRace_Exscan_Isend_Irecv_ok | wrote /state/suites/mbi-openmpi/stretto-L2-
+2026-11-30T03:53:04Z harness-error mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_5 rc=1: no row (status 1): [115/115] ParamMatching_Tag_Ssend_Recv_ok                    FINISHED | the analysis crashed on 3 program(s) (CRASH; tracebacks in their analysis.err): CallOrdering_Probe_Irecv_Send_nok, CallOrdering_Probe_Recv_Isend_nok, CallOrdering_Probe_Recv_Send_nok | wrote /state/suites/mbi-openmpi/stretto-L2-
+2026-11-30T03:54:05Z harness-error mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_3 rc=1: no row (status 1): [115/115] ParamMatching_Tag_Ssend_Recv_ok                    FINISHED | the analysis crashed on 1 program(s) (CRASH; tracebacks in their analysis.err): MessageRace_Allgather_Send_Irecv_ok | wrote /state/suites/mbi-openmpi/stretto-L2-reexecution-03/mbi.csv (115 rows)
+2026-11-30T03:54:06Z finished: 0 left, stopped blocks: mbi/openmpi-stretto-L2
+2026-11-30T04:09:39Z 20 jobs, 0 done, 20 to run
+2026-11-30T04:09:51Z 20 jobs, 0 done, 20 to run
+2026-11-30T04:09:51Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_1 cpus=0-1,40-41 jobs=1 T=30
+2026-11-30T04:09:51Z start mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_1 cpus=2-3,42-43 jobs=2 T=30
+2026-11-30T04:09:51Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_2 cpus=4-5,44-45 jobs=3 T=30
+2026-11-30T04:09:51Z start mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_2 cpus=6-7,46-47 jobs=4 T=30
+2026-11-30T04:09:51Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_3 cpus=8-9,48-49 jobs=5 T=30
+2026-11-30T04:09:51Z start mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_3 cpus=10-11,50-51 jobs=6 T=30
+2026-11-30T04:09:51Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_4 cpus=12-13,52-53 jobs=7 T=30
+2026-11-30T04:09:51Z start mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_4 cpus=14-15,54-55 jobs=8 T=30
+2026-11-30T04:09:51Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_5 cpus=16-17,56-57 jobs=9 T=30
+2026-11-30T04:31:15Z end mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_2 115 rows missed=53;observed-not-reported=1;observed-reported=38;predicted=23
+2026-11-30T04:31:15Z start mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_5 cpus=6-7,46-47 jobs=9 T=30
+2026-11-30T04:31:34Z end mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_4 115 rows missed=53;observed-not-reported=1;observed-reported=38;predicted=23
+2026-11-30T04:31:34Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_6 cpus=14-15,54-55 jobs=9 T=30
+2026-11-30T04:34:11Z end mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_1 115 rows missed=54;observed-reported=43;predicted=18
+2026-11-30T04:34:11Z start mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_6 cpus=2-3,42-43 jobs=9 T=30
+2026-11-30T04:34:18Z end mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_4 115 rows missed=50;observed-reported=38;predicted=27
+2026-11-30T04:34:18Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_7 cpus=12-13,52-53 jobs=9 T=30
+2026-11-30T04:34:44Z end mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_3 115 rows missed=54;observed-reported=43;predicted=18
+2026-11-30T04:34:44Z start mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_7 cpus=10-11,50-51 jobs=9 T=30
+2026-11-30T04:35:02Z end mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_2 115 rows missed=50;observed-reported=39;predicted=26
+2026-11-30T04:35:02Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_8 cpus=4-5,44-45 jobs=9 T=30
+2026-11-30T04:35:05Z end mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_5 115 rows missed=50;observed-reported=38;predicted=27
+2026-11-30T04:35:05Z start mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_8 cpus=16-17,56-57 jobs=9 T=30
+2026-11-30T04:35:44Z end mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_3 115 rows missed=50;observed-reported=39;predicted=26
+2026-11-30T04:35:44Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_9 cpus=8-9,48-49 jobs=9 T=30
+2026-11-30T04:36:22Z end mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_1 115 rows missed=50;observed-reported=41;predicted=24
+2026-11-30T04:36:22Z start mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_9 cpus=0-1,40-41 jobs=9 T=30
+2026-11-30T04:54:27Z end mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_5 115 rows missed=53;observed-not-reported=1;observed-reported=41;predicted=20
+2026-11-30T04:54:27Z start mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_10 cpus=6-7,46-47 jobs=9 T=30
+2026-11-30T04:56:24Z end mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_7 115 rows missed=53;observed-not-reported=1;observed-reported=38;predicted=23
+2026-11-30T04:56:24Z start mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_10 cpus=10-11,50-51 jobs=9 T=30
+2026-11-30T04:56:37Z end mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_6 115 rows missed=50;observed-reported=39;predicted=26
+2026-11-30T04:56:56Z end mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_8 115 rows missed=54;observed-reported=39;predicted=22
+2026-11-30T04:57:39Z end mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_6 115 rows missed=53;observed-not-reported=1;observed-reported=41;predicted=20
+2026-11-30T04:59:30Z end mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_7 115 rows missed=50;observed-reported=39;predicted=26
+2026-11-30T04:59:51Z end mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_8 115 rows missed=50;observed-reported=38;predicted=27
+2026-11-30T05:00:31Z end mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_9 115 rows missed=52;observed-not-reported=2;observed-reported=43;predicted=18
+2026-11-30T05:02:35Z end mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_9 115 rows missed=50;observed-reported=41;predicted=24
+2026-11-30T05:19:55Z end mbi/openmpi-stretto-traced mbi_115_programs_-_stretto_traced_10 115 rows missed=53;observed-not-reported=1;observed-reported=41;predicted=20
+2026-11-30T05:20:47Z end mbi/openmpi-stretto-L2 mbi_115_programs_-_stretto_L2-reexecution_10 115 rows missed=50;observed-reported=42;predicted=23
+2026-11-30T05:20:48Z finished: 0 left
