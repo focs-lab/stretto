@@ -534,6 +534,11 @@ python3 experiments/protocol/schedule.py --state $S --results $R --commit $STRET
   --blocks '^mbi/openmpi-stretto-(traced|L2)$'
 ```
 
+Ran on 30 Nov 2026 at 8efa7016054c, 04:09 to 05:20 UTC, with the shim built and each job in its own
+work directory: all 20 jobs wrote their rows. The traced block finds 61 of the 65 labelled errors
+in every pass, as the superseded rows did. L2 by re-execution finds 65 in every pass, with no false
+report.
+
 ## Smoke test
 
 Every path ran with 2 runs (2 passes, a suite's first 4 programs) on a-p13 on 24 Nov 2026, into
