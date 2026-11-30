@@ -2827,6 +2827,9 @@ Without amendment 35 (the rows it moved, RULE.md Section 14): the cells as the r
 
 Each cell's runs as the committed scripts make them, one run per job (RULE.md amendment 20). Series: untraced
 runs, revealed = the bug's symptom; traced: Stretto's traced runs, revealed = predicted + observed-reported.
+The committed scripts' control cells, where no symptom is expected, are SLATE's square-2x2, wide-2x2-1thread,
+mt9-2x2 and partial-2x2, DLA-Future's 2x2-offset-jitter and 2x1-offset-1thread, and PaRSEC's vp1-mt and
+vp2-serialized: a revealed run there would be a false alarm.
 
 #### SLATE
 

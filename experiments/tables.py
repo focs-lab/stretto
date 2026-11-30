@@ -4138,7 +4138,10 @@ def _camp_threads(C) -> list:
     R = C.RESULTS
     out = ["### The thread bugs", "",
            "Each cell's runs as the committed scripts make them, one run per job (RULE.md amendment 20). Series: untraced",
-           "runs, revealed = the bug's symptom; traced: Stretto's traced runs, revealed = predicted + observed-reported.", ""]
+           "runs, revealed = the bug's symptom; traced: Stretto's traced runs, revealed = predicted + observed-reported.",
+           "The committed scripts' control cells, where no symptom is expected, are SLATE's square-2x2, wide-2x2-1thread,",
+           "mt9-2x2 and partial-2x2, DLA-Future's 2x2-offset-jitter and 2x1-offset-1thread, and PaRSEC's vp1-mt and",
+           "vp2-serialized: a revealed run there would be a false alarm.", ""]
     specs = (("slate", "SLATE", (("series-openmpi", "series, Open MPI"), ("series-mpich", "series, MPICH"),
                                  ("traced-openmpi", "traced, Open MPI"))),
              ("dlaf", "DLA-Future", (("series-openmpi", "series, Open MPI"), ("traced-openmpi", "traced, Open MPI"))),
@@ -4150,7 +4153,12 @@ def _camp_threads(C) -> list:
             for (cell, variant), c in sorted(cells.items()):
                 out.append(f"| {what} | {cell} | {variant} | {_camp_cell(c)} | {c.S} | "
                            + (f"{c.pred}/{c.pred + c.missed}" if block.startswith("traced") else "-") + f" | {c.fail} |")
-                _camp_num(f"Camp{app.title()}{C.word(block)}{C.word(cell)}{variant.title()}", c)
+                k = f"Camp{app.title()}{C.word(block)}{C.word(cell)}{variant.title()}"
+                _camp_num(k, c)
+                num(k + "S", c.S)
+                if block.startswith("traced"):
+                    num(k + "Predicted", c.pred)
+                    num(k + "Clean", c.pred + c.missed)
         ser = C.thread_cells(os.path.join(R, app, "plain-serial.csv"), C.cell_variant)
         par = C.thread_cells(os.path.join(R, app, "series-openmpi.csv"), C.cell_variant)
         for k, c in ser.items():
