@@ -595,6 +595,64 @@ class ClusterJob(unittest.TestCase):
                                                                  STRETTO_PROTOCOL_MAP="ppr:2:node", STRETTO_TCP_IF="eth1"))
             self.assertEqual(p.stdout.split(), ["ppr:2:node", "hwthread", "/x/mpirun", "eth1"])
 
+    def test_must_and_ninja_natively(self):
+        """MUST's runs place its tool processes beside the ranks (plan.must_procs), so they need
+        the job's extra slots; run.py's MUST is the native install STRETTO_MUST_ROOT names, the
+        image's /opt/must without it; protocol-prereq runs NINJA's learning run of each version
+        for ninja:app and MUST's warm-up for a MUST setting, each at the cap, and nothing else."""
+        import argparse
+        import json
+        import subprocess
+        import sys
+        import tempfile
+        job = {"nodes": ["n1", "n2"], "ppn": 3}
+        self.assertEqual(self.job.procs_of(4, "ninja"), 4)
+        self.assertEqual(self.job.procs_of(4, "must"), 6)
+        self.assertEqual(self.job.protocol_map(job, self.job.procs_of(4, "must")), "ppr:3:node")
+        with self.assertRaises(SystemExit):
+            self.job.protocol_map(dict(job, ppn=2), self.job.procs_of(4, "must"))
+        probe = "print(run.MUST_ROOT)"
+        env = dict(os.environ, STRETTO_MPIRUN="/x/mpirun", STRETTO_PROTOCOL_MAP="ppr:2:node")
+        for extra, want in (({}, "/opt/must"), ({"STRETTO_MUST_ROOT": "/h/opt/must-1.11.2"}, "/h/opt/must-1.11.2")):
+            p = subprocess.run([sys.executable, "-c", self.job.PATCH % "run.py" + probe], stdout=subprocess.PIPE,
+                               universal_newlines=True, env=dict(env, **extra))
+            self.assertEqual(p.stdout.split(), [want])
+        saved, calls = dict(os.environ), []
+
+        def fake_run(job, d, args, row):
+            calls.append(args)
+            a = dict(zip(args[::2], args[1::2]))
+            with open(row, "w") as fh:
+                json.dump({"subject": a["--subject"], "config": a["--config"], "np": 4, "mpi": "mpich",
+                           "version": a["--version"], "label": "", "tool": a["--tool"], "setting": a["--setting"],
+                           "run": 0, "result": "FINISHED", "seconds": 1, "says": "", "symptom": False,
+                           "reported": False, "failure": "", "detail": ""}, fh)
+            return argparse.Namespace(returncode=0)
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "protocol", "rows"))
+            with open(os.path.join(d, "job.json"), "w") as fh:
+                json.dump({"mpirun": "/bin/false", "launcher": "mpirun", "pmi": "", "node_exec": "", "hostfile": "",
+                           "net": "", "mpich_prefix": "", "ppn": 3, "tmp": os.path.join(d, "tmp"), "nodes": ["n1", "n2"],
+                           "job": "7", "scheduler": "slurm", "commit": "c"}, fh)
+            real = self.job.protocol_run
+            self.job.protocol_run = fake_run
+            try:
+                ns = argparse.Namespace(out=d, subject="hypre", config="np4", cap=0)
+                self.assertEqual(self.job.protocol_prereq(argparse.Namespace(**vars(ns), tools=self.job.NATIVE_TOOLS)), 0)
+                self.assertEqual(calls, [])
+                self.assertEqual(self.job.protocol_prereq(argparse.Namespace(
+                    **vars(ns), tools=["ninja:random", "ninja:app", "must:1.11.2"])), 0)
+            finally:
+                self.job.protocol_run = real
+                os.environ.clear()
+                os.environ.update(saved)
+            got = [(dict(zip(c[::2], c[1::2]))["--tool"], dict(zip(c[::2], c[1::2]))["--setting"],
+                    dict(zip(c[::2], c[1::2]))["--version"], dict(zip(c[::2], c[1::2]))["--timeout"]) for c in calls]
+            self.assertEqual(got, [("ninja", "learn", "bug", "1800"), ("ninja", "learn", "fix", "1800"),
+                                   ("must", "warmup", "fix", "1800")])
+            for t in ("ninja-learn", "must-warmup"):
+                self.assertTrue(os.path.exists(os.path.join(d, "protocol", "results", "hypre", t + ".csv")))
+
     def test_the_protocol_takes_the_calibrated_timeouts(self):
         """job.py protocol without --timeout takes the T of the job's calibration (the replays the
         traced runs' T); a setting the calibration found unable to run gets its CANNOT-RUN row with

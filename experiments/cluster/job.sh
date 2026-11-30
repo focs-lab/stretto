@@ -25,9 +25,14 @@
 #            192.168.48.0/21: slurm.sbatch's default on the SoC cluster)
 #   MACHINE  the cluster's name, written into every row (rows.py host)
 #   STEPS    the steps (default "setup bimpl idioms"): build (tracer, replay library, idioms, both
-#            libraries, inside the image or with the modules), buildsubjects (the subjects of
+#            libraries, inside the image or with the modules), buildtools (natively, both libraries:
+#            NINJA's libraries, experiments/ninja/build.sh, into the tree's third_party/ninja, and
+#            MUST 1.11.2, experiments/cluster/must.sh, into MUST_PREFIX; each only when missing),
+#            buildsubjects (the subjects of
 #            SUBJECTS, experiments/protocol/build_subjects.sh), setup, bimpl, idioms (three idioms,
-#            both libraries: plain, traced, analysed, replayed), calibrate (the campaign's timeout
+#            both libraries: plain, traced, analysed, replayed), prereq (NINJA's learning runs and
+#            MUST's warm-up of each configuration of SUBJECTS that TOOLS needs, job.py
+#            protocol-prereq), calibrate (the campaign's timeout
 #            calibration of each configuration of SUBJECTS: CAL_RUNS runs of the fixed version per
 #            tool setting, RULE.md Section 2.1), subjects (the campaign's subjects of SUBJECTS
 #            through experiments/protocol/run.py and replays.py at the calibrated T; their builds
@@ -36,7 +41,11 @@
 #   SUBJECTS "subject:config ..." for the buildsubjects, calibrate and subjects steps (default
 #            "npbmg:np16 hypre:np8")
 #   TOOLS    the protocol's tool settings, tool:setting (default "plain:- delays:D50 stretto:traced",
-#            the ones that run without the image: NINJA's library and MUST are the image's)
+#            the ones that need no build of their own); NINJA's and MUST's (ninja:random, ninja:system,
+#            ninja:app, ninja:nonoise, ninja:random-1.2s, must:1.11.2) after the buildtools step.
+#            NINJA's no-noise check runs NONOISE_RUNS times (RULE.md 2.4, default 10), the others
+#            RUNS; the replays run only with stretto:traced among TOOLS
+#   MUST_PREFIX  MUST's native installs, MUST_PREFIX/<mpi> (default $HOME/opt/must-1.11.2)
 #   RUNS     runs per tool and configuration (default 5); REPLAYS replays per configuration (default
 #            10; 0: every alternative replays.py enumerates, a sample of at most 40)
 #   CAL_RUNS calibration runs per tool setting (default 10); CAL_CAP a calibration run's limit
@@ -57,6 +66,9 @@ SIF="${SIF:-$R/build/sif/stretto-exp_24.04.sif}"
 BINDS="${BINDS:-$R,$(dirname "$OUT"),$LOCAL}"
 PYTHON="${PYTHON:-python3}"
 export MPICH_PREFIX="${MPICH_PREFIX:-$HOME/opt/mpich-4.2.0-ubuntu}"
+export MUST_PREFIX="${MUST_PREFIX:-$HOME/opt/must-1.11.2}"
+# run.py's MUST (job.py sets run.MUST_ROOT): the native installs, as the image's /opt/must
+export STRETTO_MUST_ROOT="$MUST_PREFIX"
 RUNS="${RUNS:-5}"; REPLAYS="${REPLAYS:-10}"
 SUBJECTS="${SUBJECTS:-npbmg:np16 hypre:np8}"
 TOOLS="${TOOLS:-plain:- delays:D50 stretto:traced}"
@@ -84,6 +96,26 @@ step_build() {
         MPI=mpich MPICC="$MPICH_PREFIX/bin/mpicc.mpich" experiments/cluster/modules.sh
     fi
 }
+step_buildtools() {
+    # NINJA and MUST against the system's Open MPI and mpich.sh's MPICH, as the image builds them
+    # (docs/cluster.md, "NINJA and MUST without the image"); a container runtime has the image's
+    [ "$RUNTIME" = native ] || { echo "job.sh: buildtools is for RUNTIME=native; the image has NINJA's and MUST's builds" >&2; return 1; }
+    [ -x "$MPICH_PREFIX/bin/mpicc.mpich" ] || PREFIX="$MPICH_PREFIX" experiments/cluster/mpich.sh
+    local m have=1
+    for m in openmpi mpich; do [ -f "third_party/ninja/$m/libninja-fixed-all.so" ] || have=0; done
+    if [ "$have" = 1 ]; then
+        echo "NINJA built in $R/third_party/ninja"
+    else
+        OPENMPI_BIN=/usr/bin MPICH_BIN="$MPICH_PREFIX/bin" experiments/ninja/build.sh all
+    fi
+    have=1
+    for m in openmpi mpich; do [ -x "$MUST_PREFIX/$m/bin/mustrun" ] || have=0; done
+    if [ "$have" = 1 ]; then
+        echo "MUST built in $MUST_PREFIX"
+    else
+        PREFIX="$MUST_PREFIX" JOBS="$MAKE_JOBS" experiments/cluster/must.sh
+    fi
+}
 step_buildsubjects() {
     # the subjects of SUBJECTS by the campaign's own fetch and build steps, into third_party/apps/
     local names
@@ -104,6 +136,14 @@ step_buildsubjects() {
         PATH="$MPICH_PREFIX/bin:$PATH" MPICH_BIN="$MPICH_PREFIX/bin" \
             SUBJECTS="$names" STEPS="fetch build" experiments/protocol/build_subjects.sh
     fi
+}
+step_prereq() {
+    local sc
+    for sc in $SUBJECTS; do
+        # shellcheck disable=SC2086
+        "${J[@]}" protocol-prereq --out "$OUT" --subject "${sc%%:*}" --config "${sc#*:}" ${CAL_CAP:+--cap "$CAL_CAP"} \
+            --tools $TOOLS
+    done
 }
 step_calibrate() {
     local sc
@@ -143,12 +183,17 @@ step_subjects() {
         for v in bug fix; do
             for i in $(seq 1 "$RUNS"); do
                 for ts in $TOOLS; do
+                    # NINJA's no-noise check: its own count (RULE.md 2.4)
+                    [ "$ts" = ninja:nonoise ] && [ "$i" -gt "${NONOISE_RUNS:-10}" ] && continue
                     "${J[@]}" protocol --out "$OUT" -- --subject "$s" --config "$c" --version $v --tool "${ts%%:*}" \
                         --setting "${ts#*:}" --run "$i" ${TIMEOUT:+--timeout "$TIMEOUT"}
                 done
             done
         done
-        "${J[@]}" protocol-replays --out "$OUT" --subject "$s" --config "$c" --max "$REPLAYS" ${TIMEOUT:+--timeout "$TIMEOUT"}
+        case " $TOOLS " in
+            *" stretto:traced "*) "${J[@]}" protocol-replays --out "$OUT" --subject "$s" --config "$c" --max "$REPLAYS" \
+                                      ${TIMEOUT:+--timeout "$TIMEOUT"};;
+        esac
     done
 }
 # the scale series' steps (scaleruns, scaleanalyse, scalereplays) and their parameters

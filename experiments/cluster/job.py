@@ -36,6 +36,16 @@ OUT on the shared file system:
            OUT/protocol/results/<subject>/<tool>[-<setting>].csv
   protocol-replays  the campaign's replays (experiments/protocol/replays.py, unchanged) of the
            alternatives those traced runs predicted, on the job's nodes
+  protocol-prereq  the uncounted runs a configuration's NINJA and MUST cells start from, as the
+           campaign's schedule.py runs them before the calibration: NINJA's learning run of each
+           version (the application-centric mode's files) and MUST's warm-up (its layout), at the
+           calibration's cap; the rows in OUT/protocol/results/<subject>/{ninja-learn,must-warmup}.csv
+
+NINJA's library and MUST, built natively by job.sh's buildtools step (experiments/ninja/build.sh,
+experiments/cluster/must.sh), are where run.py looks: third_party/ninja/<mpi>/ in the tree, and
+MUST under STRETTO_MUST_ROOT (run.MUST_ROOT, the image's /opt/must when unset). A MUST run's
+ranks and MUST's tool processes are placed together in blocks over the nodes (protocol_map at the
+process count of experiments/protocol/plan.py's must_procs), so the job asks for their slots.
 
 Rows carry the campaign's common columns (experiments/protocol/rows.py: host, cpus, jobs,
 timeout, seed, commit, superseded, outcome) and the job's: nodes, ppn, map, scheduler, job.
@@ -58,6 +68,7 @@ usage: job.py setup --out OUT [--launcher srun|mpirun] [--pmi pmix|pmi2] [--runt
        job.py protocol-calibrate --out OUT --subject S --config C [--tools TOOL:SETTING ...] [--runs 10] [--cap SECONDS]
        job.py protocol --out OUT -- <run.py run arguments without --row; --timeout only to override the calibration>
        job.py protocol-replays --out OUT --subject S --config C [--timeout T] [--max K]
+       job.py protocol-prereq --out OUT --subject S --config C [--tools TOOL:SETTING ...]
 """
 import argparse
 import csv
@@ -496,14 +507,24 @@ def replay(a):
 # node (STRETTO_PROTOCOL_MAP, protocol_map()), each rank still bound to a hardware thread of its own
 PATCH = ("import os, sys; sys.path.insert(0, %r); sys.argv[0] = os.path.join(%r, %%r); "
          "import run, subjects; run.LAUNCHER = os.environ['STRETTO_MPIRUN']; "
+         "run.MUST_ROOT = os.environ.get('STRETTO_MUST_ROOT') or run.MUST_ROOT; "
          "subjects.EAGER0['OMPI_MCA_btl_tcp_if_include'] = os.environ.get('STRETTO_TCP_IF') or 'lo'; "
          "_env = run.launcher_env; run.launcher_env = lambda mpi: dict(_env(mpi), "
          "OMPI_MCA_rmaps_base_mapping_policy=os.environ['STRETTO_PROTOCOL_MAP']); ") % (PROTOCOL, PROTOCOL)
 RUN_PY = PATCH % "run.py" + "sys.exit(run.main())"
 REPLAYS_PY = PATCH % "replays.py" + "import replays; sys.exit(replays.main())"
-# the tools and settings of the protocol that run without the image (experiments/protocol/run.py):
-# NINJA's library and MUST are built in the image only
+# the tools and settings of the protocol that run without the image or a build of their own
+# (experiments/protocol/run.py): NINJA's library and MUST need job.sh's buildtools step first
 NATIVE_TOOLS = ["plain:-", "delays:D50", "stretto:traced"]
+
+
+def procs_of(np, tool):
+    """The processes a run of np ranks starts: MUST's tool processes beside the ranks
+    (experiments/protocol/plan.py, must_procs, as measured in the image), else the ranks."""
+    if tool != "must":
+        return np
+    import plan
+    return plan.must_procs(np)
 
 
 def protocol_config(subject, config):
@@ -527,9 +548,9 @@ def protocol_map(job, np):
     return "ppr:%d:node" % k
 
 
-def protocol_env(job, d, np):
+def protocol_env(job, d, np, tool=""):
     apply_env(job, "block", np)
-    os.environ["STRETTO_PROTOCOL_MAP"] = protocol_map(job, np)
+    os.environ["STRETTO_PROTOCOL_MAP"] = protocol_map(job, procs_of(np, tool))
     os.environ.setdefault("STRETTO_COMMIT", job["commit"])
     os.environ.setdefault("PROTOCOL_STATE", os.path.join(d, "state"))
     os.environ.setdefault("KEEP_TRACES", os.path.join(d, "keep"))
@@ -573,7 +594,7 @@ def protocol(a):
     ap.add_argument("--timeout", type=int, default=0)
     known, _ = ap.parse_known_args(a.cmd)
     s, c = protocol_config(known.subject, known.config)
-    protocol_env(job, d, c["np"])
+    protocol_env(job, d, c["np"], known.tool)
     table = known.tool if known.setting == "-" else "%s-%s" % (known.tool, known.setting)
     tag = re.sub(r"[^A-Za-z0-9._=-]+", "_", "-".join(x.lstrip("-") for x in a.cmd))
     row = os.path.join(d, "rows", tag + ".json")
@@ -614,10 +635,10 @@ def protocol_calibrate(a):
     job = load(a.out)
     d = os.path.join(os.path.abspath(a.out), "protocol")
     s, c = protocol_config(a.subject, a.config)
-    protocol_env(job, d, c["np"])
     cap = a.cap or calibrate.CALIBRATION_CAP
     for ts in a.tools:
         tool, _, setting = ts.partition(":")
+        protocol_env(job, d, c["np"], tool)
         secs = []
         for i in range(1, a.runs + 1):
             if calibrate.stopped(secs, cap):
@@ -637,6 +658,41 @@ def protocol_calibrate(a):
     p = subprocess.run([sys.executable, os.path.join(PROTOCOL, "calibrate.py"), "derive", "--results",
                         os.path.join(d, "results"), "--subjects", a.subject, "--runs", str(a.runs)])
     return p.returncode
+
+
+def protocol_prereq(a):
+    """The uncounted runs a configuration's NINJA and MUST cells start from, before its
+    calibration, as schedule.py orders them on one machine, each at the calibration's cap:
+    NINJA's learning run of each version, whose files the application-centric runs (the
+    calibration's too) start from, when --tools has ninja:app; MUST's warm-up, its first run per
+    process count and library, which builds the layout the counted runs take (RULE.md amendment 6),
+    when --tools has a MUST setting. run.py retries a learning run up to three times; a version none
+    of whose tries finished gets application-centric rows that say NO-LEARNING-RUN, as on one
+    machine."""
+    import calibrate
+    job = load(a.out)
+    d = os.path.join(os.path.abspath(a.out), "protocol")
+    s, c = protocol_config(a.subject, a.config)
+    cap = a.cap or calibrate.CALIBRATION_CAP
+    todo = []
+    if "ninja:app" in a.tools:
+        todo += [("ninja", "learn", v, "ninja-learn") for v in ("bug", "fix")]
+    if any(t.startswith("must:") for t in a.tools):
+        todo.append(("must", "warmup", "fix", "must-warmup"))
+    for tool, setting, version, table in todo:
+        protocol_env(job, d, c["np"], tool)
+        args = ["--subject", a.subject, "--config", a.config, "--version", version, "--tool", tool, "--setting", setting,
+                "--run", "0", "--timeout", str(cap)]
+        row = os.path.join(d, "rows", "prereq-%s-%s-%s-%s-%s.json" % (a.subject, a.config, tool, setting, version))
+        p = protocol_run(job, d, args, row)
+        if p.returncode or not os.path.exists(row):
+            return p.returncode or 1
+        with open(row) as fh:
+            r = json.load(fh)
+        protocol_row(job, d, c["np"], r, table)
+        print("%s %s %s %s %s: %s%s" % (a.subject, a.config, version, tool, setting, r["result"],
+                                        " (%s)" % r["failure"] if r.get("failure") else ""), flush=True)
+    return 0
 
 
 def protocol_replays(a):
@@ -701,19 +757,21 @@ def main():
     e.add_argument("--map", default="node", choices=["node", "slot", "block"])
     e.add_argument("--np", type=int, default=0)
     e.add_argument("--bind", default="core", choices=["core", "hwthread", "none"])
-    for name in ("bimpl", "run", "analyse", "replay", "protocol", "protocol-calibrate", "protocol-replays"):
+    for name in ("bimpl", "run", "analyse", "replay", "protocol", "protocol-calibrate", "protocol-replays", "protocol-prereq"):
         p = sub.add_parser(name)
         p.add_argument("--out", required=True)
-        if name in ("protocol-calibrate", "protocol-replays"):
+        if name in ("protocol-calibrate", "protocol-replays", "protocol-prereq"):
             p.add_argument("--subject", required=True)
             p.add_argument("--config", required=True)
-        if name == "protocol-calibrate":
+        if name in ("protocol-calibrate", "protocol-prereq"):
             p.add_argument("--tools", nargs="+", default=NATIVE_TOOLS, metavar="TOOL:SETTING",
-                           help="the tool settings to calibrate (default: %s)" % " ".join(NATIVE_TOOLS))
+                           help="the tool settings to calibrate, or whose prerequisites to run (default: %s)"
+                           % " ".join(NATIVE_TOOLS))
+            p.add_argument("--cap", type=int, default=0, help="a calibration or prerequisite run's limit (default "
+                           "calibrate.py's CALIBRATION_CAP, 1 800 s; less only for a smoke test)")
+        if name == "protocol-calibrate":
             p.add_argument("--runs", type=int, default=10, help="calibration runs per setting (RULE.md 2.1: 10; fewer "
                            "only for a smoke test)")
-            p.add_argument("--cap", type=int, default=0, help="a calibration run's limit (default calibrate.py's "
-                           "CALIBRATION_CAP, 1 800 s; less only for a smoke test)")
         if name == "protocol-replays":
             p.add_argument("--timeout", type=int, default=0, help="a replay's limit (default: the calibrated T of "
                            "the traced runs)")
@@ -747,7 +805,8 @@ def main():
     if getattr(a, "cmd", None) and a.cmd[0] == "--":
         a.cmd = a.cmd[1:]
     return {"setup": setup, "env": env, "bimpl": bimpl, "run": run, "analyse": analyse, "replay": replay, "protocol": protocol,
-            "protocol-calibrate": protocol_calibrate, "protocol-replays": protocol_replays}[a.step](a)
+            "protocol-calibrate": protocol_calibrate, "protocol-replays": protocol_replays,
+            "protocol-prereq": protocol_prereq}[a.step](a)
 
 
 if __name__ == "__main__":
