@@ -19,8 +19,11 @@
 #   PREFIX        where MUST goes (default $HOME/opt/must-1.11.2): PREFIX/openmpi, PREFIX/mpich
 #   MPICH_PREFIX  mpich.sh's PREFIX (default $HOME/opt/mpich-4.2.0-ubuntu)
 #   MPIS          the libraries (default "openmpi mpich")
-#   MUST_TARBALL  the release (default third_party/must/MUST-v1.11.2.tar.gz; downloaded when
-#                 missing, its sha256 checked either way)
+#   MUST_TARBALL  the release (default $HOME/opt/src/MUST-v1.11.2.tar.gz, outside the pinned
+#                 worktrees so that every commit's job finds it; downloaded when missing, its
+#                 sha256 checked either way). Since 1 Dec 2026 the release's URL answers with the
+#                 RWTH site's landing page, so the download fails its check: copy a verified
+#                 archive there from a login node (scp; the sha256 below is the image's)
 #   JOBS          make jobs (default 8, as the image's build: its prebuilt layouts compile large
 #                 generated sources, and 16 at once outgrew 40 GB)
 #   WORK          the build directory (default PREFIX/build; removed after a build that installed)
@@ -29,7 +32,7 @@ set -euo pipefail
 R="$(cd "$(dirname "$0")/../.." && pwd)"
 PREFIX="${PREFIX:-$HOME/opt/must-1.11.2}"
 MPICH_PREFIX="${MPICH_PREFIX:-$HOME/opt/mpich-4.2.0-ubuntu}"
-TARBALL="${MUST_TARBALL:-$R/third_party/must/MUST-v1.11.2.tar.gz}"
+TARBALL="${MUST_TARBALL:-$HOME/opt/src/MUST-v1.11.2.tar.gz}"
 SHA=934d41dcf379df65c68853646344736a85d58ecc93e8fc4fe9c4077b2eca9ccb    # as experiments/protocol/must/build.sh
 JOBS="${JOBS:-8}"
 WORK="${WORK:-$PREFIX/build}"
@@ -104,7 +107,12 @@ if [ ! -f "$TARBALL" ]; then
     mkdir -p "$(dirname "$TARBALL")"
     curl -fsSL -o "$TARBALL" https://hpc.rwth-aachen.de/must/files/MUST-v1.11.2.tar.gz
 fi
-echo "$SHA  $TARBALL" | sha256sum -c -
+if ! echo "$SHA  $TARBALL" | sha256sum -c -; then
+    # not the release (the URL's landing page, 1 Dec 2026): removed, so that a retry downloads again
+    rm -f "$TARBALL"
+    echo "must.sh: $TARBALL is not MUST 1.11.2's release; copy a verified archive there (sha256 $SHA)" >&2
+    exit 1
+fi
 rm -rf "$WORK"; mkdir -p "$WORK"
 tar xfz "$TARBALL" -C "$WORK"
 for m in ${MPIS:-openmpi mpich}; do
