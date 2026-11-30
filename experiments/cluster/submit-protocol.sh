@@ -62,6 +62,7 @@ TOOLS="${TOOLS:-}"
 export MUST_PREFIX="${MUST_PREFIX:-$HOME/opt/must-1.11.2}"
 needs_tools=0; case " $TOOLS " in *" ninja:"*|*" must:"*) needs_tools=1;; esac
 with_must=0; case " $TOOLS " in *" must:"*) with_must=1;; esac
+with_traced=1; [ -z "$TOOLS" ] || case " $TOOLS " in *" stretto:traced "*) ;; *) with_traced=0;; esac
 P=stretto-p CN=stretto-collect; [ -n "$TOOLS" ] && P=stretto-pt CN=stretto-pt-collect
 export MACHINE=soc-cluster RUNTIME=native LAUNCHER=mpirun
 # every job names the commit of the code it runs (experiments/provenance.py in its tree), not one
@@ -148,6 +149,16 @@ hours_of() {   # hours_of <subject> <np>: the time limit of one configuration's 
         *) echo 4;;
     esac
 }
+traced_hours() {   # traced_hours <subject> <np>: the hours the traced runs' analyses add to a
+    # configuration's chain, run one after another in the job (40 traces a version); Cabana's
+    # take 4 to 14 min a trace on the nodes (jobs 1228897 and 1228898 ran out at 8 h) and 33 s
+    # to 25 min on average per configuration on a-p13
+    case "$1:$2" in
+        cabana:3) echo 8;;
+        cabana:4) echo 16;;
+        *) echo 0;;
+    esac
+}
 limit() {   # limit <hours>: Slurm's D-HH:MM:SS, at most partition long's 3 days
     local h=$(( $1 < 72 ? $1 : 72 ))
     printf '%d-%02d:00:00' $((h / 24)) $((h % 24))
@@ -191,6 +202,7 @@ while read -r s np mpi n configs built per_mpi procs; do
     [ "$with_must" = 1 ] && ppn=$(( ppn > (procs + nodes - 1) / nodes ? ppn : (procs + nodes - 1) / nodes ))
     name="$P-$s-np$np"; [ "$per_mpi" = 1 ] && name="$name-$mpi"
     h=$(hours_of "$s" "$np")
+    [ "$with_traced" = 1 ] && h=$(( h + $(traced_hours "$s" "$np") ))
     # NINJA's and MUST's columns: on the experiment machine they took 0.2 to 3.6 h per configuration
     # (HYPRE 2.10.1 at 8 ranks the longest, its 1.2 s noise included); the nodes add a launch to each
     [ "$needs_tools" = 1 ] && h=$(( h + 2 )) && [ "$s" = hypre ] && h=$(( h + 2 ))

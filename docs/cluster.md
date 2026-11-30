@@ -320,7 +320,11 @@ two D50 runs of the bug hung past T (the symptom); `collect.sh` kept every job, 
 **The first series.** The subjects already built and those whose builds are self-contained:
 NPB MG, HYPRE 2.10.1 and 3.2.0, stempy, MFEM 3.3.2, LAMMPS, Cabana and SuperLU_DIST, 18 jobs of
 3 to 32 ranks (133 in all), and 5 build jobs; deal.II (both bugs), PETSc and, with BLAS, Quantum
-ESPRESSO follow as a second. From a login node, in the checkout on `cluster-runs`:
+ESPRESSO follow as a second. Cabana's two jobs ran out of their 8 h (1228897, 1228898): each
+traced run's analysis takes 4 to 14 min, 80 of them a configuration, one after another; their
+limits now add the analyses (`traced_hours`: 24 h at 3 ranks, 40 h at 4), and they are submitted
+again with `SUBJECTS=cabana`. The partial rows of the first two stay in E12b as smaller samples.
+From a login node, in the checkout on `cluster-runs`:
 
 ```bash
 git pull -q --ff-only && DRY=1 experiments/cluster/submit-protocol.sh     # the sbatch lines only
