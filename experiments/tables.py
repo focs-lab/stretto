@@ -4354,7 +4354,7 @@ def campaign() -> str:
              for r in C.prow.read(p)]
     out = ["## E12: the uniform campaign (experiments/protocol)", "",
            "One protocol for every tool and subject, fixed before any run (`experiments/protocol/RULE.md`, with its",
-           "amendments 1 to 42), run on the experiment machine with N = 40 runs per configuration, tool and version, and the",
+           "amendments 1 to 44), run on the experiment machine with N = 40 runs per configuration, tool and version, and the",
            "suites in 10 passes; its tables are `experiments/protocol/results/`, these counts `experiments/campaign.py`.",
            f"Rows by code commit: {commits(every)}. Superseded rows (Section 1.8) are not counted. Amendment 35 judges "
            f"{len(kept)} kept outputs with glibc's heap-check signature after the program's normal end as runs that ended "

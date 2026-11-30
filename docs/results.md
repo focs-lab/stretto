@@ -2537,9 +2537,9 @@ Job 1218021's replays did not run: a field of its alternatives file passed the c
 ## E12: the uniform campaign (experiments/protocol)
 
 One protocol for every tool and subject, fixed before any run (`experiments/protocol/RULE.md`, with its
-amendments 1 to 42), run on the experiment machine with N = 40 runs per configuration, tool and version, and the
+amendments 1 to 44), run on the experiment machine with N = 40 runs per configuration, tool and version, and the
 suites in 10 passes; its tables are `experiments/protocol/results/`, these counts `experiments/campaign.py`.
-Rows by code commit: b4946e30c0549fe94e0e0f644cfd6a9b65ef070e (163429), 185be4d57f97da58df92372619db8e346a6ec9d4 (11286), 4eda63f1b18aa6f084ce9328c3a2301fa1039a9f (1570), ea6e64a2ef40 (412), ea6e64a2ef4089fcb9cfe6ed0b0938a346ac209c (81). Superseded rows (Section 1.8) are not counted. Amendment 35 judges 61 kept outputs with glibc's heap-check signature after the program's normal end as runs that ended with status 0; two NPB MG runs whose glibc message is malloc's own, during the run, are not among them.
+Rows by code commit: b4946e30c0549fe94e0e0f644cfd6a9b65ef070e (163429), 185be4d57f97da58df92372619db8e346a6ec9d4 (11286), 8efa7016054c (2300), 4eda63f1b18aa6f084ce9328c3a2301fa1039a9f (1570), ea6e64a2ef40 (412), ea6e64a2ef4089fcb9cfe6ed0b0938a346ac209c (81). Superseded rows (Section 1.8) are not counted. Amendment 35 judges 61 kept outputs with glibc's heap-check signature after the program's normal end as runs that ended with status 0; two NPB MG runs whose glibc message is malloc's own, during the run, are not among them.
 
 ### Applications: the main cells
 
@@ -3022,8 +3022,8 @@ passes on focs are not counted (amendment 39).
 
 | tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |
 |---|---|---|---|---|---|---|---|---|
-| Stretto, one traced run | run | 10 | 61 | 0 | 0.97 | 0 | 391/610 | a-p13 10 |
-| Stretto with L2 by re-execution | run | 10 | 61 | 0 | 0.97 | 0 | 377/610 | a-p13 10 |
+| Stretto, one traced run | run | 10 | 61 | 0 | 0.97 | 0 | 405/610 | a-p13 10 |
+| Stretto with L2 by re-execution | run | 10 | 65 | 0 | 1.00 | 0 | 387/650 | a-p13 10 |
 | MUST 1.11.2 | run | 10 | 51.7 (48-56) | 6 | 0.84 (0.81-0.88) | 0 | 0/577 | a-p13 10 |
 | MUST 1.11.2 with ThreadSanitizer | run | 10 | 46.9 (44-49) | 6 | 0.80 (0.77-0.82) | 0 | 0/529 | a-p13 10 |
 | random delays (D50), one run | run | 10 | 38.0 (34-42) | 0 | 0.74 (0.69-0.79) | 0 | 357/380 | a-p13 10 |
