@@ -2534,6 +2534,600 @@ when it shows its symptom (MG's residual, HYPRE's hang).
 Job 1218021's replays did not run: a field of its alternatives file passed the csv module's limit
 (amendment 40 of the protocol). HYPRE's replays confirm by hanging, the bug's symptom.
 
+## E12: the uniform campaign (experiments/protocol)
+
+One protocol for every tool and subject, fixed before any run (`experiments/protocol/RULE.md`, with its
+amendments 1 to 42), run on the experiment machine with N = 40 runs per configuration, tool and version, and the
+suites in 10 passes; its tables are `experiments/protocol/results/`, these counts `experiments/campaign.py`.
+Rows by code commit: b4946e30c0549fe94e0e0f644cfd6a9b65ef070e (163429), 185be4d57f97da58df92372619db8e346a6ec9d4 (11286), 4eda63f1b18aa6f084ce9328c3a2301fa1039a9f (1570), ea6e64a2ef40 (412), ea6e64a2ef4089fcb9cfe6ed0b0938a346ac209c (81). Superseded rows (Section 1.8) are not counted. Amendment 35 judges 61 kept outputs with glibc's heap-check signature after the program's normal end as runs that ended with status 0; two NPB MG runs whose glibc message is malloc's own, during the run, are not among them.
+
+### Applications: the main cells
+
+Revealed per run, (predicted + observed-reported) / N, with its Wilson 95% interval, on the version with the
+bug; Stretto's traced runs, plain runs, random delays (D50), NINJA's random mode and MUST 1.11.2 (RULE.md
+Sections 1.4 and 2). *failed*: tool failures among the N; *moved*: rows amendment 35 judged as if the run had
+ended with status 0 (Open MPI's launcher aborting in glibc's heap check after the program's normal end). The
+pooled row of a bug sums its main configurations; supplementary configurations (RULE.md Section 4) are
+listed apart. MUST's S is a lower bound: MUST stops a run at a deadlock it predicts (amendment 3).
+
+| bug | configuration | Stretto, traced | plain | random delays (D50) | NINJA, random | MUST 1.11.2 | MPI-PRV |
+|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | np4 | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 4/40 [0.040, 0.23] | 0/40 [0, 0.088] (40 failed) | cannot run |
+| HYPRE 3.2.0, PETSc's `ex2` | np8 | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 16/40 [0.26, 0.55] | 0/40 [0, 0.088] (40 failed) | cannot run |
+| HYPRE 3.2.0, PETSc's `ex2` | pooled | 80/80 [0.954, 1] | 0/80 [0, 0.046] | 0/80 [0, 0.046] | 20/80 [0.17, 0.35] | 0/80 [0, 0.046] (80 failed) | cannot run |
+| HYPRE 3.2.0, hypre's `ex5` | np4 | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 10/40 [0.14, 0.40] | 0/40 [0, 0.088] | cannot run |
+| HYPRE 3.2.0, hypre's `ex5` | np8 | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 12/40 [0.18, 0.45] | 0/40 [0, 0.088] | cannot run |
+| HYPRE 3.2.0, hypre's `ex5` | pooled | 80/80 [0.954, 1] | 0/80 [0, 0.046] | 0/80 [0, 0.046] | 22/80 [0.19, 0.38] | 0/80 [0, 0.046] | cannot run |
+| SuperLU_DIST 9.3.1 | blk12x6-mpich | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 38/40 [0.83, 0.986] | 14/40 [0.22, 0.50] | 0/40 [0, 0.088] | cannot run |
+| SuperLU_DIST 9.3.1 | blk12x6-openmpi | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 40/40 [0.912, 1] | 19/40 [0.33, 0.63] | 0/40 [0, 0.088] | cannot run |
+| SuperLU_DIST 9.3.1 | blk8x10-mpich | 40/40 [0.912, 1] | 2/40 [0.014, 0.17] | 40/40 [0.912, 1] | 33/40 [0.68, 0.913] | 5/40 [0.055, 0.26] | cannot run |
+| SuperLU_DIST 9.3.1 | blk8x10-openmpi | 40/40 [0.912, 1] | 3/40 [0.026, 0.20] | 40/40 [0.912, 1] | 35/40 [0.74, 0.945] | 4/40 [0.040, 0.23] | cannot run |
+| SuperLU_DIST 9.3.1 | mhd3200b-mpich | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 14/40 [0.22, 0.50] | 3/40 [0.026, 0.20] | 0/40 [0, 0.088] | cannot run |
+| SuperLU_DIST 9.3.1 | mhd3200b-openmpi | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 18/40 [0.31, 0.60] | 5/40 [0.055, 0.26] | 0/40 [0, 0.088] | cannot run |
+| SuperLU_DIST 9.3.1 | nos2-mpich | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 17/40 [0.29, 0.58] | 3/40 [0.026, 0.20] | 0/40 [0, 0.088] | cannot run |
+| SuperLU_DIST 9.3.1 | nos2-openmpi | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 20/40 [0.35, 0.65] | 4/40 [0.040, 0.23] | 0/40 [0, 0.088] | cannot run |
+| SuperLU_DIST 9.3.1 | g20-mpich (supplementary) | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | cannot run |
+| SuperLU_DIST 9.3.1 | g20-openmpi (supplementary) | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | cannot run |
+| SuperLU_DIST 9.3.1 | pooled | 320/320 [0.988, 1] | 5/320 [0.0067, 0.036] | 227/320 [0.66, 0.76] | 116/320 [0.31, 0.42] | 9/320 [0.015, 0.053] | cannot run |
+| QE, `elph_prt` | np3 | 40/40 [0.912, 1] | 18/40 [0.31, 0.60] | 23/40 [0.42, 0.71] | 25/40 [0.47, 0.76] | cannot run (its first 3 calibration runs reached the 1 800 s cap (amendment 34)) | cannot run |
+| QE, `elph_prt` | pooled | 40/40 [0.912, 1] | 18/40 [0.31, 0.60] | 23/40 [0.42, 0.71] | 25/40 [0.47, 0.76] | cannot run (its first 3 calibration runs reached the 1 800 s cap (amendment 34)) | cannot run |
+| HYPRE 2.10.1 | np4 | 33/40 [0.68, 0.913] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 2/40 [0.014, 0.17] | 0/40 [0, 0.088] | cannot run |
+| HYPRE 2.10.1 | np8 | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 12/40 [0.18, 0.45] | 0/40 [0, 0.088] | cannot run |
+| HYPRE 2.10.1 | pooled | 73/80 [0.83, 0.957] | 0/80 [0, 0.046] | 0/80 [0, 0.046] | 14/80 [0.11, 0.27] | 0/80 [0, 0.046] | cannot run |
+| NPB MG 2.4.1 | np16 | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 7/40 [0.087, 0.32] | 9/40 [0.12, 0.38] | 0/40 [0, 0.088] | cannot run |
+| NPB MG 2.4.1 | np32 | 40/40 [0.912, 1] (5 moved) | 1/40 [0.0044, 0.13] (1 failed, 1 moved) | 10/40 [0.14, 0.40] (3 moved) | 9/40 [0.12, 0.38] (4 failed, 7 moved) | 0/40 [0, 0.088] | cannot run |
+| NPB MG 2.4.1 | pooled | 80/80 [0.954, 1] (5 moved) | 1/80 [0.0022, 0.067] (1 failed, 1 moved) | 17/80 [0.14, 0.31] (3 moved) | 18/80 [0.15, 0.33] (4 failed, 7 moved) | 0/80 [0, 0.046] | cannot run |
+| deal.II 9.3.0-rc1 | np4 | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 38/40 [0.83, 0.986] | 40/40 [0.912, 1] | 0/40 [0, 0.088] | cannot run |
+| deal.II 9.3.0-rc1 | pooled | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 38/40 [0.83, 0.986] | 40/40 [0.912, 1] | 0/40 [0, 0.088] | cannot run |
+| deal.II, NBX | np4 | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | cannot run |
+| deal.II, NBX | np8 | 40/40 [0.912, 1] | 1/40 [0.0044, 0.13] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | cannot run |
+| deal.II, NBX | pooled | 80/80 [0.954, 1] | 1/80 [0.0022, 0.067] | 0/80 [0, 0.046] | 0/80 [0, 0.046] | 0/80 [0, 0.046] | cannot run |
+| Cabana | np3 | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 14/40 [0.22, 0.50] | 5/40 [0.055, 0.26] | 0/40 [0, 0.088] | cannot run |
+| Cabana | np4 | 40/40 [0.912, 1] | 2/40 [0.014, 0.17] | 26/40 [0.50, 0.78] | 17/40 [0.29, 0.58] | 0/40 [0, 0.088] | cannot run |
+| Cabana | np3-repeat2 (supplementary) | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 14/40 [0.22, 0.50] | 10/40 [0.14, 0.40] | 0/40 [0, 0.088] | cannot run |
+| Cabana | np4-repeat2 (supplementary) | 40/40 [0.912, 1] | 3/40 [0.026, 0.20] | 26/40 [0.50, 0.78] | 22/40 [0.40, 0.69] | 0/40 [0, 0.088] | cannot run |
+| Cabana | pooled | 80/80 [0.954, 1] | 2/80 [0.0069, 0.087] | 40/80 [0.39, 0.61] | 22/80 [0.19, 0.38] | 0/80 [0, 0.046] | cannot run |
+| stempy 3.3.5 | np4 | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 12/40 [0.18, 0.45] (1 failed) | 9/40 [0.12, 0.38] (1 failed) | 39/40 [0.87, 0.9956] | cannot run |
+| stempy 3.3.5 | np8 | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 29/40 [0.57, 0.84] (5 failed) | 14/40 [0.22, 0.50] (4 failed) | 40/40 [0.912, 1] | cannot run |
+| stempy 3.3.5 | pooled | 80/80 [0.954, 1] | 0/80 [0, 0.046] | 41/80 [0.40, 0.62] (6 failed) | 23/80 [0.20, 0.39] (5 failed) | 79/80 [0.933, 0.9978] | cannot run |
+| MFEM 3.3.2 | np4 | 28/40 [0.55, 0.82] | 4/40 [0.040, 0.23] | 14/40 [0.22, 0.50] | 16/40 [0.26, 0.55] | 0/40 [0, 0.088] (40 failed) | cannot run |
+| MFEM 3.3.2 | np8 | 39/40 [0.87, 0.9956] | 21/40 [0.37, 0.67] | 37/40 [0.80, 0.974] | 29/40 [0.57, 0.84] | 0/40 [0, 0.088] (40 failed) | cannot run |
+| MFEM 3.3.2 | pooled | 67/80 [0.74, 0.903] | 25/80 [0.22, 0.42] | 51/80 [0.53, 0.73] | 45/80 [0.45, 0.67] | 0/80 [0, 0.046] (80 failed) | cannot run |
+| LAMMPS | np4 | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 40/40 [0.912, 1] | supported; out-of-scope |
+| LAMMPS | np8 | 40/40 [0.912, 1] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 0/40 [0, 0.088] | 40/40 [0.912, 1] | supported; out-of-scope |
+| LAMMPS | np4-eager0 (supplementary) | 0/40 [0, 0.088] | 40/40 [0.912, 1] | 40/40 [0.912, 1] | 40/40 [0.912, 1] | 40/40 [0.912, 1] | supported; out-of-scope |
+| LAMMPS | np8-eager0 (supplementary) | 0/40 [0, 0.088] | 40/40 [0.912, 1] | 40/40 [0.912, 1] | 40/40 [0.912, 1] | 40/40 [0.912, 1] | supported; out-of-scope |
+| LAMMPS | pooled | 80/80 [0.954, 1] | 0/80 [0, 0.046] | 0/80 [0, 0.046] | 0/80 [0, 0.046] | 80/80 [0.954, 1] | supported; out-of-scope |
+
+False alarms on the fixed version (pooled over the main configurations; RULE.md Section 3: F without the
+bug), every tool:
+
+| bug | Stretto, traced | plain | random delays (D50) | NINJA, random | MUST 1.11.2 |
+|---|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | 0/80 | 0/80 | 0/80 | 0/80 | 0/80 (80 failed) |
+| HYPRE 3.2.0, hypre's `ex5` | 0/80 | 0/80 | 0/80 | 0/80 | 0/80 |
+| SuperLU_DIST 9.3.1 | 0/320 | 0/320 | 0/320 | 0/320 | 0/320 |
+| QE, `elph_prt` | 0/40 | 0/40 | 0/40 | 0/40 | cannot run |
+| HYPRE 2.10.1 | 0/80 | 0/80 | 0/80 | 0/80 | 0/80 |
+| NPB MG 2.4.1 | 0/80 | 0/80 (2 failed) | 0/80 | 0/80 (1 failed) | 0/80 |
+| deal.II 9.3.0-rc1 | 0/40 | 0/40 | 0/40 | 0/40 | 0/40 |
+| deal.II, NBX | 0/80 | 0/80 | 0/80 | 0/80 | 0/80 |
+| Cabana | 0/80 | 0/80 | 0/80 | 0/80 | 0/80 (1 failed) |
+| stempy 3.3.5 | 0/80 | 0/80 | 0/80 | 0/80 | 0/80 |
+| MFEM 3.3.2 | 0/80 | 0/80 | 0/80 | 0/80 | 0/80 (80 failed) |
+| LAMMPS | 0/80 | 0/80 | 0/80 | 0/80 | 0/80 |
+
+Stretto's traced runs: the clean runs whose trace predicts the bug, predicted / (predicted + missed); the
+runs in which the bug struck (S), analysed like the others; the struck runs whose report did not name it.
+
+| bug | predicted / clean | struck | struck, not reported |
+|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | 80/80 | 0/80 | 0 |
+| HYPRE 3.2.0, hypre's `ex5` | 80/80 | 0/80 | 0 |
+| SuperLU_DIST 9.3.1 | 320/320 | 0/320 | 0 |
+| QE, `elph_prt` | 17/17 | 23/40 | 0 |
+| HYPRE 2.10.1 | 73/80 | 0/80 | 0 |
+| NPB MG 2.4.1 | 80/80 | 0/80 | 0 |
+| deal.II 9.3.0-rc1 | 40/40 | 0/40 | 0 |
+| deal.II, NBX | 80/80 | 0/80 | 0 |
+| Cabana | 76/76 | 4/80 | 0 |
+| stempy 3.3.5 | 80/80 | 0/80 | 0 |
+| MFEM 3.3.2 | 43/55 | 25/80 | 1 |
+| LAMMPS | 80/80 | 0/80 | 0 |
+
+Replays (RULE.md Section 6): the distinct alternatives over a configuration's kept traces, a seeded sample
+of 40 replayed when there are more, each with its control; the verdicts by the subject's committed criterion
+(pins matched, the predicted outcome, the control correct). *moved*: verdicts amendment 35 changed.
+
+| bug | configuration | traces | distinct alternatives | replayed | confirmed | not confirmed | inconclusive | moved |
+|---|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | np4 | 40 | 14 | 14 | 14 | 0 | 0 |  |
+| HYPRE 3.2.0, PETSc's `ex2` | np8 | 40 | 191 | 40 | 40 | 0 | 0 |  |
+| HYPRE 3.2.0, hypre's `ex5` | np4 | 40 | 4 | 4 | 4 | 0 | 0 |  |
+| HYPRE 3.2.0, hypre's `ex5` | np8 | 40 | 34 | 34 | 34 | 0 | 0 |  |
+| SuperLU_DIST 9.3.1 | blk12x6-mpich | 40 | 198 | 40 | 40 | 0 | 0 |  |
+| SuperLU_DIST 9.3.1 | blk12x6-openmpi | 40 | 201 | 40 | 37 | 0 | 3 |  |
+| SuperLU_DIST 9.3.1 | blk8x10-mpich | 40 | 1090 | 40 | 35 | 0 | 5 |  |
+| SuperLU_DIST 9.3.1 | blk8x10-openmpi | 40 | 786 | 40 | 35 | 0 | 5 |  |
+| SuperLU_DIST 9.3.1 | g20-mpich | 40 | 0 | 0 | 0 | 0 | 0 |  |
+| SuperLU_DIST 9.3.1 | g20-openmpi | 40 | 0 | 0 | 0 | 0 | 0 |  |
+| SuperLU_DIST 9.3.1 | mhd3200b-mpich | 40 | 40 | 40 | 40 | 0 | 0 |  |
+| SuperLU_DIST 9.3.1 | mhd3200b-openmpi | 40 | 40 | 40 | 40 | 0 | 0 |  |
+| SuperLU_DIST 9.3.1 | nos2-mpich | 40 | 1 | 1 | 1 | 0 | 0 |  |
+| SuperLU_DIST 9.3.1 | nos2-openmpi | 40 | 1 | 1 | 1 | 0 | 0 |  |
+| QE, `elph_prt` | np3 | 40 | 14 | 14 | 3 | 2 | 9 |  |
+| HYPRE 2.10.1 | np4 | 40 | 8 | 8 | 8 | 0 | 0 |  |
+| HYPRE 2.10.1 | np8 | 40 | 484 | 40 | 40 | 0 | 0 |  |
+| NPB MG 2.4.1 | np16 | 40 | 160 | 40 | 30 | 10 | 0 |  |
+| NPB MG 2.4.1 | np32 | 40 | 320 | 40 | 34 | 5 | 1 | 6 |
+| deal.II 9.3.0-rc1 | np4 | 40 | 2880 | 40 | 40 | 0 | 0 |  |
+| deal.II, NBX | np4 | 40 | 561 | 40 | 38 | 0 | 2 |  |
+| deal.II, NBX | np8 | 40 | 4431 | 40 | 28 | 0 | 12 |  |
+| Cabana | np3 | 40 | 27 | 27 | 27 | 0 | 0 |  |
+| Cabana | np3-repeat2 | 40 | 21 | 21 | 21 | 0 | 0 |  |
+| Cabana | np4 | 40 | 29 | 29 | 23 | 0 | 6 |  |
+| Cabana | np4-repeat2 | 40 | 19 | 19 | 19 | 0 | 0 |  |
+| stempy 3.3.5 | np4 | 40 | 3 | 3 | 3 | 0 | 0 |  |
+| stempy 3.3.5 | np8 | 40 | 21 | 21 | 19 | 2 | 0 |  |
+| MFEM 3.3.2 | np4 | 40 | 16 | 16 | 14 | 0 | 2 |  |
+| MFEM 3.3.2 | np8 | 40 | 303 | 40 | 21 | 1 | 18 |  |
+| LAMMPS | np4 | 40 | 0 | 0 | 0 | 0 | 0 |  |
+| LAMMPS | np4-eager0 | 40 | 0 | 0 | 0 | 0 | 0 |  |
+| LAMMPS | np8 | 40 | 0 | 0 | 0 | 0 | 0 |  |
+| LAMMPS | np8-eager0 | 40 | 0 | 0 | 0 | 0 | 0 |  |
+
+Appendix settings (RULE.md 2.4): NINJA's system-centric and application-centric modes, HYPRE 2.10.1's
+1.2 s random setting and the runs with the library loaded and no noise; the fix's revealed runs beside.
+
+| bug | configuration | setting | bug | fix |
+|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | np4 | NINJA, system-centric | 1/40 [0.0044, 0.13] | 0/40 |
+| HYPRE 3.2.0, PETSc's `ex2` | np4 | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| HYPRE 3.2.0, PETSc's `ex2` | np4 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| HYPRE 3.2.0, PETSc's `ex2` | np8 | NINJA, system-centric | 4/40 [0.040, 0.23] | 0/40 |
+| HYPRE 3.2.0, PETSc's `ex2` | np8 | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| HYPRE 3.2.0, PETSc's `ex2` | np8 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| HYPRE 3.2.0, hypre's `ex5` | np4 | NINJA, system-centric | 0/40 [0, 0.088] | 0/40 |
+| HYPRE 3.2.0, hypre's `ex5` | np4 | NINJA, application-centric | 14/40 [0.22, 0.50] | 0/40 |
+| HYPRE 3.2.0, hypre's `ex5` | np4 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| HYPRE 3.2.0, hypre's `ex5` | np8 | NINJA, system-centric | 4/40 [0.040, 0.23] | 0/40 |
+| HYPRE 3.2.0, hypre's `ex5` | np8 | NINJA, application-centric | 32/40 [0.65, 0.90] | 0/40 |
+| HYPRE 3.2.0, hypre's `ex5` | np8 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| SuperLU_DIST 9.3.1 | blk12x6-mpich | NINJA, system-centric | 1/40 [0.0044, 0.13] | 0/40 |
+| SuperLU_DIST 9.3.1 | blk12x6-mpich | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| SuperLU_DIST 9.3.1 | blk12x6-mpich | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| SuperLU_DIST 9.3.1 | blk12x6-openmpi | NINJA, system-centric | 8/40 [0.10, 0.35] | 0/40 |
+| SuperLU_DIST 9.3.1 | blk12x6-openmpi | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| SuperLU_DIST 9.3.1 | blk12x6-openmpi | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| SuperLU_DIST 9.3.1 | blk8x10-mpich | NINJA, system-centric | 2/40 [0.014, 0.17] | 0/40 |
+| SuperLU_DIST 9.3.1 | blk8x10-mpich | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| SuperLU_DIST 9.3.1 | blk8x10-mpich | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| SuperLU_DIST 9.3.1 | blk8x10-openmpi | NINJA, system-centric | 23/40 [0.42, 0.71] | 0/40 |
+| SuperLU_DIST 9.3.1 | blk8x10-openmpi | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| SuperLU_DIST 9.3.1 | blk8x10-openmpi | NINJA, no noise | 3/10 [0.11, 0.60] | 0/10 |
+| SuperLU_DIST 9.3.1 | mhd3200b-mpich | NINJA, system-centric | 0/40 [0, 0.088] | 0/40 |
+| SuperLU_DIST 9.3.1 | mhd3200b-mpich | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| SuperLU_DIST 9.3.1 | mhd3200b-mpich | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| SuperLU_DIST 9.3.1 | mhd3200b-openmpi | NINJA, system-centric | 0/40 [0, 0.088] | 0/40 |
+| SuperLU_DIST 9.3.1 | mhd3200b-openmpi | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| SuperLU_DIST 9.3.1 | mhd3200b-openmpi | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| SuperLU_DIST 9.3.1 | nos2-mpich | NINJA, system-centric | 0/40 [0, 0.088] | 0/40 |
+| SuperLU_DIST 9.3.1 | nos2-mpich | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| SuperLU_DIST 9.3.1 | nos2-mpich | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| SuperLU_DIST 9.3.1 | nos2-openmpi | NINJA, system-centric | 0/40 [0, 0.088] | 0/40 |
+| SuperLU_DIST 9.3.1 | nos2-openmpi | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| SuperLU_DIST 9.3.1 | nos2-openmpi | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| SuperLU_DIST 9.3.1 | g20-mpich | NINJA, system-centric | 0/40 [0, 0.088] | 0/40 |
+| SuperLU_DIST 9.3.1 | g20-mpich | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| SuperLU_DIST 9.3.1 | g20-mpich | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| SuperLU_DIST 9.3.1 | g20-openmpi | NINJA, system-centric | 0/40 [0, 0.088] | 0/40 |
+| SuperLU_DIST 9.3.1 | g20-openmpi | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| SuperLU_DIST 9.3.1 | g20-openmpi | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| QE, `elph_prt` | np3 | NINJA, system-centric | 31/40 [0.62, 0.88] | 0/40 |
+| QE, `elph_prt` | np3 | NINJA, application-centric | 26/40 [0.50, 0.78] | 0/40 |
+| QE, `elph_prt` | np3 | NINJA, no noise | 7/10 [0.40, 0.89] | 0/10 |
+| HYPRE 2.10.1 | np4 | NINJA, system-centric | 0/40 [0, 0.088] | 0/40 |
+| HYPRE 2.10.1 | np4 | NINJA, application-centric | 0/40 [0, 0.088] | 0/40 |
+| HYPRE 2.10.1 | np4 | NINJA, random, 1.2 s | 3/40 [0.026, 0.20] | 0/40 |
+| HYPRE 2.10.1 | np4 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| HYPRE 2.10.1 | np8 | NINJA, system-centric | 5/40 [0.055, 0.26] | 0/40 |
+| HYPRE 2.10.1 | np8 | NINJA, application-centric | 24/40 [0.45, 0.74] | 0/40 |
+| HYPRE 2.10.1 | np8 | NINJA, random, 1.2 s | 16/40 [0.26, 0.55] | 0/40 |
+| HYPRE 2.10.1 | np8 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| NPB MG 2.4.1 | np16 | NINJA, system-centric | 0/40 [0, 0.088] | 0/40 |
+| NPB MG 2.4.1 | np16 | NINJA, application-centric | 9/40 [0.12, 0.38] | 0/40 |
+| NPB MG 2.4.1 | np16 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| NPB MG 2.4.1 | np32 | NINJA, system-centric | 0/40 [0, 0.088] (2 failed, 4 moved) | 0/40 |
+| NPB MG 2.4.1 | np32 | NINJA, application-centric | 11/40 [0.16, 0.43] (2 failed, 5 moved) | 0/40 |
+| NPB MG 2.4.1 | np32 | NINJA, no noise | 0/10 [0, 0.28] (1 moved) | 0/10 |
+| deal.II 9.3.0-rc1 | np4 | NINJA, system-centric | 8/40 [0.10, 0.35] | 0/40 |
+| deal.II 9.3.0-rc1 | np4 | NINJA, application-centric | 38/40 [0.83, 0.986] | 0/40 |
+| deal.II 9.3.0-rc1 | np4 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| deal.II, NBX | np4 | NINJA, system-centric | 0/40 [0, 0.088] | 0/40 |
+| deal.II, NBX | np4 | NINJA, application-centric | 0/40 [0, 0.088] | 0/40 |
+| deal.II, NBX | np4 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| deal.II, NBX | np8 | NINJA, system-centric | 0/40 [0, 0.088] | 0/40 |
+| deal.II, NBX | np8 | NINJA, application-centric | 1/40 [0.0044, 0.13] | 0/40 |
+| deal.II, NBX | np8 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| Cabana | np3 | NINJA, system-centric | 0/40 [0, 0.088] | 0/40 |
+| Cabana | np3 | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| Cabana | np3 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| Cabana | np4 | NINJA, system-centric | 0/40 [0, 0.088] | 0/40 |
+| Cabana | np4 | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| Cabana | np4 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| Cabana | np3-repeat2 | NINJA, system-centric | 6/40 [0.071, 0.29] | 0/40 |
+| Cabana | np3-repeat2 | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| Cabana | np3-repeat2 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| Cabana | np4-repeat2 | NINJA, system-centric | 8/40 [0.10, 0.35] | 0/40 |
+| Cabana | np4-repeat2 | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| Cabana | np4-repeat2 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| stempy 3.3.5 | np4 | NINJA, system-centric | 3/40 [0.026, 0.20] | 0/40 |
+| stempy 3.3.5 | np4 | NINJA, application-centric | 5/40 [0.055, 0.26] (13 failed) | 0/40 |
+| stempy 3.3.5 | np4 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| stempy 3.3.5 | np8 | NINJA, system-centric | 12/40 [0.18, 0.45] (1 failed) | 0/40 |
+| stempy 3.3.5 | np8 | NINJA, application-centric | 35/40 [0.74, 0.945] (5 failed) | 0/40 |
+| stempy 3.3.5 | np8 | NINJA, no noise | 1/10 [0.018, 0.40] | 0/10 |
+| MFEM 3.3.2 | np4 | NINJA, system-centric | 14/40 [0.22, 0.50] | 0/40 |
+| MFEM 3.3.2 | np4 | NINJA, application-centric | 12/40 [0.18, 0.45] | 0/40 |
+| MFEM 3.3.2 | np4 | NINJA, no noise | 3/10 [0.11, 0.60] | 0/10 |
+| MFEM 3.3.2 | np8 | NINJA, system-centric | 36/40 [0.77, 0.960] | 0/40 |
+| MFEM 3.3.2 | np8 | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| MFEM 3.3.2 | np8 | NINJA, no noise | 10/10 [0.72, 1] | 0/10 |
+| LAMMPS | np4 | NINJA, system-centric | 0/40 [0, 0.088] | 0/40 |
+| LAMMPS | np4 | NINJA, application-centric | 0/40 [0, 0.088] | 0/40 |
+| LAMMPS | np4 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| LAMMPS | np8 | NINJA, system-centric | 0/40 [0, 0.088] | 0/40 |
+| LAMMPS | np8 | NINJA, application-centric | 0/40 [0, 0.088] | 0/40 |
+| LAMMPS | np8 | NINJA, no noise | 0/10 [0, 0.28] | 0/10 |
+| LAMMPS | np4-eager0 | NINJA, system-centric | 40/40 [0.912, 1] | 0/40 |
+| LAMMPS | np4-eager0 | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| LAMMPS | np4-eager0 | NINJA, no noise | 10/10 [0.72, 1] | 0/10 |
+| LAMMPS | np8-eager0 | NINJA, system-centric | 40/40 [0.912, 1] | 0/40 |
+| LAMMPS | np8-eager0 | NINJA, application-centric | 0/40 [0, 0.088] (40 failed) | 0/40 |
+| LAMMPS | np8-eager0 | NINJA, no noise | 10/10 [0.72, 1] | 0/10 |
+
+The concurrency check (RULE.md 1.9): 40 plain runs of the first configuration's bug alone on the machine
+against the 40 run beside other jobs, Fisher's exact two-sided test.
+
+| bug | configuration | alone | in parallel | p |
+|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | np4 | 0/40 | 0/40 | 1 |
+| HYPRE 3.2.0, hypre's `ex5` | np4 | 0/40 | 0/40 | 1 |
+| SuperLU_DIST 9.3.1 | nos2-openmpi | 0/40 | 0/40 | 1 |
+| QE, `elph_prt` | np3 | 13/40 | 18/40 | 0.36 |
+| HYPRE 2.10.1 | np4 | 0/40 | 0/40 | 1 |
+| NPB MG 2.4.1 | np16 | 0/40 | 0/40 | 1 |
+| deal.II 9.3.0-rc1 | np4 | 0/40 | 0/40 | 1 |
+| deal.II, NBX | np4 | 0/40 | 0/40 | 1 |
+| Cabana | np3 | 0/40 | 0/40 | 1 |
+| stempy 3.3.5 | np4 | 0/40 | 0/40 | 1 |
+| MFEM 3.3.2 | np4 | 0/40 | 4/40 | 0.12 |
+| LAMMPS | np4 | 0/40 | 0/40 | 1 |
+
+Without amendment 35 (the rows it moved, RULE.md Section 14): the cells as the raw rows count them.
+
+| bug | configuration | version | tool | with | without | moved |
+|---|---|---|---|---|---|---|
+| NPB MG 2.4.1 | np32 | bug | delays D50 | 10/40, 0 failed | 10/40, 3 failed | 3 |
+| NPB MG 2.4.1 | np32 | bug | ninja app | 11/40, 2 failed | 11/40, 7 failed | 5 |
+| NPB MG 2.4.1 | np32 | bug | ninja nonoise | 0/10, 0 failed | 0/10, 1 failed | 1 |
+| NPB MG 2.4.1 | np32 | bug | ninja random | 9/40, 4 failed | 6/40, 11 failed | 7 |
+| NPB MG 2.4.1 | np32 | bug | ninja system | 0/40, 2 failed | 0/40, 6 failed | 4 |
+| NPB MG 2.4.1 | np32 | bug | plain - | 1/40, 1 failed | 1/40, 2 failed | 1 |
+| NPB MG 2.4.1 | np32 | bug | stretto traced | 40/40, 0 failed | 35/40, 5 failed | 5 |
+| NPB MG 2.4.1 | np32 | fix | delays D50 | 0/40, 0 failed | 0/40, 1 failed | 1 |
+| NPB MG 2.4.1 | np32 | fix | ninja app | 0/40, 1 failed | 0/40, 6 failed | 5 |
+| NPB MG 2.4.1 | np32 | fix | ninja nonoise | 0/10, 0 failed | 0/10, 1 failed | 1 |
+| NPB MG 2.4.1 | np32 | fix | ninja random | 0/40, 1 failed | 0/40, 7 failed | 6 |
+| NPB MG 2.4.1 | np32 | fix | ninja system | 0/40, 0 failed | 0/40, 3 failed | 3 |
+| NPB MG 2.4.1 | np32 | fix | plain - | 0/40, 2 failed | 0/40, 4 failed | 2 |
+| NPB MG 2.4.1 | np32 | fix | stretto traced | 0/40, 0 failed | 0/40, 3 failed | 3 |
+
+### The thread bugs
+
+Each cell's runs as the committed scripts make them, one run per job (RULE.md amendment 20). Series: untraced
+runs, revealed = the bug's symptom; traced: Stretto's traced runs, revealed = predicted + observed-reported.
+
+#### SLATE
+
+| block | cell | variant | revealed | S | predicted / clean | failed |
+|---|---|---|---|---|---|---|
+| series, Open MPI | square-2x2 | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | square-2x2 | plain | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | wide-2x2 | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | wide-2x2 | plain | 39/40 [0.87, 0.9956] | 39 | - | 0 |
+| series, Open MPI | wide-2x2-1thread | plain | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | wide-4x1 | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | wide-4x1 | plain | 29/40 [0.57, 0.84] | 29 | - | 0 |
+| series, MPICH | square-2x2 | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, MPICH | square-2x2 | plain | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, MPICH | wide-2x2 | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, MPICH | wide-2x2 | plain | 40/40 [0.912, 1] | 40 | - | 0 |
+| series, MPICH | wide-2x2-1thread | plain | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, MPICH | wide-4x1 | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, MPICH | wide-4x1 | plain | 32/40 [0.65, 0.90] (2 failed) | 32 | - | 2 |
+| traced, Open MPI | mt9-2x2 | plain | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | partial-2x2 | plain | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | square-2x2 | plain | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | wide-2x2 | fixed | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | wide-2x2 | plain | 39/40 [0.87, 0.9956] (1 failed) | 39 | 0/0 | 1 |
+| traced, Open MPI | wide-4x1 | fixed | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | wide-4x1 | plain | 40/40 [0.912, 1] | 24 | 16/16 | 0 |
+
+Concurrency check: wide-2x2 alone 40/40, in parallel 39/40, Fisher's p = 1.
+
+Replays (amendment 17): 159 distinct alternatives over 3 traces, 40 replayed, each twice with its control per gate mode ('after' is the main mode, the others the appendix's sensitivity rows). An alternative is confirmed in a mode if one of its replays is (amendment 24), realised if one realises it without the symptom's check.
+
+| mode | alternatives | confirmed | realised | inconclusive | replays confirmed |
+|---|---|---|---|---|---|
+| after | 40 | 7 | 0 | 33 | 7/80 |
+| before | 40 | 0 | 0 | 40 | 0/80 |
+| yield | 40 | 1 | 0 | 39 | 1/80 |
+| both | 40 | 5 | 0 | 35 | 5/80 |
+
+#### DLA-Future
+
+| block | cell | variant | revealed | S | predicted / clean | failed |
+|---|---|---|---|---|---|---|
+| series, Open MPI | 2x1-blocks-jitter | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | 2x1-blocks-jitter | plain | 40/40 [0.912, 1] | 40 | - | 0 |
+| series, Open MPI | 2x1-offset | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | 2x1-offset | plain | 40/40 [0.912, 1] | 40 | - | 0 |
+| series, Open MPI | 2x1-offset-jitter | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | 2x1-offset-jitter | plain | 40/40 [0.912, 1] | 40 | - | 0 |
+| series, Open MPI | 2x2-offset-jitter | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | 2x2-offset-jitter | plain | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | 3x2-offset-jitter | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | 3x2-offset-jitter | plain | 40/40 [0.912, 1] | 40 | - | 0 |
+| series, Open MPI | 4x1-offset-jitter | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | 4x1-offset-jitter | plain | 40/40 [0.912, 1] | 40 | - | 0 |
+| traced, Open MPI | 2x1-offset-1thread | fixed | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | 2x1-offset-1thread | plain | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | 2x1-offset-jitter | fixed | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | 2x1-offset-jitter | plain | 40/40 [0.912, 1] | 40 | 0/0 | 0 |
+| traced, Open MPI | 2x2-offset-jitter | fixed | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | 2x2-offset-jitter | plain | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | 3x2-offset-jitter | fixed | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | 3x2-offset-jitter | plain | 40/40 [0.912, 1] | 40 | 0/0 | 0 |
+| traced, Open MPI | 4x1-offset-jitter | fixed | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | 4x1-offset-jitter | plain | 40/40 [0.912, 1] | 40 | 0/0 | 0 |
+
+Concurrency check: 2x1-offset alone 40/40, in parallel 40/40, Fisher's p = 1.
+
+Replays (amendment 17): 310 distinct alternatives over 5 traces, 40 replayed, each twice with its control per gate mode ('after' is the main mode, the others the appendix's sensitivity rows). An alternative is confirmed in a mode if one of its replays is (amendment 24), realised if one realises it without the symptom's check.
+
+| mode | alternatives | confirmed | realised | inconclusive | replays confirmed |
+|---|---|---|---|---|---|
+| after | 40 | 0 | 0 | 40 | 0/80 |
+
+#### PaRSEC
+
+| block | cell | variant | revealed | S | predicted / clean | failed |
+|---|---|---|---|---|---|---|
+| series, Open MPI | shipped-vp2-mt | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | shipped-vp2-mt | plain | 40/40 [0.912, 1] | 40 | - | 0 |
+| series, Open MPI | vp1-mt | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | vp1-mt | plain | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | vp2-mt | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | vp2-mt | plain | 40/40 [0.912, 1] | 40 | - | 0 |
+| series, Open MPI | vp2-mt-4ranks | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | vp2-mt-4ranks | plain | 23/40 [0.42, 0.71] | 23 | - | 0 |
+| series, Open MPI | vp2-serialized | fixed | 0/40 [0, 0.088] | 0 | - | 0 |
+| series, Open MPI | vp2-serialized | plain | 0/40 [0, 0.088] | 0 | - | 0 |
+| traced, Open MPI | vp1-mt | fixed | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | vp1-mt | plain | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | vp2-mt | fixed | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | vp2-mt | plain | 40/40 [0.912, 1] | 0 | 40/40 | 0 |
+| traced, Open MPI | vp2-mt-4ranks | fixed | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | vp2-mt-4ranks | plain | 40/40 [0.912, 1] | 0 | 40/40 | 0 |
+| traced, Open MPI | vp2-serialized | fixed | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+| traced, Open MPI | vp2-serialized | plain | 0/40 [0, 0.088] | 0 | 0/40 | 0 |
+
+Concurrency check: vp2-mt alone 40/40, in parallel 40/40, Fisher's p = 1.
+
+Replays (amendment 17): 75 distinct alternatives over 5 traces, 40 replayed, each twice with its control per gate mode ('after' is the main mode, the others the appendix's sensitivity rows). An alternative is confirmed in a mode if one of its replays is (amendment 24), realised if one realises it without the symptom's check.
+
+| mode | alternatives | confirmed | realised | inconclusive | replays confirmed |
+|---|---|---|---|---|---|
+| after | 40 | 35 | 0 | 5 | 61/80 |
+| before | 40 | 35 | 0 | 5 | 63/80 |
+| yield | 40 | 36 | 0 | 4 | 66/80 |
+| both | 40 | 36 | 0 | 4 | 66/80 |
+
+#### Uintah
+
+Untraced runs; every run of the plain build that does not pass is the symptom (amendment 27);
+the bug is observed, not predicted, and has no traced block.
+
+| MPI | cell | build | revealed | failed |
+|---|---|---|---|---|
+| openmpi | np2 -nthreads 2 | fix | 0/40 [0, 0.088] | 0 |
+| openmpi | np2 -nthreads 2 | plain | 34/40 [0.71, 0.929] | 0 |
+| openmpi | np4 -nthreads 2 | fix | 0/40 [0, 0.088] | 0 |
+| openmpi | np4 -nthreads 2 | plain | 40/40 [0.912, 1] | 0 |
+| openmpi | np4 -nthreads 4 | fix | 0/40 [0, 0.088] | 0 |
+| openmpi | np4 -nthreads 4 | plain | 36/40 [0.77, 0.960] | 0 |
+| openmpi | np4 mpi-scheduler | fix | 0/40 [0, 0.088] | 0 |
+| openmpi | np4 mpi-scheduler | plain | 0/40 [0, 0.088] | 0 |
+| mpich | np2 -nthreads 2 | fix | 0/40 [0, 0.088] | 0 |
+| mpich | np2 -nthreads 2 | plain | 34/40 [0.71, 0.929] | 0 |
+| mpich | np4 -nthreads 2 | fix | 0/40 [0, 0.088] | 0 |
+| mpich | np4 -nthreads 2 | plain | 39/40 [0.87, 0.9956] | 0 |
+| mpich | np4 -nthreads 4 | fix | 0/40 [0, 0.088] | 0 |
+| mpich | np4 -nthreads 4 | plain | 40/40 [0.912, 1] | 0 |
+| mpich | np4 mpi-scheduler | fix | 0/40 [0, 0.088] | 0 |
+| mpich | np4 mpi-scheduler | plain | 0/40 [0, 0.088] | 0 |
+
+Concurrency check: np4 -nthreads 2 alone 40/40, in parallel 40/40, Fisher's p = 1.
+
+#### MUST's vector-clock checks
+
+Each cell once without MUST-vc (native) and once with it, in the artifact's MPICH image, DLA-Future also in its
+Open MPI image (amendment 36). F: a report names the bug's pair. *moved*: rows amendment 42 makes tool failures
+(the driver's verdict crash or hang, no report of the pair); Uintah's cells cannot run (amendment 34).
+
+| application | cell | variant | native | MUST-vc |
+|---|---|---|---|---|
+| SLATE | wide-2x2 | fixed | 0/40 [0, 0.088] | 0/40 [0, 0.088] (40 failed) |
+| SLATE | wide-2x2 | plain | 39/40 [0.87, 0.9956] | 0/40 [0, 0.088] (40 failed) |
+| SLATE | wide-2x2-compat | fixed | 0/40 [0, 0.088] | 0/40 [0, 0.088] |
+| SLATE | wide-2x2-compat | plain | 40/40 [0.912, 1] | 40/40 [0.912, 1] |
+| SLATE | wide-4x1-compat | fixed | 0/40 [0, 0.088] | 0/40 [0, 0.088] |
+| SLATE | wide-4x1-compat | plain | 38/40 [0.83, 0.986] | 40/40 [0.912, 1] |
+| DLA-Future, MPICH image | 2x1-offset-jitter | fixed | 0/40 [0, 0.088] | 0/40 [0, 0.088] (40 failed, 1 moved (amendment 42)) |
+| DLA-Future, MPICH image | 2x1-offset-jitter | plain | 0/40 [0, 0.088] | 0/40 [0, 0.088] (40 failed, 2 moved (amendment 42)) |
+| DLA-Future, MPICH image | 4x1-offset-jitter | fixed | 0/40 [0, 0.088] | 0/40 [0, 0.088] (40 failed) |
+| DLA-Future, MPICH image | 4x1-offset-jitter | plain | 0/40 [0, 0.088] | 0/40 [0, 0.088] (40 failed) |
+| DLA-Future, Open MPI image | 2x1-offset-jitter | fixed | 0/40 [0, 0.088] | 0/40 [0, 0.088] (40 failed, 40 moved (amendment 42)) |
+| DLA-Future, Open MPI image | 2x1-offset-jitter | plain | 40/40 [0.912, 1] | 0/40 [0, 0.088] (40 failed, 40 moved (amendment 42)) |
+| DLA-Future, Open MPI image | 4x1-offset-jitter | fixed | 0/40 [0, 0.088] | 0/40 [0, 0.088] (40 failed, 40 moved (amendment 42)) |
+| DLA-Future, Open MPI image | 4x1-offset-jitter | plain | 40/40 [0.912, 1] | 0/40 [0, 0.088] (40 failed, 40 moved (amendment 42)) |
+| PaRSEC | vp2-mt | fixed | 0/40 [0, 0.088] | 0/40 [0, 0.088] |
+| PaRSEC | vp2-mt | plain | 0/40 [0, 0.088] | 0/40 [0, 0.088] |
+| PaRSEC | vp2-mt-4ranks | fixed | 0/40 [0, 0.088] | 0/40 [0, 0.088] (40 failed, 17 moved (amendment 42)) |
+| PaRSEC | vp2-mt-4ranks | plain | 0/40 [0, 0.088] | 0/40 [0, 0.088] (40 failed, 20 moved (amendment 42)) |
+| Uintah | - | - | - | cannot run (its first 3 calibration runs reached the 1 800 s cap (amendment 34)) |
+
+Without amendment 42:
+
+| application | cell | variant | tool | with | without | moved |
+|---|---|---|---|---|---|---|
+| dlaf | 2x1-offset-jitter | fixed | mustvc | tool-failure 40 | missed 1, tool-failure 39 | 1 |
+| dlaf | 2x1-offset-jitter | plain | mustvc | tool-failure 40 | missed 2, tool-failure 38 | 2 |
+| dlaf-openmpi | 2x1-offset-jitter | fixed | mustvc | tool-failure 40 | missed 40 | 40 |
+| dlaf-openmpi | 2x1-offset-jitter | plain | mustvc | tool-failure 40 | missed 40 | 40 |
+| dlaf-openmpi | 4x1-offset-jitter | fixed | mustvc | tool-failure 40 | missed 40 | 40 |
+| dlaf-openmpi | 4x1-offset-jitter | plain | mustvc | tool-failure 40 | missed 40 | 40 |
+| parsec | vp2-mt-4ranks | fixed | mustvc | tool-failure 40 | missed 17, tool-failure 23 | 17 |
+| parsec | vp2-mt-4ranks | plain | mustvc | tool-failure 40 | missed 20, tool-failure 20 | 20 |
+
+The L1+L lock replays (`locks/replay`): 50 findings, each replayed twice with its control; by its best replay 36 confirmed, 7 realised, 7 inconclusive; of the 100 replays 63 confirmed, 10 realised, 27 inconclusive.
+
+
+### The suites
+
+R = 10 passes, one run per program per pass (RULE.md Section 5). *Per run*: the labelled errors a pass finds
+(true positives), the correct programs it reports (false reports) and F1, as the mean over the passes with their
+range; *budget*: one job of up to 30 runs per program, stopping at the first failure. A timeout on a program
+labelled erroneous is the symptom (amendment 28); *timeouts*: the share of a column's reveals that are timeouts.
+Stretto's F is an error-class finding that does more than record the run's own failure (amendment 32). On
+MPI-CorrBench's OpenMP programs MUST with ThreadSanitizer is the main cell (amendment 21). Hosts: the passes per
+machine and the programs whose majority verdict differs between machines (amendment 37); the ThreadSanitizer
+passes on focs are not counted (amendment 39).
+
+#### MBI (115 programs, 65 labelled erroneous)
+
+| tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |
+|---|---|---|---|---|---|---|---|---|
+| Stretto, one traced run | run | 10 | 61 | 0 | 0.97 | 0 | 391/610 | a-p13 10 |
+| Stretto with L2 by re-execution | run | 10 | 61 | 0 | 0.97 | 0 | 377/610 | a-p13 10 |
+| MUST 1.11.2 | run | 10 | 51.7 (48-56) | 6 | 0.84 (0.81-0.88) | 0 | 0/577 | a-p13 10 |
+| MUST 1.11.2 with ThreadSanitizer | run | 10 | 46.9 (44-49) | 6 | 0.80 (0.77-0.82) | 0 | 0/529 | a-p13 10 |
+| random delays (D50), one run | run | 10 | 38.0 (34-42) | 0 | 0.74 (0.69-0.79) | 0 | 357/380 | a-p13 10 |
+| NINJA, random mode, one run | run | 10 | 38.8 (36-43) | 0 | 0.75 (0.71-0.80) | 0 | 361/388 | a-p13 10 |
+| NINJA, system-centric, one run | run | 10 | 38.1 (34-42) | 0 | 0.74 (0.69-0.79) | 0 | 358/381 | a-p13 10 |
+| NINJA, application-centric, one run | run | 10 | 39.7 (36-43) | 0 | 0.76 (0.71-0.80) | 0 | 370/397 | a-p13 10 |
+| random delays (D50), up to 30 runs | budget | 1 | 53 | 0 | 0.90 | 0 | 49/53 | a-p13 1 |
+| NINJA, random mode, up to 30 runs | budget | 1 | 53 | 0 | 0.90 | 0 | 49/53 | a-p13 1 |
+| NINJA, system-centric, up to 30 runs | budget | 1 | 53 | 0 | 0.90 | 0 | 49/53 | a-p13 1 |
+| NINJA, application-centric, up to 30 runs | budget | 1 | 53 | 4 | 0.87 | 0 | 47/57 | a-p13 1 |
+
+Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 9 only Stretto, 0 only the other, p = 0.0039; DelaysBudget: 12 only Stretto, 4 only the other, p = 0.077; NinjaRandomBudget: 12 only Stretto, 4 only the other, p = 0.077; over the passes, Must: paired permutation p = 0.00024 (13 labelled errors more often with Stretto, 0 less); over the passes, Delays: paired permutation p = 2.5e-8 (41 labelled errors more often with Stretto, 4 less); MUST's first pass and the delays' budget together find 65; Stretto's first pass finds 61, 0 of them found by neither.
+
+#### MPI-BugBench (388 programs, 236 labelled erroneous)
+
+| tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |
+|---|---|---|---|---|---|---|---|---|
+| Stretto, one traced run | run | 10 | 212 | 0 | 0.95 | 0 | 1710/2120 | a-p13 10 |
+| MUST 1.11.2 | run | 10 | 213 | 4 | 0.94 | 50 | 0/2170 | a-p13 10 |
+| random delays (D50), one run | run | 10 | 175 | 4 | 0.84 | 0 | 1710/1790 | a-p13 10 |
+| NINJA, random mode, one run | run | 10 | 138.7 (138-139) | 4 | 0.73 | 0 | 1197/1427 | a-p13 10 |
+| NINJA, system-centric, one run | run | 10 | 139 | 4 | 0.73 | 0 | 1200/1430 | a-p13 10 |
+| NINJA, application-centric, one run | run | 10 | 139 | 4 | 0.73 | 0 | 1200/1430 | a-p13 10 |
+| random delays (D50), up to 30 runs | budget | 1 | 175 | 4 | 0.84 | 0 | 171/179 | a-p13 1 |
+| NINJA, random mode, up to 30 runs | budget | 1 | 139 | 4 | 0.73 | 0 | 120/143 | a-p13 1 |
+| NINJA, system-centric, up to 30 runs | budget | 1 | 139 | 4 | 0.73 | 0 | 120/143 | a-p13 1 |
+| NINJA, application-centric, up to 30 runs | budget | 1 | 141 | 4 | 0.74 | 0 | 120/145 | a-p13 1 |
+
+Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 6 only Stretto, 7 only the other, p = 1; DelaysBudget: 41 only Stretto, 4 only the other, p = 9.3e-9; NinjaRandomBudget: 77 only Stretto, 4 only the other, p = 1.4e-18; over the passes, Must: paired permutation p = 1 (6 labelled errors more often with Stretto, 7 less); over the passes, Delays: paired permutation p = 9.3e-9 (41 labelled errors more often with Stretto, 4 less); MUST's first pass and the delays' budget together find 219; Stretto's first pass finds 212, 0 of them found by neither.
+
+#### MPI-CorrBench, Open MPI (513 programs, 311 labelled erroneous)
+
+| tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |
+|---|---|---|---|---|---|---|---|---|
+| Stretto, one traced run | run | 10 | 30 | 0 | 0.18 | 0 | 210/300 | a-p13 10 |
+| MUST 1.11.2 | run | 10 | 149.1 (146-152) | 36 | 0.60 (0.59-0.61) | 1964 | 0/1851 | a-p13 1, apollo 9; 11 programs differ |
+| random delays (D50), one run | run | 10 | 242 | 61.7 (61-62) | 0.79 | 0 | 210/3037 | a-p13 10 |
+| NINJA, random mode, one run | run | 10 | 241 | 64.9 (64-66) | 0.78 | 0 | 210/3059 | a-p13 10 |
+| NINJA, system-centric, one run | run | 10 | 241 | 65 | 0.78 | 0 | 210/3060 | a-p13 10 |
+| NINJA, application-centric, one run | run | 10 | 241 | 65 | 0.78 | 0 | 210/3060 | a-p13 10 |
+| plain runs (the suite scripts' untraced runs) | run | 10 | 242 | 60 | 0.79 | 0 | 210/3020 | a-p13 10 |
+| Stretto with the buffer guard (appendix) | run | 10 | 36 | 4 | 0.21 | 0 | 210/400 | a-p13 10 |
+| random delays (D50), up to 30 runs | budget | 1 | 242 | 62 | 0.79 | 0 | 21/304 | a-p13 1 |
+| NINJA, random mode, up to 30 runs | budget | 1 | 241 | 65 | 0.78 | 0 | 22/306 | a-p13 1 |
+| NINJA, system-centric, up to 30 runs | budget | 1 | 241 | 65 | 0.78 | 0 | 21/306 | a-p13 1 |
+| NINJA, application-centric, up to 30 runs | budget | 1 | 243 | 75 | 0.77 | 0 | 21/318 | a-p13 1 |
+
+Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 1 only Stretto, 117 only the other, p = 7.2e-34; DelaysBudget: 8 only Stretto, 220 only the other, p = 7.7e-55; NinjaRandomBudget: 10 only Stretto, 221 only the other, p = 5.9e-53; over the passes, Must: paired permutation p = 1.3e-36 (1 labelled errors more often with Stretto, 127 less); over the passes, Delays: paired permutation p = 7.7e-55 (8 labelled errors more often with Stretto, 220 less); MUST's first pass and the delays' budget together find 271; Stretto's first pass finds 30, 0 of them found by neither.
+
+#### MPI-CorrBench, MPICH (513 programs, 311 labelled erroneous)
+
+| tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |
+|---|---|---|---|---|---|---|---|---|
+| Stretto, one traced run | run | 10 | 32 | 0 | 0.19 | 0 | 220/320 | a-p13 10 |
+| MUST 1.11.2 | run | 10 | 165.3 (163-169) | 44 | 0.64 (0.63-0.65) | 1047 | 0/2093 | a-p13 1, apollo 9; 2 programs differ |
+| random delays (D50), one run | run | 10 | 218.5 (218-219) | 0.7 (0-1) | 0.82 (0.82-0.83) | 0 | 250/2192 | a-p13 10 |
+| NINJA, random mode, one run | run | 10 | 209.9 (209-211) | 4.1 (3-5) | 0.80 | 0 | 261/2140 | a-p13 10 |
+| NINJA, system-centric, one run | run | 10 | 210.0 (209-211) | 4 | 0.80 | 0 | 260/2140 | a-p13 10 |
+| NINJA, application-centric, one run | run | 10 | 209.9 (209-211) | 4 | 0.80 | 0 | 262/2139 | a-p13 10 |
+| plain runs (the suite scripts' untraced runs) | run | 10 | 219.7 (218-222) | 0 | 0.83 (0.82-0.83) | 0 | 250/2197 | a-p13 10 |
+| Stretto with the buffer guard (appendix) | run | 10 | 38 | 4 | 0.22 | 0 | 220/420 | a-p13 10 |
+| random delays (D50), up to 30 runs | budget | 1 | 219 | 1 | 0.82 | 0 | 25/220 | a-p13 1 |
+| NINJA, random mode, up to 30 runs | budget | 1 | 211 | 4 | 0.80 | 0 | 26/215 | a-p13 1 |
+| NINJA, system-centric, up to 30 runs | budget | 1 | 211 | 4 | 0.80 | 0 | 27/215 | a-p13 1 |
+| NINJA, application-centric, up to 30 runs | budget | 1 | 217 | 14 | 0.80 | 0 | 26/231 | a-p13 1 |
+
+Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 0 only Stretto, 132 only the other, p = 3.7e-40; DelaysBudget: 10 only Stretto, 197 only the other, p = 3.3e-46; NinjaRandomBudget: 10 only Stretto, 189 only the other, p = 5.6e-44; over the passes, Must: paired permutation p = 3.6e-43 (0 labelled errors more often with Stretto, 142 less); over the passes, Delays: paired permutation p = 4.6e-47 (10 labelled errors more often with Stretto, 197 less); MUST's first pass and the delays' budget together find 251; Stretto's first pass finds 32, 0 of them found by neither.
+
+#### MPI-CorrBench OpenMP, Open MPI (103 programs, 59 labelled erroneous)
+
+| tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |
+|---|---|---|---|---|---|---|---|---|
+| Stretto, one traced run | run | 10 | 21.9 (20-23) | 3 | 0.52 (0.49-0.54) | 21 | 36/249 | a-p13 10 |
+| MUST 1.11.2 | run | 10 | 2.4 (1-5) | 0 | 0.08 (0.03-0.16) | 690 | 0/24 | a-p13 1, focs 9; 1 programs differ |
+| MUST 1.11.2 with ThreadSanitizer | run | 10 | 25.8 (23-31) | 5.3 (5-6) | 0.57 (0.52-0.65) | 95 | 0/311 | a-p13 10 |
+| random delays (D50), one run | run | 10 | 12.4 (11-14) | 1 | 0.34 (0.31-0.38) | 0 | 56/134 | a-p13 10 |
+| NINJA, random mode, one run | run | 10 | 13.5 (12-16) | 1.9 (1-2) | 0.36 (0.33-0.42) | 0 | 42/154 | a-p13 10 |
+| NINJA, system-centric, one run | run | 10 | 14.0 (12-15) | 1.9 (1-2) | 0.37 (0.33-0.40) | 0 | 43/159 | a-p13 10 |
+| NINJA, application-centric, one run | run | 10 | 14.1 (12-16) | 2.1 (1-3) | 0.37 (0.33-0.41) | 0 | 43/162 | a-p13 10 |
+| plain runs (the suite scripts' untraced runs) | run | 10 | 9.7 (8-11) | 1 | 0.28 (0.24-0.31) | 0 | 57/107 | a-p13 10 |
+| random delays (D50), up to 30 runs | budget | 1 | 15 | 1 | 0.40 | 0 | 7/16 | a-p13 1 |
+| NINJA, random mode, up to 30 runs | budget | 1 | 18 | 2 | 0.46 | 0 | 5/20 | a-p13 1 |
+| NINJA, system-centric, up to 30 runs | budget | 1 | 18 | 3 | 0.45 | 0 | 5/21 | a-p13 1 |
+| NINJA, application-centric, up to 30 runs | budget | 1 | 31 | 14 | 0.60 | 0 | 6/45 | a-p13 1 |
+
+Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 15 only Stretto, 17 only the other, p = 0.86; DelaysBudget: 17 only Stretto, 10 only the other, p = 0.25; NinjaRandomBudget: 13 only Stretto, 9 only the other, p = 0.52; over the passes, Must: paired permutation p = 0.44 (20 labelled errors more often with Stretto, 20 less); over the passes, Delays: paired permutation p = 0.048 (20 labelled errors more often with Stretto, 10 less); MUST's first pass and the delays' budget together find 28; Stretto's first pass finds 22, 14 of them found by neither.
+
+#### MPI-CorrBench OpenMP, MPICH (103 programs, 59 labelled erroneous)
+
+| tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |
+|---|---|---|---|---|---|---|---|---|
+| Stretto, one traced run | run | 10 | 19.9 (17-22) | 2 | 0.49 (0.44-0.53) | 11 | 37/219 | a-p13 10 |
+| MUST 1.11.2 | run | 10 | 2.5 (1-4) | 0 | 0.08 (0.03-0.13) | 701 | 0/25 | a-p13 1, focs 9; 1 programs differ |
+| MUST 1.11.2 with ThreadSanitizer | run | 10 | 18.7 (17-21) | 5.5 (4-7) | 0.45 (0.41-0.49) | 169 | 0/242 | a-p13 10 |
+| random delays (D50), one run | run | 10 | 15.5 (14-17) | 1.9 (1-2) | 0.41 (0.37-0.44) | 0 | 43/174 | a-p13 10 |
+| NINJA, random mode, one run | run | 10 | 12.8 (12-15) | 2 | 0.35 (0.33-0.39) | 0 | 70/148 | a-p13 10 |
+| NINJA, system-centric, one run | run | 10 | 11.6 (10-13) | 1.6 (1-2) | 0.32 (0.29-0.35) | 0 | 60/132 | a-p13 10 |
+| NINJA, application-centric, one run | run | 10 | 12.3 (11-14) | 1.9 (1-3) | 0.34 (0.31-0.37) | 0 | 67/142 | a-p13 10 |
+| plain runs (the suite scripts' untraced runs) | run | 10 | 11.1 (10-12) | 1.6 (1-2) | 0.31 (0.28-0.33) | 0 | 33/127 | a-p13 10 |
+| random delays (D50), up to 30 runs | budget | 1 | 18 | 2 | 0.46 | 0 | 4/20 | a-p13 1 |
+| NINJA, random mode, up to 30 runs | budget | 1 | 16 | 2 | 0.42 | 0 | 8/18 | a-p13 1 |
+| NINJA, system-centric, up to 30 runs | budget | 1 | 18 | 2 | 0.46 | 0 | 8/20 | a-p13 1 |
+| NINJA, application-centric, up to 30 runs | budget | 1 | 28 | 13 | 0.56 | 0 | 10/41 | a-p13 1 |
+
+Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 9 only Stretto, 10 only the other, p = 1; DelaysBudget: 14 only Stretto, 12 only the other, p = 0.85; NinjaRandomBudget: 14 only Stretto, 10 only the other, p = 0.54; over the passes, Must: paired permutation p = 0.78 (18 labelled errors more often with Stretto, 15 less); over the passes, Delays: paired permutation p = 0.37 (18 labelled errors more often with Stretto, 12 less); MUST's first pass and the delays' budget together find 28; Stretto's first pass finds 20, 8 of them found by neither.
+
+
 ## Statistics
 
 Statistics of the evaluation, from the tables of the sections above. Their macros are named after the counts

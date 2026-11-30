@@ -2503,7 +2503,8 @@ def write_paper_numbers():
     if body and body[-1] == "\\midrule":
         body.pop()
     open(os.path.join(gen, "rq2.tex"), "w").write("% Written by experiments/tables.py. Do not edit.\n" + "\n".join(body) + "\n")
-    print("wrote", os.path.join(gen, "numbers.tex"), "and rq2.tex")
+    write_campaign_tex(gen)
+    print("wrote", os.path.join(gen, "numbers.tex"), "rq2.tex", "campcost.tex and camprq2.tex")
 
 
 # fallbacks, printed as provisional, for numbers whose source is missing or predates its macro
@@ -3938,6 +3939,458 @@ def cluster():
     return "\n".join(out) + "\n"
 
 
+# ------------------------------------------------------------------ E12: the uniform campaign
+
+CAMP_TEX: dict = {}      # file name under experiments/generated -> body, written by write_paper_numbers
+CAMP_LABEL = {"Stretto": "Stretto, traced", "Plain": "plain", "Delays": "random delays (D50)", "Ninja": "NINJA, random",
+              "Must": "MUST 1.11.2", "NinjaSystem": "NINJA, system-centric", "NinjaApp": "NINJA, application-centric",
+              "NinjaSlow": "NINJA, random, 1.2 s", "NinjaNoNoise": "NINJA, no noise"}
+
+
+def _cell_text(k: int, n: int, extra: str = "") -> str:
+    """'k/n [lo, hi]' of a cell, or '-' without runs."""
+    if not n:
+        return "-"
+    lo, hi = bounds_text(*wilson(k, n))
+    return f"{k}/{n} [{lo}, {hi}]{extra}"
+
+
+def _camp_cell(c, what: str = "") -> str:
+    """A campaign cell in the markdown tables: cannot run with its reason, or k/n with its interval,
+    its tool failures and the rows amendment 35 or 42 moved."""
+    if c is None:
+        return "-"
+    if c.cannot:
+        why = re.sub(r"^cannot run: *", "", c.reason).replace("|", "/")
+        return f"cannot run ({why[:90]})"
+    notes = []
+    if c.fail:
+        notes.append(f"{c.fail} failed")
+    if c.moved:
+        notes.append(f"{c.moved} moved{what}")
+    return _cell_text(c.k, c.n, f" ({', '.join(notes)})" if notes else "")
+
+
+def _camp_num(name: str, c) -> None:
+    """The macros of one campaign cell: name (revealed), nameN, nameFail, nameMoved and the
+    Wilson interval (ci); nameCannot = 1 for a cell that cannot run."""
+    if c is None or not c.n:
+        return
+    if c.cannot:
+        num(name + "Cannot", 1)
+        return
+    num(name, c.k)
+    num(name + "N", c.n)
+    num(name + "Fail", c.fail)
+    num(name + "Moved", c.moved)
+    ci(name, c.k, c.n)
+
+
+def _pool(cells):
+    cells = [c for c in cells if c is not None]
+    if not cells:
+        return None
+    out = cells[0]
+    for c in cells[1:]:
+        out = out + c
+    return out
+
+
+def _mean_range(xs, fmt="{:.1f}") -> str:
+    if not xs:
+        return "-"
+    lo, hi, m = min(xs), max(xs), sum(xs) / len(xs)
+    f = lambda x: fmt.format(x) if isinstance(x, float) else str(x)  # noqa: E731
+    if f(lo) == f(hi):
+        return f(lo)
+    return f"{fmt.format(m)} ({f(lo)}-{f(hi)})"
+
+
+def _camp_applications(C, kept) -> list:
+    out = []
+    tables = C.plan_tables()
+    head = "| bug | configuration | " + " | ".join(CAMP_LABEL[lbl] for _, _, lbl in C.MAIN) + " | MPI-PRV |"
+    out += ["### Applications: the main cells", "",
+            "Revealed per run, (predicted + observed-reported) / N, with its Wilson 95% interval, on the version with the",
+            "bug; Stretto's traced runs, plain runs, random delays (D50), NINJA's random mode and MUST 1.11.2 (RULE.md",
+            "Sections 1.4 and 2). *failed*: tool failures among the N; *moved*: rows amendment 35 judged as if the run had",
+            "ended with status 0 (Open MPI's launcher aborting in glibc's heap check after the program's normal end). The",
+            "pooled row of a bug sums its main configurations; supplementary configurations (RULE.md Section 4) are",
+            "listed apart. MUST's S is a lower bound: MUST stops a run at a deadlock it predicts (amendment 3).", "",
+            head, "|" + "---|" * (len(C.MAIN) + 3)]
+    cost, cost_rate = [], []
+    fa_rows, pred_rows, rep_rows, app_rows, serial_rows = [], [], [], [], []
+    moved35 = 0
+    for subj, key, label in C.BUGS:
+        cells = C.application(subj, kept=kept)
+        moved35 += sum(c.moved for c in cells.values())
+        configs = sorted({k[0] for k in cells}, key=lambda x: (tables.get((subj, x)) == "supplementary", x))
+        prv = C.mpiprv(subj)
+        prv_text = "-" if prv is None else "; ".join({"unsupported": "cannot run"}.get(v, v) for v in prv[1])
+        if prv is not None:
+            num(f"Camp{key}Prv", "yes" if prv[0] else "no")
+        main_cfg = [x for x in configs if tables.get((subj, x)) != "supplementary"]
+        for cfg in configs:
+            sup = " (supplementary)" if tables.get((subj, cfg)) == "supplementary" else ""
+            out.append(f"| {label} | {cfg}{sup} | " + " | ".join(_camp_cell(cells.get((cfg, "bug", t, s))) for t, s, _ in C.MAIN)
+                       + f" | {prv_text} |")
+            for t, s, tk in C.MAIN:
+                _camp_num(f"Camp{key}{C.word(cfg)}{tk}", cells.get((cfg, "bug", t, s)))
+        pooled = {tk: _pool([cells.get((cfg, "bug", t, s)) for cfg in main_cfg]) for t, s, tk in C.MAIN}
+        out.append(f"| {label} | pooled | " + " | ".join(_camp_cell(pooled[tk]) for _, _, tk in C.MAIN) + f" | {prv_text} |")
+        for tk, c in pooled.items():
+            _camp_num(f"Camp{key}{tk}", c)
+        tex = []
+        for _, _, tk in C.MAIN:
+            c = pooled[tk]
+            if c is None:
+                tex.append("--")
+            elif c.cannot:
+                tex.append("\\campcannot")
+            else:
+                lo, hi = bounds_text(*wilson(c.k, c.n))
+                tex.append(f"\\campcell{{{c.k}}}{{{c.n}}}{{{lo}}}{{{hi}}}")
+        tex.append("\\campprvyes" if prv and prv[0] else "\\campprvno")
+        cost.append((subj, label, " & ".join(tex)))
+        # false alarms on the fix, every tool
+        fix = {tk: _pool([cells.get((cfg, "fix", t, s)) for cfg in main_cfg]) for t, s, tk in C.MAIN}
+        fa_rows.append(f"| {label} | " + " | ".join("-" if c is None else ("cannot run" if c.cannot else
+                       f"{c.k}/{c.n}" + (f" ({c.fail} failed)" if c.fail else "")) for c in fix.values()) + " |")
+        for tk, c in fix.items():
+            if c is not None and not c.cannot:
+                num(f"Camp{key}{tk}FixFA", c.k)
+                num(f"Camp{key}{tk}FixN", c.n)
+        st = pooled["Stretto"]
+        if st is not None:
+            clean = st.pred + st.missed
+            pred_rows.append(f"| {label} | {st.pred}/{clean} | {st.S}/{st.n} | {st.c['observed-not-reported']} |")
+            num(f"Camp{key}StrettoPredicted", st.pred)
+            num(f"Camp{key}StrettoClean", clean)
+            num(f"Camp{key}StrettoStruck", st.S)
+            if clean:
+                ci(f"Camp{key}StrettoPredicted", st.pred, clean)
+        # replays
+        rp = C.replays(subj, kept=kept)
+        tot = collections.Counter()
+        for cfg, (n, v, moved, d) in rp.items():
+            rep_rows.append(f"| {label} | {cfg} | {d.get('traces', '-')} | {d.get('distinct', '-')} | {n} | {v['confirmed']} | "
+                            f"{v['not-confirmed']} | {v['inconclusive']} | {moved or ''} |")
+            tot["n"] += n
+            tot["distinct"] += int(d.get("distinct") or 0)
+            tot.update({k: v[k] for k in ("confirmed", "not-confirmed", "inconclusive")})
+            tot["moved"] += moved
+        if rp:
+            num(f"Camp{key}ReplayDistinct", tot["distinct"])
+            num(f"Camp{key}ReplayReplayed", tot["n"])
+            num(f"Camp{key}ReplayConfirmed", tot["confirmed"])
+            num(f"Camp{key}ReplayNot", tot["not-confirmed"])
+            num(f"Camp{key}ReplayInconclusive", tot["inconclusive"])
+            if tot["n"]:
+                ci(f"Camp{key}ReplayConfirmed", tot["confirmed"], tot["n"])
+        # the appendix settings, and the counts without amendment 35
+        for cfg in configs:
+            for t, s, tk in C.APPENDIX:
+                c = cells.get((cfg, "bug", t, s))
+                if c is not None:
+                    f = cells.get((cfg, "fix", t, s))
+                    app_rows.append(f"| {label} | {cfg} | {CAMP_LABEL[tk]} | {_camp_cell(c)} | "
+                                    + ("-" if f is None else ("cannot run" if f.cannot else f"{f.k}/{f.n}")) + " |")
+                    _camp_num(f"Camp{key}{C.word(cfg)}{tk}", c)
+        # the concurrency check (RULE.md 1.9): plain runs alone against the parallel ones
+        ser = [(k, c) for k, c in cells.items() if k[2:] == ("plain", "serial")]
+        for (cfg, ver, _, _), c in ser:
+            par = cells.get((cfg, ver, "plain", "-"))
+            if par is not None:
+                p = C.fisher(c.k, c.n - c.k, par.k, par.n - par.k)
+                serial_rows.append(f"| {label} | {cfg} | {c.k}/{c.n} | {par.k}/{par.n} | {p_text(p)} |")
+                num(f"Camp{key}SerialP", p_text(p))
+    num("CampAmendThirtyFiveMoved", moved35)
+    out += ["", "False alarms on the fixed version (pooled over the main configurations; RULE.md Section 3: F without the",
+            "bug), every tool:", "", "| bug | " + " | ".join(CAMP_LABEL[lbl] for _, _, lbl in C.MAIN) + " |", "|---|" + "---|" * len(C.MAIN)]
+    out += fa_rows
+    out += ["", "Stretto's traced runs: the clean runs whose trace predicts the bug, predicted / (predicted + missed); the",
+            "runs in which the bug struck (S), analysed like the others; the struck runs whose report did not name it.", "",
+            "| bug | predicted / clean | struck | struck, not reported |", "|---|---|---|---|"] + pred_rows
+    out += ["", "Replays (RULE.md Section 6): the distinct alternatives over a configuration's kept traces, a seeded sample",
+            "of 40 replayed when there are more, each with its control; the verdicts by the subject's committed criterion",
+            "(pins matched, the predicted outcome, the control correct). *moved*: verdicts amendment 35 changed.", "",
+            "| bug | configuration | traces | distinct alternatives | replayed | confirmed | not confirmed | inconclusive | moved |",
+            "|---|---|---|---|---|---|---|---|---|"] + rep_rows
+    out += ["", "Appendix settings (RULE.md 2.4): NINJA's system-centric and application-centric modes, HYPRE 2.10.1's",
+            "1.2 s random setting and the runs with the library loaded and no noise; the fix's revealed runs beside.", "",
+            "| bug | configuration | setting | bug | fix |", "|---|---|---|---|---|"] + app_rows
+    out += ["", "The concurrency check (RULE.md 1.9): 40 plain runs of the first configuration's bug alone on the machine",
+            "against the 40 run beside other jobs, Fisher's exact two-sided test.", "",
+            "| bug | configuration | alone | in parallel | p |", "|---|---|---|---|---|"] + serial_rows
+    raw = []
+    for subj, key, label in C.BUGS:
+        for k, c in sorted(C.application(subj, kept=kept).items()):
+            if c.moved:
+                raw.append(f"| {label} | {k[0]} | {k[1]} | {k[2]} {k[3]} | {c.k}/{c.n}, {c.fail} failed | "
+                           f"{c.k_raw}/{c.n}, {c.raw['tool-failure']} failed | {c.moved} |")
+    out += ["", "Without amendment 35 (the rows it moved, RULE.md Section 14): the cells as the raw rows count them.", "",
+            "| bug | configuration | version | tool | with | without | moved |", "|---|---|---|---|---|---|---|"] + raw
+    CAMP_TEX["campcost.tex"] = cost
+    return out
+
+
+def _camp_threads(C) -> list:
+    R = C.RESULTS
+    out = ["### The thread bugs", "",
+           "Each cell's runs as the committed scripts make them, one run per job (RULE.md amendment 20). Series: untraced",
+           "runs, revealed = the bug's symptom; traced: Stretto's traced runs, revealed = predicted + observed-reported.", ""]
+    specs = (("slate", "SLATE", (("series-openmpi", "series, Open MPI"), ("series-mpich", "series, MPICH"),
+                                 ("traced-openmpi", "traced, Open MPI"))),
+             ("dlaf", "DLA-Future", (("series-openmpi", "series, Open MPI"), ("traced-openmpi", "traced, Open MPI"))),
+             ("parsec", "PaRSEC", (("series-openmpi", "series, Open MPI"), ("traced-openmpi", "traced, Open MPI"))))
+    for app, label, blocks in specs:
+        out += [f"#### {label}", "", "| block | cell | variant | revealed | S | predicted / clean | failed |", "|---|---|---|---|---|---|---|"]
+        for block, what in blocks:
+            cells = C.thread_cells(os.path.join(R, app, block + ".csv"), C.cell_variant)
+            for (cell, variant), c in sorted(cells.items()):
+                out.append(f"| {what} | {cell} | {variant} | {_camp_cell(c)} | {c.S} | "
+                           + (f"{c.pred}/{c.pred + c.missed}" if block.startswith("traced") else "-") + f" | {c.fail} |")
+                _camp_num(f"Camp{app.title()}{C.word(block)}{C.word(cell)}{variant.title()}", c)
+        ser = C.thread_cells(os.path.join(R, app, "plain-serial.csv"), C.cell_variant)
+        par = C.thread_cells(os.path.join(R, app, "series-openmpi.csv"), C.cell_variant)
+        for k, c in ser.items():
+            if k in par:
+                p = C.fisher(c.k, c.n - c.k, par[k].k, par[k].n - par[k].k)
+                out += ["", f"Concurrency check: {k[0]} alone {c.k}/{c.n}, in parallel {par[k].k}/{par[k].n}, Fisher's p = {p_text(p)}."]
+                num(f"Camp{app.title()}SerialP", p_text(p))
+        modes = [m for m in ("after", "before", "yield", "both") if os.path.exists(os.path.join(R, app, f"replay-{m}.csv"))]
+        if modes:
+            alts = C.read(f"{app}/replay-alternatives")
+            d = alts[0] if alts else {}
+            out += ["", f"Replays (amendment 17): {d.get('distinct', '-')} distinct alternatives over {d.get('traces', '-')} traces, "
+                    f"{d.get('replayed', '-')} replayed, each twice with its control per gate mode ('after' is the main mode, "
+                    "the others the appendix's sensitivity rows). An alternative is confirmed in a mode if one of its replays is "
+                    "(amendment 24), realised if one realises it without the symptom's check.", "",
+                    "| mode | alternatives | confirmed | realised | inconclusive | replays confirmed |", "|---|---|---|---|---|---|"]
+            for m in modes:
+                n, v, nr, rc = C.thread_replays(os.path.join(R, app, f"replay-{m}.csv"))
+                out.append(f"| {m} | {n} | {v['confirmed']} | {v['realised']} | {v['inconclusive']} | {rc}/{nr} |")
+                k = f"Camp{app.title()}Replay{m.title()}"
+                num(k + "Alts", n)
+                num(k + "Confirmed", v["confirmed"])
+                num(k + "Realised", v["realised"])
+                num(k + "Inconclusive", v["inconclusive"])
+                num(k + "Replays", nr)
+                num(k + "ReplaysConfirmed", rc)
+        out.append("")
+    out += ["#### Uintah", "", "Untraced runs; every run of the plain build that does not pass is the symptom (amendment 27);",
+            "the bug is observed, not predicted, and has no traced block.", "",
+            "| MPI | cell | build | revealed | failed |", "|---|---|---|---|---|"]
+    for mpi in ("openmpi", "mpich"):
+        cells = C.thread_cells(os.path.join(R, "uintah", f"series-{mpi}.csv"), C.uintah_key)
+        for (cell, build), c in sorted(cells.items()):
+            out.append(f"| {mpi} | {cell} | {build} | {_camp_cell(c)} | {c.fail} |")
+            _camp_num(f"CampUintah{C.word(mpi)}{C.word(cell)}{build.title()}", c)
+    ser = C.thread_cells(os.path.join(R, "uintah", "plain-serial.csv"), C.uintah_key)
+    par = C.thread_cells(os.path.join(R, "uintah", "series-openmpi.csv"), C.uintah_key)
+    for k, c in ser.items():
+        if k in par:
+            p = C.fisher(c.k, c.n - c.k, par[k].k, par[k].n - par[k].k)
+            out += ["", f"Concurrency check: {k[0]} alone {c.k}/{c.n}, in parallel {par[k].k}/{par[k].n}, Fisher's p = {p_text(p)}."]
+            num("CampUintahSerialP", p_text(p))
+    # MUST-vc
+    out += ["", "#### MUST's vector-clock checks", "",
+            "Each cell once without MUST-vc (native) and once with it, in the artifact's MPICH image, DLA-Future also in its",
+            "Open MPI image (amendment 36). F: a report names the bug's pair. *moved*: rows amendment 42 makes tool failures",
+            "(the driver's verdict crash or hang, no report of the pair); Uintah's cells cannot run (amendment 34).", "",
+            "| application | cell | variant | native | MUST-vc |", "|---|---|---|---|---|"]
+    moved42 = 0
+    for app, label in (("slate", "SLATE"), ("dlaf", "DLA-Future, MPICH image"), ("dlaf-openmpi", "DLA-Future, Open MPI image"),
+                       ("parsec", "PaRSEC"), ("uintah", "Uintah")):
+        cells = C.mustvc(app)
+        moved42 += sum(c.moved for c in cells.values())
+        for cell, variant in sorted({(k[0], k[1]) for k in cells}):
+            nat, mv = cells.get((cell, variant, "native")), cells.get((cell, variant, "mustvc"))
+            out.append(f"| {label} | {cell or '-'} | {variant or '-'} | {_camp_cell(nat)} | {_camp_cell(mv, ' (amendment 42)')} |")
+            base = f"CampMustvc{C.word(app)}{C.word(cell)}{variant.title()}"
+            _camp_num(base + "Native", nat)
+            _camp_num(base, mv)
+    num("CampAmendFortyTwoMoved", moved42)
+    raw = []
+    for app in ("slate", "dlaf", "dlaf-openmpi", "parsec"):
+        for k, c in sorted(C.mustvc(app).items()):
+            if c.moved:
+                raw.append(f"| {app} | {k[0]} | {k[1]} | {k[2]} | {', '.join(f'{o} {m}' for o, m in sorted(c.c.items()))} | "
+                           f"{', '.join(f'{o} {m}' for o, m in sorted(c.raw.items()))} | {c.moved} |")
+    out += ["", "Without amendment 42:", "", "| application | cell | variant | tool | with | without | moved |",
+            "|---|---|---|---|---|---|---|"] + raw
+    nf, best, nr, rv = C.lock_replays()
+    out += ["", f"The L1+L lock replays (`locks/replay`): {nf} findings, each replayed twice with its control; by its best "
+            f"replay {best['confirmed']} confirmed, {best['realised']} realised, {best['inconclusive']} inconclusive; of the {nr} "
+            f"replays {rv['confirmed']} confirmed, {rv['realised']} realised, {rv['inconclusive']} inconclusive.", ""]
+    num("CampLocksFindings", nf)
+    num("CampLocksConfirmed", best["confirmed"])
+    num("CampLocksRealised", best["realised"])
+    num("CampLocksInconclusive", best["inconclusive"])
+    num("CampLocksReplays", nr)
+    num("CampLocksReplaysConfirmed", rv["confirmed"])
+    return out
+
+
+def _camp_suites(C) -> list:
+    out = ["### The suites", "",
+           "R = 10 passes, one run per program per pass (RULE.md Section 5). *Per run*: the labelled errors a pass finds",
+           "(true positives), the correct programs it reports (false reports) and F1, as the mean over the passes with their",
+           "range; *budget*: one job of up to 30 runs per program, stopping at the first failure. A timeout on a program",
+           "labelled erroneous is the symptom (amendment 28); *timeouts*: the share of a column's reveals that are timeouts.",
+           "Stretto's F is an error-class finding that does more than record the run's own failure (amendment 32). On",
+           "MPI-CorrBench's OpenMP programs MUST with ThreadSanitizer is the main cell (amendment 21). Hosts: the passes per",
+           "machine and the programs whose majority verdict differs between machines (amendment 37); the ThreadSanitizer",
+           "passes on focs are not counted (amendment 39).", ""]
+    tex = []
+    for suite, mpi, key, label in C.SUITES:
+        have = [(b, cell, tk, tl, view, C.suite_rows(suite, mpi, b, cell)) for b, cell, tk, tl, view in C.SUITE_CELLS]
+        have = [h for h in have if h[5]]
+        if not have:
+            continue
+        progs = C.per_program(have[0][5])
+        nerr = sum(1 for e, _, _ in progs.values() if e)
+        num(f"Camp{key}Programs", len(progs))
+        num(f"Camp{key}Errors", nerr)
+        out += [f"#### {label} ({len(progs)} programs, {nerr} labelled erroneous)", "",
+                "| tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |",
+                "|---|---|---|---|---|---|---|---|---|"]
+        for b, cell, tk, tl, view, rs in have:
+            ps = C.passes(rs)
+            cs = [C.confusion(v) for v in ps.values()]
+            tp, fp, f1 = [c["tp"] for c in cs], [c["fp"] for c in cs], [c["f1"] for c in cs]
+            hit = [r for r in rs if r["outcome"] in C.REVEALED]
+            touts = sum(1 for r in hit if C.ended_by_timeout(r))
+            npass, flagged = C.hosts(rs)
+            out.append(f"| {tl} | {view} | {len(ps)} | {_mean_range(tp)} | {_mean_range(fp)} | {_mean_range(f1, '{:.2f}')} | "
+                       f"{sum(c['fail'] for c in cs)} | {touts}/{len(hit)} | "
+                       + ", ".join(f"{h} {n}" for h, n in sorted(npass.items()))
+                       + (f"; {len(flagged)} programs differ" if flagged else "") + " |")
+            k = f"Camp{key}{tk}"
+            num(k + "FoundMean", f"{sum(tp) / len(tp):.1f}")
+            num(k + "FoundMin", min(tp))
+            num(k + "FoundMax", max(tp))
+            num(k + "FPMean", f"{sum(fp) / len(fp):.1f}")
+            num(k + "FPMin", min(fp))
+            num(k + "FPMax", max(fp))
+            num(k + "FOneMean", f"{sum(f1) / len(f1):.2f}")
+            num(k + "FOneMin", f"{min(f1):.2f}")
+            num(k + "FOneMax", f"{max(f1):.2f}")
+            num(k + "Fail", sum(c["fail"] for c in cs))
+            if flagged:
+                num(k + "HostsDiffer", len(flagged))
+        # sign tests against Stretto's first pass (RULE.md 2.3: MUST 1.11.2 only)
+        st = {C.program(r): r["outcome"] in C.REVEALED for r in C.passes(C.suite_rows(suite, mpi, "stretto-traced", "stretto")).get(1, [])
+              if C.erroneous(r)}
+        tests = []
+        must = "must-1.11.2-tsan" if suite == "corrbench-openmp" else "must-1.11.2"     # amendment 21
+        for b, cell, tk in ((must, "", "Must"), ("delays-D50-budget", "", "DelaysBudget"),
+                            ("ninja-random-budget", "", "NinjaRandomBudget")):
+            other = {C.program(r): r["outcome"] in C.REVEALED for r in C.passes(C.suite_rows(suite, mpi, b, cell)).get(1, [])
+                     if C.erroneous(r)}
+            both = set(st) & set(other)
+            if not both:
+                continue
+            s_only = sum(1 for p in both if st[p] and not other[p])
+            o_only = sum(1 for p in both if other[p] and not st[p])
+            p = sign_test(s_only, o_only)
+            num(f"Camp{key}Sign{tk}Stretto", s_only)
+            num(f"Camp{key}Sign{tk}Other", o_only)
+            num(f"Camp{key}Sign{tk}P", p_text(p))
+            tests.append(f"{tk}: {s_only} only Stretto, {o_only} only the other, p = {p_text(p)}")
+        # over the passes: per program the passes that reveal it, Stretto's against MUST's and the delays'
+        for b, tk in ((must, "Must"), ("delays-D50", "Delays")):
+            a = C.per_program([r for r in C.suite_rows(suite, mpi, "stretto-traced", "stretto")])
+            o = C.per_program(C.suite_rows(suite, mpi, b, ""))
+            d = [a[p][2] - o[p][2] for p in a if p in o and a[p][0] and a[p][1] == o[p][1]]
+            if d:
+                p = paired_permutation(d)
+                num(f"Camp{key}Perm{tk}P", p_text(p))
+                tests.append(f"over the passes, {tk}: paired permutation p = {p_text(p)} "
+                             f"({sum(x > 0 for x in d)} labelled errors more often with Stretto, {sum(x < 0 for x in d)} less)")
+        if st:
+            union = set()
+            for b in (must, "delays-D50-budget"):
+                union |= {C.program(r) for r in C.passes(C.suite_rows(suite, mpi, b, "")).get(1, [])
+                          if C.erroneous(r) and r["outcome"] in C.REVEALED}
+            found = {p for p, v in st.items() if v}
+            num(f"Camp{key}UnionMustDelays", len(union))
+            num(f"Camp{key}OnlyStretto", len(found - union))
+            tests.append(f"MUST's first pass and the delays' budget together find {len(union)}; Stretto's first pass finds "
+                         f"{len(found)}, {len(found - union)} of them found by neither")
+        out += ["", f"Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget "
+                f"(exact two-sided): " + "; ".join(tests) + ".", ""]
+        if key in ("MBI", "MBB"):
+            tex.append((key, label, len(progs), have))
+    CAMP_TEX["camprq2.tex"] = tex
+    return out
+
+
+def campaign() -> str:
+    """E12: the uniform campaign (experiments/protocol/RULE.md), from experiments/protocol/results/
+    through experiments/campaign.py."""
+    import campaign as C     # experiments/campaign.py
+    if not os.path.isdir(C.RESULTS):
+        return "## E12: the uniform campaign\n\n_no results_\n"
+    kept = C.kept_outputs()
+    every = [r for p in glob.glob(os.path.join(C.RESULTS, "*", "*.csv")) if "replay-alternatives" not in p
+             for r in C.prow.read(p)]
+    out = ["## E12: the uniform campaign (experiments/protocol)", "",
+           "One protocol for every tool and subject, fixed before any run (`experiments/protocol/RULE.md`, with its",
+           "amendments 1 to 42), run on the experiment machine with N = 40 runs per configuration, tool and version, and the",
+           "suites in 10 passes; its tables are `experiments/protocol/results/`, these counts `experiments/campaign.py`.",
+           f"Rows by code commit: {commits(every)}. Superseded rows (Section 1.8) are not counted. Amendment 35 judges "
+           f"{len(kept)} kept outputs with glibc's heap-check signature after the program's normal end as runs that ended "
+           "with status 0; two NPB MG runs whose glibc message is malloc's own, during the run, are not among them.", ""]
+    out += _camp_applications(C, kept)
+    out += [""] + _camp_threads(C)
+    out += [""] + _camp_suites(C)
+    return "\n".join(out) + "\n"
+
+
+def write_campaign_tex(gen: str) -> None:
+    """experiments/generated/campcost.tex (the body of a table of what each tool reveals per run of
+    each application bug, the campaign's replacement for tab:cost) and camprq2.tex (the suites'
+    rows for tab:rq2). A cell is \\campcell{k}{n}{lo}{hi}, \\campcannot or \\campprvyes / \\campprvno,
+    which the paper defines."""
+    head = "% Written by experiments/tables.py from experiments/protocol/results. Do not edit.\n"
+    cost = CAMP_TEX.get("campcost.tex")
+    if cost:
+        body = []
+        new = {"petsc", "hypre3", "superlu3d", "qeelph"}
+        for i, (subj, label, cells) in enumerate(cost):
+            if i and (cost[i - 1][0] in new) != (subj in new):
+                body.append("\\midrule")
+            lbl = re.sub(r"`([^`]*)`", lambda m: "\\texttt{" + m.group(1).replace("_", "\\_") + "}", label).replace("_DIST", "\\_DIST")
+            body.append(f"{lbl} & {cells} \\\\")
+        open(os.path.join(gen, "campcost.tex"), "w").write(
+            head + "% columns: Stretto, plain, random delays (D50), NINJA random, MUST 1.11.2, MPI-PRV\n" + "\n".join(body) + "\n")
+    rq2 = CAMP_TEX.get("camprq2.tex")
+    if rq2:
+        import campaign as C
+        want = (("Stretto", "\\tool, one traced run"), ("StrettoLtwo", "\\tool, with \\Ltwo by re-execution"),
+                ("Must", "\\MUST~1.11.2, one run"), ("MustTsan", "\\MUST~1.11.2 with ThreadSanitizer, one run"),
+                ("Delays", "random delays, one run"), ("DelaysBudget", "random delays, up to 30 runs"),
+                ("NinjaRandom", "NINJA, random noise, one run"), ("NinjaRandomBudget", "NINJA, random noise, up to 30 runs"))
+        body = []
+        for key, label, nprogs, have in rq2:
+            body.append(f"\\multicolumn{{4}}{{@{{}}l}}{{\\emph{{{label}, {nprogs} programs}}}} \\\\")
+            by = {h[2]: h for h in have}
+            for tk, text in want:
+                if tk not in by:
+                    continue
+                cs = [C.confusion(v) for v in C.passes(by[tk][5]).values()]
+                tp, fp, f1 = [c["tp"] for c in cs], [c["fp"] for c in cs], [c["f1"] for c in cs]
+                fmt = lambda xs, f: (f(xs[0]) if f(min(xs)) == f(max(xs)) else f"{f(sum(xs) / len(xs))}\\,({f(min(xs))}--{f(max(xs))})")  # noqa: E731
+                body.append(f"{text} & {fmt(tp, lambda x: f'{x:.1f}'.rstrip('0').rstrip('.'))} & "
+                            f"{fmt(fp, lambda x: f'{x:.1f}'.rstrip('0').rstrip('.'))} & {fmt(f1, lambda x: f'{x:.2f}')} \\\\")
+            body.append("\\midrule")
+        if body and body[-1] == "\\midrule":
+            body.pop()
+        open(os.path.join(gen, "camprq2.tex"), "w").write(
+            head + "% columns: errors found, false reports, F1; a mean over the 10 passes with its range\n" + "\n".join(body) + "\n")
+
+
 def e9():
     """MPI-PRV (experiments/mpiprv/): its own evaluation rerun from its artifact image, correct
     programs that ask it for reorderings no execution has, the check of its Adept Kernel
@@ -4687,6 +5140,7 @@ def main():
            "## E10: NINJA (noise injection)", "", ninja(),
            scale(),
            cluster(),
+           campaign(),
            statistics_section()]
     path = os.path.join(ROOT, "docs", "results.md")
     open(path, "w").write("\n".join(doc))

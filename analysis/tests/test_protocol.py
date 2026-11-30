@@ -1183,5 +1183,90 @@ class Campaign(unittest.TestCase):
         rc, calls = self.run_campaign(("derive-threads", 1))
         self.assertEqual((rc, calls[-1]), (1, "calibrate.py derive-threads"))
 
+
+class Tallies(unittest.TestCase):
+    """experiments/campaign.py: the declared deviations the tables decide (amendments 35 and 42)
+    and the suites' program names."""
+
+    def setUp(self):
+        import campaign
+        self.C = campaign
+
+    def row(self, **kw):
+        r = {"subject": "npbmg", "config": "np32", "version": "bug", "tool": "plain", "setting": "-", "run": "26",
+             "result": "APP-ERROR:-6", "says": "ok", "reported": "False", "failure": "APP-ERROR:-6", "detail": "",
+             "outcome": "tool-failure"}
+        r.update(kw)
+        return r
+
+    def test_heap_check_after_the_end(self):                         # amendment 35
+        C = self.C
+        r = self.row()
+        key = C.run_stem(r, "plain")
+        self.assertEqual(key, ("npbmg_plain", "npbmg-np32-bug-plain---26"))
+        kept = {key: " MG Benchmark Completed."}
+        self.assertEqual(C.outcome35(r, kept, "plain"), "missed")                     # a right norm: no symptom
+        self.assertEqual(C.outcome35(self.row(says="norm 0.5307E-04"), kept, "plain"), "observed-reported")
+        self.assertIsNone(C.outcome35(r, {}, "plain"))                                 # no qualifying output
+        self.assertIsNone(C.outcome35(r, kept, "calibrate"))                           # another block's output
+        self.assertIsNone(C.outcome35(self.row(result="FINISHED"), kept, "plain"))
+        self.assertIsNone(C.outcome35(self.row(tool="must", setting="1.11.2"), kept, "plain"))
+        st = self.row(tool="stretto", setting="traced", reported="True", detail='{"status": "complete"}')
+        kept = {C.run_stem(st, "stretto-traced"): " MG Benchmark Completed."}
+        self.assertEqual(C.outcome35(st, kept, "stretto-traced"), "predicted")
+        self.assertIsNone(C.outcome35(dict(st, detail='{"status": "degraded"}'), kept, "stretto-traced"))
+
+    def test_replay_after_the_end(self):                              # amendment 35, replays
+        C = self.C
+        rp = {"matched": True, "misapplied": "", "ok": False, "result": "APP-ERROR:-6", "says": "norm 0.5307E-04",
+              "symptom": False}
+        ct = {"matched": True, "misapplied": "", "ok": True, "result": "FINISHED", "says": "ok", "symptom": False}
+        r = {"subject": "npbmg", "config": "np32", "run": "1", "outcome": "not-confirmed",
+             "detail": json.dumps({"replay": rp, "control": ct})}
+        kept = {C.replay_stem(r, "replay"): " MG Benchmark Completed."}
+        self.assertEqual(C.verdict35(r, kept), "confirmed")
+        self.assertIsNone(C.verdict35(r, {}))
+        bad = dict(ct, result="APP-ERROR:-6", ok=False)
+        r2 = dict(r, detail=json.dumps({"replay": rp, "control": bad}))
+        self.assertEqual(C.verdict35(r2, kept), "inconclusive")                        # the control did not end correctly
+        kept[C.replay_stem(r2, "control")] = " MG Benchmark Completed."
+        self.assertEqual(C.verdict35(r2, kept), "confirmed")
+
+    def test_kept_outputs_need_the_signature_and_the_end(self):
+        C = self.C
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "outputs-35", "npbmg_plain"))
+            texts = {"a": " MG Benchmark Completed.\n--- stderr\n" + C.SIGNATURE,
+                     "b": " MG Benchmark Completed.\n--- stderr\nmalloc(): unaligned tcache chunk detected",
+                     "c": " Initialization time\n--- stderr\n" + C.SIGNATURE + "\n MG Benchmark Completed."}
+            for k, t in texts.items():
+                with open(os.path.join(d, "outputs-35", "npbmg_plain", k + ".txt"), "w") as fh:
+                    fh.write("cmd\nstatus -6\n--- stdout\n" + t)
+            self.assertEqual(sorted(C.kept_outputs(d)), [("npbmg_plain", "a")])
+
+    def test_mustvc_crash_is_a_tool_failure(self):                   # amendment 42
+        C = self.C
+        r = {"tool": "mustvc", "result": "FINISHED", "script_outcome": "crash", "culprit": "0", "outcome": "missed"}
+        self.assertEqual(C.mustvc_outcome(r), "tool-failure")
+        self.assertEqual(C.mustvc_outcome(dict(r, culprit="2")), "predicted")
+        self.assertIsNone(C.mustvc_outcome(dict(r, outcome="cannot-run")))
+        cell = C.Cell([r, dict(r, script_outcome="ok")], C.mustvc_outcome)
+        self.assertEqual((cell.n, cell.fail, cell.moved, cell.raw["missed"]), (2, 1, 1, 2))
+
+    def test_suite_names_and_tests(self):
+        C = self.C
+        self.assertEqual(C.program({"program": "coll/ArgError-1.c"}), C.program({"name": "coll__ArgError-1"}))
+        self.assertEqual(C.program({"program": "data_race/correct/x.c"}), "data_race__correct__x")
+        self.assertEqual(C.pass_of({"protocol_job": "mbi|115 programs|-|stretto|traced|7"}), 7)
+        c = C.confusion([{"expect": "ERROR", "outcome": "predicted"}, {"expect": "ERROR", "outcome": "missed"},
+                         {"expect": "OK", "outcome": "observed-reported"}, {"label": "correct", "outcome": "missed"}])
+        self.assertEqual((c["tp"], c["fn"], c["fp"], c["tn"]), (1, 1, 1, 1))
+        self.assertAlmostEqual(c["f1"], 0.5)
+        self.assertAlmostEqual(C.fisher(40, 0, 40, 0), 1.0)
+        self.assertAlmostEqual(C.fisher(10, 0, 0, 10), 1.0826e-05, places=8)
+        self.assertEqual(C.word("np4-eager0"), "NpFourEagerZero")
+        self.assertEqual(C.word("mhd3200b-mpich"), "MhdThreeThousandTwoHundredBMpich")
+
+
 if __name__ == "__main__":
     unittest.main()

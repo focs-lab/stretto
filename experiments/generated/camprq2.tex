@@ -1,0 +1,19 @@
+% Written by experiments/tables.py from experiments/protocol/results. Do not edit.
+% columns: errors found, false reports, F1; a mean over the 10 passes with its range
+\multicolumn{4}{@{}l}{\emph{MBI, 115 programs}} \\
+\tool, one traced run & 61 & 0 & 0.97 \\
+\tool, with \Ltwo by re-execution & 61 & 0 & 0.97 \\
+\MUST~1.11.2, one run & 51.7\,(48--56) & 6 & 0.84\,(0.81--0.88) \\
+\MUST~1.11.2 with ThreadSanitizer, one run & 46.9\,(44--49) & 6 & 0.80\,(0.77--0.82) \\
+random delays, one run & 38\,(34--42) & 0 & 0.74\,(0.69--0.79) \\
+random delays, up to 30 runs & 53 & 0 & 0.90 \\
+NINJA, random noise, one run & 38.8\,(36--43) & 0 & 0.75\,(0.71--0.80) \\
+NINJA, random noise, up to 30 runs & 53 & 0 & 0.90 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{MPI-BugBench, 388 programs}} \\
+\tool, one traced run & 212 & 0 & 0.95 \\
+\MUST~1.11.2, one run & 213 & 4 & 0.94 \\
+random delays, one run & 175 & 4 & 0.84 \\
+random delays, up to 30 runs & 175 & 4 & 0.84 \\
+NINJA, random noise, one run & 138.7\,(138--139) & 4 & 0.73 \\
+NINJA, random noise, up to 30 runs & 139 & 4 & 0.73 \\
