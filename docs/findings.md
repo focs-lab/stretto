@@ -878,6 +878,12 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   12 false reports (deadlocks on correct collective races; F1 0.61). CIVL 1.21 has no
   `MPI_Isend`, `MPI_Irecv` or `MPI_Wait` and judges 13 programs (F1 0.14 over all). CIVL needs
   Java 11 (under 17 it rejects every program); ISP's tarball is gone, built from a 0.3.1 mirror.
+- **The fast check's acceptances, rechecked** (1 Dec; README, "The fast check's acceptances,
+  confirmed by the generic check"). With the generic check judging every acceptance of the fast
+  check, at any trace size, the campaign's traces give the same reports: 206 646 accepted items
+  on 1 280 bug traces and 200 532 on 1 120 fix traces, all confirmed with the same horizon, and
+  none of 1 159 fast rejections accepted. SuperLU_DIST's `mhd3200b` traces do not finish in 2 h;
+  there the 81 steals counted as the bug are confirmed alone (`--bug-only`).
 
 ## Not yet traced
 

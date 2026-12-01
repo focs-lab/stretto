@@ -388,6 +388,48 @@ the results section of this README from the tables in `experiments/results/`; ev
 those tables names the code commit that produced it. [`experiments/RUNBOOK.md`](experiments/RUNBOOK.md)
 describes how the runs were made.
 
+### The fast check's acceptances, confirmed by the generic check
+
+The theorems are proved for the generic check. Steals at blocking receives, probe alternatives
+and completion-order alternatives are decided by the fast check, which the report confirms with
+the generic check only on traces of up to 1 000 records; of the uniform campaign's application
+traces only stempy's and Cabana's are that small. [`experiments/generic_recheck.py`](experiments/generic_recheck.py) analyses
+each kept trace of the campaign's counted Stretto rows as the campaign did, with the generic
+check judging every acceptance of the fast check (`analyze(cross_check=True)`, recorded by
+`report.CrossCheckStats`), and with `--rejections` every rejection too. Results:
+[`experiments/results/generic_recheck/`](experiments/results/generic_recheck/), one row per
+subject and version (`acceptances.csv`, `rejections.csv`, `bug-only.csv`) and per trace
+(`*-traces.csv`).
+
+On the 1 360 traces of the bugs' versions (1 Dec 2026, apollo, a cap of 2 h per trace), the
+generic check confirms all 206 646 items the fast check accepted on the 1 280 traces it
+finished, each with the same horizon, in 414 139 checks and 54 422 s; none disagrees, and every
+report and classifier count equals the campaign row's. On the fixes' 1 120 traces (Cabana's
+and `mhd3200b`'s left out) it confirms all 200 532. The fast check rejected 1 159 items on the
+1 132 bug traces judged with `--rejections` (all but 148 of Cabana's): the generic check accepts
+none of them.
+
+| bug | traces | accepted | confirmed | disagreeing | generic check |
+|---|---:|---:|---:|---:|---:|
+| HYPRE 2.10.1 | 80 | 10 889 | 10 889 | 0 | 293 s |
+| HYPRE 3.2.0 | 80 | 7 017 | 7 017 | 0 | 251 s |
+| PETSc on HYPRE 3.2.0 | 80 | 7 668 | 7 668 | 0 | 380 s |
+| deal.II 9.3.0-rc1 | 40 | 23 279 | 23 279 | 0 | 2 406 s |
+| deal.II NBX (8929) | 80 | 38 161 | 38 161 | 0 | 14 082 s |
+| SuperLU_DIST | 320 | 102 693 | 102 693 | 0 | 36 494 s |
+| MFEM 3.3.2 | 80 | 7 681 | 7 681 | 0 | 57 s |
+| LAMMPS | 160 | 7 200 | 7 200 | 0 | 232 s |
+| stempy | 80 | 1 920 | 1 920 | 0 | 2 s |
+| Quantum ESPRESSO | 40 | 138 | 138 | 0 | 224 s |
+| NPB MG, Cabana | 80, 160 | 0 | | | |
+
+The fast check decides none of NPB MG's and Cabana's alternatives: the report judges them with
+the generic check already. SuperLU_DIST's 80 `mhd3200b` traces (82 000 records) do not finish
+within the cap. On 8 of them, 4 per MPI library, the generic check confirmed 1 814 to 1 991
+acceptances each before it, none disagreeing, at about 1.9 s a check; all of them would take 4
+to 7 h a trace. With `--bug-only` it confirms, on all 80, the 81 steals the classifier counts as
+the bug (the fast check accepts each, the generic check with the same horizon).
+
 ## What Stretto reports
 
 | class | meaning | level |
