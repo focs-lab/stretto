@@ -4073,6 +4073,13 @@ def _camp_num(name: str, c) -> None:
     num(name + "Moved", c.moved)
     if _failed(c):
         num(name + "Failed", 1)
+        why = {r.get("failure") or r.get("result") or "" for r in c.rows if r["outcome"] == "tool-failure"}
+        if len(why) == 1:          # one reason for every failure: the paper can name it
+            why = why.pop()
+            num(name + "FailedReason", why.replace("_", "\\_"))
+            m = re.fullmatch(r"APP-ERROR:(\d+)", why)
+            if m:
+                num(name + "FailedStatus", m.group(1))
     ci(name, c.k, c.n)
 
 
