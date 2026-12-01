@@ -1,0 +1,21 @@
+job 1233412 on xcni0, 4 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	pmix 	pmi2 	cray_shasta specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-30T16:49:26Z)
+xcni0 shared
+== build (2026-11-30T16:49:26Z)
+MPI family openmpi, wrapper /usr/bin/mpicc.openmpi (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0), C compiler /usr/bin/gcc
+launcher: /usr/bin/mpirun (mpirun (Open MPI) 4.1.6)
+python 3.12.3
+-rwxr-xr-x 1 paznikov rstaff  703688 Dec  1 00:49 replay/bin/openmpi/libstretto-pin.so
+-rwxr-xr-x 1 paznikov rstaff 1243624 Dec  1 00:49 tracer/bin/openmpi/libstretto-trace.so
+              - replay: STRETTO_PIN=0:0:2
+findings by call site of the changed receive or probe (1 sites):
+  main+0x138b: L1+SP:1c 1, L1+SP:1d 1, L1:1f 1
+MPI family mpich, wrapper ~/opt/mpich-4.2.0-ubuntu/bin/mpicc.mpich (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0), C compiler /usr/bin/gcc
+launcher: /usr/bin/mpirun (mpirun (Open MPI) 4.1.6)
+python 3.12.3
+-rwxr-xr-x 1 paznikov rstaff  913592 Dec  1 00:49 replay/bin/mpich/libstretto-pin.so
+-rwxr-xr-x 1 paznikov rstaff 1507872 Dec  1 00:49 tracer/bin/mpich/libstretto-trace.so
+              - replay: STRETTO_PIN=0:0:2
+findings by call site of the changed receive or probe (1 sites):
+  main+0x137c: L1+SP:1c 1, L1+SP:1d 1, L1:1f 1

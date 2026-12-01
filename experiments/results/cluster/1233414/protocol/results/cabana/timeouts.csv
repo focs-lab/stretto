@@ -1,0 +1,7 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+cabana,np4,delays,D50,10,1.1,30,0,FINISHED=10,7c04da4,
+cabana,np4,plain,-,10,0.5,30,0,FINISHED=10,7c04da4,
+cabana,np4,stretto,traced,10,0.5,30,0,FINISHED=10,7c04da4,
+cabana,np4-repeat2,delays,D50,10,1.9,30,0,FINISHED=10,7c04da4,
+cabana,np4-repeat2,plain,-,10,0.5,30,0,FINISHED=10,7c04da4,
+cabana,np4-repeat2,stretto,traced,10,0.5,30,0,FINISHED=10,7c04da4,
