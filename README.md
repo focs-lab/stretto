@@ -219,7 +219,8 @@ matched their pins and 118 finished, as did 118 controls. With NPB MG's ranks sp
 four nodes, 1 of 5 plain runs showed its bug, every traced run predicted it, and
 9 of 10 replays confirmed it. MG's analysis took 12 470 s at 64 ranks and did not end
 within 12 h at 256: each of its receives is a nonblocking wildcard, which the generic check judges at every
-threshold. AMG's took 7 423 s at 128 ranks. 12 of 250 runs did not finish, all at 128 or 256 ranks.
+threshold; since 1 Dec the same analysis takes 45 s at 64 ranks on one host, with the same reports
+(`experiments/RUNBOOK.md`). AMG's took 7 423 s at 128 ranks. 12 of 250 runs did not finish, all at 128 or 256 ranks.
 
 The campaign's NINJA and MUST columns on 2 or 3 nodes: 14 of 326 cells differ from one machine's
 after Holm's correction, 13 of them higher on the nodes (43 cells, in which the tool failed in
