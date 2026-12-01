@@ -2806,8 +2806,10 @@ class C_CheckProfile(unittest.TestCase):
         out += [(t.observed, set(), "L1", wait_kw(*w)) for w in wait_items(t, hb)]
         return out
 
-    def test_equals_check_at_every_threshold(self):
-        from stretto.feasible import check_profile
+    def corpus(self):
+        """Random runs of irecv_sizes_trace's and random_probe_trace's shapes, E6's programs,
+        the same with receives withdrawn by a cancel and with several threads, and the golden
+        traces."""
         rng = __import__("random").Random(20261029)
         traces = [irecv_sizes_trace(rng, rng.choice([2, 3, 4]), rng.randint(3, 7)) for _ in range(30)]
         traces += [random_probe_trace(rng, rng.choice([3, 4, 5]), rounds=2, shapes=True, polls=True) for _ in range(15)]
@@ -2820,24 +2822,29 @@ class C_CheckProfile(unittest.TestCase):
         goldens = [T.load(os.path.join(here, mpi, d)) for mpi in ("openmpi", "mpich")
                    for d in sorted(os.listdir(os.path.join(here, mpi)))]
         traces += goldens
+        return traces
+
+    def test_equals_check_at_every_threshold(self):
+        from stretto.feasible import check_profile
+        traces = self.corpus()
         self.assertGreater(sum(1 for t in traces if t.withdrawn()), 10)
         self.assertGreater(sum(1 for t in traces if t.multi), 20)
         from collections import Counter
         from unittest import mock
         import stretto.feasible as F
         n, shapes, closures = 0, Counter(), [0]
-        real_horizon = F._horizon
+        real_judge = F._judge
 
-        def horizon(*a, **k):
+        def judge(*a, **k):                  # one per horizon of the profile
             closures[0] += 1
-            return real_horizon(*a, **k)
+            return real_judge(*a, **k)
 
         for i, t in enumerate(traces):
             bps = breakpoints(t) + [None]
             for M, changed, mode, kw in self.items(t):
                 for floor in (0, len(bps) // 2):
                     closures[0] = 0
-                    with mock.patch.object(F, "_horizon", horizon):
+                    with mock.patch.object(F, "_judge", judge):
                         got = check_profile(t, M, changed, bps[floor:], mode, **kw)
                     shapes["several runs of thresholds"] += closures[0] > 1
                     self.assertEqual(list(got), list(dict.fromkeys(bps[floor:])))
@@ -2881,7 +2888,7 @@ class C_CheckProfile(unittest.TestCase):
         self.assertGreaterEqual(len(alts), 60)
         calls = {"profiles": 0, "closures": 0, "graphs": 0}
         inside = [False]
-        real_profile, real_cut, real_graph = R.check_profile, F.compute_cut, F.build_graph
+        real_profile, real_cut, real_cuts, real_graph = R.check_profile, F.compute_cut, F.compute_cuts, F.build_graph
 
         def profile(*a, **k):
             calls["profiles"] += 1
@@ -2898,13 +2905,16 @@ class C_CheckProfile(unittest.TestCase):
             return g
 
         with mock.patch.object(R, "check_profile", profile), mock.patch.object(F, "compute_cut", counted("closures", real_cut)), \
+                mock.patch.object(F, "compute_cuts", counted("closures", real_cuts)), \
                 mock.patch.object(F, "build_graph", counted("graphs", real_graph)):
             rep = analyze(t, with_sp=False)
         # one closure and one graph search per threshold would be len(alts) * len(bps) of each
         # (29 184); on 29 Oct 2026 it took 1 993 closures (an alternative's horizon changes
-        # where its observed message, left without a receive, stops blocking) and 1 432 searches
+        # where its observed message, left without a receive, stops blocking) and 1 432 searches;
+        # on 1 Dec 2026, one closure per profile continued over its thresholds
+        # (horizon.compute_cuts)
         self.assertEqual(calls["profiles"], len(alts))
-        self.assertLessEqual(calls["closures"], 3 * len(alts))
+        self.assertEqual(calls["closures"], len(alts))
         self.assertLessEqual(calls["graphs"], 2 * len(alts))
         self.assertGreater(len(rep.findings), 100)
 

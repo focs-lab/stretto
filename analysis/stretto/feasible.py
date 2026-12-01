@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
-from .horizon import closure_index, compute_cut, witness_kept
+from .horizon import closure_index, compute_cut, compute_cuts, witness_kept
 from .matching import Overlay, affected_ranks, build_graph, matching_order_ok
 from .trace import Key, Trace
 
@@ -112,6 +112,16 @@ def _horizon(t: Trace, M: Dict[Key, Key], changed, B: Optional[int], mode: str =
     deprived: Set[Key] = set()
     cut = compute_cut(t, M, set(changed), B, mode, changed_probes, hangs, changed_events, issued, probe_alt, bounds,
                       deprived, sensitive, caps, index)
+    return _judge(t, M, changed, mode, cut, hangs, issued, deprived, changed_probes, probe_alt, changed_events,
+                  must_issue, must_match)
+
+
+def _judge(t: Trace, M: Dict[Key, Key], changed, mode: str, cut: Dict[int, int], hangs: Dict[int, str],
+           issued: Dict[int, int], deprived: Set[Key], changed_probes: Set[Key] = frozenset(),
+           probe_alt: Optional[Dict[Key, Key]] = None, changed_events: Set[Tuple[int, int]] = frozenset(),
+           must_issue: Iterable[Key] = (), must_match: Iterable[Key] = ()):
+    """_horizon after the closure: the checks on the kept prefix before the constraint graph,
+    which do not depend on B."""
     M = without(M, deprived)
     # SP mode only: the continuation is fixed, so a cut operation is one its rank never completes.
     # The matching may still be realisable (the run then deadlocks): feasible says the former,
@@ -196,6 +206,11 @@ def check_profile(t: Trace, M: Dict[Key, Key], changed, Bs: List[Optional[int]],
     nearly every size, so each threshold was a run of its own, and the 1f alternatives had
     5.25 graph searches each, most of them of a horizon the previous threshold had (33 of 41
     in a sample of ten); the searches grew with the processes faster than the alternatives.
+    Since 1 Dec 2026, in L1 mode on a trace of one chain per rank, the runs are the
+    thresholds with one horizon, from one closure continued downwards from the greatest
+    threshold (horizon.compute_cuts: its work is that of one closure at the least), and the
+    checks before the graph run once per horizon (_judge); MG's alternatives had about five
+    horizons over 14 to 17 thresholds, and a closure at each threshold was most of their cost.
     The verdicts are check()'s, except that one at a cyclic threshold whose graph was not
     searched has no cycle (Verdict.cycle None); the profiles read only Verdict.feasible and,
     at B = None, Verdict.reason, and None is searched whenever it is cyclic."""
@@ -211,22 +226,7 @@ def check_profile(t: Trace, M: Dict[Key, Key], changed, Bs: List[Optional[int]],
     index = closure_index(t, M, hkw.get("changed_probes", frozenset()), hkw.get("probe_alt")) \
         if _invalid(t, M) is None else None
     acyclic = None              # the latest horizon whose graph is acyclic at a threshold of its run
-    i = 0
-    while i < len(order):
-        B = order[i]
-        sensitive: List = []
-        h = _horizon(t, M, changed, B, mode, sensitive=sensitive, index=index, **hkw)
-        # the run of thresholds from B on at which every send asked about blocks as at B: below
-        # the least size above B of those that can block at all (send_blocks: s.bytes > B)
-        above = [s.bytes for s in sensitive if not s.rendezvous_always and not s.never_blocks
-                 and B is not None and s.bytes > B]
-        hi = min(above) if above else None
-        j = i + 1
-        while j < len(order) and order[j] is not None and (hi is None or order[j] < hi):
-            j += 1
-        if j < len(order) and order[j] is None and hi is None:
-            j += 1                                   # nothing asked about blocks at B: inf too
-        run = order[i:j]
+    for run, h in _runs(t, M, changed, order, mode, index, hkw):
         if isinstance(h, Verdict):
             for x in run:
                 out[x] = Verdict(h.feasible, h.reason, dict(h.cut) if h.cut is not None else None)
@@ -258,8 +258,49 @@ def check_profile(t: Trace, M: Dict[Key, Key], changed, Bs: List[Optional[int]],
                 acyclic = same
             for k, x in enumerate(run):
                 out[x] = h.verdict(None) if k >= first else h.verdict(cyc.get(k) or [], cyclic=True)
-        i = j
     return out
+
+
+def _runs(t: Trace, M: Dict[Key, Key], changed, order: List[Optional[int]], mode: str, index: Optional[tuple],
+          hkw: dict):
+    """check_profile's runs of thresholds, ascending: (thresholds, the horizon or Verdict of
+    _horizon at each of them). In L1 mode on a trace of one chain per rank, from one closure
+    continued downwards from the greatest threshold (horizon.compute_cuts), a run being the
+    thresholds with one horizon; otherwise from a closure per run, a run being the thresholds
+    at which the sends the closure asked about block as at its least."""
+    finite = [B for B in order if B is not None]
+    if index is not None and mode == "L1" and not t.multi and finite == sorted(finite) \
+            and (None not in order or order[-1] is None):
+        jkw = {k: v for k, v in hkw.items() if k != "bounds"}
+        snaps = list(compute_cuts(t, M, set(changed), order[::-1], hkw.get("changed_probes", frozenset()),
+                                  hkw.get("changed_events", frozenset()), hkw.get("probe_alt"), hkw.get("bounds"),
+                                  index))[::-1]
+        i = 0
+        while i < len(order):
+            j = i + 1
+            while j < len(order) and snaps[j] == snaps[i]:
+                j += 1
+            cut, issued, deprived = snaps[i]
+            yield order[i:j], _judge(t, M, changed, mode, cut, {}, issued, deprived, **jkw)
+            i = j
+        return
+    i = 0
+    while i < len(order):
+        B = order[i]
+        sensitive: List = []
+        h = _horizon(t, M, changed, B, mode, sensitive=sensitive, index=index, **hkw)
+        # the run of thresholds from B on at which every send asked about blocks as at B: below
+        # the least size above B of those that can block at all (send_blocks: s.bytes > B)
+        above = [s.bytes for s in sensitive if not s.rendezvous_always and not s.never_blocks
+                 and B is not None and s.bytes > B]
+        hi = min(above) if above else None
+        j = i + 1
+        while j < len(order) and order[j] is not None and (hi is None or order[j] < hi):
+            j += 1
+        if j < len(order) and order[j] is None and hi is None:
+            j += 1                                   # nothing asked about blocks at B: inf too
+        yield order[i:j], h
+        i = j
 
 
 def observed_feasible_at(t: Trace, B: Optional[int], strong_only: bool = True) -> Verdict:

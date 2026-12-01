@@ -126,6 +126,41 @@ def compute_cut(t: Trace, M: Dict[Key, Key], changed: Set[Key], B: Optional[int]
                 issued: Optional[Dict[int, int]] = None, probe_alt: Optional[Dict[Key, Key]] = None,
                 bounds=None, deprived: Optional[Set[Key]] = None, sensitive: Optional[List] = None,
                 caps: Optional[Dict[int, int]] = None, index: Optional[tuple] = None) -> Dict[int, int]:
+    """The horizon closure at threshold B (_closures, below)."""
+    return next(_closures(t, M, changed, [B], mode, changed_probes, hangs, changed_events, issued, probe_alt, bounds,
+                          deprived, sensitive, caps, index))
+
+
+def compute_cuts(t: Trace, M: Dict[Key, Key], changed: Set[Key], Bs: List[Optional[int]],
+                 changed_probes: Set[Key] = frozenset(), changed_events: Set[Tuple[int, int]] = frozenset(),
+                 probe_alt: Optional[Dict[Key, Key]] = None, bounds=None, index: Optional[tuple] = None):
+    """The L1 horizon closure at each threshold of Bs, which descend (None, infinity, first),
+    on a trace of one chain per rank: for each, (cut, issued, deprived) as compute_cut gives
+    them. One closure, continued from each threshold to the next: B enters the closure at
+    rule 3 only (a send that blocks at B), a send that blocks at B blocks at every smaller
+    threshold, and the cuts only decrease, so the fixpoint at a threshold lies below the one
+    at a greater threshold, and the closure reaches it from there by firing rule 3 at the
+    sends it asked about there and that block from here on, then running its worklist. Each
+    rule is monotone (a smaller cut and more deprived receives make it lower at least as
+    far), so from any state above the greatest fixpoint the worklist stays above it and stops
+    at it: the cuts and the issued sends are compute_cut's at that threshold, and so are the
+    deprived receives still posted, whatever order the steps took (_posted_only). The work is
+    one closure at the greatest threshold and, below it, the records each threshold removes,
+    instead of a closure per threshold: NPB MG's steals at nonblocking receives, judged at
+    every breakpoint (feasible.check_profile), spent most of their time in these closures.
+    Not for SP mode, whose hangs record the first reason that reached a rank, nor for traces
+    of several chains, whose rule 8 records the synchronisation points a chain waits for in
+    the order the closure met them: both depend on the order of the steps."""
+    return _closures(t, M, changed, list(Bs), "L1", changed_probes, None, changed_events, None, probe_alt, bounds,
+                     None, None, None, index)
+
+
+def _closures(t: Trace, M: Dict[Key, Key], changed: Set[Key], Bs: List[Optional[int]], mode: str = "L1",
+              changed_probes: Set[Key] = frozenset(), hangs: Optional[Dict[int, str]] = None,
+              changed_events: Set[Tuple[int, int]] = frozenset(),
+              issued: Optional[Dict[int, int]] = None, probe_alt: Optional[Dict[Key, Key]] = None,
+              bounds=None, deprived: Optional[Set[Key]] = None, sensitive: Optional[List] = None,
+              caps: Optional[Dict[int, int]] = None, index: Optional[tuple] = None):
     """The horizon closure as a worklist: every rule is evaluated once at the start and then
     only where an input of its condition changed, which happens when a record loses its
     issue (each record does so at most once, since cuts only decrease) or a receive is
@@ -155,7 +190,14 @@ def compute_cut(t: Trace, M: Dict[Key, Key], changed: Set[Key], B: Optional[int]
     it waits there for a lock that a chain of the horizon holds to its end).
 
     index: closure_index(t, M, changed_probes, probe_alt), passed by a caller that closes
-    the same matching at several thresholds (feasible.check_profile)."""
+    the same matching at several thresholds (feasible.check_profile).
+
+    Bs: the thresholds, descending; with one, a generator of compute_cut's result, with
+    several, of compute_cuts' (whose conditions it assumes: the caller's)."""
+    B = Bs[0]
+    # with several thresholds, the sends rule 3 asked about while they did not block, with
+    # their receive, to be asked again at the thresholds at which they block
+    deferred: Optional[List] = [] if len(Bs) > 1 else None
     cut: Dict[int, int] = {rank: len(recs) for rank, recs in t.ranks.items()}
     if issued is None:
         issued = {}
@@ -322,6 +364,8 @@ def compute_cut(t: Trace, M: Dict[Key, Key], changed: Set[Key], B: Optional[int]
                 sensitive.append(s)
             if send_blocks(s, B):
                 lower(*s.complete_at(), lambda: f"{s} never completes: rendezvous with no posted receive", s.complete_at() == (s.rank, s.idx))
+            elif deferred is not None:
+                deferred.append((s, rk))
 
     def rule7(s, rk) -> None:            # a ready send needs its receive posted
         issued_now = kept(s.rank, s.idx) or issued.get(s.rank) == s.idx
@@ -361,38 +405,53 @@ def compute_cut(t: Trace, M: Dict[Key, Key], changed: Set[Key], B: Optional[int]
             rule7(s, None)
     for cs in sets.values():
         rule4(cs)
-    while work:
-        rank, lo, hi, kept_issue = work.pop()
+
+    def drain() -> None:
+        while work:
+            rank, lo, hi, kept_issue = work.pop()
+            if sync_out:
+                rule8(rank)
+            for idx in range(lo, hi):
+                s = send_at.get((rank, idx))
+                if s is not None:
+                    rk = recv_of.get(s.key)
+                    if rk is not None:
+                        rule2(t.recvs[rk])                       # rule 2 asks for the send's record
+                        if not (idx == lo and kept_issue):
+                            rule6(t.recvs[rk])                   # rule 6 for its issue
+                    for p in probes_seeing.get(s.key, ()):        # rule 5: the probe saw a message now gone
+                        if idx == lo and kept_issue:
+                            break                                # the send's call is kept: still issued
+                        if kept(p.rank, p.idx):
+                            lower(p.rank, p.idx, lambda p=p, s=s: f"{p} observes another message: {s} is never issued")
+                x = recv_at.get((rank, idx))
+                if x is not None:
+                    sk = M.get(x.key)
+                    if sk is not None:
+                        rule3(t.sends[sk], x.key)
+                        rule7(t.sends[sk], x.key)
+                c = coll_at.get((rank, idx))
+                if c is not None:
+                    rule4(sets[(c.comm, c.ordinal)])
+
+    drain()
+    if deferred is None:
+        _posted_only(t, cut, deprived)
         if sync_out:
-            rule8(rank)
-        for idx in range(lo, hi):
-            s = send_at.get((rank, idx))
-            if s is not None:
-                rk = recv_of.get(s.key)
-                if rk is not None:
-                    rule2(t.recvs[rk])                       # rule 2 asks for the send's record
-                    if not (idx == lo and kept_issue):
-                        rule6(t.recvs[rk])                   # rule 6 for its issue
-                for p in probes_seeing.get(s.key, ()):        # rule 5: the probe saw a message now gone
-                    if idx == lo and kept_issue:
-                        break                                # the send's call is kept: still issued
-                    if kept(p.rank, p.idx):
-                        lower(p.rank, p.idx, lambda p=p, s=s: f"{p} observes another message: {s} is never issued")
-            x = recv_at.get((rank, idx))
-            if x is not None:
-                sk = M.get(x.key)
-                if sk is not None:
-                    rule3(t.sends[sk], x.key)
-                    rule7(t.sends[sk], x.key)
-            c = coll_at.get((rank, idx))
-            if c is not None:
-                rule4(sets[(c.comm, c.ordinal)])
-    _posted_only(t, cut, deprived)
-    if sync_out:
-        cut = Cut(cut)
-        cut.dead = dict(dead)            # which chains do not reach the gap at their cut (rule 1, rule 8)
-        cut.blockers = {c: (list(v) if v is not None else None) for c, v in blockers.items()}
-    return cut
+            cut = Cut(cut)
+            cut.dead = dict(dead)            # which chains do not reach the gap at their cut (rule 1, rule 8)
+            cut.blockers = {c: (list(v) if v is not None else None) for c, v in blockers.items()}
+        yield cut
+        return
+    yield dict(cut), dict(issued), {k for k in deprived if t.recvs[k].idx < cut[k[0]]}
+    for B in Bs[1:]:
+        due = [x for x in deferred if send_blocks(x[0], B)]
+        if due:
+            deferred = [x for x in deferred if not send_blocks(x[0], B)]
+            for s, rk in due:
+                rule3(s, rk)
+            drain()
+        yield dict(cut), dict(issued), {k for k in deprived if t.recvs[k].idx < cut[k[0]]}
 
 
 def compute_cut_fixpoint(t: Trace, M: Dict[Key, Key], changed: Set[Key], B: Optional[int], mode: str = "L1",
