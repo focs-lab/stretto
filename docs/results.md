@@ -2678,6 +2678,8 @@ of 40 replayed when there are more, each with its control; the verdicts by the s
 | LAMMPS | np8 | 40 | 0 | 0 | 0 | 0 | 0 |  |
 | LAMMPS | np8-eager0 | 40 | 0 | 0 | 0 | 0 | 0 |  |
 
+All bugs: 772 alternatives replayed, 689 confirmed, 20 not confirmed (in 4 of the 11 bugs with replays) and 63 inconclusive (in 6).
+
 Appendix settings (RULE.md 2.4): NINJA's system-centric and application-centric modes, HYPRE 2.10.1's
 1.2 s random setting and the runs with the library loaded and no noise; the fix's revealed runs beside.
 

@@ -4058,6 +4058,8 @@ def _camp_applications(C, kept) -> list:
     cost, cost_rate = [], []
     fa_rows, pred_rows, rep_rows, app_rows, serial_rows = [], [], [], [], []
     moved35 = 0
+    rep_all = collections.Counter()      # the replays of every bug, by verdict
+    rep_subjects = collections.Counter()  # the bugs with a replay of each verdict
     for subj, key, label in C.BUGS:
         cells = C.application(subj, kept=kept)
         moved35 += sum(c.moved for c in cells.values())
@@ -4128,6 +4130,8 @@ def _camp_applications(C, kept) -> list:
             num(f"Camp{key}ReplayInconclusive", tot["inconclusive"])
             if tot["n"]:
                 ci(f"Camp{key}ReplayConfirmed", tot["confirmed"], tot["n"])
+            rep_all.update(tot)
+            rep_subjects.update(k for k in ("n", "confirmed", "not-confirmed", "inconclusive") if tot[k])
         # the appendix settings, and the counts without amendment 35
         for cfg in configs:
             for t, s, tk in C.APPENDIX:
@@ -4156,6 +4160,18 @@ def _camp_applications(C, kept) -> list:
             "(pins matched, the predicted outcome, the control correct). *moved*: verdicts amendment 35 changed.", "",
             "| bug | configuration | traces | distinct alternatives | replayed | confirmed | not confirmed | inconclusive | moved |",
             "|---|---|---|---|---|---|---|---|---|"] + rep_rows
+    if rep_all["n"]:
+        for k, name in (("n", "Replayed"), ("confirmed", "Confirmed"), ("not-confirmed", "Not"),
+                        ("inconclusive", "Inconclusive"), ("distinct", "Distinct")):
+            num(f"CampReplayAll{name}", rep_all[k])
+        for k, name in (("n", "Replayed"), ("not-confirmed", "Not"), ("inconclusive", "Inconclusive")):
+            num(f"CampReplayAll{name}Bugs", rep_subjects[k])
+        num("CampReplayAllNotOrInconclusive", rep_all["not-confirmed"] + rep_all["inconclusive"])
+        ci("CampReplayAllConfirmed", rep_all["confirmed"], rep_all["n"])
+        out += ["", f"All bugs: {rep_all['n']} alternatives replayed, {rep_all['confirmed']} confirmed, "
+                f"{rep_all['not-confirmed']} not confirmed (in {rep_subjects['not-confirmed']} of the "
+                f"{rep_subjects['n']} bugs with replays) and {rep_all['inconclusive']} inconclusive (in "
+                f"{rep_subjects['inconclusive']})."]
     out += ["", "Appendix settings (RULE.md 2.4): NINJA's system-centric and application-centric modes, HYPRE 2.10.1's",
             "1.2 s random setting and the runs with the library loaded and no noise; the fix's revealed runs beside.", "",
             "| bug | configuration | setting | bug | fix |", "|---|---|---|---|---|"] + app_rows
