@@ -163,6 +163,42 @@ class C3_CollectiveShapes(unittest.TestCase):
         # non-root 0 may leave the reduce at once (root-in shape): feasible.
         self.assertTrue(observed_feasible_at(t2, None).feasible)
 
+    def test_neighbor_waits_for_its_sources_only(self):
+        """A neighbourhood collective (shape 'in') completes once its in-neighbours issued it:
+        rank 1, whose only source is rank 2, can leave it while rank 0 is still blocked in a
+        rendezvous send to rank 1; with rank 0 among its sources it cannot, nor without
+        recorded sources (then it synchronises everyone, as a barrier)."""
+        def nb(srcs, name="neighbor_alltoall"):
+            d = coll(name)
+            if srcs is not None:
+                d["srcs"] = list(srcs)
+            return d
+        for name in ("neighbor_alltoall", "ineighbor_alltoallv"):
+            def mkt(src1):
+                c = [nb(s, name) for s in ([2], src1, [0, 1])]
+                if name.startswith("i"):
+                    for q, x in enumerate(c):
+                        x["req"] = 50
+                    w = [wait((50, -1, -1)) for _ in c]
+                    return mk({0: [send(1, 1, 250), c[0], w[0]], 1: [c[1], w[1], recv(0, 1, 0, 1, 250)],
+                               2: [c[2], w[2]]})
+                return mk({0: [send(1, 1, 250), c[0]], 1: [c[1], recv(0, 1, 0, 1, 250)], 2: [c[2]]})
+            self.assertTrue(observed_feasible_at(mkt([2]), 0).feasible, name)
+            self.assertFalse(observed_feasible_at(mkt([0]), 0).feasible, name)
+            self.assertFalse(observed_feasible_at(mkt(None), 0).feasible, name)
+            for src1 in ([2], [0], None):
+                self.assertTrue(observed_feasible_at(mkt(src1), None).feasible, name)
+            self.assertEqual(analyze(mkt([2]), with_sp=True).by_class("2-buffering"), [], name)
+            self.assertEqual(len(analyze(mkt([0]), with_sp=True).by_class("2-buffering")), 1, name)
+
+    def test_neighbor_sources_are_world_ranks(self):
+        """srcs are comm ranks in the record and world ranks in the trace."""
+        g = comm("dist_graph_adjacent", [2, 0, 1])
+        def nb(srcs):
+            return {**coll("neighbor_allgather", comm=2), "srcs": srcs}
+        t = mk({0: [g, nb([0])], 1: [g, nb([1])], 2: [g, nb([])]})
+        self.assertEqual({c.proc: c.srcs for c in t.colls}, {0: (2,), 1: (0,), 2: ()})
+
 
 class C4_SendModes(unittest.TestCase):
     def test_ssend_head_to_head_never_feasible(self):

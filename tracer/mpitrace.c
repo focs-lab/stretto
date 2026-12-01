@@ -2547,8 +2547,8 @@ int MPI_Intercomm_merge(MPI_Comm inter, int high, MPI_Comm *n) { GUARD; int rc =
 int MPI_Comm_dup_with_info(MPI_Comm c, MPI_Info info, MPI_Comm *n) { GUARD; int rc = PMPI_Comm_dup_with_info(c, info, n); REG("dup", c, n); return rc; }
 
 /* ------------------------------------------------------- outside the model
-   Communication the analysis does not model: one-sided windows, neighbourhood collectives,
-   dynamic processes, generalised requests, MPI-IO and the MPI-4 calls below. Each call writes an
+   Communication the analysis does not model: one-sided windows, persistent neighbourhood
+   collectives, dynamic processes, generalised requests, MPI-IO and the MPI-4 calls below. Each call writes an
    "unmodelled" record, so that the loader knows the trace is not a complete record of the
    run's communication and the analysis reports observed findings only (the premise of
    theorem T1 in docs/model.md). */
@@ -2558,16 +2558,68 @@ int MPI_Win_create(void *base, MPI_Aint size, int du, MPI_Info info, MPI_Comm co
 int MPI_Win_allocate(MPI_Aint size, int du, MPI_Info info, MPI_Comm comm, void *base, MPI_Win *win) { UNMODELLED("Win_allocate", PMPI_Win_allocate(size, du, info, comm, base, win)); }
 int MPI_Win_allocate_shared(MPI_Aint size, int du, MPI_Info info, MPI_Comm comm, void *base, MPI_Win *win) { UNMODELLED("Win_allocate_shared", PMPI_Win_allocate_shared(size, du, info, comm, base, win)); }
 int MPI_Win_create_dynamic(MPI_Info info, MPI_Comm comm, MPI_Win *win) { UNMODELLED("Win_create_dynamic", PMPI_Win_create_dynamic(info, comm, win)); }
-int MPI_Neighbor_allgather(const void *s, int sn, MPI_Datatype sdt, void *r, int rn, MPI_Datatype rdt, MPI_Comm comm) { UNMODELLED("Neighbor_allgather", PMPI_Neighbor_allgather(s, sn, sdt, r, rn, rdt, comm)); }
-int MPI_Neighbor_allgatherv(const void *s, int sn, MPI_Datatype sdt, void *r, const int rc_[], const int d[], MPI_Datatype rdt, MPI_Comm comm) { UNMODELLED("Neighbor_allgatherv", PMPI_Neighbor_allgatherv(s, sn, sdt, r, rc_, d, rdt, comm)); }
-int MPI_Neighbor_alltoall(const void *s, int sn, MPI_Datatype sdt, void *r, int rn, MPI_Datatype rdt, MPI_Comm comm) { UNMODELLED("Neighbor_alltoall", PMPI_Neighbor_alltoall(s, sn, sdt, r, rn, rdt, comm)); }
-int MPI_Neighbor_alltoallv(const void *s, const int sc[], const int sd[], MPI_Datatype sdt, void *r, const int rc_[], const int rd[], MPI_Datatype rdt, MPI_Comm comm) { UNMODELLED("Neighbor_alltoallv", PMPI_Neighbor_alltoallv(s, sc, sd, sdt, r, rc_, rd, rdt, comm)); }
-int MPI_Neighbor_alltoallw(const void *s, const int sc[], const MPI_Aint sd[], const MPI_Datatype sdt[], void *r, const int rc_[], const MPI_Aint rd[], const MPI_Datatype rdt[], MPI_Comm comm) { UNMODELLED("Neighbor_alltoallw", PMPI_Neighbor_alltoallw(s, sc, sd, sdt, r, rc_, rd, rdt, comm)); }
-int MPI_Ineighbor_allgather(const void *s, int sn, MPI_Datatype sdt, void *r, int rn, MPI_Datatype rdt, MPI_Comm comm, MPI_Request *req) { UNMODELLED("Ineighbor_allgather", PMPI_Ineighbor_allgather(s, sn, sdt, r, rn, rdt, comm, req)); }
-int MPI_Ineighbor_allgatherv(const void *s, int sn, MPI_Datatype sdt, void *r, const int rc_[], const int d[], MPI_Datatype rdt, MPI_Comm comm, MPI_Request *req) { UNMODELLED("Ineighbor_allgatherv", PMPI_Ineighbor_allgatherv(s, sn, sdt, r, rc_, d, rdt, comm, req)); }
-int MPI_Ineighbor_alltoall(const void *s, int sn, MPI_Datatype sdt, void *r, int rn, MPI_Datatype rdt, MPI_Comm comm, MPI_Request *req) { UNMODELLED("Ineighbor_alltoall", PMPI_Ineighbor_alltoall(s, sn, sdt, r, rn, rdt, comm, req)); }
-int MPI_Ineighbor_alltoallv(const void *s, const int sc[], const int sd[], MPI_Datatype sdt, void *r, const int rc_[], const int rd[], MPI_Datatype rdt, MPI_Comm comm, MPI_Request *req) { UNMODELLED("Ineighbor_alltoallv", PMPI_Ineighbor_alltoallv(s, sc, sd, sdt, r, rc_, rd, rdt, comm, req)); }
-int MPI_Ineighbor_alltoallw(const void *s, const int sc[], const MPI_Aint sd[], const MPI_Datatype sdt[], void *r, const int rc_[], const MPI_Aint rd[], const MPI_Datatype rdt[], MPI_Comm comm, MPI_Request *req) { UNMODELLED("Ineighbor_alltoallw", PMPI_Ineighbor_alltoallw(s, sc, sd, sdt, r, rc_, rd, rdt, comm, req)); }
+/* Neighbourhood collectives (MPI 4.1 section 8.6): a collective of the communicator whose
+   process receives from its in-neighbours only, recorded as a collective with "srcs", the comm
+   ranks of those sources (the analysis's shape 'in': each member waits for the issue of its
+   sources). The sources are the topology's: a distributed graph's in-edges, a graph's
+   neighbours, and a Cartesian grid's two neighbours per dimension (MPI_PROC_NULL left out). The
+   persistent forms (MPI-4) stay unmodelled. */
+static void nbr_srcs(rec_t *b, MPI_Comm comm) {
+    int st = MPI_UNDEFINED, n = 0, *v = NULL;
+    PMPI_Topo_test(comm, &st);
+    if (st == MPI_DIST_GRAPH) {
+        int in = 0, out = 0, w = 0;
+        PMPI_Dist_graph_neighbors_count(comm, &in, &out, &w);
+        v = malloc(sizeof(int) * (in + out + 1) * 2);
+        int *dst = v + in + 1, *sw = dst + out + 1, *dw = sw + in;
+        PMPI_Dist_graph_neighbors(comm, in, v, w ? sw : MPI_UNWEIGHTED, out, dst, w ? dw : MPI_UNWEIGHTED);
+        n = in;
+    } else if (st == MPI_GRAPH) {
+        int me = 0;
+        PMPI_Comm_rank(comm, &me);
+        PMPI_Graph_neighbors_count(comm, me, &n);
+        v = malloc(sizeof(int) * (n + 1));
+        PMPI_Graph_neighbors(comm, me, n, v);
+    } else if (st == MPI_CART) {
+        int nd = 0;
+        PMPI_Cartdim_get(comm, &nd);
+        v = malloc(sizeof(int) * (2 * nd + 1));
+        for (int d = 0; d < nd; d++) {
+            int a, c;
+            PMPI_Cart_shift(comm, d, 1, &a, &c);
+            if (a != MPI_PROC_NULL) v[n++] = a;
+            if (c != MPI_PROC_NULL) v[n++] = c;
+        }
+    } else {
+        return;   /* no topology (the call fails): no srcs, and the analysis synchronises everyone */
+    }
+    rb_printf(b, ",\"srcs\":[");
+    for (int i = 0; i < n; i++) rb_printf(b, i ? ",%d" : "%d", v[i]);
+    rb_printf(b, "]");
+    free(v);
+}
+static inline __attribute__((always_inline)) void nbr_rec(const char *name, MPI_Comm comm, int count, MPI_Datatype dt, int reqid, int begin) {
+    REC(b, begin ? "begin" : "coll");
+    if (begin) rb_printf(&b, ",\"call\":\"coll\"");
+    rb_printf(&b, ",\"name\":\"%s\",\"comm\":%d,\"root\":-1", name, comm_id(comm)); rb_type(&b, count, dt);
+    if (reqid >= 0) rb_printf(&b, ",\"req\":%d", reqid);
+    if (!begin) nbr_srcs(&b, comm);
+    rb_emit(&b);
+}
+#define NBR(name, count, dt, call) \
+    GUARD; nbr_rec(name, comm, count, dt, -1, 1); int rc = call; nbr_rec(name, comm, count, dt, -1, 0); return rc;
+#define INBR(name, count, dt, call) \
+    GUARD; int rc = call; int id_ = rc == MPI_SUCCESS ? req_add(req, 2, dt, 0, NULL) : -1; nbr_rec(name, comm, count, dt, id_, 0); return rc;
+int MPI_Neighbor_allgather(const void *s, int sn, MPI_Datatype sdt, void *r, int rn, MPI_Datatype rdt, MPI_Comm comm) { NBR("neighbor_allgather", sn, sdt, PMPI_Neighbor_allgather(s, sn, sdt, r, rn, rdt, comm)) }
+int MPI_Neighbor_allgatherv(const void *s, int sn, MPI_Datatype sdt, void *r, const int rc_[], const int d[], MPI_Datatype rdt, MPI_Comm comm) { NBR("neighbor_allgatherv", sn, sdt, PMPI_Neighbor_allgatherv(s, sn, sdt, r, rc_, d, rdt, comm)) }
+int MPI_Neighbor_alltoall(const void *s, int sn, MPI_Datatype sdt, void *r, int rn, MPI_Datatype rdt, MPI_Comm comm) { NBR("neighbor_alltoall", sn, sdt, PMPI_Neighbor_alltoall(s, sn, sdt, r, rn, rdt, comm)) }
+int MPI_Neighbor_alltoallv(const void *s, const int sc[], const int sd[], MPI_Datatype sdt, void *r, const int rc_[], const int rd[], MPI_Datatype rdt, MPI_Comm comm) { NBR("neighbor_alltoallv", 0, sdt, PMPI_Neighbor_alltoallv(s, sc, sd, sdt, r, rc_, rd, rdt, comm)) }
+int MPI_Neighbor_alltoallw(const void *s, const int sc[], const MPI_Aint sd[], const MPI_Datatype sdt[], void *r, const int rc_[], const MPI_Aint rd[], const MPI_Datatype rdt[], MPI_Comm comm) { NBR("neighbor_alltoallw", 0, MPI_DATATYPE_NULL, PMPI_Neighbor_alltoallw(s, sc, sd, sdt, r, rc_, rd, rdt, comm)) }
+int MPI_Ineighbor_allgather(const void *s, int sn, MPI_Datatype sdt, void *r, int rn, MPI_Datatype rdt, MPI_Comm comm, MPI_Request *req) { INBR("ineighbor_allgather", sn, sdt, PMPI_Ineighbor_allgather(s, sn, sdt, r, rn, rdt, comm, req)) }
+int MPI_Ineighbor_allgatherv(const void *s, int sn, MPI_Datatype sdt, void *r, const int rc_[], const int d[], MPI_Datatype rdt, MPI_Comm comm, MPI_Request *req) { INBR("ineighbor_allgatherv", sn, sdt, PMPI_Ineighbor_allgatherv(s, sn, sdt, r, rc_, d, rdt, comm, req)) }
+int MPI_Ineighbor_alltoall(const void *s, int sn, MPI_Datatype sdt, void *r, int rn, MPI_Datatype rdt, MPI_Comm comm, MPI_Request *req) { INBR("ineighbor_alltoall", sn, sdt, PMPI_Ineighbor_alltoall(s, sn, sdt, r, rn, rdt, comm, req)) }
+int MPI_Ineighbor_alltoallv(const void *s, const int sc[], const int sd[], MPI_Datatype sdt, void *r, const int rc_[], const int rd[], MPI_Datatype rdt, MPI_Comm comm, MPI_Request *req) { INBR("ineighbor_alltoallv", 0, sdt, PMPI_Ineighbor_alltoallv(s, sc, sd, sdt, r, rc_, rd, rdt, comm, req)) }
+int MPI_Ineighbor_alltoallw(const void *s, const int sc[], const MPI_Aint sd[], const MPI_Datatype sdt[], void *r, const int rc_[], const MPI_Aint rd[], const MPI_Datatype rdt[], MPI_Comm comm, MPI_Request *req) { INBR("ineighbor_alltoallw", 0, MPI_DATATYPE_NULL, PMPI_Ineighbor_alltoallw(s, sc, sd, sdt, r, rc_, rd, rdt, comm, req)) }
 int MPI_Comm_spawn(const char *cmd, char *argv[], int maxprocs, MPI_Info info, int root, MPI_Comm comm, MPI_Comm *inter, int errs[]) { UNMODELLED("Comm_spawn", PMPI_Comm_spawn(cmd, argv, maxprocs, info, root, comm, inter, errs)); }
 int MPI_Comm_spawn_multiple(int count, char *cmds[], char **argvs[], const int maxprocs[], const MPI_Info infos[], int root, MPI_Comm comm, MPI_Comm *inter, int errs[]) { UNMODELLED("Comm_spawn_multiple", PMPI_Comm_spawn_multiple(count, cmds, argvs, maxprocs, infos, root, comm, inter, errs)); }
 int MPI_Comm_connect(const char *port, MPI_Info info, int root, MPI_Comm comm, MPI_Comm *n) { UNMODELLED("Comm_connect", PMPI_Comm_connect(port, info, root, comm, n)); }

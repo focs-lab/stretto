@@ -271,6 +271,7 @@ class Coll:
     proc: Optional[int] = None   # the process (world rank), the member; rank is the chain (docs/threads.md)
     sig: Optional[tuple] = None   # (count, type size, type signature) of the call, as recorded
     complete_chain: Optional[int] = None   # as Send's
+    srcs: Optional[Tuple[int, ...]] = None   # a neighbourhood collective: world ranks of its in-neighbours
 
     def __post_init__(self):
         if self.proc is None:
@@ -964,6 +965,8 @@ def _build(t: Trace, raw_ranks: Dict[int, List[dict]]) -> None:
                 c = Coll(rec.rank, rec.idx, raw["name"], comm, k, root, raw.get("req"), din=raw.get("din"), dout=raw.get("dout"),
                          sig=(raw.get("count"), raw.get("tsize"), raw.get("tsig")),
                          proc=rank)
+                if raw.get("srcs") is not None:   # comm ranks of a neighbourhood collective's sources
+                    c.srcs = tuple(world(rank, raw["comm"], s) for s in raw["srcs"])
                 if blocked:
                     c.completed = False
                 elif c.req is not None:

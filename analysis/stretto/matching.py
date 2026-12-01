@@ -13,13 +13,17 @@ Node = Tuple[int, int, str]
 # Collective synchronisation shapes (MPI 4.1 §7.1: a collective may return as soon as the
 # caller's participation is complete). 'all': every member waits for every member;
 # 'root-out': non-roots wait for the root; 'root-in': the root waits for non-roots;
-# 'prefix': member j waits for members i < j.
+# 'prefix': member j waits for members i < j; 'in': a member waits for its in-neighbours in the
+# communicator's virtual topology (MPI 4.1 §8.6, neighbourhood collectives: a process receives
+# from its sources only), the world ranks the record's srcs lists.
 COLL_SHAPE = {
     "barrier": "all", "allreduce": "all", "allgather": "all", "allgatherv": "all", "alltoall": "all",
     "alltoallv": "all", "alltoallw": "all", "reduce_scatter": "all", "reduce_scatter_block": "all",
     "bcast": "root-out", "scatter": "root-out", "scatterv": "root-out",
     "reduce": "root-in", "gather": "root-in", "gatherv": "root-in",
     "scan": "prefix", "exscan": "prefix",
+    "neighbor_allgather": "in", "neighbor_allgatherv": "in", "neighbor_alltoall": "in",
+    "neighbor_alltoallv": "in", "neighbor_alltoallw": "in",
 }
 
 
@@ -245,6 +249,8 @@ def build_graph(t: Trace, M: Dict[Key, Key], cut: Optional[Dict[int, int]], B: O
             continue
         if shape in ("root-out", "root-in") and any(c.root is None for c in cs):
             shape = "all"          # no recorded root: synchronise everyone, as the horizon and the explorer do
+        if shape == "in" and any(c.srcs is None for c in cs):
+            shape = "all"          # no recorded sources: likewise (the stronger assumption)
         members = t.comm_members.get(cs[0].comm, [])
         pos = {r: i for i, r in enumerate(members)}
         comm, k = cs[0].comm, cs[0].ordinal
@@ -267,6 +273,13 @@ def build_graph(t: Trace, M: Dict[Key, Key], cut: Optional[Dict[int, int]], B: O
                 if b.root is not None and b.proc == b.root and b.complete_node() in node_set:
                     for a in kept_c:
                         if a is not b:
+                            g.add(a.issue_node(), b.complete_node())
+        elif shape == "in":
+            for b in kept_c:
+                if b.complete_node() in node_set:
+                    srcs = set(b.srcs)
+                    for a in kept_c:
+                        if a is not b and a.proc in srcs:
                             g.add(a.issue_node(), b.complete_node())
         elif shape == "prefix":
             # chained hubs: issue(a_i) -> H_i -> H_{i+1} -> ... and H_i -> complete(a_{i+1}),
