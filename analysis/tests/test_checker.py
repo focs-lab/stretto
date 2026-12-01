@@ -1494,6 +1494,22 @@ class C_CrossCheck(unittest.TestCase):
             report.CROSS_CHECK_LIMIT = limit
         self.assertEqual(*[report.to_json(t, r) for r in reps])
 
+    def test_stats_record_and_change_nothing(self):
+        """CrossCheckStats (experiments/generic_recheck.py) records every fast verdict and the
+        generic one on it, rejections included when asked, and leaves the report as it is."""
+        from stretto import report
+        t = random_probe_trace(__import__("random").Random(23), 4, rounds=2, shapes=True)   # one fast rejection
+        stats = report.CrossCheckStats(rejections=True)
+        plain = analyze(t, with_sp=False, cross_check=True)
+        rep = analyze(t, with_sp=False, cross_check=True, cross_stats=stats)
+        self.assertEqual(report.to_json(t, plain), report.to_json(t, rep))
+        self.assertTrue(any(c[3] for c in stats.checks) and any(not c[3] for c in stats.checks))
+        self.assertTrue(all(c[4] is not None for c in stats.checks))
+        self.assertTrue(all(c[5] for c in stats.checks if c[3]), stats.checks)
+        wrong = report.CrossCheckStats()
+        rep, _ = self.analyze_with_a_wrong_fast_check(C_RematchedCompetitor.trace(self), cross_stats=wrong)
+        self.assertTrue([c for c in wrong.checks if c[0] == "steal" and c[3] and not c[4]], wrong.checks)
+
 
 class C_CollectiveRule(unittest.TestCase):
     """Rule 4 in the fast closure (audit of 22 Oct 2026, item 4): when a rank stops issuing its
