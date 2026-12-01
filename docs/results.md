@@ -3923,6 +3923,36 @@ first pass on the same programs (*reports*: an error):
 
 Median seconds per program, timeouts left out (twelve batches at once, one physical core each; no timed leg): ISP 0.6, CIVL 7.5, MPI-SV 7.7.
 
+## E12d: the fast check's verdicts rechecked by the generic check
+
+| subject | version | traces finished | unfinished | accepted | confirmed | disagreeing |
+|---|---|---|---|---|---|---|
+| cabana | bug | 160 | 0 | 0 | 0 | 0 |
+| dealii | bug | 40 | 0 | 23279 | 23279 | 0 |
+| dealii | fix | 40 | 0 | 20403 | 20403 | 0 |
+| dealii8929 | bug | 80 | 0 | 38161 | 38161 | 0 |
+| dealii8929 | fix | 80 | 0 | 29949 | 29949 | 0 |
+| hypre | bug | 80 | 0 | 10889 | 10889 | 0 |
+| hypre | fix | 80 | 0 | 10331 | 10331 | 0 |
+| hypre3 | bug | 80 | 0 | 7017 | 7017 | 0 |
+| hypre3 | fix | 80 | 0 | 6689 | 6689 | 0 |
+| lammps | bug | 160 | 0 | 7200 | 7200 | 0 |
+| lammps | fix | 160 | 0 | 14400 | 14400 | 0 |
+| mfem332 | bug | 80 | 0 | 7681 | 7681 | 0 |
+| mfem332 | fix | 80 | 0 | 11132 | 11132 | 0 |
+| npbmg | bug | 80 | 0 | 0 | 0 | 0 |
+| npbmg | fix | 80 | 0 | 0 | 0 | 0 |
+| petsc | bug | 80 | 0 | 7668 | 7668 | 0 |
+| petsc | fix | 80 | 0 | 7358 | 7358 | 0 |
+| qeelph | bug | 40 | 0 | 138 | 138 | 0 |
+| qeelph | fix | 40 | 0 | 0 | 0 | 0 |
+| stempy | bug | 80 | 0 | 1920 | 1920 | 0 |
+| stempy | fix | 80 | 0 | 0 | 0 | 0 |
+| superlu3d | bug | 320 | 8 | 102693 | 102693 | 0 |
+| superlu3d | fix | 320 | 0 | 100270 | 100270 | 0 |
+
+Fast rejections judged by the generic check: 1159 on 1132 bug traces, of which it accepts 0. On the traces of SuperLU_DIST's `mhd3200b`, too large to finish in 2 h, the steals counted as the bug alone (`--bug-only`): 81 of 81 confirmed on 80 traces.
+
 ## E13: reading the code with a language model (condition 3)
 
 Condition 3 of `experiments/llm/` (the source trees alone, no packet; scored by `tools/score.py` against

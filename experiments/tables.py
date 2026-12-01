@@ -5837,6 +5837,36 @@ def scans() -> str:
     return "\n".join(out) + "\n"
 
 
+def generic_recheck() -> str:
+    """The fast check's verdicts on the campaign's traces judged again by the generic check
+    (experiments/generic_recheck.py; experiments/results/generic_recheck/): acceptances confirmed
+    with the same horizon, rejections the generic check accepts, and the bug's steals alone on
+    the traces too large for the rest."""
+    d = os.path.join(ROOT, "experiments", "results", "generic_recheck")
+    acc = rows(os.path.join(d, "acceptances.csv"))
+    rej = rows(os.path.join(d, "rejections.csv"))
+    bug = rows(os.path.join(d, "bug-only.csv"))
+    def tot(rs, col, version=None):
+        return sum(int(r[col] or 0) for r in rs if version is None or r["version"] == version)
+    for v, mac in (("bug", "Bug"), ("fix", "Fix")):
+        num(f"nRecheck{mac}Traces", tot(acc, "finished", v)); num(f"nRecheck{mac}Accepted", tot(acc, "accepted", v))
+        num(f"nRecheck{mac}Confirmed", tot(acc, "confirmed", v))
+    num("nRecheckDisagree", tot(acc, "disagree") + tot(rej, "disagree") + tot(bug, "disagree"))
+    num("nRecheckRejected", tot(rej, "rejected")); num("nRecheckRejectedAccepts", tot(rej, "rejected_generic_accepts"))
+    num("nRecheckRejectedTraces", tot(rej, "rejection_traces"))
+    num("nRecheckBugOnly", tot(bug, "confirmed")); num("nRecheckBugOnlyTraces", tot(bug, "finished"))
+    out = ["| subject | version | traces finished | unfinished | accepted | confirmed | disagreeing |",
+           "|---|---|---|---|---|---|---|"]
+    for r in acc:
+        out.append(f"| {r['subject']} | {r['version']} | {r['finished']} | {r['unfinished']} | {r['accepted']} | "
+                   f"{r['confirmed']} | {r['disagree']} |")
+    out += ["", f"Fast rejections judged by the generic check: {tot(rej, 'rejected')} on {tot(rej, 'rejection_traces')} "
+            f"bug traces, of which it accepts {tot(rej, 'rejected_generic_accepts')}. On the traces of SuperLU_DIST's "
+            f"`mhd3200b`, too large to finish in 2 h, the steals counted as the bug alone (`--bug-only`): "
+            f"{tot(bug, 'confirmed')} of {tot(bug, 'accepted')} confirmed on {tot(bug, 'finished')} traces."]
+    return "\n".join(out) + "\n"
+
+
 def statistics_section() -> str:
     """The statistics of the evaluation, from the same tables as the sections above, and some
     from their macros: run after them (the macro names: the module docstring)."""
@@ -5912,6 +5942,7 @@ def main():
            campaign(),
            cluster_vs_campaign(),
            verifiers(),
+           "## E12d: the fast check's verdicts rechecked by the generic check", "", generic_recheck(),
            "## E13: reading the code with a language model (condition 3)", "", llm_tree(),
            "## E14: synchronisation through atomics recorded (experiments/atomics)", "", atomics(),
            "## E15: the blind scans (Global Arrays, Smilei, Athena++, MADNESS, StarPU-MPI)", "", scans(),
