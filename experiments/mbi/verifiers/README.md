@@ -47,7 +47,9 @@ Java takes a quarter as its heap) or 6 GB (MPI-SV). The tool output lands in
 committed), with `run.env` (image, version, code commit, cores, timeout, host).
 
 `collect.py` classifies every program with MBI's `MBIutils.categorize` and the tool script's
-`parse`, and writes `experiments/results/mbi/verifiers.csv`, one row per tool and program.
+`parse`, and writes `experiments/results/mbi/verifiers.csv`, one row per tool and program
+(`VERIFIERS_HOST=a-p13 experiments/mbi/verifiers/collect.py`, after copying the work directory
+back; the experiment machine reports a host name other than the one it goes by).
 
 ## Classes
 
@@ -60,10 +62,16 @@ MBI's categories map onto the table's `class` column:
 | unimplemented | unsupported | the program does not compile for the tool or uses an MPI call the tool lacks |
 | failure, other | error | the tool crashed, or its output matched none of the script's patterns (`outcome` says which) |
 
-`experiments/tables.py` scores each tool two ways: as the campaign scores every tool, on all
-115 programs, where a labelled error that is not a TP is not found whatever the reason; and as
-MBI scores tools, on the programs with a conclusive verdict only, next to Stretto on the same
-programs.
+MBI's class `unsupported` covers only what a tool says it lacks. A call a tool handles wrongly
+without saying so shows as FP, FN or error: ISP 0.3.1 loses `MPI_Bsend` (the send never becomes
+a transition, so ISP reports a deadlock at its receive) and persistent requests (`MPI_Start` on
+a null request, or a leak); the table's `calls` column lets such programs be set apart.
+
+`experiments/tables.py` (section E12c of `docs/results.md`) scores each tool two ways: as the
+campaign scores every tool, on all 115 programs, where a labelled error that is not a TP is not
+found whatever the reason; and as MBI scores tools, on the programs with a conclusive verdict
+only, next to Stretto on the same programs. It scores ISP once more without the programs whose
+calls it loses.
 
 ## Not run
 
