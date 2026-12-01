@@ -2825,6 +2825,93 @@ Without amendment 35 (the rows it moved, RULE.md Section 14): the cells as the r
 | NPB MG 2.4.1 | np32 | fix | plain - | 0/40, 2 failed | 0/40, 4 failed | 2 |
 | NPB MG 2.4.1 | np32 | fix | stretto traced | 0/40, 0 failed | 0/40, 3 failed | 3 |
 
+### Stretto's raw findings on the versions with the bug and with the fix
+
+Per configuration and version, the findings of the analysis of each traced run, every class and level, before
+the subject's classifier (`experiments/protocol/subjects.py`) keeps those that name the bug: *median (range)*
+per trace; *by class*: the median per trace of each class that occurs, *(in k)* when only k traces have it;
+*any*: traces with a finding; *bug's
+class*: traces with a finding of the classes the classifier draws the bug's findings from (probe alternatives
+for the probe bugs, L1 receive alternatives 1a to 1f for the receive bugs, Cabana's L1+SP deadlock, LAMMPS's
+buffering finding; `campaign.BUG_CLASSES`), at the bug's site or not; *named*: traces in which the classifier
+names the bug (F). A trace without an analysis is left out (*not analysed*).
+
+| bug | configuration | version | traces | median (range) | by class: median | any | bug's class | named | not analysed |
+|---|---|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | np4 | bug | 40 | 58 (57-60) | 1f/L1 6, probe-alt/L1 22, probe-flip/L1 14, probe-unflip/L1 12, test-flip/L1 4 | 40 | 40 | 40 |  |
+| HYPRE 3.2.0, PETSc's `ex2` | np4 | fix | 40 | 56 (54-59) | 1f/L1 6, probe-alt/L1 20, probe-flip/L1 14, probe-unflip/L1 12, test-flip/L1 4 | 40 | 40 | 0 |  |
+| HYPRE 3.2.0, PETSc's `ex2` | np8 | bug | 40 | 157 (154-161) | 1f/L1 18, probe-alt/L1 66, probe-flip/L1 33, probe-unflip/L1 28, test-flip/L1 12 | 40 | 40 | 40 |  |
+| HYPRE 3.2.0, PETSc's `ex2` | np8 | fix | 40 | 152 (149-155) | 1f/L1 18, probe-alt/L1 60, probe-flip/L1 33.5, probe-unflip/L1 28, test-flip/L1 13 | 40 | 40 | 0 |  |
+| HYPRE 3.2.0, hypre's `ex5` | np4 | bug | 40 | 49 (47-50) | probe-alt/L1 18, probe-flip/L1 13, probe-unflip/L1 12, test-flip/L1 6 | 40 | 40 | 40 |  |
+| HYPRE 3.2.0, hypre's `ex5` | np4 | fix | 40 | 47 (46-48) | probe-alt/L1 16, probe-flip/L1 13, probe-unflip/L1 12, test-flip/L1 6 | 40 | 40 | 0 |  |
+| HYPRE 3.2.0, hypre's `ex5` | np8 | bug | 40 | 126 (124-128) | probe-alt/L1 54, probe-flip/L1 30, probe-unflip/L1 28, test-flip/L1 14 | 40 | 40 | 40 |  |
+| HYPRE 3.2.0, hypre's `ex5` | np8 | fix | 40 | 120 (119-122) | probe-alt/L1 48, probe-flip/L1 30, probe-unflip/L1 28, test-flip/L1 14 | 40 | 40 | 0 |  |
+| SuperLU_DIST 9.3.1 | blk12x6-mpich | bug | 40 | 262 (210-288) | 1b/L1 5, 1f/L1 147.5, 2-buffering/observed 1, test-flip/L1 110.5 | 40 | 40 | 40 |  |
+| SuperLU_DIST 9.3.1 | blk12x6-mpich | fix | 40 | 261 (210-289) | 1f/L1 147, 2-buffering/observed 1, test-flip/L1 114 | 40 | 40 | 0 |  |
+| SuperLU_DIST 9.3.1 | blk12x6-openmpi | bug | 40 | 198 (174-239) | 1b/L1 5, 1f/L1 145.5, 2-buffering/observed 1, test-flip/L1 47.5 | 40 | 40 | 40 |  |
+| SuperLU_DIST 9.3.1 | blk12x6-openmpi | fix | 40 | 195 (165-229) | 1f/L1 146, 2-buffering/observed 1, test-flip/L1 46.5 | 40 | 40 | 0 |  |
+| SuperLU_DIST 9.3.1 | blk8x10-mpich | bug | 40 | 200 (172-241) | 1b/L1 92, 1f/L1 26, 2-buffering/observed 1, test-flip/L1 81 | 40 | 40 | 40 |  |
+| SuperLU_DIST 9.3.1 | blk8x10-mpich | fix | 40 | 175 (143-205) | 1b/L1 63.5, 1f/L1 27, 2-buffering/observed 1, test-flip/L1 84 | 40 | 40 | 0 |  |
+| SuperLU_DIST 9.3.1 | blk8x10-openmpi | bug | 40 | 197 (170-232) | 1b/L1 84, 1f/L1 28, 2-buffering/observed 1, test-flip/L1 86 | 40 | 40 | 40 |  |
+| SuperLU_DIST 9.3.1 | blk8x10-openmpi | fix | 40 | 183 (154-200) | 1b/L1 63, 1f/L1 29, 2-buffering/observed 1, test-flip/L1 89.5 | 40 | 40 | 0 |  |
+| SuperLU_DIST 9.3.1 | mhd3200b-mpich | bug | 40 | 5741.5 (4296-6429) | 1b/L1 1, 1f/L1 2169.5, 2-buffering/observed 1, test-flip/L1 3607.5 | 40 | 40 | 40 |  |
+| SuperLU_DIST 9.3.1 | mhd3200b-mpich | fix | 40 | 5488.5 (4258-6203) | 1f/L1 2190.5, 2-buffering/observed 1, test-flip/L1 3258.5 | 40 | 40 | 0 |  |
+| SuperLU_DIST 9.3.1 | mhd3200b-openmpi | bug | 40 | 5278.5 (3446-6046) | 1b/L1 1, 1f/L1 2172.5, 2-buffering/observed 1, test-flip/L1 3111 | 40 | 40 | 40 |  |
+| SuperLU_DIST 9.3.1 | mhd3200b-openmpi | fix | 40 | 5144.5 (3487-6108) | 1f/L1 2206.5, 2-buffering/observed 1, test-flip/L1 2997.5 | 40 | 40 | 0 |  |
+| SuperLU_DIST 9.3.1 | nos2-mpich | bug | 40 | 832.5 (741-1034) | 1b/L1 1, 2-buffering/observed 1, test-flip/L1 830.5 | 40 | 40 | 40 |  |
+| SuperLU_DIST 9.3.1 | nos2-mpich | fix | 40 | 833.5 (728-1066) | 2-buffering/observed 1, test-flip/L1 832.5 | 40 | 0 | 0 |  |
+| SuperLU_DIST 9.3.1 | nos2-openmpi | bug | 40 | 632 (269-939) | 1b/L1 1, 2-buffering/observed 1, test-flip/L1 630 | 40 | 40 | 40 |  |
+| SuperLU_DIST 9.3.1 | nos2-openmpi | fix | 40 | 566.5 (278-1001) | 2-buffering/observed 1, test-flip/L1 565.5 | 40 | 0 | 0 |  |
+| SuperLU_DIST 9.3.1 | g20-mpich (supplementary) | bug | 40 | 170 (138-192) | 1f/L1 105, 2-buffering/observed 1, test-flip/L1 65 | 40 | 40 | 0 |  |
+| SuperLU_DIST 9.3.1 | g20-mpich (supplementary) | fix | 40 | 169 (136-193) | 1f/L1 106.5, 2-buffering/observed 1, test-flip/L1 59 | 40 | 40 | 0 |  |
+| SuperLU_DIST 9.3.1 | g20-openmpi (supplementary) | bug | 40 | 153 (126-182) | 1f/L1 106, 2-buffering/observed 1, test-flip/L1 46 | 40 | 40 | 0 |  |
+| SuperLU_DIST 9.3.1 | g20-openmpi (supplementary) | fix | 40 | 158 (126-182) | 1f/L1 106, 2-buffering/observed 1, test-flip/L1 50 | 40 | 40 | 0 |  |
+| QE, `elph_prt` | np3 | bug | 40 | 4 (3-5) | 1f/L1 3, 2-buffering/observed 1 (in 23) | 40 | 40 | 40 |  |
+| QE, `elph_prt` | np3 | fix | 40 | 0 | none | 0 | 0 | 0 |  |
+| HYPRE 2.10.1 | np4 | bug | 40 | 62 (59-68) | probe-alt/L1 25, probe-flip/L1 15, probe-unflip/L1 17, test-flip/L1 5.5 | 40 | 40 | 33 |  |
+| HYPRE 2.10.1 | np4 | fix | 40 | 62 (59-64) | probe-alt/L1 24, probe-flip/L1 15, probe-unflip/L1 17, test-flip/L1 6 | 40 | 40 | 0 |  |
+| HYPRE 2.10.1 | np8 | bug | 40 | 210 (206-215) | 1f/L1 1, probe-alt/L1 122, probe-flip/L1 34, probe-unflip/L1 39, test-flip/L1 14 | 40 | 40 | 40 |  |
+| HYPRE 2.10.1 | np8 | fix | 40 | 196 (193-202) | 1f/L1 1, probe-alt/L1 108, probe-flip/L1 34, probe-unflip/L1 39, test-flip/L1 14 | 40 | 40 | 0 |  |
+| NPB MG 2.4.1 | np16 | bug | 40 | 160 | 1f/L1 160 | 40 | 40 | 40 |  |
+| NPB MG 2.4.1 | np16 | fix | 40 | 0 | none | 0 | 0 | 0 |  |
+| NPB MG 2.4.1 | np32 | bug | 40 | 320 | 1f/L1 320 | 40 | 40 | 40 |  |
+| NPB MG 2.4.1 | np32 | fix | 40 | 0 | none | 0 | 0 | 0 |  |
+| deal.II 9.3.0-rc1 | np4 | bug | 40 | 582 (573-589) | probe-alt/L1 492, probe-flip/L1 0 (in 17), probe-unflip/L1 44, waitany-order/L1 45 | 40 | 40 | 40 |  |
+| deal.II 9.3.0-rc1 | np4 | fix | 40 | 510 (499-515) | probe-alt/L1 420, probe-flip/L1 0 (in 16), probe-unflip/L1 44, waitany-order/L1 45 | 40 | 40 | 0 |  |
+| deal.II, NBX | np4 | bug | 40 | 109 (96-114) | probe-alt/L1 36, probe-flip/L1 37, probe-unflip/L1 36 | 40 | 40 | 40 |  |
+| deal.II, NBX | np4 | fix | 40 | 72 (72-78) | probe-alt/L1 36, probe-flip/L1 0 (in 8), probe-unflip/L1 36 | 40 | 40 | 0 |  |
+| deal.II, NBX | np8 | bug | 40 | 845.5 (796-891) | probe-alt/L1 504, probe-flip/L1 173.5, probe-unflip/L1 168 | 40 | 40 | 40 |  |
+| deal.II, NBX | np8 | fix | 40 | 672 (672-693) | probe-alt/L1 504, probe-flip/L1 0 (in 14), probe-unflip/L1 168 | 40 | 40 | 0 |  |
+| Cabana | np3 | bug | 40 | 38 (37-38) | 1c/L1+SP 17, 1d/L1+SP 9, 1f/L1 12 | 40 | 40 | 40 |  |
+| Cabana | np3 | fix | 40 | 9 | 1f/L1 9 | 40 | 0 | 0 |  |
+| Cabana | np4 | bug | 40 | 22 (20-35) | 1c/L1+SP 3, 1c/observed 0 (in 4), 1d/L1+SP 3, 1f/L1 16, 2-blocked/observed 0 (in 4), 2-buffering/observed 0 (in 4), 2-collective/observed 0 (in 4) | 40 | 40 | 40 |  |
+| Cabana | np4 | fix | 40 | 12 | 1f/L1 12 | 40 | 0 | 0 |  |
+| Cabana | np3-repeat2 (supplementary) | bug | 40 | 32 (31-32) | 1c/L1+SP 5, 1d/L1+SP 3, 1f/L1 24 | 40 | 40 | 40 |  |
+| Cabana | np3-repeat2 (supplementary) | fix | 40 | 18 | 1f/L1 18 | 40 | 0 | 0 |  |
+| Cabana | np4-repeat2 (supplementary) | bug | 40 | 38 (36-40) | 1c/L1+SP 3, 1d/L1+SP 3, 1f/L1 32 | 40 | 40 | 40 |  |
+| Cabana | np4-repeat2 (supplementary) | fix | 40 | 24 | 1f/L1 24 | 40 | 0 | 0 |  |
+| stempy 3.3.5 | np4 | bug | 40 | 6 | 1f/L1 6 | 40 | 40 | 40 |  |
+| stempy 3.3.5 | np4 | fix | 40 | 0 | none | 0 | 0 | 0 |  |
+| stempy 3.3.5 | np8 | bug | 40 | 42 | 1f/L1 42 | 40 | 40 | 40 |  |
+| stempy 3.3.5 | np8 | fix | 40 | 0 | none | 0 | 0 | 0 |  |
+| MFEM 3.3.2 | np4 | bug | 40 | 70 (16-75) | 1a/L1 0 (in 2), 1c/observed 0 (in 2), 1f/L1 5, 2-blocked/observed 0 (in 2), 2-buffering/observed 0 (in 2), 2-collective/observed 0 (in 2), probe-alt/L1 7 (in 38), probe-flip/L1 20.5 (in 38), probe-unflip/L1 19 (in 38), test-flip/L1 12 (in 38), waitany-order/L1 7 (in 38) | 40 | 40 | 28 |  |
+| MFEM 3.3.2 | np4 | fix | 40 | 67 (64-73) | probe-alt/L1 7, probe-flip/L1 20, probe-unflip/L1 19, test-flip/L1 12, waitany-order/L1 9 | 40 | 0 | 0 |  |
+| MFEM 3.3.2 | np8 | bug | 40 | 70.5 (46-242) | 1a/L1 0 (in 6), 1c/observed 2 (in 23), 1f/L1 32, 2-blocked/observed 6.5 (in 23), 2-buffering/observed 1 (in 23), 2-collective/observed 0 (in 12), abort/observed 1 (in 22), probe-alt/L1 0 (in 17), probe-flip/L1 0 (in 17), probe-unflip/L1 0 (in 17), test-flip/L1 0 (in 17), waitany-order/L1 26 | 40 | 40 | 39 |  |
+| MFEM 3.3.2 | np8 | fix | 40 | 210.5 (192-226) | probe-alt/L1 30, probe-flip/L1 61, probe-unflip/L1 50, test-flip/L1 28, waitany-order/L1 43 | 40 | 0 | 0 |  |
+| LAMMPS | np4 | bug | 40 | 13 | 1f/L1 12, 2-buffering/observed 1 | 40 | 40 | 40 |  |
+| LAMMPS | np4 | fix | 40 | 12 | 1f/L1 12 | 40 | 0 | 0 |  |
+| LAMMPS | np8 | bug | 40 | 169 | 1f/L1 168, 2-buffering/observed 1 | 40 | 40 | 40 |  |
+| LAMMPS | np8 | fix | 40 | 168 | 1f/L1 168 | 40 | 0 | 0 |  |
+| LAMMPS | np4-eager0 (supplementary) | bug | 40 | 8 | 1c/observed 4, 2-blocked/observed 4 | 40 | 0 | 0 |  |
+| LAMMPS | np4-eager0 (supplementary) | fix | 40 | 12 | 1f/L1 12 | 40 | 0 | 0 |  |
+| LAMMPS | np8-eager0 (supplementary) | bug | 40 | 16 | 1c/observed 8, 2-blocked/observed 8 | 40 | 0 | 0 |  |
+| LAMMPS | np8-eager0 (supplementary) | fix | 40 | 168 | 1f/L1 168 | 40 | 0 | 0 |  |
+
+All configurations, version with the bug: 1360 analysed traces (0 not analysed), median 143 findings per trace (at most 6429); 1360 with a finding, 1280 with a finding of the bug's class (median 42 per trace) in 12 of 12 subjects, 1180 in which the classifier names the bug.
+
+All configurations, version with the fix: 1360 analysed traces (0 not analysed), median 124 findings per trace (at most 6203); 1160 with a finding, 680 with a finding of the bug's class (median 14 per trace) in 6 of 12 subjects, 0 in which the classifier names the bug.
+
+
 ### The thread bugs
 
 Each cell's runs as the committed scripts make them, one run per job (RULE.md amendment 20). Series: untraced

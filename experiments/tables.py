@@ -4174,6 +4174,96 @@ def _camp_applications(C, kept) -> list:
     return out
 
 
+def _median_text(xs) -> str:
+    if not xs:
+        return "-"
+    m = statistics.median(xs)
+    return f"{m:g}" if m == int(m) else f"{m:.1f}"
+
+
+def _camp_raw(C) -> list:
+    """Stretto's raw findings per traced run of the applications, on the versions with the bug and
+    with the fix: every finding of the analysis by class, before the subject's classifier keeps
+    those that name the bug (RULE.md Section 3, subjects.py), with the findings of the bug's class
+    (campaign.BUG_CLASSES) and those the classifier names."""
+    out = ["### Stretto's raw findings on the versions with the bug and with the fix", "",
+           "Per configuration and version, the findings of the analysis of each traced run, every class and level, before",
+           "the subject's classifier (`experiments/protocol/subjects.py`) keeps those that name the bug: *median (range)*",
+           "per trace; *by class*: the median per trace of each class that occurs, *(in k)* when only k traces have it;",
+           "*any*: traces with a finding; *bug's",
+           "class*: traces with a finding of the classes the classifier draws the bug's findings from (probe alternatives",
+           "for the probe bugs, L1 receive alternatives 1a to 1f for the receive bugs, Cabana's L1+SP deadlock, LAMMPS's",
+           "buffering finding; `campaign.BUG_CLASSES`), at the bug's site or not; *named*: traces in which the classifier",
+           "names the bug (F). A trace without an analysis is left out (*not analysed*).", "",
+           "| bug | configuration | version | traces | median (range) | by class: median | any | bug's class | named | not analysed |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    tables = C.plan_tables()
+    tot = {v: collections.defaultdict(list) for v in ("bug", "fix")}
+    class_subjects = {"bug": set(), "fix": set()}
+    for subj, key, label in C.BUGS:
+        rs = C.read(f"{subj}/stretto-traced")
+        configs = sorted({r["config"] for r in rs}, key=lambda x: (tables.get((subj, x)) == "supplementary", x))
+        per = {v: collections.defaultdict(list) for v in ("bug", "fix")}
+        for cfg in configs:
+            for ver in ("bug", "fix"):
+                mine = [r for r in rs if r["config"] == cfg and r["version"] == ver]
+                if not mine:
+                    continue
+                got = [(C.raw_findings(r), C.named(r)) for r in mine]
+                done = [(f, b) for f, b in got if f is not None]
+                totals = [sum(f.values()) for f, _ in done]
+                kinds = sorted({k for f, _ in done for k in f})
+                seen = {k: sum(1 for f, _ in done if f.get(k)) for k in kinds}
+                by = ", ".join(f"{k} {_median_text([f.get(k, 0) for f, _ in done])}"
+                               + (f" (in {seen[k]})" if seen[k] < len(done) else "") for k in kinds) or "none"
+                anyf = sum(1 for t in totals if t)
+                cls = sum(1 for f, _ in done if any(C.of_bug_class(subj, k) for k in f))
+                nm = sum(1 for _, b in done if b)
+                sup = " (supplementary)" if tables.get((subj, cfg)) == "supplementary" else ""
+                rng = f" ({min(totals)}-{max(totals)})" if totals and min(totals) != max(totals) else ""
+                out.append(f"| {label} | {cfg}{sup} | {ver} | {len(done)} | {_median_text(totals)}{rng} | {by} | {anyf} | {cls} | "
+                           f"{nm} | {len(got) - len(done) or ''} |")
+                for x in (per[ver], tot[ver]):
+                    x["totals"] += totals
+                    x["class"] += [sum(v for k, v in f.items() if C.of_bug_class(subj, k)) for f, _ in done]
+                    x["any"].append(anyf)
+                    x["cls"].append(cls)
+                    x["named"].append(nm)
+                    x["missing"].append(len(got) - len(done))
+                if cls:
+                    class_subjects[ver].add(subj)
+        for ver, x in per.items():
+            if not x["totals"]:
+                continue
+            k = f"Camp{key}Raw{ver.title()}"
+            num(k + "Traces", len(x["totals"]))
+            num(k + "Median", _median_text(x["totals"]))
+            num(k + "Max", max(x["totals"]))
+            num(k + "Any", sum(x["any"]))
+            num(k + "Class", sum(x["cls"]))
+            num(k + "Named", sum(x["named"]))
+    out.append("")
+    for ver, x in tot.items():
+        k = f"CampRaw{ver.title()}"
+        num(k + "Traces", len(x["totals"]))
+        num(k + "Median", _median_text(x["totals"]))
+        num(k + "Max", max(x["totals"]))
+        num(k + "Any", sum(x["any"]))
+        num(k + "Class", sum(x["cls"]))
+        num(k + "ClassMedian", _median_text(x["class"]))
+        num(k + "Named", sum(x["named"]))
+        num(k + "NotAnalysed", sum(x["missing"]))
+        num(k + "ClassSubjects", len(class_subjects[ver]))
+        out.append(f"All configurations, version with the {ver}: {len(x['totals'])} analysed traces "
+                   f"({sum(x['missing'])} not analysed), median {_median_text(x['totals'])} findings per trace "
+                   f"(at most {max(x['totals'])}); {sum(x['any'])} with a finding, {sum(x['cls'])} with a finding of the "
+                   f"bug's class (median {_median_text(x['class'])} per trace) in {len(class_subjects[ver])} of "
+                   f"{len(C.BUGS)} subjects, {sum(x['named'])} in which the classifier names the bug.")
+        out.append("")
+    num("CampRawSubjects", len(C.BUGS))
+    return out
+
+
 def _camp_threads(C) -> list:
     R = C.RESULTS
     out = ["### The thread bugs", "",
@@ -4391,6 +4481,7 @@ def campaign() -> str:
            f"{len(kept)} kept outputs with glibc's heap-check signature after the program's normal end as runs that ended "
            "with status 0; two NPB MG runs whose glibc message is malloc's own, during the run, are not among them.", ""]
     out += _camp_applications(C, kept)
+    out += [""] + _camp_raw(C)
     out += [""] + _camp_threads(C)
     out += [""] + _camp_suites(C)
     out += [""] + _camp_overhead(C)
