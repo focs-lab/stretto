@@ -5470,6 +5470,217 @@ def _efour() -> list:
     return out
 
 
+def buffer_thresholds() -> str:
+    """The guard's findings replayed at forced eager limits one byte either side of the predicted
+    threshold, judged by checksums of what was sent and received (results/guard/thresholds.csv),
+    and deal.II 9.3.0's reused send buffer (issue 13206, results/dealii13206/)."""
+    out = []
+    rs = rows(os.path.join(RES, "guard", "thresholds.csv"))
+    forced = [r for r in rs if r["setting"] in ("below", "at")]
+    if forced:
+        judged = [r for r in forced if r["verdict"] in ("consistent", "as predicted")]
+        unjudged = collections.Counter(r["verdict"] for r in forced if r not in judged)
+        asp = [r for r in judged if r["verdict"] == "as predicted"]
+        against = [r for r in forced if r["verdict"] not in ("consistent", "as predicted", "untestable", "not judged")]
+        num("nGuardThreshReplays", len(forced))
+        num("nGuardThreshJudged", len(judged))
+        num("nGuardThreshAsPredicted", len(asp))
+        num("nGuardThreshAsPredictedChanged", sum(r["outcome"] == "changed" for r in asp))
+        num("nGuardThreshAsPredictedIntact", sum(r["outcome"] == "intact" for r in asp))
+        num("nGuardThreshConsistent", len(judged) - len(asp))
+        num("nGuardThreshChanged", sum(r["outcome"] == "changed" for r in judged))
+        num("nGuardThreshAgainst", len(against))
+        out += ["### Forced eager limits around the guard's thresholds (`experiments/results/guard/thresholds.csv`)", "",
+                "Each guard finding replayed with the eager limit one byte below its predicted threshold and at it, judged by",
+                "checksums of what was sent and received. *as predicted*: a definite prediction (the message copied, or",
+                "changed in every run) met; *consistent*: an outcome a prediction of *some* runs allows; a verdict against",
+                "the prediction would be counted apart.", "",
+                "| setting | outcome | predicted | verdict | replays |", "|---|---|---|---|---|"]
+        for (st, o, p, v), n in sorted(collections.Counter((r["setting"], r["outcome"], r["predicted"], r["verdict"])
+                                                           for r in forced).items()):
+            out.append(f"| {st} | {o} | {p} | {v} | {n} |")
+        out += ["", f"Of {len(forced)} replays, {len(judged)} could be judged: {len(asp)} as predicted "
+                f"({sum(r['outcome'] == 'changed' for r in asp)} a predicted change, "
+                f"{sum(r['outcome'] == 'intact' for r in asp)} a message predicted copied and intact), "
+                f"{len(judged) - len(asp)} consistent ({sum(r['outcome'] == 'changed' for r in judged if r not in asp)} "
+                f"of them changed), {len(against)} against the prediction; not judged: "
+                + ", ".join(f"{v} {n}" for v, n in sorted(unjudged.items())) + ".", ""]
+    d = os.path.join(RES, "dealii13206")
+    pred, rep = rows(os.path.join(d, "predict.csv")), rows(os.path.join(d, "replay.csv"))
+    if pred and rep:
+        bug = [r for r in pred if r["variant"] == "bug"]
+        fix = [r for r in pred if r["variant"] == "fix"]
+        sizes = sorted({int(x) for r in bug for x in r["sizes"].split()})
+        predicting = sum(1 for r in bug if int(r["findings_3local"] or 0) > 0)
+        num("nDealBufTraces", len(bug))
+        num("nDealBufTracesPredict", predicting)
+        num("nDealBufFixTraces", len(fix))
+        num("nDealBufFixFindings", sum(int(r["findings_3local"] or 0) for r in fix))
+        below = ", ".join(map(str, sizes[:-1])) + f" or {sizes[-1]}" if len(sizes) > 1 else str(sizes[0])
+        num("DealBufSizes", below)
+        out += ["### deal.II 9.3.0's reused send buffer (`experiments/results/dealii13206/`)", "",
+                f"{predicting} of {len(bug)} traced runs of the version with the bug predict the corruption (3-local), for "
+                f"thresholds below {below} bytes; the fix's {len(fix)} traces have "
+                f"{sum(int(r['findings_3local'] or 0) for r in fix)} such findings. Untraced runs per eager setting, the "
+                "test's own check:", "", "| version | setting | threshold | runs | failed |", "|---|---|---|---|---|"]
+        by = collections.defaultdict(list)
+        for r in rep:
+            by[(r["variant"], r["setting"], r["threshold"])].append(r["check"])
+        word = {"default": "Default", "rendezvous": "Rendezvous", "below-largest": "Below", "at-largest": "At"}
+        for (v, st, th), xs in sorted(by.items()):
+            failed = sum(x != "passed" for x in xs)
+            out.append(f"| {v} | {st} | {th} | {len(xs)} | {failed} |")
+            k = f"nDealBuf{'Fix' if v == 'fix' else ''}{word.get(st, _camel(st))}"
+            num(k + "Runs", len(xs))
+            num(k + "Failed", failed)
+            if th not in ("-", "") and v == "bug":
+                num(f"DealBuf{word.get(st, _camel(st))}Threshold", th)
+        fixed = [x for (v, _, _), xs in by.items() if v == "fix" for x in xs]
+        num("nDealBufFixRuns", len(fixed))
+        num("nDealBufFixFailed", sum(x != "passed" for x in fixed))
+        out.append("")
+    return "\n" + "\n".join(out) + "\n" if out else ""
+
+
+def _camel(text: str) -> str:
+    return "".join(p[:1].upper() + p[1:] for p in re.findall(r"[A-Za-z0-9]+", text))
+
+
+def llm_tree() -> str:
+    """Condition 3 of the language-model benchmark (experiments/llm/README.md): the model given the
+    source trees alone, its five most likely findings (top5) or its first (top1) per item, scored
+    against the key by experiments/llm/tools/score.py (answers/tree/<top>/scores.csv)."""
+    out = []
+    for top, word in (("top5", ""), ("top1", "TopOne")):
+        rs = [r for r in rows(os.path.join(ROOT, "experiments", "llm", "answers", "tree", top, "scores.csv"))
+              if r["verdict"] != "missing"]
+        if not rs:
+            continue
+        race = lambda r: r["verdict"] == "race"      # noqa: E731
+        pos = [r for r in rs if r["label"] == "positive"]
+        neg = [r for r in rs if r["label"] == "negative"]
+        tp, fp = sum(map(race, pos)), sum(map(race, neg))
+        fn, tn = len(pos) - tp, len(neg) - fp
+        k = f"LlmTree{word}"
+        num(f"n{k}Answered", len(rs))
+        num(f"n{k}Positives", len(pos))
+        num(f"n{k}TP", tp); num(f"n{k}FN", fn); num(f"n{k}FP", fp); num(f"n{k}TN", tn)
+        num(f"{k}Precision", f"{tp / (tp + fp):.2f}" if tp + fp else "-")
+        num(f"{k}Recall", f"{tp / len(pos):.2f}" if pos else "-")
+        kinds = collections.defaultdict(lambda: [0, 0])
+        for r in rs:
+            kinds[r["kind"]][0] += race(r)
+            kinds[r["kind"]][1] += 1
+        for kind, mac in (("fixed", "Fixed"), ("screened-safe", "Safe"), ("latent", "Latent"), ("new", "New")):
+            if kind in kinds:
+                num(f"n{k}{mac}Flagged", kinds[kind][0])
+                num(f"n{k}{mac}", kinds[kind][1])
+        if not out:
+            out += ["Condition 3 of `experiments/llm/` (the source trees alone, no packet; scored by `tools/score.py` against",
+                    "`key.json`, `answers/tree/<top>/scores.csv`): an item counts as reported (race) when one of the model's",
+                    "first findings (five, or one) is at the item's site.", "",
+                    "| findings | answered | TP | FN | FP | TN | precision | recall | items reported, by kind |",
+                    "|---|---|---|---|---|---|---|---|---|"]
+        out.append(f"| first {top[3:]} | {len(rs)} | {tp} | {fn} | {fp} | {tn} | "
+                   f"{tp / (tp + fp):.2f} | {tp / len(pos):.2f} | "
+                   + ", ".join(f"{kd} {a} of {n}" for kd, (a, n) in sorted(kinds.items())) + " |")
+    return "\n".join(out) + "\n" if out else "_no results_\n"
+
+
+def atomics() -> str:
+    """Synchronisation through atomics recorded (experiments/atomics/README.md): the tracer's cost
+    with and without the recording (overhead-*.csv), DLA-Future's observed thread findings
+    (experiments/dlaf/traced-atomics*.csv) and HDF5 Subfiling's alternatives
+    (experiments/subfiling/results-atomics.csv) before and after."""
+    out = []
+    a = os.path.join(ROOT, "experiments", "atomics")
+    cost = rows(os.path.join(a, "overhead-dlaf-2048.csv"))
+    if cost:
+        mean = lambda m: statistics.mean(float(r["seconds"]) for r in cost if r["mode"] == m and r["rc"] == "0")  # noqa: E731
+        on, off, plain = mean("traced-atomics-on"), mean("traced-atomics-off"), mean("untraced")
+        num("AtomicsOverheadPct", f"{100 * (on / off - 1):.0f}")
+        num("AtomicsDlafTracedOn", f"{on:.2f}")
+        num("AtomicsDlafTracedOff", f"{off:.2f}")
+        num("AtomicsDlafUntraced", f"{plain:.2f}")
+        out.append(f"DLA-Future 2x1, 10 copies of 2048x2048 (`overhead-dlaf-2048.csv`), mean wall time: untraced {plain:.2f} s, "
+                   f"traced without the atomics {off:.2f} s, with them {on:.2f} s: {100 * (on / off - 1):.0f}% more per traced run.")
+    d = os.path.join(ROOT, "experiments", "dlaf")
+    before, after = rows(os.path.join(d, "traced-atomics-off.csv")), rows(os.path.join(d, "traced-atomics.csv"))
+    if before and after:
+        coll = lambda r: int(r["observed_2_thread_collective"] or 0)                    # noqa: E731
+        thr = lambda r: coll(r) + int(r["observed_2_thread_wait"] or 0)                 # noqa: E731
+        several = lambda xs, v: [r for r in xs if r["variant"] == v and "1thread" not in r["cell"]]   # noqa: E731
+        fb, fa = several(before, "fixed"), several(after, "fixed")
+        num("nAtomicsDlafFixedTraces", len(fb))
+        num("nAtomicsDlafFixedCollectiveMax", max(map(coll, fb)))
+        num("nAtomicsDlafFixedThreadMax", max(map(thr, fb)))
+        num("nAtomicsDlafFixedThreadAfterMax", max(map(thr, fa)))
+        num("nAtomicsDlafThreadAfterMax", max(map(thr, after)))
+        num("nAtomicsDlafTraces", len(after))
+        out.append(f"DLA-Future (`experiments/dlaf/traced-atomics*.csv`): the {len(fb)} traces of the patched variant with "
+                   f"several workers have up to {max(map(coll, fb))} observed `2-thread-collective` findings per trace without "
+                   f"the atomics ({max(map(thr, fb))} with `2-thread-wait`); with the atomics recorded, at most "
+                   f"{max(map(thr, fa))} in these traces and {max(map(thr, after))} in any of the {len(after)}.")
+    h = rows(os.path.join(ROOT, "experiments", "subfiling", "results-atomics.csv"))
+    if h:
+        alts = lambda b, v, c="l1_data_tag": sum(int(r[c] or 0) for r in h if r["build"] == b and r["version"] == v)   # noqa: E731
+        bef, aft = alts("gcc", "pre"), alts("clang-tsan", "pre")
+        num("nAtomicsHdfTraces", sum(1 for r in h if r["build"] == "gcc" and r["version"] == "pre"))
+        num("nAtomicsHdfAltsBefore", bef)
+        num("nAtomicsHdfAltsAfter", aft)
+        num("nAtomicsHdfAltsGone", bef - aft)
+        num("nAtomicsHdfAcrossBefore", alts("gcc", "pre", "across_pools"))
+        num("nAtomicsHdfAcrossAfter", alts("clang-tsan", "pre", "across_pools"))
+        num("nAtomicsHdfFixAfter", alts("clang-tsan", "fix"))
+        out.append(f"HDF5 Subfiling (`experiments/subfiling/results-atomics.csv`): {bef} data-receive alternatives without the "
+                   f"atomics ({alts('gcc', 'pre', 'across_pools')} across two files' pools), {aft} with them "
+                   f"({alts('clang-tsan', 'pre', 'across_pools')} across pools): {bef - aft} gone.")
+    out.append("Uintah's nightly tests (12 concurrent collective pairs per trace before, 0 after) are in "
+               "`experiments/uintah/README.md` only: `pairs.py`'s output is not committed as a table.")
+    return "\n\n".join(out) + "\n"
+
+
+SCANS = (("ga", "Global Arrays"), ("smilei", "Smilei"), ("athena", "Athena++"), ("madness", "MADNESS"), ("starpu", "StarPU-MPI"))
+# the fixes of the deterministic hangs the scans' observed findings located (each case's README)
+SCAN_FIXES = (("ga", "nbtest-progress.patch"), ("smilei", "envelope-gil.patch"), ("starpu", "large-set-dump.patch"))
+
+
+def scans() -> str:
+    """The blind scans (experiments/<project>/scan-*-runs.csv): traced runs of each project's shipped
+    tests, Global Arrays' forced replays (replay-*.csv) and the size of the fixes of the hangs found."""
+    out = ["| project | traced runs | with a trace | analysed |", "|---|---|---|---|"]
+    tot = collections.Counter()
+    for d, label in SCANS:
+        rs = [r for p in sorted(glob.glob(os.path.join(ROOT, "experiments", d, "scan-*-runs.csv"))) for r in rows(p)]
+        if not rs:
+            continue
+        traced = [r for r in rs if not (r.get("status") or "").startswith("call killed")]
+        analysed = [r for r in rs if (r.get("status") or "") == "complete" or (r.get("status") or "").startswith("degraded")]
+        out.append(f"| {label} | {len(rs)} | {len(traced)} | {len(analysed)} |")
+        tot["runs"] += len(rs); tot["traces"] += len(traced); tot["analysed"] += len(analysed)
+    out.append(f"| all | {tot['runs']} | {tot['traces']} | {tot['analysed']} |")
+    num("nScanRuns", tot["runs"])
+    num("nScanTraces", tot["traces"])
+    num("nScanAnalysed", tot["analysed"])
+    ga = [r for p in sorted(glob.glob(os.path.join(ROOT, "experiments", "ga", "replay-*.csv"))) for r in rows(p)]
+    passed = [r for r in ga if r["replay"] == "FINISHED" and r["matched"] == "True" and r["control"] == "FINISHED"
+              and not r.get("misapplied") and not r.get("diverged")]
+    num("nScanGaReplays", len(ga))
+    num("nScanGaReplaysPassed", len(passed))
+    sizes = {}
+    for d, patch in SCAN_FIXES:
+        with open(os.path.join(ROOT, "experiments", d, patch)) as fh:
+            sizes[f"{d}/{patch}"] = sum(1 for line in fh if line.startswith("+") and not line.startswith("+++"))
+    num("nScanFixLinesMin", min(sizes.values()))
+    num("nScanFixLinesMax", max(sizes.values()))
+    out += ["", "*with a trace*: the runs but the calls killed before their trace was complete (Athena++'s three over 1.5 GB);",
+            "*analysed*: complete or degraded analyses.", "",
+            f"Global Arrays' forced replays of the steals: {len(passed)} of {len(ga)} finished with every pin matched beside a "
+            "finished control, none misapplied or diverged. Lines added by the fixes of the hangs the observed findings located: "
+            + ", ".join(f"`{k}` {v}" for k, v in sizes.items()) + "."]
+    return "\n".join(out) + "\n"
+
+
 def statistics_section() -> str:
     """The statistics of the evaluation, from the same tables as the sections above, and some
     from their macros: run after them (the macro names: the module docstring)."""
@@ -5535,7 +5746,7 @@ def main():
            "## E6: polynomial checker vs exhaustive explorer", "", e6(),
            "## E7: the value skeleton on MBI (level L2)", "", e7(),
            "## E7b: MBI with L2 by re-execution", "", e7_auto(),
-           "## E8: the buffer guard (local concurrency, class 3-local)", "", guard() + must_tsan_local(),
+           "## E8: the buffer guard (local concurrency, class 3-local)", "", guard() + must_tsan_local() + buffer_thresholds(),
            "## E8b: happens-before candidate selection against the check", "", e8_hb(),
            "## E8c: confirming replays judged as runs of the program", "", valid(),
            "## E9: MPI-PRV", "", e9(),
@@ -5544,6 +5755,9 @@ def main():
            cluster(),
            campaign(),
            cluster_vs_campaign(),
+           "## E13: reading the code with a language model (condition 3)", "", llm_tree(),
+           "## E14: synchronisation through atomics recorded (experiments/atomics)", "", atomics(),
+           "## E15: the blind scans (Global Arrays, Smilei, Athena++, MADNESS, StarPU-MPI)", "", scans(),
            statistics_section()]
     path = os.path.join(ROOT, "docs", "results.md")
     open(path, "w").write("\n".join(doc))

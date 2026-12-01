@@ -1880,6 +1880,49 @@ operation's buffer accesses as a concurrent thread, and plain MUST runs. A race 
 
 Programs: 22. The guard reports 22, MUST with ThreadSanitizer 20; both 20, only the guard 2, only MUST 0. The guard run's code commit: unknown; MUST's rows: 415a6ed-dirty (22).
 
+### Forced eager limits around the guard's thresholds (`experiments/results/guard/thresholds.csv`)
+
+Each guard finding replayed with the eager limit one byte below its predicted threshold and at it, judged by
+checksums of what was sent and received. *as predicted*: a definite prediction (the message copied, or
+changed in every run) met; *consistent*: an outcome a prediction of *some* runs allows; a verdict against
+the prediction would be counted apart.
+
+| setting | outcome | predicted | verdict | replays |
+|---|---|---|---|---|
+| at | - | copied | untestable | 11 |
+| at | - | some | untestable | 8 |
+| at | changed | some | consistent | 5 |
+| at | intact | copied | as predicted | 13 |
+| at | intact | some | consistent | 7 |
+| at | no sum | copied | not judged | 1 |
+| at | unchanged buffer | harmless | not judged | 4 |
+| below | - | copied | untestable | 3 |
+| below | - | some | untestable | 16 |
+| below | changed | every | as predicted | 2 |
+| below | changed | some | consistent | 10 |
+| below | intact | copied | as predicted | 3 |
+| below | intact | some | consistent | 10 |
+| below | no sum | some | not judged | 1 |
+| below | unchanged buffer | some | not judged | 4 |
+
+Of 98 replays, 50 could be judged: 18 as predicted (2 a predicted change, 16 a message predicted copied and intact), 32 consistent (15 of them changed), 0 against the prediction; not judged: not judged 10, untestable 38.
+
+### deal.II 9.3.0's reused send buffer (`experiments/results/dealii13206/`)
+
+10 of 10 traced runs of the version with the bug predict the corruption (3-local), for thresholds below 40, 96 or 248 bytes; the fix's 10 traces have 0 such findings. Untraced runs per eager setting, the test's own check:
+
+| version | setting | threshold | runs | failed |
+|---|---|---|---|---|
+| bug | at-largest | 248 | 10 | 0 |
+| bug | below-largest | 247 | 10 | 10 |
+| bug | default | - | 10 | 0 |
+| bug | rendezvous | 0 | 10 | 10 |
+| fix | at-largest | 248 | 10 | 0 |
+| fix | below-largest | 247 | 10 | 0 |
+| fix | default | - | 10 | 0 |
+| fix | rendezvous | 0 | 10 | 0 |
+
+
 ## E8b: happens-before candidate selection against the check
 
 Every pair (wildcard receive or probe, send) that a happens-before rule selects or the analysis enumerates,
@@ -3630,6 +3673,43 @@ Compared: 326 cells and 6 replay rows of 8 subjects in 23 jobs, 43 of the cells 
 | ninja system | 351/1120 | 0 | 202/1120 | 3 | 4 | 0 |
 | plain - | 1/35 | 0 | 2/280 | 2 | 0 | 0 |
 | stretto traced | 35/35 | 0 | 280/280 | 0 | 0 | 0 |
+
+## E13: reading the code with a language model (condition 3)
+
+Condition 3 of `experiments/llm/` (the source trees alone, no packet; scored by `tools/score.py` against
+`key.json`, `answers/tree/<top>/scores.csv`): an item counts as reported (race) when one of the model's
+first findings (five, or one) is at the item's site.
+
+| findings | answered | TP | FN | FP | TN | precision | recall | items reported, by kind |
+|---|---|---|---|---|---|---|---|---|
+| first 5 | 19 | 7 | 0 | 7 | 5 | 0.50 | 1.00 | fixed 2 of 6, latent 4 of 4, new 3 of 3, screened-safe 5 of 6 |
+| first 1 | 19 | 3 | 4 | 4 | 8 | 0.43 | 0.43 | fixed 1 of 6, latent 1 of 4, new 2 of 3, screened-safe 3 of 6 |
+
+## E14: synchronisation through atomics recorded (experiments/atomics)
+
+DLA-Future 2x1, 10 copies of 2048x2048 (`overhead-dlaf-2048.csv`), mean wall time: untraced 0.93 s, traced without the atomics 1.08 s, with them 1.21 s: 12% more per traced run.
+
+DLA-Future (`experiments/dlaf/traced-atomics*.csv`): the 20 traces of the patched variant with several workers have up to 15 observed `2-thread-collective` findings per trace without the atomics (17 with `2-thread-wait`); with the atomics recorded, at most 0 in these traces and 0 in any of the 50.
+
+HDF5 Subfiling (`experiments/subfiling/results-atomics.csv`): 60 data-receive alternatives without the atomics (56 across two files' pools), 5 with them (0 across pools): 55 gone.
+
+Uintah's nightly tests (12 concurrent collective pairs per trace before, 0 after) are in `experiments/uintah/README.md` only: `pairs.py`'s output is not committed as a table.
+
+## E15: the blind scans (Global Arrays, Smilei, Athena++, MADNESS, StarPU-MPI)
+
+| project | traced runs | with a trace | analysed |
+|---|---|---|---|
+| Global Arrays | 359 | 359 | 263 |
+| Smilei | 426 | 426 | 426 |
+| Athena++ | 54 | 51 | 45 |
+| MADNESS | 324 | 324 | 204 |
+| StarPU-MPI | 1548 | 1548 | 1518 |
+| all | 2711 | 2708 | 2456 |
+
+*with a trace*: the runs but the calls killed before their trace was complete (Athena++'s three over 1.5 GB);
+*analysed*: complete or degraded analyses.
+
+Global Arrays' forced replays of the steals: 74 of 74 finished with every pin matched beside a finished control, none misapplied or diverged. Lines added by the fixes of the hangs the observed findings located: `ga/nbtest-progress.patch` 15, `smilei/envelope-gil.patch` 3, `starpu/large-set-dump.patch` 2.
 
 ## Statistics
 
