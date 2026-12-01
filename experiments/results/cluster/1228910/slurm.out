@@ -1,0 +1,7 @@
+job 1228910 on xcnf6, 1 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	cray_shasta 	pmi2 	pmix specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-30T05:00:18Z)
+xcnf6 shared
+== scaleanalyse (2026-11-30T05:00:18Z)
+mg-bug,256,mpich,FINISHED,833504,,,,rc=124,,1225327,1228910,xcnf6,ab9b27f,129600
+./experiments/cluster/job.sh: error reading input file: Stale file handle
