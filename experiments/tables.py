@@ -3865,9 +3865,10 @@ def cluster():
            "| wildcard receives | probes | findings by class | analysis (s) | peak memory (GB) | replays | pins matched "
            "| finished | judged runs | controls finished |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
-    an = {}
+    an, hist = {}, collections.defaultdict(list)
     for r in rs:                                 # rs in job order: the newest analysis of a cell wins
         k = (r["app"], int(r["np"]))
+        hist[k].append(r)
         if k in an:
             superseded[k].add(int(an[k]["analysis_job"]))
             replacing.add(int(r["analysis_job"]))
@@ -3913,6 +3914,15 @@ def cluster():
                     k = f"Cluster{key}{NP_WORD[np_]}"
                     num(k + "Time", round(float(r["analysis_s"])))
                     num(k + "GB", f"{int(r['peak_kb']) * 1024 / 1e9:.1f}")
+                    # the same cell analysed by an older commit: its time, or the longest limit it ran past
+                    olds = [o for o in hist[app, np_][:-1] if o["commit"] != r["commit"]]
+                    took = [float(o["analysis_s"]) for o in olds if o["analysis_s"] and not o["analysis_s"].startswith("rc=")]
+                    past = [int(o.get("analysis_limit_s") or 0) or float(limit(o)[:-2]) * 3600
+                            for o in olds if o["analysis_s"] == "rc=124"]
+                    if took:
+                        num(k + "TimeBefore", round(max(took)))
+                    if past:
+                        num(k + "LimitBefore", f"{max(past) / 3600:g}")
             out.append(f"| {label} | {np_} | {med(t['plain'])} | {med(t['traced'])} | "
                        + (", ".join(f"{k} {v}" for k, v in sorted(failed.items())) or "none") + " | " + " | ".join(cells)
                        + f" | {len(s) or '-'} | {some(s, lambda s: sum(x.get('matched') == 'True' for x in s))} "

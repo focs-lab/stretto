@@ -309,8 +309,11 @@ with the hunt notes, outside this repository.
   profile's closure is continued over its thresholds, graphs the observed run's clocks show
   acyclic are not built, and an alternative's indexes are read off the observed matching:
   on focs 36, 176 and 958 s become 4.3, 12.5 and 45 s at 16, 32 and 64 processes, with the
-  same reports (`experiments/RUNBOOK.md`). Still one closure per alternative over the part of
-  the trace it cuts, so the growth stays superlinear; open.
+  same reports (`experiments/RUNBOOK.md`). On the cluster's nodes 12 470 s, 15 491 s and over
+  36 h at 64, 128 and 256 ranks become 141 s, 844 s and 5 908 s (13.7 GB), the same findings at
+  64 and 128, and 10 of 10 sampled replays at 128 and at 256 match their pins, their controls
+  finishing (jobs 1239676-1239679). Still one closure per alternative over the part of the trace
+  it cuts, so the growth stays superlinear; open.
 - Neighbourhood collectives were unmodelled calls (1 Dec, DOLFINx): every trace of a program that
   uses them came out `degraded: unmodelled` and predicted nothing (57 of 57 DOLFINx traces).
   Fixed in db32b41: recorded with the sources of the communicator's topology, shape 'in' (a

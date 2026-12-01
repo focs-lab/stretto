@@ -282,10 +282,11 @@ analysis grows from {t('ScaleHypreSixteenTime')} to {t('ScaleHypreSixtyFourTime'
 **Across nodes.** On two nodes of a cluster, up to {t('nClusterNpMax')} ranks, {t('nClusterSampleMatched')} of {t('nClusterSample')} sampled replays
 matched their pins and {t('nClusterSampleFinished')} finished, as did {t('nClusterSampleControls')} controls. With NPB MG's ranks spread over
 four nodes, {t('nClusterMgFourPlainSeen')} of {t('nClusterMgFourPlain')} plain runs showed its bug, every traced run predicted it, and
-{t('nClusterMgFourConfirmed')} of {t('nClusterMgFourReplays')} replays confirmed it. MG's analysis took {t('ClusterMgBugSixtyFourTime')} s at 64 ranks and did not end
-within 12 h at 256: each of its receives is a nonblocking wildcard, which the generic check judges at every
-threshold; since 1 Dec the same analysis takes 45 s at 64 ranks on one host, with the same reports
-(`experiments/RUNBOOK.md`). AMG's took {t('ClusterAMGHundredTwentyEightTime')} s at 128 ranks. {t('nClusterRunsDied')} of {t('nClusterRuns')} runs did not finish, all at 128 or 256 ranks.
+{t('nClusterMgFourConfirmed')} of {t('nClusterMgFourReplays')} replays confirmed it. MG's analysis took {t('ClusterMgBugSixtyFourTimeBefore')} s at 64 ranks and did not end
+within {t('ClusterMgBugTwoHundredFiftySixLimitBefore')} h at 256: each of its receives is a nonblocking wildcard, which the generic check judged
+at every threshold. Since 1 Dec it takes {t('ClusterMgBugSixtyFourTime')} s at 64 ranks, {t('ClusterMgBugHundredTwentyEightTime')} s at 128 and
+{t('ClusterMgBugTwoHundredFiftySixTime')} s ({t('ClusterMgBugTwoHundredFiftySixGB')} GB) at 256 on the same nodes, with the same findings at 64 and 128, and 45 s at 64 on one
+host (`experiments/RUNBOOK.md`); every sampled replay at 128 and 256 matched its pins, as did its control. AMG's took {t('ClusterAMGHundredTwentyEightTime')} s at 128 ranks. {t('nClusterRunsDied')} of {t('nClusterRuns')} runs did not finish, all at 128 or 256 ranks.
 """
     if v("nClusterCampNinjaRandomN"):
         across += f"""
