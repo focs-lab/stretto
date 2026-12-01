@@ -1,0 +1,23 @@
+# CIVL 1.21 (r5476) for MBI's tool script (scripts/tools/civl.py), installed as that script
+# installs it: the release's jar as /MBI-builds/civl.jar, configured with the provers on the
+# path (`civl config`). The URL is MBI's with https (the http port 8080 no longer answers).
+# Java 11 (Temurin, checked against its published digest): under Debian's Java 17 CIVL 1.21
+# rejects every program with "Type cycle detected in MPI_Status" before it reads it.
+# Build: experiments/mbi/verifiers/run.sh build civl
+FROM debian:12
+ARG CIVL_URL=https://vsl.cis.udel.edu/lib/sw/civl/1.21/r5476/release/CIVL-1.21_5476.tgz
+ARG JRE_URL=https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.25%2B9/OpenJDK11U-jre_x64_linux_hotspot_11.0.25_9.tar.gz
+ARG JRE_SHA256=84cd7101f39172a4db085fb52940595bb14dad6bc3afb5bf82ee497eceaf86d3
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends z3 cvc4 python3 wget ca-certificates procps psmisc \
+ && wget -q -O /tmp/jre.tgz "$JRE_URL" && echo "$JRE_SHA256  /tmp/jre.tgz" | sha256sum -c - \
+ && mkdir -p /opt/jre && tar xzf /tmp/jre.tgz -C /opt/jre --strip-components=1 && rm /tmp/jre.tgz \
+ && ln -s /opt/jre/bin/java /usr/local/bin/java \
+ && mkdir -p /MBI-builds /tmp/civl && cd /tmp/civl \
+ && wget -q "$CIVL_URL" && tar xf CIVL-*.tgz \
+ && mv CIVL-*/lib/civl-*.jar /MBI-builds/civl.jar \
+ && sha256sum CIVL-*.tgz > /MBI-builds/CIVL.sha256 \
+ && cd /MBI-builds && java -jar civl.jar config \
+ && echo "CIVL 1.21_5476, $(java -version 2>&1 | head -1), $(z3 --version), $(cvc4 --version | head -1)" > /MBI-builds/VERSION \
+ && rm -rf /tmp/civl \
+ && apt-get purge -y wget && apt-get autoremove -y && apt-get clean && rm -rf /var/lib/apt/lists/*

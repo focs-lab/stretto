@@ -1,0 +1,13 @@
+# MPI-SV as MBI runs it: its own image (mpisv/mpi-sv, the tag MBI's scripts name, pinned by
+# digest), unchanged, with a Python for MBI.py added. MBI's scripts/ensure_python3 would add a
+# PPA that no longer exists to Ubuntu 14.04; a standalone CPython in /opt/python does the same
+# job without touching the image's own packages. run.sh fetches the archive into the build
+# context and checks its digest.
+# Build: experiments/mbi/verifiers/run.sh build mpisv
+FROM mpisv/mpi-sv@sha256:5065162d5bd6e92063c8037fe85f21107f72785d48375466f20ae3cf2c677c97
+ARG PYTHON_ARCHIVE=cpython-3.11.10+20241016-x86_64-unknown-linux-gnu-install_only.tar.gz
+COPY ${PYTHON_ARCHIVE} /tmp/
+RUN tar xzf /tmp/${PYTHON_ARCHIVE} -C /opt && rm /tmp/${PYTHON_ARCHIVE} \
+ && ln -s /opt/python/bin/python3.11 /usr/local/bin/python3.11 \
+ && mkdir -p /MBI-builds \
+ && echo "MPI-SV 1.0 (image mpisv/mpi-sv:latest, sha256:5065162d5bd6), KLEE on LLVM 3.1" > /MBI-builds/VERSION
