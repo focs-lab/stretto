@@ -301,7 +301,12 @@ with the hunt notes, outside this repository.
   kept the first traced run even when it died as MPI started (13 of 245 runs did, all at 128 or
   256 ranks), and a failed copy of the traces off the nodes ended an application's traced runs;
   both fixed (`job.py`, tests `ClusterJob`). NPB MG's analysis is quadratic, alternatives times
-  trace (12 470 s at 64 ranks, over 6 h at 128); 01be866 cuts it 2 to 2.5-fold; open.
+  trace (12 470 s at 64 ranks, over 6 h at 128); 01be866 cuts it 2 to 2.5-fold. On 1 Dec a
+  profile's closure is continued over its thresholds, graphs the observed run's clocks show
+  acyclic are not built, and an alternative's indexes are read off the observed matching:
+  on focs 36, 176 and 958 s become 4.3, 12.5 and 45 s at 16, 32 and 64 processes, with the
+  same reports (`experiments/RUNBOOK.md`). Still one closure per alternative over the part of
+  the trace it cuts, so the growth stays superlinear; open.
 
 ## Multithreaded benchmarks (L1, and L1+L since 30 Oct)
 

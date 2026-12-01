@@ -167,7 +167,22 @@ run of thresholds the graph keeps its nodes and only loses rendezvous edges as B
 is judged with one closure and one graph search at its least threshold, and, if that graph is
 cyclic, at its greatest and by bisection between. The verdicts are those of a check at each
 threshold (`C_CheckProfile`); on a SuperLU_DIST trace of 7 403 records with 431 steals at
-nonblocking receives over 57 breakpoints, the analysis went from 1 072 s to 24 s. Collectives enter the graph
+nonblocking receives over 57 breakpoints, the analysis went from 1 072 s to 24 s. Since 1 Dec
+2026, on a trace of one chain per rank, the closure is not repeated per run either: it is
+closed at the greatest threshold and continued downwards (`horizon.compute_cuts`). A send that
+blocks at B blocks at every smaller threshold and every rule is monotone, so the greatest
+fixpoint at a threshold lies below the one at the next greater threshold, and the worklist
+reaches it from there by firing rule 3 at the sends that start to block; the work over all
+thresholds is that of one closure. The checks before the graph run once per horizon, and a
+graph is not built when the vector clocks of the observed run at its threshold show it acyclic
+(`feasible._acyclic_by_clocks`): for an alternative that changes one pair, every edge outside
+the new match node is an edge of the observed graph, so a cycle must leave that node and
+return to it, and the clocks say whether any of its successors reaches any of its
+predecessors. An alternative's indexes are the observed matching's, corrected at its changed
+receives (`matching.observed_index`). NPB MG 2.4.1 (class S, MPICH) at 16, 32 and 64
+processes took 36, 176 and 958 s before and 4.3, 12.5 and 45 s after (focs, median of three),
+with peak memory 90, 160 and 310 MB before and 104, 237 and 667 MB after (the clocks), and the
+same reports. Collectives enter the graph
 through hub nodes, 2P edges each. Preparation is O(n log n) per trace and O((n + m) P) per
 threshold. The fast check is a separate algorithm, and nothing proves it equal to the generic
 check, for which the theorems are proved; what supports it is a comparison of the two. The
@@ -518,7 +533,10 @@ per pair, P edges per collective through its hub), searched for a cycle in linea
 (iii) a steal's profile over the breakpoints takes O(log k) checks from B0 on (T2); the profile
 of a swap or of a steal at a nonblocking receive, which T2 does not cover, takes at most k + 2
 closures and graph searches: one closure and O(log k) searches per run of thresholds over which
-the sends the closure asks about keep their blocking (`feasible.check_profile`, §2, cost).
+the sends the closure asks about keep their blocking (`feasible.check_profile`, §2, cost). On a
+trace of one chain per rank, in L1 mode, the closures of a profile are one closure continued
+over its thresholds, whose work is that of one check's (`horizon.compute_cuts`), and a search
+is skipped where the observed run's vector clocks at the threshold show the graph acyclic.
 The check is thus quasi-linear per alternative for any number of changed receives; what grows
 with the number of changed receives is the number of alternatives, and the choice of which
 receives to change is the problem that is NP-complete in general (MOPPER's), which this work
