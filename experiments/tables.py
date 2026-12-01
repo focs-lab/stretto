@@ -5822,6 +5822,9 @@ def scans() -> str:
     with open(os.path.join(ROOT, "experiments", "zoltan", "fix-buffering.patch")) as fh:
         zlines = sum(1 for line in fh if line.startswith("+") and not line.startswith("+++"))
     num("nScanZoltanFixLines", zlines)
+    zs = rows(os.path.join(ROOT, "experiments", "zoltan", "scan-openmpi-runs.csv"))
+    num("nScanZoltanBuffering", sum(1 for r in zs if "2-buffering" in (r.get("classes") or "")))
+    num("nScanZoltanCalls", len(zs))
     out += ["", "*with a trace*: the runs but the calls killed before their trace was complete (Athena++'s three over 1.5 GB);",
             "*analysed*: complete or degraded analyses.", "",
             f"Global Arrays' forced replays of the steals: {len(passed)} of {len(ga)} finished with every pin matched beside a "
