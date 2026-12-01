@@ -1,0 +1,7 @@
+job 1239679 on xcni[6-7], 128 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	pmix 	cray_shasta 	pmi2 specific pmix plugin versions available: pmix_v5 
+== setup (2026-12-01T17:08:53Z)
+xcni6 shared
+xcni7 shared
+== scalereplays (2026-12-01T17:08:54Z)
+alternatives 10, sampled 10; wrote ./build/cluster/1239679/samples/mg-bug-np256.csv

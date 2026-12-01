@@ -1,0 +1,3 @@
+app,np,mpi,traced_run,records,wildcard_receives,probes,findings,analysis_s,peak_kb,runs_job,analysis_job,analysis_node,commit,analysis_limit_s
+mg-bug,64,mpich,FINISHED,230176,43296,0,1f 480,141.26,1069184,1218801,1239676,xcnf6,7069be4,21600
+mg-bug,128,mpich,FINISHED,430752,80672,0,1f 1686;2-buffering 1,844.12,1212360,1218801,1239676,xcnf6,7069be4,21600
