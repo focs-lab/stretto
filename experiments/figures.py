@@ -289,12 +289,15 @@ threshold; since 1 Dec the same analysis takes 45 s at 64 ranks on one host, wit
 """
     if v("nClusterCampNinjaRandomN"):
         across += f"""
-The campaign's NINJA and MUST columns on 2 or 3 nodes: {t('nClusterCampDiffer')} of {t('nClusterCampCells')} cells differ from one machine's
-after Holm's correction, {t('nClusterCampHigher')} of them higher on the nodes ({t('nClusterCampFailedCells')} cells, in which the tool failed in
-most runs on either machine, are not tested), and no fixed version reveals anything. NINJA's random
-noise revealed {t('nClusterCampNinjaRandomK')} of {t('nClusterCampNinjaRandomN')} bug runs there against {t('nClusterCampNinjaRandomHereK')} on one machine, its no-noise check
-{t('nClusterCampNinjaNonoiseK')} of {t('nClusterCampNinjaNonoiseN')} against {t('nClusterCampNinjaNonoiseHereK')}: on these subjects NINJA's rates on one machine understate it
-across nodes ([docs/results.md](docs/results.md), E12b; the nodes' plain rates are still running).
+The campaign on 2 or 3 nodes, every tool: {t('nClusterCampCellDiffer')} of {t('nClusterCampCells')} cells and {t('nClusterCampReplayDiffer')} of {t('nClusterCampReplayRows')} replay rows differ from one
+machine's after Holm's correction ({t('nClusterCampFailedCells')} cells, in which the tool failed in most runs on either machine, are not
+tested), and no fixed version reveals anything. Stretto's traced runs predicted {t('nClusterCampStrettoK')} of {t('nClusterCampStrettoN')} bug
+runs there against {t('nClusterCampStrettoHereK')} of {t('nClusterCampStrettoHereN')}, no cell differing, and the random delays none either. The
+difference is the nodes themselves: uninstrumented runs revealed {t('nClusterCampPlainK')} of {t('nClusterCampPlainN')} bug runs there against
+{t('nClusterCampPlainHereK')} of {t('nClusterCampPlainHereN')} on one machine, higher in {t('nClusterCampPlainHigher')} cells (stempy, MFEM, Cabana, and SuperLU_DIST's
+new 3D-solve race in 14 to 38 of 40 runs), and NINJA's random noise {t('nClusterCampNinjaRandomK')} of {t('nClusterCampNinjaRandomN')} against
+{t('nClusterCampNinjaRandomHereK')}, higher in Cabana's cells, where the plain runs did not rise, and in stempy's, where they did. The one replay row lower on the nodes is SuperLU_DIST's
+blk8x10 under MPICH, whose controls hang there as its plain runs do ([docs/results.md](docs/results.md), E12b).
 """
     valid = ""
     if v("nValidReplays"):

@@ -2590,6 +2590,12 @@ when it shows its symptom (MG's residual, HYPRE's hang).
 | 1218807 | NPB MG | 32 | 4 x 8 | 1 of 5 | 2 of 5 | 5 / 0 | 9 / 1 / 0 | 4eda63f (30) |
 | 1218808 | HYPRE 2.10.1 `ij` | 8 | 4 x 2 | 0 of 5 | 0 of 5 | 5 / 0 | 10 / 0 / 0 | 4eda63f (30) |
 | 1218808 | HYPRE 3.2.0 `ex5` | 8 | 4 x 2 | 0 of 5 | 0 of 5 | 5 / 0 | 6 / 0 / 0 | 4eda63f (26) |
+| 1228881 | NPB MG | 16 | 2 x 8 | 6 of 40 | 9 of 40 | 40 / 0 | 30 / 10 / 0 | ab9b27f (200) |
+| 1228882 | NPB MG | 32 | 2 x 16 | 2 of 40 | 12 of 40 | 40 / 0 | 36 / 4 / 0 | ab9b27f (200) |
+| 1228883 | HYPRE 2.10.1 `ij` | 4 | 2 x 2 | 0 of 40 | 0 of 40 | 40 / 0 | 1 / 0 / 0 | ab9b27f (161) |
+| 1228884 | HYPRE 2.10.1 `ij` | 8 | 2 x 4 | 0 of 40 | 0 of 40 | 40 / 0 | 40 / 0 / 0 | ab9b27f (200) |
+| 1228885 | HYPRE 3.2.0 `ex5` | 4 | 2 x 2 | 0 of 40 | 0 of 40 | 40 / 0 | 5 / 0 / 0 | ab9b27f (165) |
+| 1228886 | HYPRE 3.2.0 `ex5` | 8 | 2 x 4 | 0 of 40 | 0 of 40 | 40 / 0 | 39 / 0 / 0 | ab9b27f (199) |
 
 Job 1218021's replays did not run: a field of its alternatives file passed the csv module's limit
 (amendment 40 of the protocol). HYPRE's replays confirm by hanging, the bug's symptom.
@@ -3317,7 +3323,7 @@ node); the experiment machine runs every rank on one node. The cluster runs a la
 campaign's frozen one: its code differs in the multi-node tooling (the tracer records each rank's node, the
 replay library shares its pin file), in amendments 38, 41, 43 and 44, and in a faster profile check whose
 reports are byte-identical (01be866).
-Rows by code commit: 7b4a552 (9680), ca5b216 (120), 4eda63f (90).
+Rows by code commit: 7b4a552 (9680), ab9b27f (6427), ca5b216 (120), 4eda63f (90).
 
 | job | layout | subject | configuration | version | tool | cluster | experiment machine | p | Holm |
 |---|---|---|---|---|---|---|---|---|---|
@@ -3363,6 +3369,171 @@ Rows by code commit: 7b4a552 (9680), ca5b216 (120), 4eda63f (90).
 | 1218808 | 4 x 2 | hypre3 | np8 | fix | delays D50 | 0/5 | 0/40 | 1 | 1 |
 | 1218808 | 4 x 2 | hypre3 | np8 | fix | plain - | 0/5 | 0/40 | 1 | 1 |
 | 1218808 | 4 x 2 | hypre3 | np8 | fix | stretto traced | 0/5 | 0/40 | 1 | 1 |
+| 1228881 | 2 x 8 | npbmg | np16 | bug | delays D50 | 9/40 | 7/40 | 0.78 | 1 |
+| 1228881 | 2 x 8 | npbmg | np16 | bug | plain - | 6/40 | 0/40 | 0.026 | 1 |
+| 1228881 | 2 x 8 | npbmg | np16 | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228881 | 2 x 8 | npbmg | np16 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228881 | 2 x 8 | npbmg | np16 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228881 | 2 x 8 | npbmg | np16 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228882 | 2 x 16 | npbmg | np32 | bug | delays D50 | 12/40 | 10/40 | 0.80 | 1 |
+| 1228882 | 2 x 16 | npbmg | np32 | bug | plain - | 2/40 | 1/40 (1 failed) | 1 | 1 |
+| 1228882 | 2 x 16 | npbmg | np32 | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228882 | 2 x 16 | npbmg | np32 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228882 | 2 x 16 | npbmg | np32 | fix | plain - | 0/40 | 0/40 (2 failed) | 1 | 1 |
+| 1228882 | 2 x 16 | npbmg | np32 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228883 | 2 x 2 | hypre | np4 | bug | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228883 | 2 x 2 | hypre | np4 | bug | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228883 | 2 x 2 | hypre | np4 | bug | stretto traced | 40/40 | 33/40 | 0.012 | 1 |
+| 1228883 | 2 x 2 | hypre | np4 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228883 | 2 x 2 | hypre | np4 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228883 | 2 x 2 | hypre | np4 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228884 | 2 x 4 | hypre | np8 | bug | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228884 | 2 x 4 | hypre | np8 | bug | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228884 | 2 x 4 | hypre | np8 | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228884 | 2 x 4 | hypre | np8 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228884 | 2 x 4 | hypre | np8 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228884 | 2 x 4 | hypre | np8 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228885 | 2 x 2 | hypre3 | np4 | bug | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228885 | 2 x 2 | hypre3 | np4 | bug | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228885 | 2 x 2 | hypre3 | np4 | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228885 | 2 x 2 | hypre3 | np4 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228885 | 2 x 2 | hypre3 | np4 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228885 | 2 x 2 | hypre3 | np4 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228886 | 2 x 4 | hypre3 | np8 | bug | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228886 | 2 x 4 | hypre3 | np8 | bug | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228886 | 2 x 4 | hypre3 | np8 | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228886 | 2 x 4 | hypre3 | np8 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228886 | 2 x 4 | hypre3 | np8 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228886 | 2 x 4 | hypre3 | np8 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228888 | 2 x 2 | stempy | np4 | bug | delays D50 | 18/40 | 12/40 (1 failed) | 0.25 | 1 |
+| 1228888 | 2 x 2 | stempy | np4 | bug | plain - | 35/40 | 0/40 | 2.3e-17 | 1.1e-14 |
+| 1228888 | 2 x 2 | stempy | np4 | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228888 | 2 x 2 | stempy | np4 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228888 | 2 x 2 | stempy | np4 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228888 | 2 x 2 | stempy | np4 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228889 | 2 x 4 | stempy | np8 | bug | delays D50 | 36/40 | 29/40 (5 failed) | 0.083 | 1 |
+| 1228889 | 2 x 4 | stempy | np8 | bug | plain - | 31/40 | 0/40 | 3.8e-14 | 1.8e-11 |
+| 1228889 | 2 x 4 | stempy | np8 | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228889 | 2 x 4 | stempy | np8 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228889 | 2 x 4 | stempy | np8 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228889 | 2 x 4 | stempy | np8 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228891 | 2 x 2 | mfem332 | np4 | bug | delays D50 | 20/40 | 14/40 | 0.26 | 1 |
+| 1228891 | 2 x 2 | mfem332 | np4 | bug | plain - | 5/40 | 4/40 | 1 | 1 |
+| 1228891 | 2 x 2 | mfem332 | np4 | bug | stretto traced | 40/40 | 28/40 | 0.00019 | 0.083 |
+| 1228891 | 2 x 2 | mfem332 | np4 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228891 | 2 x 2 | mfem332 | np4 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228891 | 2 x 2 | mfem332 | np4 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228892 | 2 x 4 | mfem332 | np8 | bug | delays D50 | 37/40 | 37/40 | 1 | 1 |
+| 1228892 | 2 x 4 | mfem332 | np8 | bug | plain - | 40/40 | 21/40 | 2.3e-7 | 0.00010 |
+| 1228892 | 2 x 4 | mfem332 | np8 | bug | stretto traced | 40/40 | 39/40 | 1 | 1 |
+| 1228892 | 2 x 4 | mfem332 | np8 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228892 | 2 x 4 | mfem332 | np8 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228892 | 2 x 4 | mfem332 | np8 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228894 | 2 x 2 | lammps | np4 | bug | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228894 | 2 x 2 | lammps | np4 | bug | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228894 | 2 x 2 | lammps | np4 | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228894 | 2 x 2 | lammps | np4 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228894 | 2 x 2 | lammps | np4 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228894 | 2 x 2 | lammps | np4 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228894 | 2 x 2 | lammps | np4-eager0 | bug | delays D50 | 40/40 | 40/40 | 1 | 1 |
+| 1228894 | 2 x 2 | lammps | np4-eager0 | bug | plain - | 40/40 | 40/40 | 1 | 1 |
+| 1228894 | 2 x 2 | lammps | np4-eager0 | bug | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228894 | 2 x 2 | lammps | np4-eager0 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228894 | 2 x 2 | lammps | np4-eager0 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228894 | 2 x 2 | lammps | np4-eager0 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228895 | 2 x 4 | lammps | np8 | bug | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228895 | 2 x 4 | lammps | np8 | bug | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228895 | 2 x 4 | lammps | np8 | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228895 | 2 x 4 | lammps | np8 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228895 | 2 x 4 | lammps | np8 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228895 | 2 x 4 | lammps | np8 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228895 | 2 x 4 | lammps | np8-eager0 | bug | delays D50 | 40/40 | 40/40 | 1 | 1 |
+| 1228895 | 2 x 4 | lammps | np8-eager0 | bug | plain - | 40/40 | 40/40 | 1 | 1 |
+| 1228895 | 2 x 4 | lammps | np8-eager0 | bug | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228895 | 2 x 4 | lammps | np8-eager0 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228895 | 2 x 4 | lammps | np8-eager0 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228895 | 2 x 4 | lammps | np8-eager0 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228897 | 3 x 1 | cabana | np3 | bug | delays D50 | 15/40 | 14/40 | 1 | 1 |
+| 1228897 | 3 x 1 | cabana | np3 | bug | plain - | 1/40 | 0/40 | 1 | 1 |
+| 1228897 | 3 x 1 | cabana | np3 | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228897 | 3 x 1 | cabana | np3 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228897 | 3 x 1 | cabana | np3 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228897 | 3 x 1 | cabana | np3 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228897 | 3 x 1 | cabana | np3-repeat2 | bug | delays D50 | 15/40 | 14/40 | 1 | 1 |
+| 1228897 | 3 x 1 | cabana | np3-repeat2 | bug | plain - | 1/40 | 0/40 | 1 | 1 |
+| 1228897 | 3 x 1 | cabana | np3-repeat2 | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228897 | 3 x 1 | cabana | np3-repeat2 | fix | delays D50 | 0/14 | 0/40 | 1 | 1 |
+| 1228897 | 3 x 1 | cabana | np3-repeat2 | fix | plain - | 0/14 | 0/40 | 1 | 1 |
+| 1228897 | 3 x 1 | cabana | np3-repeat2 | fix | stretto traced | 0/13 | 0/40 | 1 | 1 |
+| 1228898 | 2 x 2 | cabana | np4 | bug | delays D50 | 26/40 | 26/40 | 1 | 1 |
+| 1228898 | 2 x 2 | cabana | np4 | bug | plain - | 10/40 | 2/40 | 0.025 | 1 |
+| 1228898 | 2 x 2 | cabana | np4 | bug | stretto traced | 32/40 | 40/40 | 0.0053 | 1 |
+| 1228898 | 2 x 2 | cabana | np4 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228898 | 2 x 2 | cabana | np4 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228898 | 2 x 2 | cabana | np4 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228898 | 2 x 2 | cabana | np4-repeat2 | bug | delays D50 | 8/9 | 26/40 | 0.24 | 1 |
+| 1228898 | 2 x 2 | cabana | np4-repeat2 | bug | plain - | 9/9 | 3/40 | 1.1e-7 | 0.000049 |
+| 1228898 | 2 x 2 | cabana | np4-repeat2 | bug | stretto traced | 7/8 | 40/40 | 0.17 | 1 |
+| 1228900 | 3 x 1 | superlu3d | blk12x6-mpich | bug | delays D50 | 37/40 | 38/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | blk12x6-mpich | bug | plain - | 15/40 | 0/40 | 0.000012 | 0.0055 |
+| 1228900 | 3 x 1 | superlu3d | blk12x6-mpich | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | blk12x6-mpich | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | blk12x6-mpich | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | blk12x6-mpich | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | g20-mpich | bug | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | g20-mpich | bug | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | g20-mpich | bug | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | g20-mpich | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | g20-mpich | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | g20-mpich | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | mhd3200b-mpich | bug | delays D50 | 15/40 | 14/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | mhd3200b-mpich | bug | plain - | 3/40 | 0/40 | 0.24 | 1 |
+| 1228900 | 3 x 1 | superlu3d | mhd3200b-mpich | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | mhd3200b-mpich | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | mhd3200b-mpich | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | mhd3200b-mpich | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | nos2-mpich | bug | delays D50 | 15/40 | 17/40 | 0.82 | 1 |
+| 1228900 | 3 x 1 | superlu3d | nos2-mpich | bug | plain - | 21/40 | 0/40 | 2.6e-8 | 0.000012 |
+| 1228900 | 3 x 1 | superlu3d | nos2-mpich | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | nos2-mpich | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | nos2-mpich | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | nos2-mpich | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | blk12x6-openmpi | bug | delays D50 | 37/40 | 40/40 | 0.24 | 1 |
+| 1228901 | 3 x 1 | superlu3d | blk12x6-openmpi | bug | plain - | 14/40 | 0/40 | 0.000031 | 0.014 |
+| 1228901 | 3 x 1 | superlu3d | blk12x6-openmpi | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | blk12x6-openmpi | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | blk12x6-openmpi | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | blk12x6-openmpi | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | g20-openmpi | bug | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | g20-openmpi | bug | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | g20-openmpi | bug | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | g20-openmpi | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | g20-openmpi | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | g20-openmpi | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | mhd3200b-openmpi | bug | delays D50 | 18/40 | 18/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | mhd3200b-openmpi | bug | plain - | 2/40 | 0/40 | 0.49 | 1 |
+| 1228901 | 3 x 1 | superlu3d | mhd3200b-openmpi | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | mhd3200b-openmpi | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | mhd3200b-openmpi | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | mhd3200b-openmpi | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | nos2-openmpi | bug | delays D50 | 17/40 | 20/40 | 0.65 | 1 |
+| 1228901 | 3 x 1 | superlu3d | nos2-openmpi | bug | plain - | 27/40 | 0/40 | 1.6e-11 | 7.3e-9 |
+| 1228901 | 3 x 1 | superlu3d | nos2-openmpi | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | nos2-openmpi | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | nos2-openmpi | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | nos2-openmpi | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | bug | delays D50 | 39/40 | 40/40 | 1 | 1 |
+| 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | bug | plain - | 32/40 | 2/40 | 2.8e-12 | 1.3e-9 |
+| 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1228903 | 2 x 3 | superlu3d | blk8x10-openmpi | bug | delays D50 | 40/40 | 40/40 | 1 | 1 |
+| 1228903 | 2 x 3 | superlu3d | blk8x10-openmpi | bug | plain - | 38/40 | 3/40 | 1.5e-16 | 6.9e-14 |
+| 1228903 | 2 x 3 | superlu3d | blk8x10-openmpi | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1228903 | 2 x 3 | superlu3d | blk8x10-openmpi | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1228903 | 2 x 3 | superlu3d | blk8x10-openmpi | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1228903 | 2 x 3 | superlu3d | blk8x10-openmpi | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
 | 1233646 | 2 x 11 | npbmg | np16 | bug | must 1.11.2 | **failed** in 40/40, 0 revealed | 0/40 | - | - |
 | 1233646 | 2 x 11 | npbmg | np16 | bug | ninja app | 14/40 | 9/40 | 0.32 | 1 |
 | 1233646 | 2 x 11 | npbmg | np16 | bug | ninja nonoise | 2/10 | 0/10 | 0.47 | 1 |
@@ -3418,7 +3589,7 @@ Rows by code commit: 7b4a552 (9680), ca5b216 (120), 4eda63f (90).
 | 1233650 | 2 x 3 | hypre3 | np4 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
 | 1233650 | 2 x 3 | hypre3 | np4 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
 | 1233651 | 2 x 6 | hypre3 | np8 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
-| 1233651 | 2 x 6 | hypre3 | np8 | bug | ninja app | 4/40 | 32/40 | 2.0e-10 | 5.6e-8 |
+| 1233651 | 2 x 6 | hypre3 | np8 | bug | ninja app | 4/40 | 32/40 | 2.0e-10 | 9.2e-8 |
 | 1233651 | 2 x 6 | hypre3 | np8 | bug | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
 | 1233651 | 2 x 6 | hypre3 | np8 | bug | ninja random | 16/40 | 12/40 | 0.48 | 1 |
 | 1233651 | 2 x 6 | hypre3 | np8 | bug | ninja system | 0/40 | 4/40 | 0.12 | 1 |
@@ -3429,9 +3600,9 @@ Rows by code commit: 7b4a552 (9680), ca5b216 (120), 4eda63f (90).
 | 1233651 | 2 x 6 | hypre3 | np8 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
 | 1233652 | 2 x 3 | stempy | np4 | bug | must 1.11.2 | 40/40 | 39/40 | 1 | 1 |
 | 1233652 | 2 x 3 | stempy | np4 | bug | ninja app | **failed** in 26/40, 14 revealed | 5/40 (13 failed) | - | - |
-| 1233652 | 2 x 3 | stempy | np4 | bug | ninja nonoise | 9/10 | 0/10 | 0.00012 | 0.033 |
-| 1233652 | 2 x 3 | stempy | np4 | bug | ninja random | 30/40 | 9/40 (1 failed) | 0.0000048 | 0.0014 |
-| 1233652 | 2 x 3 | stempy | np4 | bug | ninja system | 34/40 | 3/40 | 8.9e-13 | 2.5e-10 |
+| 1233652 | 2 x 3 | stempy | np4 | bug | ninja nonoise | 9/10 | 0/10 | 0.00012 | 0.054 |
+| 1233652 | 2 x 3 | stempy | np4 | bug | ninja random | 30/40 | 9/40 (1 failed) | 0.0000048 | 0.0022 |
+| 1233652 | 2 x 3 | stempy | np4 | bug | ninja system | 34/40 | 3/40 | 8.9e-13 | 4.2e-10 |
 | 1233652 | 2 x 3 | stempy | np4 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1233652 | 2 x 3 | stempy | np4 | fix | ninja app | **failed** in 40/40, 0 revealed | 0/40 (18 failed) | - | - |
 | 1233652 | 2 x 3 | stempy | np4 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
@@ -3439,8 +3610,8 @@ Rows by code commit: 7b4a552 (9680), ca5b216 (120), 4eda63f (90).
 | 1233652 | 2 x 3 | stempy | np4 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
 | 1233653 | 2 x 6 | stempy | np8 | bug | must 1.11.2 | 40/40 | 40/40 | 1 | 1 |
 | 1233653 | 2 x 6 | stempy | np8 | bug | ninja app | **failed** in 40/40, 0 revealed | 35/40 (5 failed) | - | - |
-| 1233653 | 2 x 6 | stempy | np8 | bug | ninja nonoise | 9/10 | 1/10 | 0.0011 | 0.30 |
-| 1233653 | 2 x 6 | stempy | np8 | bug | ninja random | 33/40 | 14/40 (4 failed) | 0.000030 | 0.0084 |
+| 1233653 | 2 x 6 | stempy | np8 | bug | ninja nonoise | 9/10 | 1/10 | 0.0011 | 0.49 |
+| 1233653 | 2 x 6 | stempy | np8 | bug | ninja random | 33/40 | 14/40 (4 failed) | 0.000030 | 0.014 |
 | 1233653 | 2 x 6 | stempy | np8 | bug | ninja system | 21/40 | 12/40 (1 failed) | 0.069 | 1 |
 | 1233653 | 2 x 6 | stempy | np8 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1233653 | 2 x 6 | stempy | np8 | fix | ninja app | **failed** in 40/40, 0 revealed | **failed** in 40/40, 0 revealed | - | - |
@@ -3509,9 +3680,9 @@ Rows by code commit: 7b4a552 (9680), ca5b216 (120), 4eda63f (90).
 | 1233657 | 2 x 6 | lammps | np8-eager0 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
 | 1233658 | 3 x 2 | cabana | np3 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1233658 | 3 x 2 | cabana | np3 | bug | ninja app | **failed** in 40/40, 0 revealed | **failed** in 40/40, 0 revealed | - | - |
-| 1233658 | 3 x 2 | cabana | np3 | bug | ninja nonoise | 10/10 | 0/10 | 0.000011 | 0.0030 |
-| 1233658 | 3 x 2 | cabana | np3 | bug | ninja random | 36/40 | 5/40 | 1.2e-12 | 3.3e-10 |
-| 1233658 | 3 x 2 | cabana | np3 | bug | ninja system | 40/40 | 0/40 | 1.9e-23 | 5.4e-21 |
+| 1233658 | 3 x 2 | cabana | np3 | bug | ninja nonoise | 10/10 | 0/10 | 0.000011 | 0.0049 |
+| 1233658 | 3 x 2 | cabana | np3 | bug | ninja random | 36/40 | 5/40 | 1.2e-12 | 5.4e-10 |
+| 1233658 | 3 x 2 | cabana | np3 | bug | ninja system | 40/40 | 0/40 | 1.9e-23 | 8.8e-21 |
 | 1233658 | 3 x 2 | cabana | np3 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1233658 | 3 x 2 | cabana | np3 | fix | ninja app | 0/40 (14 failed) | **failed** in 40/40, 0 revealed | - | - |
 | 1233658 | 3 x 2 | cabana | np3 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
@@ -3519,9 +3690,9 @@ Rows by code commit: 7b4a552 (9680), ca5b216 (120), 4eda63f (90).
 | 1233658 | 3 x 2 | cabana | np3 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
 | 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja app | **failed** in 40/40, 0 revealed | **failed** in 40/40, 0 revealed | - | - |
-| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja nonoise | 10/10 | 0/10 | 0.000011 | 0.0030 |
-| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja random | 35/40 | 10/40 | 2.0e-8 | 0.0000057 |
-| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja system | 40/40 | 6/40 | 1.7e-16 | 5.0e-14 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja nonoise | 10/10 | 0/10 | 0.000011 | 0.0049 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja random | 35/40 | 10/40 | 2.0e-8 | 0.0000093 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja system | 40/40 | 6/40 | 1.7e-16 | 8.2e-14 |
 | 1233658 | 3 x 2 | cabana | np3-repeat2 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1233658 | 3 x 2 | cabana | np3-repeat2 | fix | ninja app | 0/40 (14 failed) | **failed** in 40/40, 0 revealed | - | - |
 | 1233658 | 3 x 2 | cabana | np3-repeat2 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
@@ -3551,7 +3722,7 @@ Rows by code commit: 7b4a552 (9680), ca5b216 (120), 4eda63f (90).
 | 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | bug | ninja app | **failed** in 40/40, 0 revealed | **failed** in 40/40, 0 revealed | - | - |
 | 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | bug | ninja nonoise | 6/10 | 0/10 | 0.011 | 1 |
 | 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | bug | ninja random | 25/40 | 14/40 | 0.025 | 1 |
-| 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | bug | ninja system | 14/40 | 1/40 | 0.00029 | 0.080 |
+| 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | bug | ninja system | 14/40 | 1/40 | 0.00029 | 0.13 |
 | 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | fix | ninja app | **failed** in 40/40, 0 revealed | **failed** in 40/40, 0 revealed | - | - |
 | 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
@@ -3627,11 +3798,11 @@ Rows by code commit: 7b4a552 (9680), ca5b216 (120), 4eda63f (90).
 | 1234325 | 3 x 2 | superlu3d | nos2-openmpi | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
 | 1234325 | 3 x 2 | superlu3d | nos2-openmpi | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
 | 1234325 | 3 x 2 | superlu3d | nos2-openmpi | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
-| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | must 1.11.2 | 40/40 | 5/40 | 2.3e-17 | 6.5e-15 |
+| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | must 1.11.2 | 40/40 | 5/40 | 2.3e-17 | 1.1e-14 |
 | 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja app | **failed** in 40/40, 0 revealed | **failed** in 40/40, 0 revealed | - | - |
-| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja nonoise | 9/10 | 0/10 | 0.00012 | 0.033 |
+| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja nonoise | 9/10 | 0/10 | 0.00012 | 0.054 |
 | 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja random | 39/40 | 33/40 | 0.057 | 1 |
-| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja system | 33/40 | 2/40 | 5.1e-13 | 1.5e-10 |
+| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja system | 33/40 | 2/40 | 5.1e-13 | 2.4e-10 |
 | 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | fix | ninja app | **failed** in 40/40, 0 revealed | **failed** in 40/40, 0 revealed | - | - |
 | 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
@@ -3659,20 +3830,40 @@ control), against the campaign's replays of that configuration.
 | 1218807 | 4 x 8 | npbmg | np32 | 9/10 | 34/40 | 1 | 1 |
 | 1218808 | 4 x 2 | hypre | np8 | 10/10 | 40/40 | 1 | 1 |
 | 1218808 | 4 x 2 | hypre3 | np8 | 6/6 | 34/34 | 1 | 1 |
+| 1228881 | 2 x 8 | npbmg | np16 | 30/40 | 30/40 | 1 | 1 |
+| 1228882 | 2 x 16 | npbmg | np32 | 36/40 | 34/40 | 0.74 | 1 |
+| 1228883 | 2 x 2 | hypre | np4 | 1/1 | 8/8 | 1 | 1 |
+| 1228884 | 2 x 4 | hypre | np8 | 40/40 | 40/40 | 1 | 1 |
+| 1228885 | 2 x 2 | hypre3 | np4 | 5/5 | 4/4 | 1 | 1 |
+| 1228886 | 2 x 4 | hypre3 | np8 | 39/39 | 34/34 | 1 | 1 |
+| 1228888 | 2 x 2 | stempy | np4 | 3/3 | 3/3 | 1 | 1 |
+| 1228889 | 2 x 4 | stempy | np8 | 21/21 | 19/21 | 0.49 | 1 |
+| 1228891 | 2 x 2 | mfem332 | np4 | 4/8 | 14/16 | 0.13 | 1 |
+| 1228892 | 2 x 4 | mfem332 | np8 | 28/40 | 21/40 | 0.17 | 1 |
+| 1228897 | 3 x 1 | cabana | np3 | 24/24 | 27/27 | 1 | 1 |
+| 1228898 | 2 x 2 | cabana | np4 | 10/14 | 23/29 | 0.70 | 1 |
+| 1228900 | 3 x 1 | superlu3d | blk12x6-mpich | 33/40 | 40/40 | 0.012 | 1 |
+| 1228900 | 3 x 1 | superlu3d | mhd3200b-mpich | 40/40 | 40/40 | 1 | 1 |
+| 1228900 | 3 x 1 | superlu3d | nos2-mpich | 1/1 | 1/1 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | blk12x6-openmpi | 34/40 | 37/40 | 0.48 | 1 |
+| 1228901 | 3 x 1 | superlu3d | mhd3200b-openmpi | 40/40 | 40/40 | 1 | 1 |
+| 1228901 | 3 x 1 | superlu3d | nos2-openmpi | 1/1 | 1/1 | 1 | 1 |
+| 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | 17/40 | 35/40 | 0.000044 | 0.020 |
+| 1228903 | 2 x 3 | superlu3d | blk8x10-openmpi | 38/40 | 35/40 | 0.43 | 1 |
 
-Compared: 326 cells and 6 replay rows of 8 subjects in 23 jobs, 43 of the cells not tested (mostly tool failures on one machine or both); differing after Holm's correction: 14.
+Compared: 491 cells and 26 replay rows of 8 subjects in 41 jobs, 43 of the cells not tested (mostly tool failures on one machine or both); differing after Holm's correction: 23.
 
 | tool | bug runs revealing it, cluster | tool failures | experiment machine | tool failures | cells higher on the cluster | lower |
 |---|---|---|---|---|---|---|
-| delays D50 | 4/35 | 0 | 27/280 | 0 | 0 | 0 |
+| delays D50 | 498/1124 | 0 | 523/1400 | 6 | 0 | 0 |
 | must 1.11.2 | 280/1120 | 160 | 248/1120 | 80 | 1 | 0 |
 | ninja app | 103/1120 | 746 | 142/1120 | 700 | 0 | 1 |
-| ninja nonoise | 98/280 | 0 | 37/280 | 0 | 4 | 0 |
+| ninja nonoise | 98/280 | 0 | 37/280 | 0 | 2 | 0 |
 | ninja random | 534/1120 | 0 | 372/1120 | 9 | 4 | 0 |
 | ninja random-1.2s | 12/80 | 0 | 19/80 | 0 | 0 | 0 |
 | ninja system | 351/1120 | 0 | 202/1120 | 3 | 4 | 0 |
-| plain - | 1/35 | 0 | 2/280 | 2 | 0 | 0 |
-| stretto traced | 35/35 | 0 | 280/280 | 0 | 0 | 0 |
+| plain - | 373/1124 | 0 | 118/1400 | 3 | 10 | 0 |
+| stretto traced | 954/1123 | 0 | 1220/1400 | 0 | 0 | 0 |
 
 ## E12c: the exhaustive verifiers on MBI (ISP, CIVL, MPI-SV)
 

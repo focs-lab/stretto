@@ -4745,12 +4745,16 @@ def cluster_vs_campaign() -> str:
     for t, (kc, nc, ka, na, up, down, fc, fa) in sorted(by.items()):
         out.append(f"| {t} | {kc}/{nc} | {fc} | {ka}/{na} | {fa} | {up} | {down} |")
     for t, mac in (("ninja random", "NinjaRandom"), ("ninja system", "NinjaSystem"), ("ninja nonoise", "NinjaNonoise"),
-                   ("ninja app", "NinjaApp"), ("must 1.11.2", "Must")):
+                   ("ninja app", "NinjaApp"), ("must 1.11.2", "Must"), ("plain -", "Plain"),
+                   ("stretto traced", "Stretto"), ("delays D50", "Delays")):
         if t in by:
             kc, nc, ka, na, up, down, fc, fa = by[t]
             num(f"nClusterCamp{mac}K", kc); num(f"nClusterCamp{mac}N", nc)
             num(f"nClusterCamp{mac}HereK", ka); num(f"nClusterCamp{mac}HereN", na)
             num(f"nClusterCamp{mac}Fail", fc); num(f"nClusterCamp{mac}HereFail", fa)
+            num(f"nClusterCamp{mac}Higher", up); num(f"nClusterCamp{mac}Lower", down)
+    num("nClusterCampReplayDiffer", sum(1 for j in range(len(reps)) if adj[len(cells) + j] < 0.05))
+    num("nClusterCampCellDiffer", sum(1 for i in range(len(cells)) if adj.get(i, 1) < 0.05))
     num("nClusterCampHigher", sum(v[4] for v in by.values()))
     num("nClusterCampLower", sum(v[5] for v in by.values()))
     num("nClusterCampFixRevealing", sum(c.k for x in cells for c in [x[4]] if x[3][1] == "fix"))
