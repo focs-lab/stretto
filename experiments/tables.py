@@ -3966,25 +3966,47 @@ def _cell_text(k: int, n: int, extra: str = "") -> str:
     return f"{k}/{n} [{lo}, {hi}]{extra}"
 
 
+def _failed(c) -> bool:
+    """A cell whose runs are mostly tool failures (more than half of them): its k/n would read as
+    misses of the tool, though the tool gave no verdict on most runs."""
+    return c is not None and not c.cannot and c.n > 0 and 2 * c.fail > c.n
+
+
 def _camp_cell(c, what: str = "") -> str:
-    """A campaign cell in the markdown tables: cannot run with its reason, or k/n with its interval,
-    its tool failures and the rows amendment 35 or 42 moved."""
+    """A campaign cell in the markdown tables: cannot run with its reason, failed (most runs tool
+    failures) with the failures and what the other runs revealed, or k/n with its interval, its
+    tool failures and the rows amendment 35 or 42 moved."""
     if c is None:
         return "-"
     if c.cannot:
         why = re.sub(r"^cannot run: *", "", c.reason).replace("|", "/")
         return f"cannot run ({why[:90]})"
     notes = []
-    if c.fail:
-        notes.append(f"{c.fail} failed")
     if c.moved:
         notes.append(f"{c.moved} moved{what}")
+    if _failed(c):
+        return f"**failed** in {c.fail}/{c.n}, {c.k} revealed" + (f" ({', '.join(notes)})" if notes else "")
+    if c.fail:
+        notes.insert(0, f"{c.fail} failed")
     return _cell_text(c.k, c.n, f" ({', '.join(notes)})" if notes else "")
+
+
+def _camp_fix(c) -> str:
+    """A fixed version's cell in the markdown tables: revealed of all runs, its tool failures, or
+    failed (most runs tool failures)."""
+    if c is None:
+        return "-"
+    if c.cannot:
+        return "cannot run"
+    if _failed(c):
+        return f"**failed** in {c.fail}/{c.n}, {c.k} revealed"
+    return f"{c.k}/{c.n}" + (f" ({c.fail} failed)" if c.fail else "")
 
 
 def _camp_num(name: str, c) -> None:
     """The macros of one campaign cell: name (revealed), nameN, nameFail, nameMoved and the
-    Wilson interval (ci); nameCannot = 1 for a cell that cannot run."""
+    Wilson interval (ci); nameCannot = 1 for a cell that cannot run, nameFailed = 1 for one whose
+    runs are mostly tool failures (_failed)."""
     if c is None or not c.n:
         return
     if c.cannot:
@@ -3994,6 +4016,8 @@ def _camp_num(name: str, c) -> None:
     num(name + "N", c.n)
     num(name + "Fail", c.fail)
     num(name + "Moved", c.moved)
+    if _failed(c):
+        num(name + "Failed", 1)
     ci(name, c.k, c.n)
 
 
@@ -4024,7 +4048,9 @@ def _camp_applications(C, kept) -> list:
     out += ["### Applications: the main cells", "",
             "Revealed per run, (predicted + observed-reported) / N, with its Wilson 95% interval, on the version with the",
             "bug; Stretto's traced runs, plain runs, random delays (D50), NINJA's random mode and MUST 1.11.2 (RULE.md",
-            "Sections 1.4 and 2). *failed*: tool failures among the N; *moved*: rows amendment 35 judged as if the run had",
+            "Sections 1.4 and 2). *failed*: tool failures among the N; a cell more than half of whose runs are tool failures",
+            "is shown as **failed** in f/N, with what its other runs revealed, not as k/N: the tool gave no verdict on most",
+            "runs, which k/N would count as misses. *moved*: rows amendment 35 judged as if the run had",
             "ended with status 0 (Open MPI's launcher aborting in glibc's heap check after the program's normal end). The",
             "pooled row of a bug sums its main configurations; supplementary configurations (RULE.md Section 4) are",
             "listed apart. MUST's S is a lower bound: MUST stops a run at a deadlock it predicts (amendment 3).", "",
@@ -4058,6 +4084,8 @@ def _camp_applications(C, kept) -> list:
                 tex.append("--")
             elif c.cannot:
                 tex.append("\\campcannot")
+            elif _failed(c):
+                tex.append(f"\\campfailed{{{c.fail}}}{{{c.n}}}")
             else:
                 lo, hi = bounds_text(*wilson(c.k, c.n))
                 tex.append(f"\\campcell{{{c.k}}}{{{c.n}}}{{{lo}}}{{{hi}}}")
@@ -4065,12 +4093,14 @@ def _camp_applications(C, kept) -> list:
         cost.append((subj, label, " & ".join(tex)))
         # false alarms on the fix, every tool
         fix = {tk: _pool([cells.get((cfg, "fix", t, s)) for cfg in main_cfg]) for t, s, tk in C.MAIN}
-        fa_rows.append(f"| {label} | " + " | ".join("-" if c is None else ("cannot run" if c.cannot else
-                       f"{c.k}/{c.n}" + (f" ({c.fail} failed)" if c.fail else "")) for c in fix.values()) + " |")
+        fa_rows.append(f"| {label} | " + " | ".join(_camp_fix(c) for c in fix.values()) + " |")
         for tk, c in fix.items():
             if c is not None and not c.cannot:
                 num(f"Camp{key}{tk}FixFA", c.k)
                 num(f"Camp{key}{tk}FixN", c.n)
+                num(f"Camp{key}{tk}FixFail", c.fail)
+                if _failed(c):
+                    num(f"Camp{key}{tk}FixFailed", 1)
         st = pooled["Stretto"]
         if st is not None:
             clean = st.pred + st.missed
@@ -4104,8 +4134,7 @@ def _camp_applications(C, kept) -> list:
                 c = cells.get((cfg, "bug", t, s))
                 if c is not None:
                     f = cells.get((cfg, "fix", t, s))
-                    app_rows.append(f"| {label} | {cfg} | {CAMP_LABEL[tk]} | {_camp_cell(c)} | "
-                                    + ("-" if f is None else ("cannot run" if f.cannot else f"{f.k}/{f.n}")) + " |")
+                    app_rows.append(f"| {label} | {cfg} | {CAMP_LABEL[tk]} | {_camp_cell(c)} | {_camp_fix(f)} |")
                     _camp_num(f"Camp{key}{C.word(cfg)}{tk}", c)
         # the concurrency check (RULE.md 1.9): plain runs alone against the parallel ones
         ser = [(k, c) for k, c in cells.items() if k[2:] == ("plain", "serial")]
@@ -4438,7 +4467,8 @@ def cluster_vs_campaign() -> str:
                 a = camp[subj][0].get(k)
                 if a is None or not c.n:
                     continue
-                p = C.fisher(c.k, c.n - c.k, a.k, a.n - a.k)
+                # a cell mostly of tool failures on either machine has no rate to compare
+                p = None if _failed(c) or _failed(a) else C.fisher(c.k, c.n - c.k, a.k, a.n - a.k)
                 cells.append((job, layout, subj, k, c, a, p))
             rs = [r for r in C.read(f"{subj}/stretto-replay", res) if r["setting"] == "replay"]
             for config in sorted({r["config"] for r in rs}):
@@ -4451,7 +4481,8 @@ def cluster_vs_campaign() -> str:
                 p = C.fisher(v["confirmed"], n - v["confirmed"], cv[1]["confirmed"], m - cv[1]["confirmed"])
                 reps.append((job, layout, subj, config, v["confirmed"], n, cv[1]["confirmed"], m, p))
     # Holm's step-down correction over every compared cell and replay row
-    ps = sorted(range(len(cells) + len(reps)), key=lambda i: (cells[i][6] if i < len(cells) else reps[i - len(cells)][8]))
+    ps = sorted((i for i in range(len(cells) + len(reps)) if i >= len(cells) or cells[i][6] is not None),
+                key=lambda i: (cells[i][6] if i < len(cells) else reps[i - len(cells)][8]))
     m, adj, run = len(ps), {}, 0.0
     for rank, i in enumerate(ps):
         p = cells[i][6] if i < len(cells) else reps[i - len(cells)][8]
@@ -4461,7 +4492,9 @@ def cluster_vs_campaign() -> str:
            "Each cluster job of the campaign's protocol (`experiments/cluster/submit-protocol.sh`, and step 3 of the first",
            "series) against the same configuration, version and tool on the experiment machine (E12): runs that reveal the",
            "bug, k of n, on each, and Fisher's exact test of the two rates; *Holm* is the p-value after Holm's correction",
-           "over every row of both tables. The cluster's ranks are spread over its nodes (*layout*: nodes x ranks per",
+           "over every row of both tables. A cell more than half of whose runs are tool failures, on either machine, is",
+           "shown as **failed** and not tested; *failed* in a cell counts its tool failures, which count as runs that do not",
+           "reveal the bug. The cluster's ranks are spread over its nodes (*layout*: nodes x ranks per",
            "node); the experiment machine runs every rank on one node. The cluster runs a later commit than the",
            "campaign's frozen one: its code differs in the multi-node tooling (the tracer records each rank's node, the",
            "replay library shares its pin file), in amendments 38, 41, 43 and 44, and in a faster profile check whose",
@@ -4469,9 +4502,13 @@ def cluster_vs_campaign() -> str:
            f"Rows by code commit: {commits([r for x in cells for r in x[4].rows])}.", "",
            "| job | layout | subject | configuration | version | tool | cluster | experiment machine | p | Holm |",
            "|---|---|---|---|---|---|---|---|---|---|"]
+    def kn(c):
+        if _failed(c):
+            return f"**failed** in {c.fail}/{c.n}, {c.k} revealed"
+        return f"{c.k}/{c.n}" + (f" ({c.fail} failed)" if c.fail else "")
     for i, (job, layout, subj, k, c, a, p) in enumerate(cells):
-        out.append(f"| {job} | {layout} | {subj} | {k[0]} | {k[1]} | {k[2]} {k[3]} | {c.k}/{c.n} | {a.k}/{a.n} | "
-                   f"{p_text(p)} | {p_text(adj[i])} |")
+        out.append(f"| {job} | {layout} | {subj} | {k[0]} | {k[1]} | {k[2]} {k[3]} | {kn(c)} | {kn(a)} | "
+                   + (f"{p_text(p)} | {p_text(adj[i])} |" if p is not None else "- | - |"))
     out += ["", "Replays: the alternatives each job replayed and those confirmed (pins matched, the symptom, a correct",
             "control), against the campaign's replays of that configuration.", "",
             "| job | layout | subject | configuration | cluster confirmed | experiment machine confirmed | p | Holm |",
@@ -4480,31 +4517,37 @@ def cluster_vs_campaign() -> str:
         out.append(f"| {job} | {layout} | {subj} | {config} | {kc}/{n} | {ka}/{m_} | {p_text(p)} | "
                    f"{p_text(adj[len(cells) + j])} |")
     differ = sum(1 for v in adj.values() if v < 0.05)
+    untested = sum(1 for x in cells if x[6] is None)
     num("nClusterCampCells", len(cells))
+    num("nClusterCampFailedCells", untested)
     num("nClusterCampReplayRows", len(reps))
     num("nClusterCampDiffer", differ)
     num("nClusterCampSubjects", len({x[2] for x in cells}))
     num("nClusterCampJobs", len({x[0] for x in cells}))
     out += ["", f"Compared: {len(cells)} cells and {len(reps)} replay rows of {len({x[2] for x in cells})} subjects in "
-            f"{len({x[0] for x in cells})} jobs; differing after Holm's correction: {differ}."]
-    # per tool setting over the bug versions: revealing runs on each, and the differing cells' direction
-    by = collections.defaultdict(lambda: [0, 0, 0, 0, 0, 0])
+            f"{len({x[0] for x in cells})} jobs, {untested} of the cells not tested (mostly tool failures on one machine or "
+            f"both); differing after Holm's correction: {differ}."]
+    # per tool setting over the bug versions: revealing runs and tool failures on each, and the
+    # differing cells' direction
+    by = collections.defaultdict(lambda: [0, 0, 0, 0, 0, 0, 0, 0])
     for i, (job, layout, subj, k, c, a, p) in enumerate(cells):
         t = by[f"{k[2]} {k[3]}"]
         if k[1] == "bug":
-            t[0] += c.k; t[1] += c.n; t[2] += a.k; t[3] += a.n
-        if adj[i] < 0.05:
+            t[0] += c.k; t[1] += c.n; t[2] += a.k; t[3] += a.n; t[6] += c.fail; t[7] += a.fail
+        if adj.get(i, 1) < 0.05:
             t[4 if c.k / c.n > a.k / a.n else 5] += 1
-    out += ["", "| tool | bug runs revealing it, cluster | experiment machine | cells higher on the cluster | lower |",
-            "|---|---|---|---|---|"]
-    for t, (kc, nc, ka, na, up, down) in sorted(by.items()):
-        out.append(f"| {t} | {kc}/{nc} | {ka}/{na} | {up} | {down} |")
+    out += ["", "| tool | bug runs revealing it, cluster | tool failures | experiment machine | tool failures "
+            "| cells higher on the cluster | lower |",
+            "|---|---|---|---|---|---|---|"]
+    for t, (kc, nc, ka, na, up, down, fc, fa) in sorted(by.items()):
+        out.append(f"| {t} | {kc}/{nc} | {fc} | {ka}/{na} | {fa} | {up} | {down} |")
     for t, mac in (("ninja random", "NinjaRandom"), ("ninja system", "NinjaSystem"), ("ninja nonoise", "NinjaNonoise"),
                    ("ninja app", "NinjaApp"), ("must 1.11.2", "Must")):
         if t in by:
-            kc, nc, ka, na, up, down = by[t]
+            kc, nc, ka, na, up, down, fc, fa = by[t]
             num(f"nClusterCamp{mac}K", kc); num(f"nClusterCamp{mac}N", nc)
             num(f"nClusterCamp{mac}HereK", ka); num(f"nClusterCamp{mac}HereN", na)
+            num(f"nClusterCamp{mac}Fail", fc); num(f"nClusterCamp{mac}HereFail", fa)
     num("nClusterCampHigher", sum(v[4] for v in by.values()))
     num("nClusterCampLower", sum(v[5] for v in by.values()))
     num("nClusterCampFixRevealing", sum(c.k for x in cells for c in [x[4]] if x[3][1] == "fix"))
@@ -4514,8 +4557,8 @@ def cluster_vs_campaign() -> str:
 def write_campaign_tex(gen: str) -> None:
     """experiments/generated/campcost.tex (the body of a table of what each tool reveals per run of
     each application bug, the campaign's replacement for tab:cost) and camprq2.tex (the suites'
-    rows for tab:rq2). A cell is \\campcell{k}{n}{lo}{hi}, \\campcannot or \\campprvyes / \\campprvno,
-    which the paper defines."""
+    rows for tab:rq2). A cell is \\campcell{k}{n}{lo}{hi}, \\campfailed{f}{n} (f of the n runs tool
+    failures, more than half), \\campcannot or \\campprvyes / \\campprvno, which the paper defines."""
     head = "% Written by experiments/tables.py from experiments/protocol/results. Do not edit.\n"
     cost = CAMP_TEX.get("campcost.tex")
     if cost:

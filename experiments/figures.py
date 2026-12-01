@@ -289,7 +289,8 @@ threshold. AMG's took {t('ClusterAMGHundredTwentyEightTime')} s at 128 ranks. {t
     if v("nClusterCampNinjaRandomN"):
         across += f"""
 The campaign's NINJA and MUST columns on 2 or 3 nodes: {t('nClusterCampDiffer')} of {t('nClusterCampCells')} cells differ from one machine's
-after Holm's correction, {t('nClusterCampHigher')} of them higher on the nodes, and no fixed version reveals anything. NINJA's random
+after Holm's correction, {t('nClusterCampHigher')} of them higher on the nodes ({t('nClusterCampFailedCells')} cells, in which the tool failed in
+most runs on either machine, are not tested), and no fixed version reveals anything. NINJA's random
 noise revealed {t('nClusterCampNinjaRandomK')} of {t('nClusterCampNinjaRandomN')} bug runs there against {t('nClusterCampNinjaRandomHereK')} on one machine, its no-noise check
 {t('nClusterCampNinjaNonoiseK')} of {t('nClusterCampNinjaNonoiseN')} against {t('nClusterCampNinjaNonoiseHereK')}: on these subjects NINJA's rates on one machine understate it
 across nodes ([docs/results.md](docs/results.md), E12b; the nodes' plain rates are still running).

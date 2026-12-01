@@ -220,8 +220,9 @@ four nodes, 1 of 5 plain runs showed its bug, every traced run predicted it, and
 within 12 h at 256: each of its receives is a nonblocking wildcard, which the generic check judges at every
 threshold. AMG's took 7 423 s at 128 ranks. 12 of 250 runs did not finish, all at 128 or 256 ranks.
 
-The campaign's NINJA and MUST columns on 2 or 3 nodes: 15 of 326 cells differ from one machine's
-after Holm's correction, 13 of them higher on the nodes, and no fixed version reveals anything. NINJA's random
+The campaign's NINJA and MUST columns on 2 or 3 nodes: 14 of 326 cells differ from one machine's
+after Holm's correction, 13 of them higher on the nodes (43 cells, in which the tool failed in
+most runs on either machine, are not tested), and no fixed version reveals anything. NINJA's random
 noise revealed 534 of 1 120 bug runs there against 372 on one machine, its no-noise check
 98 of 280 against 37: on these subjects NINJA's rates on one machine understate it
 across nodes ([docs/results.md](docs/results.md), E12b; the nodes' plain rates are still running).
