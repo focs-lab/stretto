@@ -1,0 +1,2 @@
+subject,version,traces,finished,unfinished,failed,records_max,same,seconds,wall,rejection_traces,accepted,confirmed,disagree,generic_rejects,other_horizon,unchecked,checks_accepted,checks_disagree,generic_s,rejected,rejected_checked,rejected_generic_accepts,checks_rejected,rejection_generic_s,unfinished_accepted,unfinished_confirmed,unfinished_disagree,commit
+superlu3d,bug,80,80,0,0,81945,80,2951.9,3146.2,0,81,81,0,0,0,0,162,0,309.4,0,0,0,0,0.0,0,0,0,0585d8123e0791fe2dde7c27573d307f7be60978

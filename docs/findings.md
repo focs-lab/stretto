@@ -781,6 +781,12 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   there against 372. The nodes' own plain rates (collect 1228904) are pending; until then the
   single-machine comparison of RQ2 understates NINJA across nodes; Stretto's traced runs there
   predicted all 35 bug runs measured so far.
+- **The fast check's acceptances, rechecked** (1 Dec; README, "The fast check's acceptances,
+  confirmed by the generic check"). With the generic check judging every acceptance of the fast
+  check, at any trace size, the campaign's traces give the same reports: 206 646 accepted items
+  on 1 280 bug traces and 200 532 on 1 120 fix traces, all confirmed with the same horizon, and
+  none of 1 159 fast rejections accepted. SuperLU_DIST's `mhd3200b` traces do not finish in 2 h;
+  there the 81 steals counted as the bug are confirmed alone (`--bug-only`).
 
 ## Not yet traced
 
