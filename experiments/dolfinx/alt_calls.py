@@ -1,8 +1,8 @@
 """Whether each alternative Stretto reports stays within one exchange: for a finding that gives
-receive r another send s, the exchange of a send is numbered by the collectives (and
-communicator constructors) its rank issued on the send's communicator before it, and s is of
-another exchange than r's observed message when the numbers differ. One row per run directory
-that has a trace and a report, with the counts per receive site.
+receive r another send s (or lets probe p observe s), the exchange of a send is numbered by the
+collectives (and communicator constructors) its rank issued on the send's communicator before
+it, and s is of another exchange than r's (or p's) observed message when the numbers differ.
+One row per run directory that has a trace and a report, with the counts per site.
    python3 -I alt_calls.py WORK OUT.csv"""
 import bisect
 import collections
@@ -31,7 +31,7 @@ def main(work, out):
                 or not any(f.startswith("rank-") for f in os.listdir(d)):
             continue
         rep = json.load(open(os.path.join(d, "report.json")))
-        alts = [f for f in rep["findings"] if f.get("recv") and f.get("send")]
+        alts = [f for f in rep["findings"] if (f.get("recv") or f.get("probe")) and f.get("send")]
         t = T.load(d)
         colls = collections.defaultdict(list)
         for c in t.colls:
@@ -44,10 +44,14 @@ def main(work, out):
 
         per = collections.Counter()
         for f in alts:
-            r = t.recvs.get(tuple(f["recv"]))
             s = t.sends.get(tuple(f["send"]))
-            o = t.sends.get(t.observed.get(r.key)) if r is not None else None
-            kind = "unknown" if r is None or s is None or o is None else ("same" if epoch(s) == epoch(o) else "cross")
+            if f.get("recv"):
+                r = t.recvs.get(tuple(f["recv"]))
+                o = t.sends.get(t.observed.get(r.key)) if r is not None else None
+            else:                                  # a probe that could observe s instead of what it saw
+                p = t.probes.get(tuple(f["probe"]))
+                o = t.sends.get(p.seen) if p is not None and p.seen is not None else None
+            kind = "unknown" if s is None or o is None else ("same" if epoch(s) == epoch(o) else "cross")
             per[(f.get("site") or "-", kind)] += 1
         row = {**m.groupdict(), "alternatives": len(alts),
                "same": sum(n for (_, k), n in per.items() if k == "same"),
