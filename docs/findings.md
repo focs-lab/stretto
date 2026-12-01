@@ -776,16 +776,21 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
     once. Rerun apart, the traced block gives the same 61 of 65.
 - **Across nodes** (E11b, E12b). One trace analysed on the cluster gives the server's records,
   wildcards and 1f findings for LU, AMG and HYPRE. AMG's replays at 128 ranks on two nodes left a
-  probe pin unmatched in 3 of 10, where every replay up to 64 ranks matched. NINJA's and MUST's
-  columns of 8 subjects ran there on 2 or 3 nodes (1 Dec; MUST built natively, its release URL now
-  a landing page): 14 of 326 cells differ after Holm's correction (43 where a tool failed in most
-  runs not tested), all bug versions, no fixed one revealing anything. 13 are higher on the nodes: NINJA reveals Cabana at 3 ranks 36 and 40 of
-  40 times (5 and 0 on one machine), and even its no-noise check 10 of 10; stempy at 4 ranks and
-  SuperLU_DIST's blk8x10 likewise, MUST that one 40 of 40 (5). NINJA's application mode is lower
-  on HYPRE 3.2.0 at 8 ranks. Over all bug cells NINJA random reveals 534 of 1 120 runs
-  there against 372. The nodes' own plain rates (collect 1228904) are pending; until then the
-  single-machine comparison of RQ2 understates NINJA across nodes; Stretto's traced runs there
-  predicted all 35 bug runs measured so far.
+  probe pin unmatched in 3 of 10, where every replay up to 64 ranks matched. The campaign's protocol
+  ran there for 8 subjects on 2 or 3 nodes, every tool (NINJA and MUST 1 Dec, plain, Stretto and
+  delays collect 1228904; MUST built natively, its release URL now a landing page): 22 of 491
+  cells and 1 of 26 replay rows differ after Holm's correction (43 cells where a tool failed in
+  most runs not tested), no fixed version revealing anything. Stretto's traced runs and the
+  random delays differ in no cell (Cabana at 4 ranks reported 32 of 40: 8 traced runs hung with
+  the bug unreported; its rerun 1233414 is running). The nodes themselves reveal more: plain runs show the bug in 373
+  of 1 124 bug runs against 118 of 1 400, higher in 10 cells, among them SuperLU_DIST's new 3D-solve
+  race in 14 to 38 of 40 (0 to 3 on one machine), stempy 31 and 35 of 40 (0), MFEM at 8 ranks
+  and Cabana. NINJA's gains follow the plain rates on stempy and SuperLU_DIST; on Cabana at 3
+  ranks they do not (plain 1 of 40, NINJA 36 and 40, its no-noise check 10 of 10). NINJA's
+  application mode is lower on HYPRE 3.2.0 at 8 ranks. The one replay row lower on the nodes,
+  SuperLU_DIST's blk8x10 under MPICH (17 against 35 of 40 confirmed), is controls that hang there as
+  the plain runs do. So the claim that the bugs need prediction to be seen holds on one node; across
+  nodes several show up unaided, and Stretto's predictions agree with the server's.
 - **Exhaustive verifiers measured** (E12c, 1 Dec; `experiments/mbi/verifiers`). MBI's own scripts
   and 300 s timeout on the same 115 programs. ISP 0.3.1 finds 62 of 65 with 5 false reports (F1
   0.94), 6 tool errors and 1 timeout, all on the 18 programs with `MPI_Bsend` or persistent
