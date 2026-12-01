@@ -3953,12 +3953,17 @@ Uintah's nightly tests (12 concurrent collective pairs per trace before, 0 after
 | Athena++ | 54 | 51 | 45 |
 | MADNESS | 324 | 324 | 204 |
 | StarPU-MPI | 1548 | 1548 | 1518 |
-| all | 2711 | 2708 | 2456 |
+| DOLFINx | 120 | 120 | 104 |
+| AMReX | 954 | 954 | 936 |
+| Zoltan | 293 | 293 | 292 |
+| all | 4078 | 4075 | 3788 |
 
 *with a trace*: the runs but the calls killed before their trace was complete (Athena++'s three over 1.5 GB);
 *analysed*: complete or degraded analyses.
 
 Global Arrays' forced replays of the steals: 74 of 74 finished with every pin matched beside a finished control, none misapplied or diverged. Lines added by the fixes of the hangs the observed findings located: `ga/nbtest-progress.patch` 15, `smilei/envelope-gil.patch` 3, `starpu/large-set-dump.patch` 2.
+
+Zoltan's sends that need buffering, untraced: at a forced eager limit of 0 payload bytes 30 of 35 runs hang, at the default limit 35 of 35 pass; with the fix (`zoltan/fix-buffering.patch`, 19 lines added) 70 of 70 pass at both limits.
 
 ## Statistics
 

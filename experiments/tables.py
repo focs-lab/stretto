@@ -5776,7 +5776,8 @@ def atomics() -> str:
     return "\n\n".join(out) + "\n"
 
 
-SCANS = (("ga", "Global Arrays"), ("smilei", "Smilei"), ("athena", "Athena++"), ("madness", "MADNESS"), ("starpu", "StarPU-MPI"))
+SCANS = (("ga", "Global Arrays"), ("smilei", "Smilei"), ("athena", "Athena++"), ("madness", "MADNESS"), ("starpu", "StarPU-MPI"),
+         ("dolfinx", "DOLFINx"), ("amrex", "AMReX"), ("zoltan", "Zoltan"))
 # the fixes of the deterministic hangs the scans' observed findings located (each case's README)
 SCAN_FIXES = (("ga", "nbtest-progress.patch"), ("smilei", "envelope-gil.patch"), ("starpu", "large-set-dump.patch"))
 
@@ -5809,11 +5810,27 @@ def scans() -> str:
             sizes[f"{d}/{patch}"] = sum(1 for line in fh if line.startswith("+") and not line.startswith("+++"))
     num("nScanFixLinesMin", min(sizes.values()))
     num("nScanFixLinesMax", max(sizes.values()))
+    # Zoltan's sends that need buffering: untraced runs at Open MPI's default eager limit and at a
+    # forced limit of 0 payload bytes, without and with the fix (experiments/zoltan/eager.sh)
+    zr = rows(os.path.join(ROOT, "experiments", "zoltan", "eager-openmpi.csv"))
+    def zc(variant, eager, result=None):
+        return sum(1 for r in zr if r["variant"] == variant and r["eager"] == eager and (result is None or r["result"] == result))
+    num("nScanZoltanZeroHang", zc("plain", "0", "hang")); num("nScanZoltanZeroRuns", zc("plain", "0"))
+    num("nScanZoltanDefaultPass", zc("plain", "default", "pass")); num("nScanZoltanDefaultRuns", zc("plain", "default"))
+    fixed = [r for r in zr if r["variant"] == "fix"]
+    num("nScanZoltanFixPass", sum(1 for r in fixed if r["result"] == "pass")); num("nScanZoltanFixRuns", len(fixed))
+    with open(os.path.join(ROOT, "experiments", "zoltan", "fix-buffering.patch")) as fh:
+        zlines = sum(1 for line in fh if line.startswith("+") and not line.startswith("+++"))
+    num("nScanZoltanFixLines", zlines)
     out += ["", "*with a trace*: the runs but the calls killed before their trace was complete (Athena++'s three over 1.5 GB);",
             "*analysed*: complete or degraded analyses.", "",
             f"Global Arrays' forced replays of the steals: {len(passed)} of {len(ga)} finished with every pin matched beside a "
             "finished control, none misapplied or diverged. Lines added by the fixes of the hangs the observed findings located: "
-            + ", ".join(f"`{k}` {v}" for k, v in sizes.items()) + "."]
+            + ", ".join(f"`{k}` {v}" for k, v in sizes.items()) + ".", "",
+            f"Zoltan's sends that need buffering, untraced: at a forced eager limit of 0 payload bytes "
+            f"{zc('plain', '0', 'hang')} of {zc('plain', '0')} runs hang, at the default limit {zc('plain', 'default', 'pass')} "
+            f"of {zc('plain', 'default')} pass; with the fix (`zoltan/fix-buffering.patch`, {zlines} lines added) "
+            f"{sum(1 for r in fixed if r['result'] == 'pass')} of {len(fixed)} pass at both limits."]
     return "\n".join(out) + "\n"
 
 
