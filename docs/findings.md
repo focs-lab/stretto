@@ -781,6 +781,16 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   there against 372. The nodes' own plain rates (collect 1228904) are pending; until then the
   single-machine comparison of RQ2 understates NINJA across nodes; Stretto's traced runs there
   predicted all 35 bug runs measured so far.
+- **Exhaustive verifiers measured** (E12c, 1 Dec; `experiments/mbi/verifiers`). MBI's own scripts
+  and 300 s timeout on the same 115 programs. ISP 0.3.1 finds 62 of 65 with 5 false reports (F1
+  0.94), 6 tool errors and 1 timeout, all on the 18 programs with `MPI_Bsend` or persistent
+  requests, which its wrappers lose; on the other 97 it is exact (F1 1.00; Stretto 0.96 at L1,
+  1.00 with L2) and finds the four payload-checked races L1 misses, in 0.6 s per program. On
+  these small programs the cost of exploring every match, the paper's argument against
+  verifiers, does not show; the argument has to rest on applications. MPI-SV 1.0 finds 34 with
+  12 false reports (deadlocks on correct collective races; F1 0.61). CIVL 1.21 has no
+  `MPI_Isend`, `MPI_Irecv` or `MPI_Wait` and judges 13 programs (F1 0.14 over all). CIVL needs
+  Java 11 (under 17 it rejects every program); ISP's tarball is gone, built from a 0.3.1 mirror.
 
 ## Not yet traced
 
