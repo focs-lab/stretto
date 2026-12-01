@@ -385,6 +385,82 @@ class Overlay(Mapping):
                        (self.removed | rm) - set(changed or {}))
 
 
+class ObservedIndex:
+    """Positions and inverses of the observed matching of a trace, for the checks of an
+    Overlay of it (observed_index): an alternative differs from the observed matching at a
+    few receives, and what the checks derive from the whole matching (its inverse, the
+    receives without a message, the sends without a receive, its order of iteration) is the
+    observed matching's, corrected at those receives, instead of a walk over the matching.
+    Read only."""
+    __slots__ = ("observed", "recv_of", "rpos", "spos", "opos", "unmatched", "orphans", "valid")
+
+    def __init__(self, t: Trace):
+        self.observed = t.observed
+        self.recv_of: Dict[Key, Key] = {sk: rk for rk, sk in t.observed.items()}
+        self.rpos = {k: i for i, k in enumerate(t.recvs)}      # place in t.recvs, t.sends, t.observed
+        self.spos = {k: i for i, k in enumerate(t.sends)}
+        self.opos = {k: i for i, k in enumerate(t.observed)}
+        self.unmatched = [k for k in t.recvs if k not in t.observed]
+        self.orphans = [k for k in t.sends if k not in self.recv_of]
+        self.valid: Optional[bool] = None       # set by feasible._invalid
+
+
+def observed_index(t: Trace, M: Mapping) -> Optional[ObservedIndex]:
+    """The ObservedIndex of t if M is an Overlay of t's observed matching that is a matching
+    (no send taken twice, which the checks that walk M assume), else None. Built on first
+    use and kept with the trace while its observed matching is the same object."""
+    if not isinstance(M, Overlay) or M.base is not t.observed:
+        return None
+    ix = t.__dict__.get("_observed_index")
+    if ix is None or ix.observed is not t.observed:
+        ix = t.__dict__["_observed_index"] = ObservedIndex(t)
+    taken = set()
+    for rk, sk in M.changed.items():
+        r0 = ix.recv_of.get(sk)
+        if sk in taken or (r0 is not None and r0 != rk and r0 not in M.changed and r0 not in M.removed):
+            return None
+        taken.add(sk)
+    return ix
+
+
+class Inverse:
+    """send -> receive of an Overlay M of the observed matching that is a matching, from the
+    observed matching's inverse: what {sk: rk for rk, sk in M.items()} holds (get only)."""
+    __slots__ = ("M", "base", "new")
+
+    def __init__(self, ix: ObservedIndex, M: Overlay):
+        self.M, self.base = M, ix.recv_of
+        self.new = {sk: rk for rk, sk in M.changed.items()}
+
+    def get(self, sk: Key, default=None):
+        rk = self.new.get(sk)
+        if rk is not None:
+            return rk
+        rk = self.base.get(sk)
+        if rk is not None and rk not in self.M.changed and rk not in self.M.removed:
+            return rk
+        return default
+
+    def unmatched(self, ix: ObservedIndex, t: Trace) -> List[Key]:
+        """The receives not in M, in the order of t.recvs."""
+        M = self.M
+        out = [k for k in ix.unmatched if k not in M]
+        out += [k for k in M.removed if k in ix.opos]
+        return sorted(out, key=ix.rpos.__getitem__) if len(out) > 1 else out
+
+    def orphans(self, ix: ObservedIndex, t: Trace) -> List[Key]:
+        """The sends no receive of M takes, in the order of t.sends."""
+        M = self.M
+        out = [k for k in ix.orphans if k not in self.new]
+        seen = set(out)
+        for rk in (*M.changed, *M.removed):
+            s0 = ix.observed.get(rk)
+            if s0 is not None and s0 not in seen and self.get(s0) is None:
+                out.append(s0)
+                seen.add(s0)
+        return sorted(out, key=ix.spos.__getitem__) if len(out) > 1 else out
+
+
 class _OverlayItems(ItemsView):
     """Overlay.items(): the pairs in the order of Mapping.items() (the base's, then the
     receives added), from the base's own pairs instead of one lookup per key through
@@ -718,11 +794,23 @@ def matching_order_ok(t: Trace, M: Dict[Key, Key], kept_recv, ranks: Optional[Se
     if t.multi:
         from .threads import matching_order_ok as threads_order
         return threads_order(t, M, kept_recv, ranks, kept_probe, probe_alt, cancel_kept)
-    post_idx: Dict[Key, int] = {rk: t.recvs[rk].idx for rk in M}
-    matched_send: Dict[Key, Key] = {sk: rk for rk, sk in M.items()}
+    ix = observed_index(t, M) if ranks is not None else None
+    if ix is None:
+        matched_send = {sk: rk for rk, sk in M.items()}
+        pairs = M.items()
+        recvs = t.recvs.values()
+    else:
+        # an Overlay of the observed matching: its inverse from the observed one, and the pairs
+        # and receives of the given ranks only, in the order of M and of t.recvs
+        matched_send = Inverse(ix, M)
+        added = {k: i for i, k in enumerate(M.changed)}
+        recvs = sorted((r for rank in ranks for r in t.recvs_of(rank)), key=lambda r: ix.rpos[r.key])
+        keys = [r.key for r in recvs if r.key in M]
+        keys.sort(key=lambda k: (0, ix.opos[k]) if k in ix.opos else (1, added[k]))
+        pairs = [(k, M[k]) for k in keys]
     # the earliest receive without a message in M, per (rank, comm, source or ANY, tag or ANY)
     first_unmatched: Dict[Tuple[int, int, int, int], int] = {}
-    for r in t.recvs.values():
+    for r in recvs:
         pending = r.key not in M and not r.cancelled and not r.mrecv
         if not pending and cancel_kept is not None and r.cancelled and r.cancel_idx is not None \
                 and r.complete_idx is not None and not cancel_kept(*r.cancel_at()):
@@ -731,7 +819,7 @@ def matching_order_ok(t: Trace, M: Dict[Key, Key], kept_recv, ranks: Optional[Se
             k = (r.rank, r.comm, r.src, r.tag)
             if r.idx < first_unmatched.get(k, 10**18):
                 first_unmatched[k] = r.idx
-    for rk, sk in M.items():
+    for rk, sk in pairs:
         r, s = t.recvs[rk], t.sends[sk]
         if ranks is not None and r.rank not in ranks:
             continue
@@ -742,7 +830,7 @@ def matching_order_ok(t: Trace, M: Dict[Key, Key], kept_recv, ranks: Optional[Se
         # (a) sender-side FIFO
         for s2 in t.earlier_sends(r, s):
             r2k = matched_send.get(s2.key)
-            if r2k is None or post_idx[r2k] > r.idx:
+            if r2k is None or t.recvs[r2k].idx > r.idx:
                 return f"non-overtaking: {s2} would reach {r} before {s}"
         # (b) receiver-side order: an earlier receive without a message, then earlier receives
         # matched to a later message of s's channel
@@ -771,14 +859,14 @@ def matching_order_ok(t: Trace, M: Dict[Key, Key], kept_recv, ranks: Optional[Se
             s = t.sends[sk]
             for s2 in t.earlier_sends(q, s):
                 r2k = matched_send.get(s2.key)
-                if r2k is None or post_idx[r2k] > q.idx:
+                if r2k is None or t.recvs[r2k].idx > q.idx:
                     return f"probe order: {s2} would be reported by {q} before {s}"
             for src in (s.rank, ANY):
                 for tag in (s.tag, ANY):
                     if first_unmatched.get((q.rank, q.comm, src, tag), 10**18) < q.idx:
                         return f"probe order: an earlier receive of rank {q.rank} accepts {s} and has no message in this matching"
             rk = matched_send.get(sk)
-            if rk is not None and rk[0] == q.rank and post_idx[rk] < q.idx and not t.recvs[rk].mrecv:
+            if rk is not None and rk[0] == q.rank and t.recvs[rk].idx < q.idx and not t.recvs[rk].mrecv:
                 return f"probe order: {t.recvs[rk]}, posted before {q}, takes {s}"
     return None
 
@@ -791,7 +879,9 @@ def affected_ranks(t: Trace, M: Dict[Key, Key], changed) -> Set[int]:
         out.add(t.recvs[rk].rank)
         if rk in M:
             out.add(t.sends[M[rk]].rank)
-    for rk, sk in t.observed.items():
+    ix = observed_index(t, M)
+    for rk in ((k for k in (*M.changed, *M.removed) if k in ix.opos) if ix is not None else t.observed):
+        sk = t.observed[rk]
         if M.get(rk) != sk:
             out.add(t.recvs[rk].rank)
             out.add(t.sends[sk].rank)

@@ -2909,6 +2909,39 @@ class C_CheckProfile(unittest.TestCase):
         # on 1 Dec 2026: 5 562 graphs certified acyclic by the clocks, 5 100 searched
         self.assertGreater(n["certified"], 2000, dict(n))
 
+    def test_overlay_equals_walk(self):
+        """The checks of an alternative, an Overlay of the observed matching, read what they
+        need from the observed matching's indexes (matching.observed_index: _invalid,
+        closure_index and the closure's first scans, matching_order_ok, affected_ranks,
+        contained_deadlock); the same matching as a dict is walked as before. Both give the
+        same verdicts, horizons, reasons, hangs and cycles, in L1 and SP mode, also with
+        receives removed from the matching (as rule 6 removes them)."""
+        import random
+        from stretto.deadlock import contained_deadlock
+        from stretto.feasible import without
+        rng = random.Random(20261201)
+        n = 0
+        for i, t in enumerate(self.corpus()):
+            bps = breakpoints(t) + [None]
+            keys = list(t.observed)
+            for a in candidates_full(t, fast.Observed(t, None).reaches)[0]:
+                Ms = [a.M]
+                if keys:
+                    Ms.append(a.M.with_(removed=rng.sample(keys, min(2, len(keys)))))
+                for M in Ms:
+                    D = dict(M.items())
+                    for B in (bps[0], bps[len(bps) // 2], None):
+                        for mode in ("L1", "SP"):
+                            v, w = check(t, M, a.changed, B, mode), check(t, D, a.changed, B, mode)
+                            what = f"trace {i} {a.describe(t)} {mode} B={B}"
+                            self.assertEqual((v.feasible, v.reason, v.cut, v.hangs, v.issued, v.deprived, v.cycle),
+                                             (w.feasible, w.reason, w.cut, w.hangs, w.issued, w.deprived, w.cycle), what)
+                            if v.feasible and mode == "L1" and not t.multi:
+                                self.assertEqual(contained_deadlock(t, without(M, v.deprived), a.changed, v.cut, v.issued, B),
+                                                 contained_deadlock(t, without(D, v.deprived), a.changed, v.cut, v.issued, B), what)
+                            n += 1
+        self.assertGreater(n, 10000)
+
     def test_cost_on_many_thresholds(self):
         """The analysis of irecv_sizes_trace() judges each swap and each steal at a nonblocking
         receive over its 38 thresholds with a few closures and graph searches, and reports

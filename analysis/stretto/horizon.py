@@ -41,7 +41,7 @@ operation, i.e. a hang: with hangs={} given, compute_cut records one per rank.
 from __future__ import annotations
 from typing import Dict, List, Optional, Set, Tuple
 
-from .matching import coll_shape, send_blocks
+from .matching import Inverse, coll_shape, observed_index, send_blocks
 from bisect import bisect_left, bisect_right
 
 from .trace import ANY, Key, Recv, Trace
@@ -87,7 +87,56 @@ def closure_index(t: Trace, M: Dict[Key, Key], changed_probes: Set[Key] = frozen
     """The indexes compute_cut looks records up in, which depend on the trace, M and the
     probes only, not on B: building them was half of each closure of NPB MG's trace (6 704
     pairs), and check_profile closes the same matching at up to every breakpoint. Read only;
-    compute_cut does not change them."""
+    compute_cut does not change them. For an Overlay of the observed matching without changed
+    probes (an alternative), those of the observed matching, built once per trace, with the
+    rule-6 lists of the changed receives corrected and M's inverse read through the observed
+    one (matching.Inverse): building them for each alternative, a walk over the whole
+    matching, was then the largest part of the check of NPB MG's alternatives."""
+    ix = observed_index(t, M) if not changed_probes and not probe_alt else None
+    if ix is None:
+        return _closure_index(t, M, changed_probes, probe_alt)
+    base = t.__dict__.get("_closure_index")
+    if base is None or base[0] is not t.observed:
+        base = t.__dict__["_closure_index"] = (t.observed, _closure_index(t, t.observed))
+    _, comp, comp_idx, probes_seeing, send_at, recv_at, coll_at, sets = base[1]
+    comp, comp_idx = dict(comp), dict(comp_idx)
+    copied = set()
+
+    def entries(rk: Key, sk: Key):
+        x, m = t.recvs[rk], t.sends[sk]
+        return x.idx, [(x.rank, x.comm, src, tag) for src in (ANY, m.proc) for tag in (ANY, m.tag)]
+
+    def own(key) -> None:
+        if key not in copied:
+            copied.add(key)
+            comp[key] = list(comp.get(key, ()))
+            comp_idx[key] = list(comp_idx.get(key, ()))
+
+    for rk in (*M.changed, *M.removed):
+        old, new = t.observed.get(rk), M.get(rk)
+        if old == new:
+            continue
+        if old is not None:
+            i, keys = entries(rk, old)
+            for key in keys:
+                own(key)
+                j = bisect_left(comp_idx[key], i)
+                while comp[key][j][1] != rk:
+                    j += 1
+                del comp[key][j], comp_idx[key][j]
+        if new is not None:
+            i, keys = entries(rk, new)
+            for key in keys:
+                own(key)
+                j = bisect_right(comp_idx[key], i)
+                comp[key].insert(j, (i, rk))
+                comp_idx[key].insert(j, i)
+    return Inverse(ix, M), comp, comp_idx, probes_seeing, send_at, recv_at, coll_at, sets
+
+
+def _closure_index(t: Trace, M: Dict[Key, Key], changed_probes: Set[Key] = frozenset(),
+                   probe_alt: Optional[Dict[Key, Key]] = None) -> tuple:
+    """closure_index by a walk over M and the probes."""
     recv_of = {sk: rk for rk, sk in M.items()}
     probe_alt = probe_alt or {}
     # rule 6 index: by (rank, comm, source or ANY, tag or ANY) of the message each receive
@@ -394,15 +443,26 @@ def _closures(t: Trace, M: Dict[Key, Key], changed: Set[Key], Bs: List[Optional[
             lower(rank, idx + 1, gap_dead=True)
         for ch, k in (caps or {}).items():
             lower(ch, k, gap_dead=True)
-    for r in t.recvs.values():
-        if r.key not in M:
-            rule2(r)
-            rule6(r)
-    for s in t.sends.values():
-        rk = recv_of.get(s.key)
-        if rk is None:
-            rule3(s, None)
-            rule7(s, None)
+    if isinstance(recv_of, Inverse):
+        # an Overlay of the observed matching: the same receives and sends, in the same order,
+        # from the observed matching's (closure_index)
+        oix = observed_index(t, M)
+        for rk in recv_of.unmatched(oix, t):
+            rule2(t.recvs[rk])
+            rule6(t.recvs[rk])
+        for sk in recv_of.orphans(oix, t):
+            rule3(t.sends[sk], None)
+            rule7(t.sends[sk], None)
+    else:
+        for r in t.recvs.values():
+            if r.key not in M:
+                rule2(r)
+                rule6(r)
+        for s in t.sends.values():
+            rk = recv_of.get(s.key)
+            if rk is None:
+                rule3(s, None)
+                rule7(s, None)
     for cs in sets.values():
         rule4(cs)
 

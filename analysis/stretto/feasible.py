@@ -7,7 +7,7 @@ from typing import Dict, Iterable, List, Optional, Set, Tuple
 from .horizon import closure_index, compute_cut, compute_cuts, witness_kept
 from bisect import bisect_right
 
-from .matching import Overlay, affected_ranks, build_graph, match_node, matching_order_ok, send_blocks
+from .matching import Overlay, affected_ranks, build_graph, match_node, matching_order_ok, observed_index, send_blocks
 from .trace import Key, Trace
 
 
@@ -172,7 +172,16 @@ def _acyclic_by_clocks(h: "_Horizon", B: Optional[int], ob, gkw: dict) -> bool:
 
 
 def _invalid(t: Trace, M: Dict[Key, Key]) -> Optional[str]:
-    """Why M is not a matching of the trace's operations, or None."""
+    """Why M is not a matching of the trace's operations, or None. An Overlay of a valid
+    observed matching that takes no send twice (matching.observed_index) is valid if its
+    changed pairs are; otherwise the walk over M says why not."""
+    ix = observed_index(t, M)
+    if ix is not None:
+        if ix.valid is None:
+            ix.valid = _invalid(t, t.observed) is None
+        if ix.valid and all(rk in t.recvs and sk in t.sends and t.recvs[rk].accepts(t.sends[sk])
+                            for rk, sk in M.changed.items()):
+            return None
     seen = {}
     for rk, sk in M.items():
         if rk not in t.recvs or sk not in t.sends:

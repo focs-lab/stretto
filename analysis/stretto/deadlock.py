@@ -22,7 +22,7 @@ from __future__ import annotations
 from typing import Dict, List, Optional, Set, Tuple
 
 from .horizon import coll_can_complete
-from .matching import send_blocks
+from .matching import Inverse, observed_index, send_blocks
 from .trace import ANY, Key, Recv, Send, Trace
 
 
@@ -62,7 +62,8 @@ def contained_deadlock(t: Trace, M, changed: Set[Key], cut: Dict[int, int], issu
     def sent(s: Send) -> bool:
         return in_h(s.rank, s.idx) or issued.get(s.rank) == s.idx
 
-    recv_of = {sk: rk for rk, sk in M.items()}
+    ix = observed_index(t, M)
+    recv_of = Inverse(ix, M) if ix is not None else {sk: rk for rk, sk in M.items()}
     terminated = {rank for rank, n in lengths.items()
                   if cut[rank] == n and n and t.ranks[rank][-1].op == "finalize"}
 
