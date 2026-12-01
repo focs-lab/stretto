@@ -3124,6 +3124,15 @@ passes on focs are not counted (amendment 39).
 | NINJA, system-centric, up to 30 runs | budget | 1 | 53 | 0 | 0.90 | 0 | 49/53 | a-p13 1 |
 | NINJA, application-centric, up to 30 runs | budget | 1 | 53 | 4 | 0.87 | 0 | 47/57 | a-p13 1 |
 
+Stretto's cells with every finding of the analysis counted as a report, its warnings (1b, 1f, probe
+alternatives, flag flips, completion order) included, which the rows above do not count; precision
+and recall per pass.
+
+| tool | view | passes | errors found | false reports | F1 | precision | recall |
+|---|---|---|---|---|---|---|---|
+| Stretto, one traced run, every finding counted | run | 10 | 65 | 29 | 0.82 | 0.69 | 1.00 |
+| Stretto with L2 by re-execution, every finding counted | run | 10 | 65 | 29 | 0.82 | 0.69 | 1.00 |
+
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 9 only Stretto, 0 only the other, p = 0.0039; DelaysBudget: 12 only Stretto, 4 only the other, p = 0.077; NinjaRandomBudget: 12 only Stretto, 4 only the other, p = 0.077; over the passes, Must: paired permutation p = 0.00024 (13 labelled errors more often with Stretto, 0 less); over the passes, Delays: paired permutation p = 2.5e-8 (41 labelled errors more often with Stretto, 4 less); MUST's first pass and the delays' budget together find 65; Stretto's first pass finds 61, 0 of them found by neither.
 
 #### MPI-BugBench (388 programs, 236 labelled erroneous)
@@ -3140,6 +3149,14 @@ Sign tests on the labelled errors, Stretto's first pass against each other tool'
 | NINJA, random mode, up to 30 runs | budget | 1 | 139 | 4 | 0.73 | 0 | 120/143 | a-p13 1 |
 | NINJA, system-centric, up to 30 runs | budget | 1 | 139 | 4 | 0.73 | 0 | 120/143 | a-p13 1 |
 | NINJA, application-centric, up to 30 runs | budget | 1 | 141 | 4 | 0.74 | 0 | 120/145 | a-p13 1 |
+
+Stretto's cells with every finding of the analysis counted as a report, its warnings (1b, 1f, probe
+alternatives, flag flips, completion order) included, which the rows above do not count; precision
+and recall per pass.
+
+| tool | view | passes | errors found | false reports | F1 | precision | recall |
+|---|---|---|---|---|---|---|---|
+| Stretto, one traced run, every finding counted | run | 10 | 216 | 5 | 0.95 | 0.98 | 0.92 |
 
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 6 only Stretto, 7 only the other, p = 1; DelaysBudget: 41 only Stretto, 4 only the other, p = 9.3e-9; NinjaRandomBudget: 77 only Stretto, 4 only the other, p = 1.4e-18; over the passes, Must: paired permutation p = 1 (6 labelled errors more often with Stretto, 7 less); over the passes, Delays: paired permutation p = 9.3e-9 (41 labelled errors more often with Stretto, 4 less); MUST's first pass and the delays' budget together find 219; Stretto's first pass finds 212, 0 of them found by neither.
 

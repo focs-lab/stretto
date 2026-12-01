@@ -406,14 +406,27 @@ def suite_rows(suite, mpi, block, cell, results=RESULTS):
     return rs
 
 
-def confusion(rs):
-    """tp, fp, fn, tn, tool failures (on either label) and F1 of one pass's rows."""
-    tp = sum(1 for r in rs if erroneous(r) and r["outcome"] in REVEALED)
-    fp = sum(1 for r in rs if not erroneous(r) and r["outcome"] in REVEALED)
+def with_findings(rs):
+    """Whether a pass's rows say how many findings each run's analysis had (Stretto's)."""
+    return bool(rs) and all((r.get("findings") or "").isdigit() for r in rs)
+
+
+def reported(r, warnings=False):
+    """Whether a row reports its program erroneous: an error-class finding that does more than record
+    the run's own failure (the outcome), or with warnings counted, any finding at all."""
+    return r["outcome"] in REVEALED or (warnings and int(r.get("findings") or 0) > 0)
+
+
+def confusion(rs, warnings=False):
+    """tp, fp, fn, tn, tool failures (on either label), F1, precision and recall of one pass's rows;
+    with warnings, every finding counts as a report (reported)."""
+    tp = sum(1 for r in rs if erroneous(r) and reported(r, warnings))
+    fp = sum(1 for r in rs if not erroneous(r) and reported(r, warnings))
     err = sum(1 for r in rs if erroneous(r))
     fn, tn = err - tp, len(rs) - err - fp
     f1 = 2 * tp / (2 * tp + fp + fn) if tp + fp + fn else 1.0
     return {"tp": tp, "fp": fp, "fn": fn, "tn": tn, "fail": sum(r["outcome"] == "tool-failure" for r in rs), "f1": f1,
+            "precision": tp / (tp + fp) if tp + fp else 1.0, "recall": tp / err if err else 1.0,
             "programs": len(rs)}
 
 

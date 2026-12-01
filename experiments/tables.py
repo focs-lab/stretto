@@ -4370,6 +4370,15 @@ def _camp_threads(C) -> list:
     return out
 
 
+def _suite_rate_nums(k: str, cs: list) -> None:
+    """<k>Precision{Mean,Min,Max} and <k>Recall{Mean,Min,Max} over the passes' confusions."""
+    for what, name in (("precision", "Precision"), ("recall", "Recall")):
+        xs = [c[what] for c in cs]
+        num(k + name + "Mean", f"{sum(xs) / len(xs):.2f}")
+        num(k + name + "Min", f"{min(xs):.2f}")
+        num(k + name + "Max", f"{max(xs):.2f}")
+
+
 def _camp_suites(C) -> list:
     out = ["### The suites", "",
            "R = 10 passes, one run per program per pass (RULE.md Section 5). *Per run*: the labelled errors a pass finds",
@@ -4393,6 +4402,7 @@ def _camp_suites(C) -> list:
         out += [f"#### {label} ({len(progs)} programs, {nerr} labelled erroneous)", "",
                 "| tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |",
                 "|---|---|---|---|---|---|---|---|---|"]
+        warned = []
         for b, cell, tk, tl, view, rs in have:
             ps = C.passes(rs)
             cs = [C.confusion(v) for v in ps.values()]
@@ -4417,6 +4427,30 @@ def _camp_suites(C) -> list:
             num(k + "Fail", sum(c["fail"] for c in cs))
             if flagged:
                 num(k + "HostsDiffer", len(flagged))
+            _suite_rate_nums(k, cs)
+            if C.with_findings(rs):
+                # every finding counted as a report, warnings (1b, 1f, probe alternatives, flag flips) included
+                cw = [C.confusion(v, warnings=True) for v in ps.values()]
+                wtp, wfp, wf1 = [c["tp"] for c in cw], [c["fp"] for c in cw], [c["f1"] for c in cw]
+                warned.append(f"| {tl}, every finding counted | {view} | {len(ps)} | {_mean_range(wtp)} | {_mean_range(wfp)} | "
+                              f"{_mean_range(wf1, '{:.2f}')} | {_mean_range([c['precision'] for c in cw], '{:.2f}')} | "
+                              f"{_mean_range([c['recall'] for c in cw], '{:.2f}')} |")
+                num(k + "WarnFoundMean", f"{sum(wtp) / len(wtp):.1f}")
+                num(k + "WarnFoundMin", min(wtp))
+                num(k + "WarnFoundMax", max(wtp))
+                num(k + "WarnFPMean", f"{sum(wfp) / len(wfp):.1f}")
+                num(k + "WarnFPMin", min(wfp))
+                num(k + "WarnFPMax", max(wfp))
+                num(k + "WarnFOneMean", f"{sum(wf1) / len(wf1):.2f}")
+                num(k + "WarnFOneMin", f"{min(wf1):.2f}")
+                num(k + "WarnFOneMax", f"{max(wf1):.2f}")
+                _suite_rate_nums(k + "Warn", cw)
+        if warned:
+            out += ["", "Stretto's cells with every finding of the analysis counted as a report, its warnings (1b, 1f, probe",
+                    "alternatives, flag flips, completion order) included, which the rows above do not count; precision",
+                    "and recall per pass.", "",
+                    "| tool | view | passes | errors found | false reports | F1 | precision | recall |",
+                    "|---|---|---|---|---|---|---|---|"] + warned
         # sign tests against Stretto's first pass (RULE.md 2.3: MUST 1.11.2 only)
         st = {C.program(r): r["outcome"] in C.REVEALED for r in C.passes(C.suite_rows(suite, mpi, "stretto-traced", "stretto")).get(1, [])
               if C.erroneous(r)}
