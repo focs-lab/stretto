@@ -1,0 +1,92 @@
+diff -ru a/src/Utilities/Communication/comm_exchange_sizes.c b/src/Utilities/Communication/comm_exchange_sizes.c
+--- a/src/Utilities/Communication/comm_exchange_sizes.c	2026-12-01 15:01:40.798183754 +0800
++++ b/src/Utilities/Communication/comm_exchange_sizes.c	2026-12-01 15:02:10.561190493 +0800
+@@ -36,15 +36,22 @@
+ 
+     int       self_index_to;	/* location of self in procs_to */
+     MPI_Status status;		/* status of commuication operation */
++    MPI_Request *req;		/* the sends, which must not wait for their receives */
++    int       nreq = 0;		/* number of sends posted */
+     int       i;		/* loop counter */
+ 
+ 
+     /* If sizes vary, then I need to communicate message lengths */
+ 
+     self_index_to = -1;
++    req = (MPI_Request *) ZOLTAN_MALLOC((nsends + self_msg + 1) * sizeof(MPI_Request));
++    if (req == NULL) {
++	ZOLTAN_COMM_ERROR("Out of memory.", "Zoltan_Comm_Exchange_Sizes", my_proc);
++	return(ZOLTAN_MEMERR);
++    }
+     for (i = 0; i < nsends + self_msg; i++) {
+ 	if (procs_to[i] != my_proc) 
+-	    MPI_Send((void *) &sizes_to[i], 1, MPI_INT, procs_to[i], tag, comm);
++	    MPI_Isend((void *) &sizes_to[i], 1, MPI_INT, procs_to[i], tag, comm, &req[nreq++]);
+ 	else
+ 	    self_index_to = i;
+     }
+@@ -60,11 +67,15 @@
+ 	if (sizes_from[i] < 0 || sizes_from[i] > INT_MAX - *total_recv_size) {
+ 	    ZOLTAN_COMM_ERROR("Total receive size overflow.",
+ 			      "Zoltan_Comm_Exchange_Sizes", my_proc);
++	    MPI_Waitall(nreq, req, MPI_STATUSES_IGNORE);
++	    ZOLTAN_FREE(&req);
+ 	    return(ZOLTAN_FATAL);
+ 	}
+ 	*total_recv_size += sizes_from[i];
+     }
+ 
++    MPI_Waitall(nreq, req, MPI_STATUSES_IGNORE);
++    ZOLTAN_FREE(&req);
+     return (ZOLTAN_OK);
+ }
+ 
+diff -ru a/src/par/par_median.c b/src/par/par_median.c
+--- a/src/par/par_median.c	2026-12-01 15:01:41.259183861 +0800
++++ b/src/par/par_median.c	2026-12-01 15:02:10.561190493 +0800
+@@ -632,8 +632,7 @@
+       for (mask = nprocs_small >> 1; mask; mask >>= 1) {
+          tag++;
+          to = proc - rank + (rank ^ mask);
+-         MPI_Send(inout, 1, datatype, to, tag, comm);
+-         MPI_Recv(tmp, 1, datatype, to, tag, comm, &status);
++         MPI_Sendrecv(inout, 1, datatype, to, tag, tmp, 1, datatype, to, tag, comm, &status);
+          (*fn)(tmp, inout, len, &datatype);
+       }
+    else
+diff -ru a/src/par/par_tflops_special.c b/src/par/par_tflops_special.c
+--- a/src/par/par_tflops_special.c	2026-12-01 15:01:41.697183962 +0800
++++ b/src/par/par_tflops_special.c	2026-12-01 15:02:10.561190493 +0800
+@@ -71,8 +71,8 @@
+       tor = (rank ^ mask);
+       to = proc - rank + tor;
+       if (tor < num_procs) {
+-         MPI_Send(tmpout, count, MPI_DOUBLE, to, tag, local_comm);
+-         MPI_Recv(tmpin, count, MPI_DOUBLE, to, tag, local_comm, &status);
++         MPI_Sendrecv(tmpout, count, MPI_DOUBLE, to, tag, tmpin, count, MPI_DOUBLE, to, tag,
++                      local_comm, &status);
+          for (i=0; i<count; i++){
+             tmpout[i] += tmpin[i];
+             if (to < proc) 
+@@ -139,8 +139,8 @@
+       for (mask = nprocs_small >> 1; mask; mask >>= 1) { /* binary exchange */
+          tag++;
+          partner = proclower + (rank ^ mask);
+-         MPI_Send(x, count, MPI_DOUBLE, partner, tag, comm);
+-         MPI_Recv(tmp, count, MPI_DOUBLE, partner, tag, comm, &status);
++         MPI_Sendrecv(x, count, MPI_DOUBLE, partner, tag, tmp, count, MPI_DOUBLE, partner, tag,
++                      comm, &status);
+          for (i=0; i<count; i++)
+             x[i] += tmp[i];
+       }  
+@@ -206,8 +206,8 @@
+       for (mask = nprocs_small >> 1; mask; mask >>= 1) { /* binary exchange */
+          tag++;
+          partner = proclower + (rank ^ mask);
+-         MPI_Send(x, count, MPI_DOUBLE, partner, tag, comm);
+-         MPI_Recv(tmp, count, MPI_DOUBLE, partner, tag, comm, &status);
++         MPI_Sendrecv(x, count, MPI_DOUBLE, partner, tag, tmp, count, MPI_DOUBLE, partner, tag,
++                      comm, &status);
+          for (i=0; i<count; i++)
+             if (tmp[i] > x[i]) x[i] = tmp[i];
+       }

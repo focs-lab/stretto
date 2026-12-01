@@ -1,0 +1,4 @@
+prog,np,threads,run,rc,trace_mb,status,findings,classes,summary,analysis_commit,commit
+alltoall,2,,1,53,1,degraded:unmodelled,2,observed:abort=2,trace: 2 ranks; 0 sends; 10 receives; 10 wildcard receives; 0 probes; 8 collective records; 4 communicators,db32b41,db32b41
+barrier_reduce,2,,1,53,1,degraded:unmodelled,2,observed:abort=2,trace: 2 ranks; 0 sends; 10 receives; 10 wildcard receives; 0 probes; 8 collective records; 4 communicators,db32b41,db32b41
+event_subscribe,2,,1,53,1,degraded:unmodelled,2,observed:abort=2,trace: 2 ranks; 0 sends; 10 receives; 10 wildcard receives; 0 probes; 8 collective records; 4 communicators,db32b41,db32b41

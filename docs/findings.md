@@ -21,6 +21,7 @@ Updated with every finding.
 | **HYPRE 3.2.0 ParaSails, all pattern levels share tag 221** | probe takes the next level's request; hang | new, Oct 2026 | E5f, `experiments/hypre3` | report drafted |
 | **SuperLU_DIST 9.3.1, 3D solve, barrier commented out (79644321)** | L-solve takes a U-solve message on reducible matrices; hang or wrong x | new, Oct 2026 | E5h, `experiments/superlu3d` | report drafted |
 | **Quantum ESPRESSO develop `elph_prt`, tags independent of spin** | ionode's receives take the other spin's data (LSDA, npool >= 3); wrong printed table | new, Oct 2026 | E5h, `experiments/qeelph` | report drafted |
+| **Zoltan (Trilinos 6c620af) `Zoltan_Comm_Exchange_Sizes`, RCB/RIB binary exchanges: blocking sends before receives** | the observed run deadlocks without buffering (4-byte sizes, reductions up to 72 B); with Open MPI's eager limit forced to 0 payload bytes 30 of 30 runs of six suite inputs hang, 0 of 70 with the fix | new, Dec 2026, blind scan (observed `2-buffering` in 258 of 293 calls), latent at default eager limits | `experiments/zoltan` | report drafted |
 | PETSc 3.26, `-pc_hypre_parasails_nlevels` ignored without `_thresh` | option handling (not a race); found while reproducing HYPRE 3.2.0 | by reading | none needed (deterministic) | report drafted |
 
 The four drafted reports were reproduced on 29 Oct 2026 from their text alone, on the then
@@ -59,6 +60,9 @@ and compact result tables: [experiments/latent](../experiments/latent/README.md)
 | Athena++ 053bc73 boundary and AMR exchanges and the FFT remap (`remap_3d.cpp:109`, `MPI_Waitany`) | tags pack the destination block's local id with the buffer and physics (`CreateBvalsMPITag`) or the child offsets (`CreateAMRMPITag`), distinct among messages in flight; every remap receive has its own buffer and output offset, so the `Waitany` order is free; the `MPI_Iprobe(ANY, ANY)` calls only push progress | blind scan, 2 threads per rank: no finding but 408 `waitany-order` per 4-rank `fft` trace; read after the pre-registration |
 | MADNESS 64eaf80 active-message server, 128 preposted `Irecv(ANY_SOURCE, 1023)` (`RmiTask::post_recv_buf`, worldrmi.cc:203), posted by the main thread and reposted by the server thread | ordered messages carry a per-destination counter stamped under the RMI mutex around the send, and the server runs them in counter order per source whatever the buffer (`process_some`, worldrmi.cc:60-180); unordered ones promise no order; fences count messages | blind scan, 4 ranks, atomics recorded: steals in every 4-rank trace with traffic (2-65 per trace; 253 206 candidates in 30 traces cut short, 1 274 of a sample of 3 000 accepted); read after the pre-registration; forced replays inconclusive (the pool's lock order is the schedule's) |
 | StarPU e736b00 StarPU-MPI's envelope receive, `Irecv(ANY_SOURCE, envelope tag)` (`_starpu_mpi_comm_post_recv`, starpu_mpi_comm.c:157), with and without workers posting sends | each envelope is answered by a data receive that names its source, posted before the next envelope is taken (early data included, starpu_mpi_mpi.c:1300-1310); a sender posts envelope and data under one mutex whichever thread sends | blind scan, 86 tests, 4 ranks, three modes: steals in 14 tests (1-347 per trace); read after the pre-registration; forced replays inconclusive (startup lock order) |
+| DOLFINx a7b1840 NBX and PCX consensus (`compute_graph_edges_nbx`, `_pcx`, MPI.cpp:103-290): wildcard listeners and receives of in-edges | the result is the set of senders, whatever their order (documented as unordered); a listener whose cancel fails is recorded as an in-edge of its call (MPI.cpp:271-287) | hunt of 1 Dec: 104 analysed traces of the unit tests and three demos, 12 306 alternatives, all within one exchange; 30 of 30 forced replays pass like their controls; read after the pre-registration |
+| AMReX 1dfb2b7 particle handshake (`doHandShakeReduceScatter`, AMReX_ParticleCommunication.cpp:378), `SpMatrix` wildcard probes (`prepare_comm_mv`, `startComm_tr`, AMReX_SpMatrix.H:2263, :1517), `VisMF::Read`'s scheduler (AMReX_VisMF.cpp:2046-2053) | counts and requests taken from any source are stored by source; every call takes a fresh tag (`ParallelDescriptor::SeqNum`) | blind scan of 1 Dec, 159 tests, 2 and 4 ranks of 2 threads, 954 runs: 75 804 probe and 17 586 receive alternatives, all within one exchange; 33 of 33 forced replays finish like their controls; read after the pre-registration |
+| Zoltan (Trilinos 6c620af) `Zoltan_Comm_Invert_Map` (comm_invert_map.c:142), wildcard `Irecv` of message lengths | lengths are stored with their status's source; the receives are posted before the sends, and collectives open every call | blind scan of 1 Dec, 289 calls, 233 823 alternatives, all within one exchange in the 125 traces kept; read after the pre-registration |
 | SLATE 878439b `ttmqr` (internal_ttmqr.cc:155-189): a freed tile `Isend`, then an `Irecv` into the same tile | the two are not ordered (the program cannot know when a freed send ends), but the peer sends the tile back only after receiving it, so the first transfer ends before the second starts at every eager threshold | `geqrf` tester traced with buffer ranges (`STRETTO_BUFS=1`, 2x2, 4 threads): 84 such pairs, all harmless (docs/model.md section 7) |
 
 The 26 Oct screen of 70 codes, and the 29 Oct screen of ~85 more (deal.II master, PETSc main,
@@ -301,7 +305,24 @@ with the hunt notes, outside this repository.
   kept the first traced run even when it died as MPI started (13 of 245 runs did, all at 128 or
   256 ranks), and a failed copy of the traces off the nodes ended an application's traced runs;
   both fixed (`job.py`, tests `ClusterJob`). NPB MG's analysis is quadratic, alternatives times
-  trace (12 470 s at 64 ranks, over 6 h at 128); 01be866 cuts it 2 to 2.5-fold; open.
+  trace (12 470 s at 64 ranks, over 6 h at 128); 01be866 cuts it 2 to 2.5-fold. On 1 Dec a
+  profile's closure is continued over its thresholds, graphs the observed run's clocks show
+  acyclic are not built, and an alternative's indexes are read off the observed matching:
+  on focs 36, 176 and 958 s become 4.3, 12.5 and 45 s at 16, 32 and 64 processes, with the
+  same reports (`experiments/RUNBOOK.md`). Still one closure per alternative over the part of
+  the trace it cuts, so the growth stays superlinear; open.
+- Neighbourhood collectives were unmodelled calls (1 Dec, DOLFINx): every trace of a program that
+  uses them came out `degraded: unmodelled` and predicted nothing (57 of 57 DOLFINx traces).
+  Fixed in db32b41: recorded with the sources of the communicator's topology, shape 'in' (a
+  member waits for its in-neighbours' issue); the persistent forms stay unmodelled.
+- A receive whose cancel succeeded is withdrawn in every alternative (since 29 Oct), so a steal
+  in which its cancel would fail is never a candidate (1 Dec, DOLFINx's NBX listener, the lead
+  of 29 Oct): the hunt asked the traces with the run's happens-before instead
+  (`experiments/dolfinx/cancel_race.py`). Even as candidates, such steals would be rejected
+  wherever a communicator constructor separates the calls, which the analysis takes as a
+  barrier (the sound direction). Open.
+- The single-path explorer took over 13 minutes on 1 500-record Zoltan traces and over 10 on some
+  4-rank AMReX traces (1 Dec); those scans ran with `--no-sp`. Open.
 
 ## Multithreaded benchmarks (L1, and L1+L since 30 Oct)
 
@@ -606,11 +627,72 @@ clone. The other observed `2-buffering` reports are false alarms at a polling lo
 above). Forced replays inconclusive (StarPU's startup lock order). Evidence:
 [experiments/starpu](../experiments/starpu/README.md).
 
+**DOLFINx a7b1840 (main on 25 Oct)**, the lead of 29 Oct (below, "Not yet traced"), 1 Dec: its
+unit tests and the three demos that build without PETSc, 2 to 4 ranks, 10 traced runs each, 120
+runs, Open MPI; findings committed (a6b5435) before the code was read. Every trace first came out
+degraded (neighbourhood collectives were unmodelled; db32b41 models them, tool limits above).
+The analysis then reports 12 306 alternatives in 104 traces, all of class `1f` at the NBX and PCX
+consensus, all within one exchange, harmless by design (30 of 30 forced replays pass). The lead
+itself, a cancelled listener taking the next call's message, the analysis cannot ask (a
+withdrawn receive is never a candidate); a happens-before survey of all 120 traces finds such
+messages only in the unit tests (3, 6 and 15 per trace at 2, 3 and 4 ranks, every run), and
+only where the communicator constructors between two calls are taken not to synchronise:
+`io::distribute_entity_data` (XDMF meshtags) runs two NBX calls on one communicator separated
+by an `MPI_Dist_graph_create_adjacent` and an `MPI_Comm_free` alone. The code records a failed
+cancel's message as an in-edge of the current call, so the steal would corrupt both calls'
+graphs; but the constructor synchronises in Open MPI and MPICH (measured, `ctor_sync.c`), and
+the NBX documentation asks callers for an implicit or explicit barrier, which these callers take
+the constructor to be. Latent under the standard, not reachable with either MPI; no bug
+confirmed. By reading, untraced: two `compute_graph_edges_pcx` calls in a row on one
+communicator could mix their messages (the sends go out before the reduce-scatter is waited
+for); every library caller follows it with a graph communicator's creation. Evidence:
+[experiments/dolfinx](../experiments/dolfinx/README.md).
+
+**AMReX 1dfb2b7 (development on 25 Nov)**, MPI and OpenMP, a blind scan of 1 Dec: its whole CTest
+suite (159 tests), 2 and 4 ranks of 2 OpenMP threads, 3 traced runs each, 954 runs, Open MPI;
+findings committed (846af90) before the communication code was read. Alternatives in 34 tests,
+all at 4 ranks but one: steals at the particle handshake (`doHandShakeReduceScatter`), other
+messages at the sparse matrix's wildcard probes (`SpMatrix::prepare_comm_mv`, `startComm_tr`),
+and failed probes and steals in `VisMF::Read`'s dynamic read scheduler; all within one
+exchange. Read after: each takes counts or requests from any source and stores them by source,
+under a fresh tag per call (`ParallelDescriptor::SeqNum`); 33 of 33 forced replays finish like
+their controls. No bug found. The three tests that fail at 4 ranks (outside ctest's counts) fail
+untraced too; the Fortran tests leave no trace under Open MPI. Evidence:
+[experiments/amrex](../experiments/amrex/README.md).
+
+**Zoltan (Trilinos 6c620af, 30 Nov)**, a blind scan of 1 Dec in place of Realm: Zoltan's
+regression suite through its own harness, nine of its 25 test directories (time and disk), 293
+traced `zdrive` calls at 1 to 6 ranks, Open MPI; findings committed (a45efd3) before the
+communication code was read. Two kinds of finding. Steals at `Zoltan_Comm_Invert_Map`'s wildcard
+receives of message lengths in 289 calls, harmless by design (lengths stored by source). And, in
+258 of the 293 calls, an observed `2-buffering`: the observed run itself deadlocks below an eager
+limit of 4 bytes (`Zoltan_Comm_Exchange_Sizes`, 253 calls) or 72 bytes (`Zoltan_RB_reduce` and
+`Zoltan_RB_sum_double` with `TFLOPS_SPECIAL`, 5). Read after: `Zoltan_Comm_Exchange_Sizes`
+(reached from `Zoltan_Comm_Resize`, so from migration, PHG, hierarchical partitioning and reverse
+communication) sends every size with a blocking `MPI_Send` before it posts a receive, and the
+binary-exchange reductions pair a blocking send with the receive from the same partner, head to
+head: a real bug, unsafe in the standard's terms, latent at default eager limits. Untraced, Open
+MPI's eager limit forced to 0 payload bytes: 30 of 30 runs of six inputs with a predicted cycle
+hang and 5 of 5 of an input without one pass; with a 28-line fix (`MPI_Isend`, `MPI_Sendrecv`)
+70 of 70 pass, and the harness's verdicts and every partition file of 137 inputs are unchanged.
+Report drafted, not sent. Like StarPU's `large_set`, found by the observed class, not by an
+alternative; unlike it, in the library's own communication rather than in a test. Evidence:
+[experiments/zoltan](../experiments/zoltan/README.md).
+
+**Realm (Legion 21c0afc, 1 Dec)**: built with its MPI network and its integration tests, and
+stopped at the pilot: Realm's MPI network moves data through one-sided windows
+(`MPI_Win_allocate`), which Stretto does not model, so every trace is `degraded: unmodelled`
+(and every run aborts with `MPI_ERR_WIN` in the container, untraced too). Evidence:
+[experiments/realm](../experiments/realm/README.md).
+
 Not built in this hunt, by cost (estimated, not measured): HPX's MPI parcelport (read only:
 headers on tag 0 with `ANY_SOURCE` carry the sender's tag from an atomic counter, so data
 messages are told apart until the counter wraps; HPX's build looks beyond the 3 GB and 6-job
-budget), ESMF (Fortran and C++, about an hour's build), Legion/Realm (needs its own interop
-driver).
+budget), ESMF (Fortran and C++, about an hour's build). Legion/Realm: built 1 Dec, outside the
+modelled fragment (above). Trilinos's Tpetra distributor and Zoltan2 directory: scouted 1 Dec
+(wildcard receives in `Tpetra_Details_DistributorPlan.cpp`, `Zoltan2_Directory_Comm.cpp`), not
+built (Kokkos and the Tpetra stack exceed the hunt's disk); Zoltan, of the same project, was
+scanned instead (above).
 
 ## Labelled benchmarks: MBI's value checks without hand-written twins (2 Nov)
 
@@ -753,7 +835,8 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
 [docs/results.md](results.md), E12; the cluster's replication, E12b.
 
 - **What held.** Stretto reveals every application bug in nearly every traced run (MFEM's in 67 of
-  80, the others 73 to 320 of as many), with no finding on any fix. MBI: 61 of 65 at L1 in every
+  80, the others 73 to 320 of as many), with no finding on any fix. A traced run takes 1.00 to
+  1.07 times the plain one's wall time where that lasts a second or more (22 configurations). MBI: 61 of 65 at L1 in every
   pass, 65 of 65 with L2 by re-execution, no false report.
 - **What changed.** On MBI the lead over random delays with 30 runs per program is 12 against 4,
   p = 0.077, no longer significant. MPI-BugBench: Stretto and MUST score alike (212 and 213). On
@@ -769,9 +852,32 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   - amendment 44: MBI's traced and L2 blocks shared one work directory and ran pass for pass at
     once. Rerun apart, the traced block gives the same 61 of 65.
 - **Across nodes** (E11b, E12b). One trace analysed on the cluster gives the server's records,
-  wildcards and 1f findings for LU, AMG and HYPRE. The protocol's first cells there, 42 of them at
-  5 runs each, differ from the experiment machine's in none. AMG's replays at 128 ranks on two
-  nodes left a probe pin unmatched in 3 of 10, where every replay up to 64 ranks matched.
+  wildcards and 1f findings for LU, AMG and HYPRE. AMG's replays at 128 ranks on two nodes left a
+  probe pin unmatched in 3 of 10, where every replay up to 64 ranks matched. The campaign's protocol
+  ran there for 8 subjects on 2 or 3 nodes, every tool (NINJA and MUST 1 Dec, plain, Stretto and
+  delays collect 1228904; MUST built natively, its release URL now a landing page): 22 of 491
+  cells and 1 of 26 replay rows differ after Holm's correction (43 cells where a tool failed in
+  most runs not tested), no fixed version revealing anything. Stretto's traced runs and the
+  random delays differ in no cell (Cabana at 4 ranks reported 32 of 40: 8 traced runs hung with
+  the bug unreported; its rerun 1233414 is running). The nodes themselves reveal more: plain runs show the bug in 373
+  of 1 124 bug runs against 118 of 1 400, higher in 10 cells, among them SuperLU_DIST's new 3D-solve
+  race in 14 to 38 of 40 (0 to 3 on one machine), stempy 31 and 35 of 40 (0), MFEM at 8 ranks
+  and Cabana. NINJA's gains follow the plain rates on stempy and SuperLU_DIST; on Cabana at 3
+  ranks they do not (plain 1 of 40, NINJA 36 and 40, its no-noise check 10 of 10). NINJA's
+  application mode is lower on HYPRE 3.2.0 at 8 ranks. The one replay row lower on the nodes,
+  SuperLU_DIST's blk8x10 under MPICH (17 against 35 of 40 confirmed), is controls that hang there as
+  the plain runs do. So the claim that the bugs need prediction to be seen holds on one node; across
+  nodes several show up unaided, and Stretto's predictions agree with the server's.
+- **Exhaustive verifiers measured** (E12c, 1 Dec; `experiments/mbi/verifiers`). MBI's own scripts
+  and 300 s timeout on the same 115 programs. ISP 0.3.1 finds 62 of 65 with 5 false reports (F1
+  0.94), 6 tool errors and 1 timeout, all on the 18 programs with `MPI_Bsend` or persistent
+  requests, which its wrappers lose; on the other 97 it is exact (F1 1.00; Stretto 0.96 at L1,
+  1.00 with L2) and finds the four payload-checked races L1 misses, in 0.6 s per program. On
+  these small programs the cost of exploring every match, the paper's argument against
+  verifiers, does not show; the argument has to rest on applications. MPI-SV 1.0 finds 34 with
+  12 false reports (deadlocks on correct collective races; F1 0.61). CIVL 1.21 has no
+  `MPI_Isend`, `MPI_Irecv` or `MPI_Wait` and judges 13 programs (F1 0.14 over all). CIVL needs
+  Java 11 (under 17 it rejects every program); ISP's tarball is gone, built from a 0.3.1 mirror.
 
 ## Not yet traced
 
@@ -788,12 +894,8 @@ in this test the stale status is harmless. At 3 or 4 ranks the test's image diff
 baseline even without the tracer (ImageError 124 and 72), so no larger shipped setting has an
 oracle. Not confirmed; inconclusive beyond the 2-rank test.
 
-dolfinx a7b1840 `nbx_consensus_rounds` (MPI.cpp:182-290), two readings that disagree: an
-`Irecv(ANY_SOURCE)` listener still posted when the call ends, and cancelled after its Ibarrier,
-may match the next call's Issend. Against it: IndexMap runs the exchange on a communicator of its
-own, and every other caller creates a communicator right after it, which synchronises in both
-MPIs although the standard does not require it. Unverified; a trace with the cancelled listener is
-analysable since the fix for cancelled receives above.
+dolfinx a7b1840 `nbx_consensus_rounds` (MPI.cpp:182-290): traced and settled on 1 Dec (above,
+[experiments/dolfinx](../experiments/dolfinx/README.md)): latent under the standard only.
 
 Thread-level candidates for the multithreaded extension (read only; [threads.md](threads.md)): Uintah + hypre (a code comment in KokkosScheduler.cc documents
 crashes from hypre's `Iprobe` taking a Uintah message on the shared communicator, and the

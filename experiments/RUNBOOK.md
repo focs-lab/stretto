@@ -970,6 +970,22 @@ ranks, 2x3 grid) took 1 582 s before and 24 s after (text report; 1 072 s before
 and 41 s with `--full-profile`; NPB MG at 16 and 32 processes 630 and 2 203 s before, 172 and
 823 s after (times under that load).
 
+The changes of 1 Dec 2026 (one closure continued over a profile's thresholds,
+`horizon.compute_cuts`; graphs the observed run's clocks show acyclic left unbuilt,
+`feasible._acyclic_by_clocks`; an alternative's indexes read off the observed matching,
+`matching.observed_index`) were compared with main's analysis on focs, CPUs 28-43, 14 analyses
+at a time, every mode: the corpus traces of the last corpus run (`experiments/results/{mbi,mbb}/*/trace`,
+503), the idiom traces (`traces/{openmpi,mpich}`, 16) and the golden traces (84), with the
+single-path explorer, 1 809 comparisons; with `--no-sp`, the E4 traces
+(`experiments/results/e4`, all but lu.A.16), AMG's `trace8` and `trace8pin`, the scale traces
+of the emulated cluster at 4 and 8 processes (AMG, HYPRE, LU, MG bug and fix) and
+`--synthetic <dir>:100`, 693 comparisons; and NPB MG 2.4.1 (bug) and 3.3.1 (fix), class S,
+traced with MPICH at 8, 16, 32 and 64 processes, 24 comparisons. All were equal. Timed one
+analysis at a time on the same processors (text report, `--no-sp`, median of three, other
+lanes loading the host), MG's bug trace took 36, 176 and 958 s before and 4.3, 12.5 and 45 s
+after at 16, 32 and 64 processes; peak memory 310 MB before and 667 MB after at 64, the vector
+clocks of the observed run at each threshold at which some graph is checked.
+
 ## Shared-host protocol on the development host
 
 Jobs that may exceed 20 GiB or use 8 sustained cores run one at a time through

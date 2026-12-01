@@ -1,0 +1,19 @@
+# ISP 0.3.1 for MBI's tool script (scripts/tools/isp.py), built as that script builds it:
+# MPICH's headers, the ample-set fix, installed under /MBI-builds/ISP. The release tarball at
+# cs.utah.edu is gone; the GitHub mirror below holds the 0.3.1 tree in one commit. The Java
+# GUI is left out (--disable-gui): MBI only patches it to compile, and no verdict uses it.
+# Build: experiments/mbi/verifiers/run.sh build isp
+FROM debian:12
+ARG ISP_COMMIT=0a37ed9042919f6f764942e5ed1a69e656129dc1
+ARG JOBS=8
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends build-essential mpich libmpich-dev lsof procps psmisc \
+        python3 git ca-certificates \
+ && git clone https://github.com/cogumbreiro/isp /tmp/isp \
+ && cd /tmp/isp && git checkout -q "$ISP_COMMIT" \
+ && ./configure --prefix=/MBI-builds/ISP --with-mpi-inc-dir=/usr/lib/x86_64-linux-gnu/mpich/include \
+        --enable-optional-ample-set-fix --disable-gui \
+ && make -j"$JOBS" install \
+ && echo "ISP 0.3.1 (github.com/cogumbreiro/isp $ISP_COMMIT), $(mpichversion | head -1)" > /MBI-builds/VERSION \
+ && cd / && rm -rf /tmp/isp \
+ && apt-get purge -y git && apt-get autoremove -y && apt-get clean && rm -rf /var/lib/apt/lists/*

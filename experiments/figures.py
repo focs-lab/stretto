@@ -284,7 +284,20 @@ matched their pins and {t('nClusterSampleFinished')} finished, as did {t('nClust
 four nodes, {t('nClusterMgFourPlainSeen')} of {t('nClusterMgFourPlain')} plain runs showed its bug, every traced run predicted it, and
 {t('nClusterMgFourConfirmed')} of {t('nClusterMgFourReplays')} replays confirmed it. MG's analysis took {t('ClusterMgBugSixtyFourTime')} s at 64 ranks and did not end
 within 12 h at 256: each of its receives is a nonblocking wildcard, which the generic check judges at every
-threshold. AMG's took {t('ClusterAMGHundredTwentyEightTime')} s at 128 ranks. {t('nClusterRunsDied')} of {t('nClusterRuns')} runs did not finish, all at 128 or 256 ranks.
+threshold; since 1 Dec the same analysis takes 45 s at 64 ranks on one host, with the same reports
+(`experiments/RUNBOOK.md`). AMG's took {t('ClusterAMGHundredTwentyEightTime')} s at 128 ranks. {t('nClusterRunsDied')} of {t('nClusterRuns')} runs did not finish, all at 128 or 256 ranks.
+"""
+    if v("nClusterCampNinjaRandomN"):
+        across += f"""
+The campaign on 2 or 3 nodes, every tool: {t('nClusterCampCellDiffer')} of {t('nClusterCampCells')} cells and {t('nClusterCampReplayDiffer')} of {t('nClusterCampReplayRows')} replay rows differ from one
+machine's after Holm's correction ({t('nClusterCampFailedCells')} cells, in which the tool failed in most runs on either machine, are not
+tested), and no fixed version reveals anything. Stretto's traced runs predicted {t('nClusterCampStrettoK')} of {t('nClusterCampStrettoN')} bug
+runs there against {t('nClusterCampStrettoHereK')} of {t('nClusterCampStrettoHereN')}, no cell differing, and the random delays none either. The
+difference is the nodes themselves: uninstrumented runs revealed {t('nClusterCampPlainK')} of {t('nClusterCampPlainN')} bug runs there against
+{t('nClusterCampPlainHereK')} of {t('nClusterCampPlainHereN')} on one machine, higher in {t('nClusterCampPlainHigher')} cells (stempy, MFEM, Cabana, and SuperLU_DIST's
+new 3D-solve race in 14 to 38 of 40 runs), and NINJA's random noise {t('nClusterCampNinjaRandomK')} of {t('nClusterCampNinjaRandomN')} against
+{t('nClusterCampNinjaRandomHereK')}, higher in Cabana's cells, where the plain runs did not rise, and in stempy's, where they did. The one replay row lower on the nodes is SuperLU_DIST's
+blk8x10 under MPICH, whose controls hang there as its plain runs do ([docs/results.md](docs/results.md), E12b).
 """
     valid = ""
     if v("nValidReplays"):
@@ -294,6 +307,14 @@ replays behind these results (every MBI replay, samples of the application campa
 again under the tracer and each one's own trace judged as a run of the program without the
 pins: {t('nValidRuns')} of {t('nValidReplays')} are, and {t('nValidConfNew')} of the {t('nValidConfOld')} confirmations among them
 stand when a confirmation needs that too."""
+    verifiers = ""
+    if v("VerIspFound") is not None:     # E12c: the exhaustive verifiers through MBI's own scripts
+        verifiers = (f"\nMBI's own scripts run the exhaustive verifiers on the same programs: ISP 0.3.1 finds "
+                     f"{t('VerIspFound')} with {t('VerIspFP')} false reports (F1 {t('VerIspFOne')}), and F1 "
+                     f"{t('VerIspRestFOne')} on the {t('VerIspRestPrograms')} programs without MPI_Bsend or persistent "
+                     f"requests, which its wrappers lose; MPI-SV finds {t('VerMpisvFound')} with {t('VerMpisvFP')} "
+                     f"(F1 {t('VerMpisvFOne')}); CIVL 1.21, which has no MPI_Isend, MPI_Irecv or MPI_Wait, can judge "
+                     f"{t('VerCivlConclusive')} of them.")
     block = f"""<!-- results:begin -->
 <!-- Written by experiments/tables.py from experiments/results/; do not edit by hand. -->
 
@@ -313,7 +334,7 @@ pass, and {t('CampMBIStrettoLtwoFoundMin')} with L2 by re-execution, with no fal
 {t('CampMBIMustFoundMin')} to {t('CampMBIMustFoundMax')} per pass with {t('CampMBIMustFPMin')} false reports. Its
 lead over a run of delays and over MUST is significant; over delays with 30 runs per program it is
 {t('CampMBISignDelaysBudgetStretto')} errors against {t('CampMBISignDelaysBudgetOther')} (p = {t('CampMBISignDelaysBudgetP').replace(chr(92) + 'cdot10^{', 'e').rstrip('}')}),
-not significant. The earlier campaigns' details follow.
+not significant.{verifiers} The earlier campaigns' details follow.
 
 Every MBI error that stress testing never exposes ({t('nMBIStressPredMissed')} programs, the
 buffering-dependent deadlocks) is predicted from a run that finished. With Open MPI's eager limit

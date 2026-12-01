@@ -76,7 +76,8 @@ pass, and 65 with L2 by re-execution, with no false report; MUST finds
 48 to 56 per pass with 6 false reports. Its
 lead over a run of delays and over MUST is significant; over delays with 30 runs per program it is
 12 errors against 4 (p = 0.077),
-not significant. The earlier campaigns' details follow.
+not significant.
+MBI's own scripts run the exhaustive verifiers on the same programs: ISP 0.3.1 finds 62 with 5 false reports (F1 0.94), and F1 1.00 on the 97 programs without MPI_Bsend or persistent requests, which its wrappers lose; MPI-SV finds 34 with 12 (F1 0.61); CIVL 1.21, which has no MPI_Isend, MPI_Irecv or MPI_Wait, can judge 13 of them. The earlier campaigns' details follow.
 
 Every MBI error that stress testing never exposes (12 programs, the
 buffering-dependent deadlocks) is predicted from a run that finished. With Open MPI's eager limit
@@ -218,7 +219,18 @@ matched their pins and 118 finished, as did 118 controls. With NPB MG's ranks sp
 four nodes, 1 of 5 plain runs showed its bug, every traced run predicted it, and
 9 of 10 replays confirmed it. MG's analysis took 12 470 s at 64 ranks and did not end
 within 12 h at 256: each of its receives is a nonblocking wildcard, which the generic check judges at every
-threshold. AMG's took 7 423 s at 128 ranks. 12 of 250 runs did not finish, all at 128 or 256 ranks.
+threshold; since 1 Dec the same analysis takes 45 s at 64 ranks on one host, with the same reports
+(`experiments/RUNBOOK.md`). AMG's took 7 423 s at 128 ranks. 12 of 250 runs did not finish, all at 128 or 256 ranks.
+
+The campaign on 2 or 3 nodes, every tool: 22 of 491 cells and 1 of 26 replay rows differ from one
+machine's after Holm's correction (43 cells, in which the tool failed in most runs on either machine, are not
+tested), and no fixed version reveals anything. Stretto's traced runs predicted 954 of 1 123 bug
+runs there against 1 220 of 1 400, no cell differing, and the random delays none either. The
+difference is the nodes themselves: uninstrumented runs revealed 373 of 1 124 bug runs there against
+118 of 1 400 on one machine, higher in 10 cells (stempy, MFEM, Cabana, and SuperLU_DIST's
+new 3D-solve race in 14 to 38 of 40 runs), and NINJA's random noise 534 of 1 120 against
+372, higher in Cabana's cells, where the plain runs did not rise, and in stempy's, where they did. The one replay row lower on the nodes is SuperLU_DIST's
+blk8x10 under MPICH, whose controls hang there as its plain runs do ([docs/results.md](docs/results.md), E12b).
 
 Full tables: [`docs/results.md`](docs/results.md). Every bug found, latent bugs, sites shown safe and
 the tool's own defects: [`docs/findings.md`](docs/findings.md).
@@ -307,7 +319,7 @@ JSON. The reasons:
 | `guard-off` | the buffer guard was asked for and off (MPI_THREAD_MULTIPLE) |
 | `threads` | several threads called MPI and the tracer did not follow them (`STRETTO_THREADS=0`, or a trace older than format 3): no alternative is predicted. Followed threads are analysed at L1, and at L1+L where two critical sections that contain MPI calls may run in the other order ([docs/threads.md](docs/threads.md) §13) |
 | `threads-tasks`, `threads-unordered`, `threads-handoff`, `threads-cancel` | a followed thread called MPI inside an OpenMP task the tracer does not follow (a `taskloop`'s, or after a detached task was created; other explicit tasks are threads of their own since 30 Oct 2026), issued a call whose posting the tracer does not order or completed another thread's request, or a receive was withdrawn by a successful cancel: observed findings only |
-| `unmodelled` | a call outside the modelled fragment (one-sided, neighbourhood collectives, ...): no alternative is predicted |
+| `unmodelled` | a call outside the modelled fragment (one-sided, persistent collectives, ...): no alternative is predicted |
 | `ready-send` | the run issued a ready send before its receive: no alternative is predicted |
 | `explorer-skipped` | the trace has more events than `--sp-max-events`: no L1+SP consequence was looked for |
 | `explorer-incomplete` | an exploration of the single-path explorer hit its state cap or failed |

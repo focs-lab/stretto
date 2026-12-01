@@ -91,7 +91,9 @@ Buffering threshold `B ∈ ℕ ∪ {∞}`: a send with bytes > B completes only 
      have taken (§2b, cancellation);
    - collectives, by shape: barrier-like (barrier, allreduce, allgather(v), alltoall(v/w),
      reduce_scatter) all-to-all; bcast/scatter(v) root → others; reduce/gather(v)
-     others → root; scan/exscan i → j for i < j. Unknown collectives are treated as barriers,
+     others → root; scan/exscan i → j for i < j; a neighbourhood collective (MPI 4.1 §8.6)
+     each in-neighbour of the member in the communicator's topology → the member, from the
+     sources the tracer records (`srcs`; without them, a barrier). Unknown collectives are treated as barriers,
      which is sound for feasibility claims but *not* for deadlock claims (the family-②
      report uses guaranteed edges only);
    - probes: `issue(seen) → complete(probe)` for the send the probe observed, and the order
@@ -167,7 +169,22 @@ run of thresholds the graph keeps its nodes and only loses rendezvous edges as B
 is judged with one closure and one graph search at its least threshold, and, if that graph is
 cyclic, at its greatest and by bisection between. The verdicts are those of a check at each
 threshold (`C_CheckProfile`); on a SuperLU_DIST trace of 7 403 records with 431 steals at
-nonblocking receives over 57 breakpoints, the analysis went from 1 072 s to 24 s. Collectives enter the graph
+nonblocking receives over 57 breakpoints, the analysis went from 1 072 s to 24 s. Since 1 Dec
+2026, on a trace of one chain per rank, the closure is not repeated per run either: it is
+closed at the greatest threshold and continued downwards (`horizon.compute_cuts`). A send that
+blocks at B blocks at every smaller threshold and every rule is monotone, so the greatest
+fixpoint at a threshold lies below the one at the next greater threshold, and the worklist
+reaches it from there by firing rule 3 at the sends that start to block; the work over all
+thresholds is that of one closure. The checks before the graph run once per horizon, and a
+graph is not built when the vector clocks of the observed run at its threshold show it acyclic
+(`feasible._acyclic_by_clocks`): for an alternative that changes one pair, every edge outside
+the new match node is an edge of the observed graph, so a cycle must leave that node and
+return to it, and the clocks say whether any of its successors reaches any of its
+predecessors. An alternative's indexes are the observed matching's, corrected at its changed
+receives (`matching.observed_index`). NPB MG 2.4.1 (class S, MPICH) at 16, 32 and 64
+processes took 36, 176 and 958 s before and 4.3, 12.5 and 45 s after (focs, median of three),
+with peak memory 90, 160 and 310 MB before and 104, 237 and 667 MB after (the clocks), and the
+same reports. Collectives enter the graph
 through hub nodes, 2P edges each. Preparation is O(n log n) per trace and O((n + m) P) per
 threshold. The fast check is a separate algorithm, and nothing proves it equal to the generic
 check, for which the theorems are proved; what supports it is a comparison of the two. The
@@ -298,7 +315,7 @@ effect at its call (below, cancellation); and σ records every communication cal
 
 The report enforces the last premise as far as the trace shows it, and states observed findings
 only (with a note that names the reason) when it fails: a call the tracer marks `unmodelled`
-(one-sided windows, neighbourhood collectives, dynamic processes, generalised requests, MPI-IO,
+(one-sided windows, persistent neighbourhood collectives, dynamic processes, generalised requests, MPI-IO,
 whose collective calls synchronise and whose library communicates underneath, unless traced with
 `STRETTO_MPIIO=coll`, which records them as barrier-shaped collectives (threads.md §18), and the MPI-4
 calls it does not model: large-count, partitioned, sessions, Isendrecv,
@@ -518,7 +535,10 @@ per pair, P edges per collective through its hub), searched for a cycle in linea
 (iii) a steal's profile over the breakpoints takes O(log k) checks from B0 on (T2); the profile
 of a swap or of a steal at a nonblocking receive, which T2 does not cover, takes at most k + 2
 closures and graph searches: one closure and O(log k) searches per run of thresholds over which
-the sends the closure asks about keep their blocking (`feasible.check_profile`, §2, cost).
+the sends the closure asks about keep their blocking (`feasible.check_profile`, §2, cost). On a
+trace of one chain per rank, in L1 mode, the closures of a profile are one closure continued
+over its thresholds, whose work is that of one check's (`horizon.compute_cuts`), and a search
+is skipped where the observed run's vector clocks at the threshold show the graph acyclic.
 The check is thus quasi-linear per alternative for any number of changed receives; what grows
 with the number of changed receives is the number of alternatives, and the choice of which
 receives to change is the problem that is NP-complete in general (MOPPER's), which this work
@@ -600,7 +620,7 @@ set closed under (`horizon.compute_cut`):
    present when its *posting* is kept, since a rendezvous send matches a posted receive
    whether or not the receive's wait is kept;
 4. a collective completes for a member only if the members its shape requires (§2: everyone,
-   the root, everyone for the root, the members before it) issue it inside the kept prefix;
+   the root, everyone for the root, the members before it, its in-neighbours) issue it inside the kept prefix;
    otherwise that member's completion is removed;
 5. a probe whose observed send is removed observes something else: the probe and what
    follows it are removed;
@@ -806,8 +826,8 @@ reduction: branch evaluation, send issue, receive posting, enabled waits, enable
 and matches of specific-source receives (unique by non-overtaking) are taken alone; only
 wildcard-source matches and `Waitany` choices branch. Collectives complete by the same shapes
 as the checker's edges (§2): a bcast root returns once it has issued, a reduce root waits for
-everyone, a scan member for those before it; a collective without a known root synchronises
-everyone. A ready-mode send that no receive posted before its issue takes is an error on the
+everyone, a scan member for those before it, a neighbourhood collective's member for its
+in-neighbours; a collective without a known root or sources synchronises everyone. A ready-mode send that no receive posted before its issue takes is an error on the
 path (rsend-no-receive): it is recorded at the issue when no posted receive accepts the send,
 at the match when a receive posted later takes it, once every receive that accepted it at its
 issue has taken another message, or at the end of a path on which nothing takes it (§2, ready

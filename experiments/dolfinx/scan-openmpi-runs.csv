@@ -1,0 +1,121 @@
+prog,np,threads,run,rc,trace_mb,status,findings,classes,summary,analysis_commit,commit
+custom_kernel,2,,1,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 38 sends; 80 receives; 80 wildcard receives; 0 probes; 664 collective records; 77 communicators,db32b41,db32b41
+custom_kernel,2,,2,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 38 sends; 80 receives; 80 wildcard receives; 0 probes; 664 collective records; 77 communicators,db32b41,db32b41
+custom_kernel,2,,3,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 38 sends; 80 receives; 80 wildcard receives; 0 probes; 664 collective records; 77 communicators,db32b41,db32b41
+custom_kernel,2,,4,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 38 sends; 80 receives; 80 wildcard receives; 0 probes; 664 collective records; 77 communicators,db32b41,db32b41
+custom_kernel,2,,5,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 38 sends; 80 receives; 80 wildcard receives; 0 probes; 664 collective records; 77 communicators,db32b41,db32b41
+custom_kernel,2,,6,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 38 sends; 80 receives; 80 wildcard receives; 0 probes; 664 collective records; 77 communicators,db32b41,db32b41
+custom_kernel,2,,7,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 38 sends; 80 receives; 80 wildcard receives; 0 probes; 664 collective records; 77 communicators,db32b41,db32b41
+custom_kernel,2,,8,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 38 sends; 80 receives; 80 wildcard receives; 0 probes; 664 collective records; 77 communicators,db32b41,db32b41
+custom_kernel,2,,9,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 38 sends; 80 receives; 80 wildcard receives; 0 probes; 664 collective records; 77 communicators,db32b41,db32b41
+custom_kernel,2,,10,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 38 sends; 80 receives; 80 wildcard receives; 0 probes; 664 collective records; 77 communicators,db32b41,db32b41
+custom_kernel,3,,1,0,1,degraded:order-not-judged+explorer-skipped,31,L1:1f=31,trace: 3 ranks; 80 sends; 143 receives; 143 wildcard receives; 0 probes; 988 collective records; 78 communicators,db32b41,db32b41
+custom_kernel,3,,2,0,1,degraded:order-not-judged+explorer-skipped,31,L1:1f=31,trace: 3 ranks; 80 sends; 143 receives; 143 wildcard receives; 0 probes; 988 collective records; 78 communicators,db32b41,db32b41
+custom_kernel,3,,3,0,1,degraded:order-not-judged+explorer-skipped,31,L1:1f=31,trace: 3 ranks; 80 sends; 143 receives; 143 wildcard receives; 0 probes; 988 collective records; 78 communicators,db32b41,db32b41
+custom_kernel,3,,4,0,1,degraded:order-not-judged+explorer-skipped,31,L1:1f=31,trace: 3 ranks; 80 sends; 143 receives; 143 wildcard receives; 0 probes; 988 collective records; 78 communicators,db32b41,db32b41
+custom_kernel,3,,5,0,1,degraded:order-not-judged+explorer-skipped,31,L1:1f=31,trace: 3 ranks; 80 sends; 143 receives; 143 wildcard receives; 0 probes; 988 collective records; 78 communicators,db32b41,db32b41
+custom_kernel,3,,6,0,2,degraded:order-not-judged+explorer-skipped,31,L1:1f=31,trace: 3 ranks; 80 sends; 143 receives; 143 wildcard receives; 0 probes; 988 collective records; 78 communicators,db32b41,db32b41
+custom_kernel,3,,7,0,1,degraded:order-not-judged+explorer-skipped,31,L1:1f=31,trace: 3 ranks; 80 sends; 143 receives; 143 wildcard receives; 0 probes; 988 collective records; 78 communicators,db32b41,db32b41
+custom_kernel,3,,8,0,1,degraded:order-not-judged+explorer-skipped,31,L1:1f=31,trace: 3 ranks; 80 sends; 143 receives; 143 wildcard receives; 0 probes; 988 collective records; 78 communicators,db32b41,db32b41
+custom_kernel,3,,9,0,2,degraded:order-not-judged+explorer-skipped,31,L1:1f=31,trace: 3 ranks; 80 sends; 143 receives; 143 wildcard receives; 0 probes; 988 collective records; 78 communicators,db32b41,db32b41
+custom_kernel,3,,10,0,1,degraded:order-not-judged+explorer-skipped,31,L1:1f=31,trace: 3 ranks; 80 sends; 143 receives; 143 wildcard receives; 0 probes; 988 collective records; 78 communicators,db32b41,db32b41
+custom_kernel,4,,1,0,2,degraded:order-not-judged+explorer-skipped,82,L1:1f=82,trace: 4 ranks; 130 sends; 214 receives; 214 wildcard receives; 0 probes; 1312 collective records; 79 communicators,db32b41,db32b41
+custom_kernel,4,,2,0,2,degraded:order-not-judged+explorer-skipped,82,L1:1f=82,trace: 4 ranks; 130 sends; 214 receives; 214 wildcard receives; 0 probes; 1312 collective records; 79 communicators,db32b41,db32b41
+custom_kernel,4,,3,0,2,degraded:order-not-judged+explorer-skipped,82,L1:1f=82,trace: 4 ranks; 130 sends; 214 receives; 214 wildcard receives; 0 probes; 1312 collective records; 79 communicators,db32b41,db32b41
+custom_kernel,4,,4,0,2,degraded:order-not-judged+explorer-skipped,82,L1:1f=82,trace: 4 ranks; 130 sends; 214 receives; 214 wildcard receives; 0 probes; 1312 collective records; 79 communicators,db32b41,db32b41
+custom_kernel,4,,5,0,2,degraded:order-not-judged+explorer-skipped,82,L1:1f=82,trace: 4 ranks; 130 sends; 214 receives; 214 wildcard receives; 0 probes; 1312 collective records; 79 communicators,db32b41,db32b41
+custom_kernel,4,,6,0,2,degraded:order-not-judged+explorer-skipped,82,L1:1f=82,trace: 4 ranks; 130 sends; 214 receives; 214 wildcard receives; 0 probes; 1312 collective records; 79 communicators,db32b41,db32b41
+custom_kernel,4,,7,0,2,degraded:order-not-judged+explorer-skipped,82,L1:1f=82,trace: 4 ranks; 130 sends; 214 receives; 214 wildcard receives; 0 probes; 1312 collective records; 79 communicators,db32b41,db32b41
+custom_kernel,4,,8,0,2,degraded:order-not-judged+explorer-skipped,82,L1:1f=82,trace: 4 ranks; 130 sends; 214 receives; 214 wildcard receives; 0 probes; 1312 collective records; 79 communicators,db32b41,db32b41
+custom_kernel,4,,9,0,2,degraded:order-not-judged+explorer-skipped,82,L1:1f=82,trace: 4 ranks; 130 sends; 214 receives; 214 wildcard receives; 0 probes; 1312 collective records; 79 communicators,db32b41,db32b41
+custom_kernel,4,,10,0,2,degraded:order-not-judged+explorer-skipped,82,L1:1f=82,trace: 4 ranks; 130 sends; 214 receives; 214 wildcard receives; 0 probes; 1312 collective records; 79 communicators,db32b41,db32b41
+interpolation-io,2,,1,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 44 sends; 100 receives; 100 wildcard receives; 0 probes; 932 collective records; 117 communicators,db32b41,db32b41
+interpolation-io,2,,2,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 44 sends; 100 receives; 100 wildcard receives; 0 probes; 932 collective records; 117 communicators,db32b41,db32b41
+interpolation-io,2,,3,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 44 sends; 100 receives; 100 wildcard receives; 0 probes; 932 collective records; 117 communicators,db32b41,db32b41
+interpolation-io,2,,4,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 44 sends; 100 receives; 100 wildcard receives; 0 probes; 932 collective records; 117 communicators,db32b41,db32b41
+interpolation-io,2,,5,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 44 sends; 100 receives; 100 wildcard receives; 0 probes; 932 collective records; 117 communicators,db32b41,db32b41
+interpolation-io,2,,6,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 44 sends; 100 receives; 100 wildcard receives; 0 probes; 932 collective records; 117 communicators,db32b41,db32b41
+interpolation-io,2,,7,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 44 sends; 100 receives; 100 wildcard receives; 0 probes; 932 collective records; 117 communicators,db32b41,db32b41
+interpolation-io,2,,8,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 44 sends; 100 receives; 100 wildcard receives; 0 probes; 932 collective records; 117 communicators,db32b41,db32b41
+interpolation-io,2,,9,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 44 sends; 100 receives; 100 wildcard receives; 0 probes; 932 collective records; 117 communicators,db32b41,db32b41
+interpolation-io,2,,10,0,1,degraded:order-not-judged+explorer-skipped,4,L1:1f=4,trace: 2 ranks; 44 sends; 100 receives; 100 wildcard receives; 0 probes; 932 collective records; 117 communicators,db32b41,db32b41
+interpolation-io,3,,1,0,1,degraded:order-not-judged+explorer-skipped,34,L1:1f=34,trace: 3 ranks; 92 sends; 176 receives; 176 wildcard receives; 0 probes; 1390 collective records; 118 communicators,db32b41,db32b41
+interpolation-io,3,,2,0,1,degraded:order-not-judged+explorer-skipped,34,L1:1f=34,trace: 3 ranks; 92 sends; 176 receives; 176 wildcard receives; 0 probes; 1390 collective records; 118 communicators,db32b41,db32b41
+interpolation-io,3,,3,0,1,degraded:order-not-judged+explorer-skipped,34,L1:1f=34,trace: 3 ranks; 92 sends; 176 receives; 176 wildcard receives; 0 probes; 1390 collective records; 118 communicators,db32b41,db32b41
+interpolation-io,3,,4,0,1,degraded:order-not-judged+explorer-skipped,34,L1:1f=34,trace: 3 ranks; 92 sends; 176 receives; 176 wildcard receives; 0 probes; 1390 collective records; 118 communicators,db32b41,db32b41
+interpolation-io,3,,5,0,1,degraded:order-not-judged+explorer-skipped,34,L1:1f=34,trace: 3 ranks; 92 sends; 176 receives; 176 wildcard receives; 0 probes; 1390 collective records; 118 communicators,db32b41,db32b41
+interpolation-io,3,,6,0,1,degraded:order-not-judged+explorer-skipped,34,L1:1f=34,trace: 3 ranks; 92 sends; 176 receives; 176 wildcard receives; 0 probes; 1390 collective records; 118 communicators,db32b41,db32b41
+interpolation-io,3,,7,0,1,degraded:order-not-judged+explorer-skipped,34,L1:1f=34,trace: 3 ranks; 92 sends; 176 receives; 176 wildcard receives; 0 probes; 1390 collective records; 118 communicators,db32b41,db32b41
+interpolation-io,3,,8,0,1,degraded:order-not-judged+explorer-skipped,34,L1:1f=34,trace: 3 ranks; 92 sends; 176 receives; 176 wildcard receives; 0 probes; 1390 collective records; 118 communicators,db32b41,db32b41
+interpolation-io,3,,9,0,1,degraded:order-not-judged+explorer-skipped,34,L1:1f=34,trace: 3 ranks; 92 sends; 176 receives; 176 wildcard receives; 0 probes; 1390 collective records; 118 communicators,db32b41,db32b41
+interpolation-io,3,,10,0,1,degraded:order-not-judged+explorer-skipped,34,L1:1f=34,trace: 3 ranks; 92 sends; 176 receives; 176 wildcard receives; 0 probes; 1390 collective records; 118 communicators,db32b41,db32b41
+interpolation-io,4,,1,0,1,degraded:order-not-judged+explorer-skipped,88,L1:1f=88,trace: 4 ranks; 148 sends; 260 receives; 260 wildcard receives; 0 probes; 1848 collective records; 119 communicators,db32b41,db32b41
+interpolation-io,4,,2,0,1,degraded:order-not-judged+explorer-skipped,88,L1:1f=88,trace: 4 ranks; 148 sends; 260 receives; 260 wildcard receives; 0 probes; 1848 collective records; 119 communicators,db32b41,db32b41
+interpolation-io,4,,3,0,1,degraded:order-not-judged+explorer-skipped,88,L1:1f=88,trace: 4 ranks; 148 sends; 260 receives; 260 wildcard receives; 0 probes; 1848 collective records; 119 communicators,db32b41,db32b41
+interpolation-io,4,,4,0,1,degraded:order-not-judged+explorer-skipped,88,L1:1f=88,trace: 4 ranks; 148 sends; 260 receives; 260 wildcard receives; 0 probes; 1848 collective records; 119 communicators,db32b41,db32b41
+interpolation-io,4,,5,0,1,degraded:order-not-judged+explorer-skipped,88,L1:1f=88,trace: 4 ranks; 148 sends; 260 receives; 260 wildcard receives; 0 probes; 1848 collective records; 119 communicators,db32b41,db32b41
+interpolation-io,4,,6,0,1,degraded:order-not-judged+explorer-skipped,88,L1:1f=88,trace: 4 ranks; 148 sends; 260 receives; 260 wildcard receives; 0 probes; 1848 collective records; 119 communicators,db32b41,db32b41
+interpolation-io,4,,7,0,1,degraded:order-not-judged+explorer-skipped,88,L1:1f=88,trace: 4 ranks; 148 sends; 260 receives; 260 wildcard receives; 0 probes; 1848 collective records; 119 communicators,db32b41,db32b41
+interpolation-io,4,,8,0,1,degraded:order-not-judged+explorer-skipped,88,L1:1f=88,trace: 4 ranks; 148 sends; 260 receives; 260 wildcard receives; 0 probes; 1848 collective records; 119 communicators,db32b41,db32b41
+interpolation-io,4,,9,0,1,degraded:order-not-judged+explorer-skipped,88,L1:1f=88,trace: 4 ranks; 148 sends; 260 receives; 260 wildcard receives; 0 probes; 1848 collective records; 119 communicators,db32b41,db32b41
+interpolation-io,4,,10,0,1,degraded:order-not-judged+explorer-skipped,88,L1:1f=88,trace: 4 ranks; 148 sends; 260 receives; 260 wildcard receives; 0 probes; 1848 collective records; 119 communicators,db32b41,db32b41
+interpolation_different_meshes,2,,1,0,1,degraded:order-not-judged+explorer-skipped,14,L1:1f=14,trace: 2 ranks; 787 sends; 829 receives; 90 wildcard receives; 0 probes; 1296 collective records; 74 communicators,db32b41,db32b41
+interpolation_different_meshes,2,,2,0,1,degraded:order-not-judged+explorer-skipped,14,L1:1f=14,trace: 2 ranks; 787 sends; 829 receives; 90 wildcard receives; 0 probes; 1296 collective records; 74 communicators,db32b41,db32b41
+interpolation_different_meshes,2,,3,0,1,degraded:order-not-judged+explorer-skipped,14,L1:1f=14,trace: 2 ranks; 787 sends; 829 receives; 90 wildcard receives; 0 probes; 1296 collective records; 74 communicators,db32b41,db32b41
+interpolation_different_meshes,2,,4,0,1,degraded:order-not-judged+explorer-skipped,14,L1:1f=14,trace: 2 ranks; 787 sends; 829 receives; 90 wildcard receives; 0 probes; 1296 collective records; 74 communicators,db32b41,db32b41
+interpolation_different_meshes,2,,5,0,1,degraded:order-not-judged+explorer-skipped,14,L1:1f=14,trace: 2 ranks; 787 sends; 829 receives; 90 wildcard receives; 0 probes; 1296 collective records; 74 communicators,db32b41,db32b41
+interpolation_different_meshes,2,,6,0,1,degraded:order-not-judged+explorer-skipped,14,L1:1f=14,trace: 2 ranks; 787 sends; 829 receives; 90 wildcard receives; 0 probes; 1296 collective records; 74 communicators,db32b41,db32b41
+interpolation_different_meshes,2,,7,0,1,degraded:order-not-judged+explorer-skipped,14,L1:1f=14,trace: 2 ranks; 787 sends; 829 receives; 90 wildcard receives; 0 probes; 1296 collective records; 74 communicators,db32b41,db32b41
+interpolation_different_meshes,2,,8,0,1,degraded:order-not-judged+explorer-skipped,14,L1:1f=14,trace: 2 ranks; 787 sends; 829 receives; 90 wildcard receives; 0 probes; 1296 collective records; 74 communicators,db32b41,db32b41
+interpolation_different_meshes,2,,9,0,1,degraded:order-not-judged+explorer-skipped,14,L1:1f=14,trace: 2 ranks; 787 sends; 829 receives; 90 wildcard receives; 0 probes; 1296 collective records; 74 communicators,db32b41,db32b41
+interpolation_different_meshes,2,,10,0,1,degraded:order-not-judged+explorer-skipped,14,L1:1f=14,trace: 2 ranks; 787 sends; 829 receives; 90 wildcard receives; 0 probes; 1296 collective records; 74 communicators,db32b41,db32b41
+interpolation_different_meshes,3,,1,0,2,degraded:order-not-judged+explorer-skipped,85,L1:1f=85,trace: 3 ranks; 1597 sends; 1660 receives; 182 wildcard receives; 0 probes; 1959 collective records; 76 communicators,db32b41,db32b41
+interpolation_different_meshes,3,,2,0,2,degraded:order-not-judged+explorer-skipped,85,L1:1f=85,trace: 3 ranks; 1597 sends; 1660 receives; 182 wildcard receives; 0 probes; 1959 collective records; 76 communicators,db32b41,db32b41
+interpolation_different_meshes,3,,3,0,2,degraded:order-not-judged+explorer-skipped,85,L1:1f=85,trace: 3 ranks; 1597 sends; 1660 receives; 182 wildcard receives; 0 probes; 1959 collective records; 76 communicators,db32b41,db32b41
+interpolation_different_meshes,3,,4,0,2,degraded:order-not-judged+explorer-skipped,85,L1:1f=85,trace: 3 ranks; 1597 sends; 1660 receives; 182 wildcard receives; 0 probes; 1959 collective records; 76 communicators,db32b41,db32b41
+interpolation_different_meshes,3,,5,0,2,degraded:order-not-judged+explorer-skipped,85,L1:1f=85,trace: 3 ranks; 1597 sends; 1660 receives; 182 wildcard receives; 0 probes; 1959 collective records; 76 communicators,db32b41,db32b41
+interpolation_different_meshes,3,,6,0,2,degraded:order-not-judged+explorer-skipped,85,L1:1f=85,trace: 3 ranks; 1597 sends; 1660 receives; 182 wildcard receives; 0 probes; 1959 collective records; 76 communicators,db32b41,db32b41
+interpolation_different_meshes,3,,7,0,2,degraded:order-not-judged+explorer-skipped,85,L1:1f=85,trace: 3 ranks; 1597 sends; 1660 receives; 182 wildcard receives; 0 probes; 1959 collective records; 76 communicators,db32b41,db32b41
+interpolation_different_meshes,3,,8,0,2,degraded:order-not-judged+explorer-skipped,85,L1:1f=85,trace: 3 ranks; 1597 sends; 1660 receives; 182 wildcard receives; 0 probes; 1959 collective records; 76 communicators,db32b41,db32b41
+interpolation_different_meshes,3,,9,0,2,degraded:order-not-judged+explorer-skipped,85,L1:1f=85,trace: 3 ranks; 1597 sends; 1660 receives; 182 wildcard receives; 0 probes; 1959 collective records; 76 communicators,db32b41,db32b41
+interpolation_different_meshes,3,,10,0,2,degraded:order-not-judged+explorer-skipped,85,L1:1f=85,trace: 3 ranks; 1597 sends; 1660 receives; 182 wildcard receives; 0 probes; 1959 collective records; 76 communicators,db32b41,db32b41
+interpolation_different_meshes,4,,1,0,3,degraded:order-not-judged+explorer-skipped,237,L1:1f=237,trace: 4 ranks; 2419 sends; 2503 receives; 297 wildcard receives; 0 probes; 2628 collective records; 78 communicators,db32b41,db32b41
+interpolation_different_meshes,4,,2,0,4,degraded:order-not-judged+explorer-skipped,237,L1:1f=237,trace: 4 ranks; 2419 sends; 2503 receives; 297 wildcard receives; 0 probes; 2628 collective records; 78 communicators,db32b41,db32b41
+interpolation_different_meshes,4,,3,0,3,degraded:order-not-judged+explorer-skipped,237,L1:1f=237,trace: 4 ranks; 2419 sends; 2503 receives; 297 wildcard receives; 0 probes; 2628 collective records; 78 communicators,db32b41,db32b41
+interpolation_different_meshes,4,,4,0,3,degraded:order-not-judged+explorer-skipped,237,L1:1f=237,trace: 4 ranks; 2419 sends; 2503 receives; 297 wildcard receives; 0 probes; 2628 collective records; 78 communicators,db32b41,db32b41
+interpolation_different_meshes,4,,5,0,3,degraded:order-not-judged+explorer-skipped,237,L1:1f=237,trace: 4 ranks; 2419 sends; 2503 receives; 297 wildcard receives; 0 probes; 2628 collective records; 78 communicators,db32b41,db32b41
+interpolation_different_meshes,4,,6,0,3,degraded:order-not-judged+explorer-skipped,237,L1:1f=237,trace: 4 ranks; 2419 sends; 2503 receives; 297 wildcard receives; 0 probes; 2628 collective records; 78 communicators,db32b41,db32b41
+interpolation_different_meshes,4,,7,0,4,degraded:order-not-judged+explorer-skipped,237,L1:1f=237,trace: 4 ranks; 2419 sends; 2503 receives; 297 wildcard receives; 0 probes; 2628 collective records; 78 communicators,db32b41,db32b41
+interpolation_different_meshes,4,,8,0,4,degraded:order-not-judged+explorer-skipped,237,L1:1f=237,trace: 4 ranks; 2419 sends; 2503 receives; 297 wildcard receives; 0 probes; 2628 collective records; 78 communicators,db32b41,db32b41
+interpolation_different_meshes,4,,9,0,3,degraded:order-not-judged+explorer-skipped,237,L1:1f=237,trace: 4 ranks; 2419 sends; 2503 receives; 297 wildcard receives; 0 probes; 2628 collective records; 78 communicators,db32b41,db32b41
+interpolation_different_meshes,4,,10,0,2,degraded:order-not-judged+explorer-skipped,237,L1:1f=237,trace: 4 ranks; 2419 sends; 2503 receives; 297 wildcard receives; 0 probes; 2628 collective records; 78 communicators,db32b41,db32b41
+unittests,2,,1,0,9,degraded:order-not-judged+explorer-skipped,194,L1:1f=194,trace: 2 ranks; 5248 sends; 6395 receives; 2137 wildcard receives; 0 probes; 22404 collective records; 2638 communicators,db32b41,db32b41
+unittests,2,,2,0,9,degraded:order-not-judged+explorer-skipped,194,L1:1f=194,trace: 2 ranks; 5248 sends; 6395 receives; 2137 wildcard receives; 0 probes; 22404 collective records; 2638 communicators,db32b41,db32b41
+unittests,2,,3,0,9,degraded:order-not-judged+explorer-skipped,194,L1:1f=194,trace: 2 ranks; 5248 sends; 6395 receives; 2137 wildcard receives; 0 probes; 22404 collective records; 2638 communicators,db32b41,db32b41
+unittests,2,,4,0,9,degraded:order-not-judged+explorer-skipped,194,L1:1f=194,trace: 2 ranks; 5248 sends; 6395 receives; 2137 wildcard receives; 0 probes; 22404 collective records; 2638 communicators,db32b41,db32b41
+unittests,2,,5,0,9,degraded:order-not-judged+explorer-skipped,194,L1:1f=194,trace: 2 ranks; 5248 sends; 6395 receives; 2137 wildcard receives; 0 probes; 22404 collective records; 2638 communicators,db32b41,db32b41
+unittests,2,,6,0,9,degraded:order-not-judged+explorer-skipped,194,L1:1f=194,trace: 2 ranks; 5248 sends; 6395 receives; 2137 wildcard receives; 0 probes; 22404 collective records; 2638 communicators,db32b41,db32b41
+unittests,2,,7,0,9,degraded:order-not-judged+explorer-skipped,194,L1:1f=194,trace: 2 ranks; 5248 sends; 6395 receives; 2137 wildcard receives; 0 probes; 22404 collective records; 2638 communicators,db32b41,db32b41
+unittests,2,,8,0,9,degraded:order-not-judged+explorer-skipped,194,L1:1f=194,trace: 2 ranks; 5248 sends; 6395 receives; 2137 wildcard receives; 0 probes; 22404 collective records; 2638 communicators,db32b41,db32b41
+unittests,2,,9,0,9,degraded:order-not-judged+explorer-skipped,194,L1:1f=194,trace: 2 ranks; 5248 sends; 6395 receives; 2137 wildcard receives; 0 probes; 22404 collective records; 2638 communicators,db32b41,db32b41
+unittests,2,,10,0,9,degraded:order-not-judged+explorer-skipped,194,L1:1f=194,trace: 2 ranks; 5248 sends; 6395 receives; 2137 wildcard receives; 0 probes; 22404 collective records; 2638 communicators,db32b41,db32b41
+unittests,3,,1,0,15,degraded:order-not-judged+explorer-skipped,1144,L1:1f=1144,trace: 3 ranks; 11153 sends; 12890 receives; 3921 wildcard receives; 0 probes; 34088 collective records; 3286 communicators,db32b41,db32b41
+unittests,3,,2,0,15,degraded:order-not-judged+explorer-skipped,1144,L1:1f=1144,trace: 3 ranks; 11153 sends; 12890 receives; 3921 wildcard receives; 0 probes; 34088 collective records; 3286 communicators,db32b41,db32b41
+unittests,3,,3,0,15,degraded:order-not-judged+explorer-skipped,1144,L1:1f=1144,trace: 3 ranks; 11153 sends; 12890 receives; 3921 wildcard receives; 0 probes; 34088 collective records; 3286 communicators,db32b41,db32b41
+unittests,3,,4,0,15,not analysed (time; the trace is kept),,,,,db32b41
+unittests,3,,5,0,15,not analysed (time; the trace is kept),,,,,db32b41
+unittests,3,,6,0,15,not analysed (time; the trace is kept),,,,,db32b41
+unittests,3,,7,0,15,not analysed (time; the trace is kept),,,,,db32b41
+unittests,3,,8,0,15,not analysed (time; the trace is kept),,,,,db32b41
+unittests,3,,9,0,15,not analysed (time; the trace is kept),,,,,db32b41
+unittests,3,,10,0,15,degraded:order-not-judged+explorer-skipped,1144,L1:1f=1144,trace: 3 ranks; 11153 sends; 12890 receives; 3921 wildcard receives; 0 probes; 34088 collective records; 3286 communicators,db32b41,db32b41
+unittests,4,,1,2,22,not analysed (time; the trace is kept),,,,,db32b41
+unittests,4,,2,2,22,not analysed (time; the trace is kept),,,,,db32b41
+unittests,4,,3,2,22,not analysed (time; the trace is kept),,,,,db32b41
+unittests,4,,4,2,22,not analysed (time; the trace is kept),,,,,db32b41
+unittests,4,,5,2,22,not analysed (time; the trace is kept),,,,,db32b41
+unittests,4,,6,2,22,not analysed (time; the trace is kept),,,,,db32b41
+unittests,4,,7,2,22,not analysed (time; the trace is kept),,,,,db32b41
+unittests,4,,8,2,22,not analysed (time; the trace is kept),,,,,db32b41
+unittests,4,,9,2,22,not analysed (time; the trace is kept),,,,,db32b41
+unittests,4,,10,2,22,not analysed (time; the trace is kept),,,,,db32b41

@@ -1,0 +1,105 @@
+prog,np,run,alternatives,same,cross,unknown,by_site,commit
+custom_kernel,2,1,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+custom_kernel,2,10,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+custom_kernel,2,2,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+custom_kernel,2,3,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+custom_kernel,2,4,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+custom_kernel,2,5,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+custom_kernel,2,6,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+custom_kernel,2,7,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+custom_kernel,2,8,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+custom_kernel,2,9,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+custom_kernel,3,1,31,31,0,0,libdolfinx.so.0.12+0xa74c2:same=23 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+custom_kernel,3,10,31,31,0,0,libdolfinx.so.0.12+0xa74c2:same=23 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+custom_kernel,3,2,31,31,0,0,libdolfinx.so.0.12+0xa74c2:same=23 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+custom_kernel,3,3,31,31,0,0,libdolfinx.so.0.12+0xa74c2:same=23 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+custom_kernel,3,4,31,31,0,0,libdolfinx.so.0.12+0xa74c2:same=23 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+custom_kernel,3,5,31,31,0,0,libdolfinx.so.0.12+0xa74c2:same=23 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+custom_kernel,3,6,31,31,0,0,libdolfinx.so.0.12+0xa74c2:same=23 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+custom_kernel,3,7,31,31,0,0,libdolfinx.so.0.12+0xa74c2:same=23 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+custom_kernel,3,8,31,31,0,0,libdolfinx.so.0.12+0xa74c2:same=23 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+custom_kernel,3,9,31,31,0,0,libdolfinx.so.0.12+0xa74c2:same=23 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+custom_kernel,4,1,82,82,0,0,libdolfinx.so.0.12+0xa74c2:same=46 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+custom_kernel,4,10,82,82,0,0,libdolfinx.so.0.12+0xa74c2:same=46 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+custom_kernel,4,2,82,82,0,0,libdolfinx.so.0.12+0xa74c2:same=46 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+custom_kernel,4,3,82,82,0,0,libdolfinx.so.0.12+0xa74c2:same=46 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+custom_kernel,4,4,82,82,0,0,libdolfinx.so.0.12+0xa74c2:same=46 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+custom_kernel,4,5,82,82,0,0,libdolfinx.so.0.12+0xa74c2:same=46 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+custom_kernel,4,6,82,82,0,0,libdolfinx.so.0.12+0xa74c2:same=46 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+custom_kernel,4,7,82,82,0,0,libdolfinx.so.0.12+0xa74c2:same=46 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+custom_kernel,4,8,82,82,0,0,libdolfinx.so.0.12+0xa74c2:same=46 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+custom_kernel,4,9,82,82,0,0,libdolfinx.so.0.12+0xa74c2:same=46 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+interpolation-io,2,1,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+interpolation-io,2,10,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+interpolation-io,2,2,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+interpolation-io,2,3,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+interpolation-io,2,4,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+interpolation-io,2,5,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+interpolation-io,2,6,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+interpolation-io,2,7,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+interpolation-io,2,8,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+interpolation-io,2,9,4,4,0,0,libdolfinx.so.0.12+0xa74c2:same=4,db32b41
+interpolation-io,3,1,34,34,0,0,libdolfinx.so.0.12+0xa74c2:same=26 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+interpolation-io,3,10,34,34,0,0,libdolfinx.so.0.12+0xa74c2:same=26 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+interpolation-io,3,2,34,34,0,0,libdolfinx.so.0.12+0xa74c2:same=26 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+interpolation-io,3,3,34,34,0,0,libdolfinx.so.0.12+0xa74c2:same=26 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+interpolation-io,3,4,34,34,0,0,libdolfinx.so.0.12+0xa74c2:same=26 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+interpolation-io,3,5,34,34,0,0,libdolfinx.so.0.12+0xa74c2:same=26 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+interpolation-io,3,6,34,34,0,0,libdolfinx.so.0.12+0xa74c2:same=26 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+interpolation-io,3,7,34,34,0,0,libdolfinx.so.0.12+0xa74c2:same=26 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+interpolation-io,3,8,34,34,0,0,libdolfinx.so.0.12+0xa74c2:same=26 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+interpolation-io,3,9,34,34,0,0,libdolfinx.so.0.12+0xa74c2:same=26 libdolfinx.so.0.12+0xa7674:same=6 libdolfinx.so.0.12+0xa85be:same=2,db32b41
+interpolation-io,4,1,88,88,0,0,libdolfinx.so.0.12+0xa74c2:same=52 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+interpolation-io,4,10,88,88,0,0,libdolfinx.so.0.12+0xa74c2:same=52 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+interpolation-io,4,2,88,88,0,0,libdolfinx.so.0.12+0xa74c2:same=52 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+interpolation-io,4,3,88,88,0,0,libdolfinx.so.0.12+0xa74c2:same=52 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+interpolation-io,4,4,88,88,0,0,libdolfinx.so.0.12+0xa74c2:same=52 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+interpolation-io,4,5,88,88,0,0,libdolfinx.so.0.12+0xa74c2:same=52 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+interpolation-io,4,6,88,88,0,0,libdolfinx.so.0.12+0xa74c2:same=52 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+interpolation-io,4,7,88,88,0,0,libdolfinx.so.0.12+0xa74c2:same=52 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+interpolation-io,4,8,88,88,0,0,libdolfinx.so.0.12+0xa74c2:same=52 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+interpolation-io,4,9,88,88,0,0,libdolfinx.so.0.12+0xa74c2:same=52 libdolfinx.so.0.12+0xa7674:same=24 libdolfinx.so.0.12+0xa85be:same=10 libdolfinx.so.0.12+0xa8881:same=2,db32b41
+interpolation_different_meshes,2,1,14,14,0,0,libdolfinx.so.0.12+0xa74c2:same=14,db32b41
+interpolation_different_meshes,2,10,14,14,0,0,libdolfinx.so.0.12+0xa74c2:same=14,db32b41
+interpolation_different_meshes,2,2,14,14,0,0,libdolfinx.so.0.12+0xa74c2:same=14,db32b41
+interpolation_different_meshes,2,3,14,14,0,0,libdolfinx.so.0.12+0xa74c2:same=14,db32b41
+interpolation_different_meshes,2,4,14,14,0,0,libdolfinx.so.0.12+0xa74c2:same=14,db32b41
+interpolation_different_meshes,2,5,14,14,0,0,libdolfinx.so.0.12+0xa74c2:same=14,db32b41
+interpolation_different_meshes,2,6,14,14,0,0,libdolfinx.so.0.12+0xa74c2:same=14,db32b41
+interpolation_different_meshes,2,7,14,14,0,0,libdolfinx.so.0.12+0xa74c2:same=14,db32b41
+interpolation_different_meshes,2,8,14,14,0,0,libdolfinx.so.0.12+0xa74c2:same=14,db32b41
+interpolation_different_meshes,2,9,14,14,0,0,libdolfinx.so.0.12+0xa74c2:same=14,db32b41
+interpolation_different_meshes,3,1,85,85,0,0,libdolfinx.so.0.12+0xa74c2:same=62 libdolfinx.so.0.12+0xa7674:same=17 libdolfinx.so.0.12+0xa85be:same=6,db32b41
+interpolation_different_meshes,3,10,85,85,0,0,libdolfinx.so.0.12+0xa74c2:same=62 libdolfinx.so.0.12+0xa7674:same=17 libdolfinx.so.0.12+0xa85be:same=6,db32b41
+interpolation_different_meshes,3,2,85,85,0,0,libdolfinx.so.0.12+0xa74c2:same=62 libdolfinx.so.0.12+0xa7674:same=17 libdolfinx.so.0.12+0xa85be:same=6,db32b41
+interpolation_different_meshes,3,3,85,85,0,0,libdolfinx.so.0.12+0xa74c2:same=62 libdolfinx.so.0.12+0xa7674:same=17 libdolfinx.so.0.12+0xa85be:same=6,db32b41
+interpolation_different_meshes,3,4,85,85,0,0,libdolfinx.so.0.12+0xa74c2:same=62 libdolfinx.so.0.12+0xa7674:same=17 libdolfinx.so.0.12+0xa85be:same=6,db32b41
+interpolation_different_meshes,3,5,85,85,0,0,libdolfinx.so.0.12+0xa74c2:same=62 libdolfinx.so.0.12+0xa7674:same=17 libdolfinx.so.0.12+0xa85be:same=6,db32b41
+interpolation_different_meshes,3,6,85,85,0,0,libdolfinx.so.0.12+0xa74c2:same=62 libdolfinx.so.0.12+0xa7674:same=17 libdolfinx.so.0.12+0xa85be:same=6,db32b41
+interpolation_different_meshes,3,7,85,85,0,0,libdolfinx.so.0.12+0xa74c2:same=62 libdolfinx.so.0.12+0xa7674:same=17 libdolfinx.so.0.12+0xa85be:same=6,db32b41
+interpolation_different_meshes,3,8,85,85,0,0,libdolfinx.so.0.12+0xa74c2:same=62 libdolfinx.so.0.12+0xa7674:same=17 libdolfinx.so.0.12+0xa85be:same=6,db32b41
+interpolation_different_meshes,3,9,85,85,0,0,libdolfinx.so.0.12+0xa74c2:same=62 libdolfinx.so.0.12+0xa7674:same=17 libdolfinx.so.0.12+0xa85be:same=6,db32b41
+interpolation_different_meshes,4,1,237,237,0,0,libdolfinx.so.0.12+0xa74c2:same=131 libdolfinx.so.0.12+0xa7674:same=86 libdolfinx.so.0.12+0xa85be:same=14 libdolfinx.so.0.12+0xa8881:same=6,db32b41
+interpolation_different_meshes,4,10,237,237,0,0,libdolfinx.so.0.12+0xa74c2:same=131 libdolfinx.so.0.12+0xa7674:same=86 libdolfinx.so.0.12+0xa85be:same=14 libdolfinx.so.0.12+0xa8881:same=6,db32b41
+interpolation_different_meshes,4,2,237,237,0,0,libdolfinx.so.0.12+0xa74c2:same=131 libdolfinx.so.0.12+0xa7674:same=86 libdolfinx.so.0.12+0xa85be:same=14 libdolfinx.so.0.12+0xa8881:same=6,db32b41
+interpolation_different_meshes,4,3,237,237,0,0,libdolfinx.so.0.12+0xa74c2:same=131 libdolfinx.so.0.12+0xa7674:same=86 libdolfinx.so.0.12+0xa85be:same=14 libdolfinx.so.0.12+0xa8881:same=6,db32b41
+interpolation_different_meshes,4,4,237,237,0,0,libdolfinx.so.0.12+0xa74c2:same=131 libdolfinx.so.0.12+0xa7674:same=86 libdolfinx.so.0.12+0xa85be:same=14 libdolfinx.so.0.12+0xa8881:same=6,db32b41
+interpolation_different_meshes,4,5,237,237,0,0,libdolfinx.so.0.12+0xa74c2:same=131 libdolfinx.so.0.12+0xa7674:same=86 libdolfinx.so.0.12+0xa85be:same=14 libdolfinx.so.0.12+0xa8881:same=6,db32b41
+interpolation_different_meshes,4,6,237,237,0,0,libdolfinx.so.0.12+0xa74c2:same=131 libdolfinx.so.0.12+0xa7674:same=86 libdolfinx.so.0.12+0xa85be:same=14 libdolfinx.so.0.12+0xa8881:same=6,db32b41
+interpolation_different_meshes,4,7,237,237,0,0,libdolfinx.so.0.12+0xa74c2:same=131 libdolfinx.so.0.12+0xa7674:same=86 libdolfinx.so.0.12+0xa85be:same=14 libdolfinx.so.0.12+0xa8881:same=6,db32b41
+interpolation_different_meshes,4,8,237,237,0,0,libdolfinx.so.0.12+0xa74c2:same=131 libdolfinx.so.0.12+0xa7674:same=86 libdolfinx.so.0.12+0xa85be:same=14 libdolfinx.so.0.12+0xa8881:same=6,db32b41
+interpolation_different_meshes,4,9,237,237,0,0,libdolfinx.so.0.12+0xa74c2:same=131 libdolfinx.so.0.12+0xa7674:same=86 libdolfinx.so.0.12+0xa85be:same=14 libdolfinx.so.0.12+0xa8881:same=6,db32b41
+unittests,2,1,194,194,0,0,libdolfinx.so.0.12+0xa74c2:same=184 libdolfinx.so.0.12+0xa8109:same=10,db32b41
+unittests,2,10,194,194,0,0,libdolfinx.so.0.12+0xa74c2:same=184 libdolfinx.so.0.12+0xa8109:same=10,db32b41
+unittests,2,2,194,194,0,0,libdolfinx.so.0.12+0xa74c2:same=184 libdolfinx.so.0.12+0xa8109:same=10,db32b41
+unittests,2,3,194,194,0,0,libdolfinx.so.0.12+0xa74c2:same=184 libdolfinx.so.0.12+0xa8109:same=10,db32b41
+unittests,2,4,194,194,0,0,libdolfinx.so.0.12+0xa74c2:same=184 libdolfinx.so.0.12+0xa8109:same=10,db32b41
+unittests,2,5,194,194,0,0,libdolfinx.so.0.12+0xa74c2:same=184 libdolfinx.so.0.12+0xa8109:same=10,db32b41
+unittests,2,6,194,194,0,0,libdolfinx.so.0.12+0xa74c2:same=184 libdolfinx.so.0.12+0xa8109:same=10,db32b41
+unittests,2,7,194,194,0,0,libdolfinx.so.0.12+0xa74c2:same=184 libdolfinx.so.0.12+0xa8109:same=10,db32b41
+unittests,2,8,194,194,0,0,libdolfinx.so.0.12+0xa74c2:same=184 libdolfinx.so.0.12+0xa8109:same=10,db32b41
+unittests,2,9,194,194,0,0,libdolfinx.so.0.12+0xa74c2:same=184 libdolfinx.so.0.12+0xa8109:same=10,db32b41
+unittests,3,1,1144,1144,0,0,libdolfinx.so.0.12+0xa74c2:same=843 libdolfinx.so.0.12+0xa7674:same=170 libdolfinx.so.0.12+0xa8109:same=45 libdolfinx.so.0.12+0xa8586:same=2 libdolfinx.so.0.12+0xa85be:same=84,db32b41
+unittests,3,10,1144,1144,0,0,libdolfinx.so.0.12+0xa74c2:same=843 libdolfinx.so.0.12+0xa7674:same=170 libdolfinx.so.0.12+0xa8109:same=45 libdolfinx.so.0.12+0xa8586:same=2 libdolfinx.so.0.12+0xa85be:same=84,db32b41
+unittests,3,2,1144,1144,0,0,libdolfinx.so.0.12+0xa74c2:same=843 libdolfinx.so.0.12+0xa7674:same=170 libdolfinx.so.0.12+0xa8109:same=45 libdolfinx.so.0.12+0xa8586:same=2 libdolfinx.so.0.12+0xa85be:same=84,db32b41
+unittests,3,3,1144,1144,0,0,libdolfinx.so.0.12+0xa74c2:same=843 libdolfinx.so.0.12+0xa7674:same=170 libdolfinx.so.0.12+0xa8109:same=45 libdolfinx.so.0.12+0xa8586:same=2 libdolfinx.so.0.12+0xa85be:same=84,db32b41

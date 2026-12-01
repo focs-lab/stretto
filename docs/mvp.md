@@ -94,7 +94,7 @@ shows where it was blocked. Failed polls repeated without other calls in between
 once with a repeat count. Under `MPI_THREAD_MULTIPLE` records carry the thread id and the
 analysis stops at observed findings, since per-rank program order is not total.
 
-Not modelled: RMA, neighbourhood collectives, dynamic processes, generalised requests, MPI-4
+Not modelled: RMA, persistent neighbourhood collectives, dynamic processes, generalised requests, MPI-4
 `Isendrecv`, partitioned communication, persistent collectives and large-count point-to-point
 calls. The tracer writes an `unmodelled` record when the program creates a window, calls one of
 the others, or starts a persistent request it does not track, and the analysis then reports

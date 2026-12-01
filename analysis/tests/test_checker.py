@@ -163,6 +163,42 @@ class C3_CollectiveShapes(unittest.TestCase):
         # non-root 0 may leave the reduce at once (root-in shape): feasible.
         self.assertTrue(observed_feasible_at(t2, None).feasible)
 
+    def test_neighbor_waits_for_its_sources_only(self):
+        """A neighbourhood collective (shape 'in') completes once its in-neighbours issued it:
+        rank 1, whose only source is rank 2, can leave it while rank 0 is still blocked in a
+        rendezvous send to rank 1; with rank 0 among its sources it cannot, nor without
+        recorded sources (then it synchronises everyone, as a barrier)."""
+        def nb(srcs, name="neighbor_alltoall"):
+            d = coll(name)
+            if srcs is not None:
+                d["srcs"] = list(srcs)
+            return d
+        for name in ("neighbor_alltoall", "ineighbor_alltoallv"):
+            def mkt(src1):
+                c = [nb(s, name) for s in ([2], src1, [0, 1])]
+                if name.startswith("i"):
+                    for q, x in enumerate(c):
+                        x["req"] = 50
+                    w = [wait((50, -1, -1)) for _ in c]
+                    return mk({0: [send(1, 1, 250), c[0], w[0]], 1: [c[1], w[1], recv(0, 1, 0, 1, 250)],
+                               2: [c[2], w[2]]})
+                return mk({0: [send(1, 1, 250), c[0]], 1: [c[1], recv(0, 1, 0, 1, 250)], 2: [c[2]]})
+            self.assertTrue(observed_feasible_at(mkt([2]), 0).feasible, name)
+            self.assertFalse(observed_feasible_at(mkt([0]), 0).feasible, name)
+            self.assertFalse(observed_feasible_at(mkt(None), 0).feasible, name)
+            for src1 in ([2], [0], None):
+                self.assertTrue(observed_feasible_at(mkt(src1), None).feasible, name)
+            self.assertEqual(analyze(mkt([2]), with_sp=True).by_class("2-buffering"), [], name)
+            self.assertEqual(len(analyze(mkt([0]), with_sp=True).by_class("2-buffering")), 1, name)
+
+    def test_neighbor_sources_are_world_ranks(self):
+        """srcs are comm ranks in the record and world ranks in the trace."""
+        g = comm("dist_graph_adjacent", [2, 0, 1])
+        def nb(srcs):
+            return {**coll("neighbor_allgather", comm=2), "srcs": srcs}
+        t = mk({0: [g, nb([0])], 1: [g, nb([1])], 2: [g, nb([])]})
+        self.assertEqual({c.proc: c.srcs for c in t.colls}, {0: (2,), 1: (0,), 2: ()})
+
 
 class C4_SendModes(unittest.TestCase):
     def test_ssend_head_to_head_never_feasible(self):
@@ -2806,8 +2842,10 @@ class C_CheckProfile(unittest.TestCase):
         out += [(t.observed, set(), "L1", wait_kw(*w)) for w in wait_items(t, hb)]
         return out
 
-    def test_equals_check_at_every_threshold(self):
-        from stretto.feasible import check_profile
+    def corpus(self):
+        """Random runs of irecv_sizes_trace's and random_probe_trace's shapes, E6's programs,
+        the same with receives withdrawn by a cancel and with several threads, and the golden
+        traces."""
         rng = __import__("random").Random(20261029)
         traces = [irecv_sizes_trace(rng, rng.choice([2, 3, 4]), rng.randint(3, 7)) for _ in range(30)]
         traces += [random_probe_trace(rng, rng.choice([3, 4, 5]), rounds=2, shapes=True, polls=True) for _ in range(15)]
@@ -2820,24 +2858,29 @@ class C_CheckProfile(unittest.TestCase):
         goldens = [T.load(os.path.join(here, mpi, d)) for mpi in ("openmpi", "mpich")
                    for d in sorted(os.listdir(os.path.join(here, mpi)))]
         traces += goldens
+        return traces
+
+    def test_equals_check_at_every_threshold(self):
+        from stretto.feasible import check_profile
+        traces = self.corpus()
         self.assertGreater(sum(1 for t in traces if t.withdrawn()), 10)
         self.assertGreater(sum(1 for t in traces if t.multi), 20)
         from collections import Counter
         from unittest import mock
         import stretto.feasible as F
         n, shapes, closures = 0, Counter(), [0]
-        real_horizon = F._horizon
+        real_judge = F._judge
 
-        def horizon(*a, **k):
+        def judge(*a, **k):                  # one per horizon of the profile
             closures[0] += 1
-            return real_horizon(*a, **k)
+            return real_judge(*a, **k)
 
         for i, t in enumerate(traces):
             bps = breakpoints(t) + [None]
             for M, changed, mode, kw in self.items(t):
                 for floor in (0, len(bps) // 2):
                     closures[0] = 0
-                    with mock.patch.object(F, "_horizon", horizon):
+                    with mock.patch.object(F, "_judge", judge):
                         got = check_profile(t, M, changed, bps[floor:], mode, **kw)
                     shapes["several runs of thresholds"] += closures[0] > 1
                     self.assertEqual(list(got), list(dict.fromkeys(bps[floor:])))
@@ -2867,6 +2910,74 @@ class C_CheckProfile(unittest.TestCase):
                             ("threads: verdict changes with B", 50)):
             self.assertGreater(shapes[what], least, (what, dict(shapes)))
 
+    def test_clock_prefilter(self):
+        """check_profile with the observed run's vector clocks at each threshold
+        (feasible._acyclic_by_clocks, as the report passes them): the verdicts of check() at
+        every threshold, and every graph the clocks call acyclic is acyclic (searched here)."""
+        from collections import Counter
+        from unittest import mock
+        import stretto.feasible as F
+        real = F._acyclic_by_clocks
+        n = Counter()
+
+        def clocked(h, B, ob, gkw):
+            ok = real(h, B, ob, gkw)
+            n["certified" if ok else "searched"] += 1
+            if ok:
+                self.assertIsNone(h.graph(B, **gkw).find_cycle(), (B, h.cut))
+            return ok
+
+        for i, t in enumerate(self.corpus()):
+            obs = {}
+
+            def at(B, t=t, obs=obs):
+                if B not in obs:
+                    obs[B] = fast.Observed(t, B)
+                return obs[B]
+
+            bps = breakpoints(t) + [None]
+            for a in candidates_full(t, at(None).reaches)[0]:
+                for floor in (0, len(bps) // 2):
+                    with mock.patch.object(F, "_acyclic_by_clocks", clocked):
+                        got = F.check_profile(t, a.M, a.changed, bps[floor:], "L1", clocks=at)
+                    for B in got:
+                        self.same(got[B], check(t, a.M, a.changed, B, "L1"), f"trace {i} {a.describe(t)} B={B}")
+        # on 1 Dec 2026: 5 562 graphs certified acyclic by the clocks, 5 100 searched
+        self.assertGreater(n["certified"], 2000, dict(n))
+
+    def test_overlay_equals_walk(self):
+        """The checks of an alternative, an Overlay of the observed matching, read what they
+        need from the observed matching's indexes (matching.observed_index: _invalid,
+        closure_index and the closure's first scans, matching_order_ok, affected_ranks,
+        contained_deadlock); the same matching as a dict is walked as before. Both give the
+        same verdicts, horizons, reasons, hangs and cycles, in L1 and SP mode, also with
+        receives removed from the matching (as rule 6 removes them)."""
+        import random
+        from stretto.deadlock import contained_deadlock
+        from stretto.feasible import without
+        rng = random.Random(20261201)
+        n = 0
+        for i, t in enumerate(self.corpus()):
+            bps = breakpoints(t) + [None]
+            keys = list(t.observed)
+            for a in candidates_full(t, fast.Observed(t, None).reaches)[0]:
+                Ms = [a.M]
+                if keys:
+                    Ms.append(a.M.with_(removed=rng.sample(keys, min(2, len(keys)))))
+                for M in Ms:
+                    D = dict(M.items())
+                    for B in (bps[0], bps[len(bps) // 2], None):
+                        for mode in ("L1", "SP"):
+                            v, w = check(t, M, a.changed, B, mode), check(t, D, a.changed, B, mode)
+                            what = f"trace {i} {a.describe(t)} {mode} B={B}"
+                            self.assertEqual((v.feasible, v.reason, v.cut, v.hangs, v.issued, v.deprived, v.cycle),
+                                             (w.feasible, w.reason, w.cut, w.hangs, w.issued, w.deprived, w.cycle), what)
+                            if v.feasible and mode == "L1" and not t.multi:
+                                self.assertEqual(contained_deadlock(t, without(M, v.deprived), a.changed, v.cut, v.issued, B),
+                                                 contained_deadlock(t, without(D, v.deprived), a.changed, v.cut, v.issued, B), what)
+                            n += 1
+        self.assertGreater(n, 10000)
+
     def test_cost_on_many_thresholds(self):
         """The analysis of irecv_sizes_trace() judges each swap and each steal at a nonblocking
         receive over its 38 thresholds with a few closures and graph searches, and reports
@@ -2881,7 +2992,7 @@ class C_CheckProfile(unittest.TestCase):
         self.assertGreaterEqual(len(alts), 60)
         calls = {"profiles": 0, "closures": 0, "graphs": 0}
         inside = [False]
-        real_profile, real_cut, real_graph = R.check_profile, F.compute_cut, F.build_graph
+        real_profile, real_cut, real_cuts, real_graph = R.check_profile, F.compute_cut, F.compute_cuts, F.build_graph
 
         def profile(*a, **k):
             calls["profiles"] += 1
@@ -2898,17 +3009,21 @@ class C_CheckProfile(unittest.TestCase):
             return g
 
         with mock.patch.object(R, "check_profile", profile), mock.patch.object(F, "compute_cut", counted("closures", real_cut)), \
+                mock.patch.object(F, "compute_cuts", counted("closures", real_cuts)), \
                 mock.patch.object(F, "build_graph", counted("graphs", real_graph)):
             rep = analyze(t, with_sp=False)
         # one closure and one graph search per threshold would be len(alts) * len(bps) of each
         # (29 184); on 29 Oct 2026 it took 1 993 closures (an alternative's horizon changes
-        # where its observed message, left without a receive, stops blocking) and 1 432 searches
+        # where its observed message, left without a receive, stops blocking) and 1 432 searches;
+        # on 1 Dec 2026, one closure per profile continued over its thresholds
+        # (horizon.compute_cuts) and 138 searches, the others answered by the observed run's
+        # clocks (feasible._acyclic_by_clocks)
         self.assertEqual(calls["profiles"], len(alts))
-        self.assertLessEqual(calls["closures"], 3 * len(alts))
-        self.assertLessEqual(calls["graphs"], 2 * len(alts))
+        self.assertEqual(calls["closures"], len(alts))
+        self.assertLessEqual(calls["graphs"], len(alts) // 4)
         self.assertGreater(len(rep.findings), 100)
 
-        def per_threshold(t, M, changed, Bs, mode="L1", **kw):
+        def per_threshold(t, M, changed, Bs, mode="L1", clocks=None, **kw):
             return {B: check(t, M, changed, B, mode, **kw) for B in Bs}
 
         with mock.patch.object(R, "check_profile", per_threshold):

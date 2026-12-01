@@ -241,8 +241,55 @@ def replays(name, results=RESULTS, kept=None):
     return out
 
 
+# ------------------------------------------------------------------ Stretto's raw findings
+
+# The analysis's classes that each subject's classifier (subjects.py, `stretto`) draws the bug's
+# findings from, as (class, level) with level None for any level: a finding of these is of the
+# bug's class, whether or not the classifier then keeps it as the bug at its site. Probe subjects
+# take the probe alternatives with a message (the flag flips of deal.II's NBX also without one),
+# receive subjects the L1 alternatives of a receive and a send (the classes 1a to 1f), Cabana an
+# L1+SP deadlock and LAMMPS a buffering finding.
+PROBE = (("probe-alt", None), ("probe-flip", None))
+RACE = tuple(("1" + c, "L1") for c in "abcdef")
+BUG_CLASSES = {"hypre": PROBE, "hypre3": PROBE, "petsc": PROBE, "dealii": PROBE,
+               "dealii8929": PROBE + (("probe-unflip", None),),
+               "npbmg": RACE, "stempy": RACE, "mfem332": RACE, "superlu3d": RACE, "qeelph": RACE,
+               "cabana": (("1d", "L1+SP"),), "lammps": (("2-buffering", None),)}
+
+
+def raw_findings(r):
+    """{"class/level": count} of a stretto-traced row's analysis (the detail column's findings,
+    'class/level=count;...'), or None if the row has no analysis."""
+    try:
+        d = json.loads(r.get("detail") or "{}")
+    except ValueError:
+        return None
+    f = d.get("findings")
+    if f is None:
+        return None
+    out = {}
+    for part in filter(None, f.split(";")):
+        k, v = part.rsplit("=", 1)
+        out[k] = out.get(k, 0) + int(v)
+    return out
+
+
+def of_bug_class(subject_name, kind):
+    """Whether a finding kind 'class/level' is of the subject's bug's class (BUG_CLASSES)."""
+    cls, level = kind.split("/", 1)
+    return any(cls == c and (lv is None or lv == level) for c, lv in BUG_CLASSES[subject_name])
+
+
+def named(r):
+    """The findings of a stretto-traced row that its subject's classifier names as the bug."""
+    try:
+        return int(json.loads(r.get("detail") or "{}").get("bug") or 0)
+    except ValueError:
+        return 0
+
+
 # the version an MPI-PRV attempt names, where it is not the bug's label in subjects.py
-PRV_VERSION = {"petsc": "3.2.0", "superlu3d": "9.3.1", "qeelph": "615e40cf"}
+PRV_VERSION ={"petsc": "3.2.0", "superlu3d": "9.3.1", "qeelph": "615e40cf"}
 
 
 def mpiprv(name, results=RESULTS):
@@ -359,14 +406,27 @@ def suite_rows(suite, mpi, block, cell, results=RESULTS):
     return rs
 
 
-def confusion(rs):
-    """tp, fp, fn, tn, tool failures (on either label) and F1 of one pass's rows."""
-    tp = sum(1 for r in rs if erroneous(r) and r["outcome"] in REVEALED)
-    fp = sum(1 for r in rs if not erroneous(r) and r["outcome"] in REVEALED)
+def with_findings(rs):
+    """Whether a pass's rows say how many findings each run's analysis had (Stretto's)."""
+    return bool(rs) and all((r.get("findings") or "").isdigit() for r in rs)
+
+
+def reported(r, warnings=False):
+    """Whether a row reports its program erroneous: an error-class finding that does more than record
+    the run's own failure (the outcome), or with warnings counted, any finding at all."""
+    return r["outcome"] in REVEALED or (warnings and int(r.get("findings") or 0) > 0)
+
+
+def confusion(rs, warnings=False):
+    """tp, fp, fn, tn, tool failures (on either label), F1, precision and recall of one pass's rows;
+    with warnings, every finding counts as a report (reported)."""
+    tp = sum(1 for r in rs if erroneous(r) and reported(r, warnings))
+    fp = sum(1 for r in rs if not erroneous(r) and reported(r, warnings))
     err = sum(1 for r in rs if erroneous(r))
     fn, tn = err - tp, len(rs) - err - fp
     f1 = 2 * tp / (2 * tp + fp + fn) if tp + fp + fn else 1.0
     return {"tp": tp, "fp": fp, "fn": fn, "tn": tn, "fail": sum(r["outcome"] == "tool-failure" for r in rs), "f1": f1,
+            "precision": tp / (tp + fp) if tp + fp else 1.0, "recall": tp / err if err else 1.0,
             "programs": len(rs)}
 
 
