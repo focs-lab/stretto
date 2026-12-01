@@ -2709,6 +2709,48 @@ def e7_auto():
            f"{max(int(r['false_alarms_l2']) for r in rs)} of {rs[0]['correct']} |", "",
            f"Per pass, {round(float(mean['rerun_runs']))} re-executions and {round(float(mean['rerun_seconds']))} s of analysis "
            f"on average. Commits: {commits(rs)}."]
+    # the programs that need L2: those some traced run misses without it; their L2 verdict in every
+    # run, and any L2 claim on a correct program
+    need = sorted({p for r in rs for p in (r.get("only_l2") or "").split()})
+    runs = [rows(p) for p in sorted(glob.glob(os.path.join(RES, "l2auto", "mbi-*.csv")))]
+    aborts = sum(1 for x in runs for r in x if r["name"] in need and r.get("l2") == "abort")
+    total = sum(1 for x in runs for r in x if r["name"] in need)
+    claims = sum(1 for x in runs for r in x if r.get("expect") == "OK" and (r.get("l2") or "").strip())
+    num("nMBIAutoLtwoValuePrograms", len(need))
+    num("nMBIAutoLtwoValueAborts", aborts)
+    num("nMBIAutoLtwoValueRuns", total)
+    num("nMBIAutoLtwoCorrectClaims", claims)
+    out += ["", f"The {len(need)} programs that some run misses without L2 ({', '.join(need)}) get the L2 abort in "
+            f"{aborts} of their {total} traced runs; correct programs get {claims} L2 claims in all runs."]
+    # L1 plus forced replay: each L1 alternative of a program the corpus run missed, replayed with its
+    # horizon pins next to a control (replay-<program>.csv)
+    reps_ = {os.path.basename(p)[7:-4]: rows(p) for p in sorted(glob.glob(os.path.join(RES, "l2auto", "replay-*.csv")))}
+    if reps_:
+        shown, per, alts = 0, set(), 0
+        lines = []
+        for prog, xs in reps_.items():
+            by = collections.defaultdict(list)
+            for r in xs:
+                by[(r["finding"], r["pin"])].append(r)
+            alts += len(by)
+            ok = []
+            for (f, pin), ys in by.items():
+                per.add(len(ys))
+                aborted = sum(1 for y in ys if y["replay"] != "FINISHED" and y["matched"] == "True")
+                controls = sum(1 for y in ys if y["control"] == "FINISHED")
+                if aborted == len(ys) and controls == len(ys):
+                    ok.append(pin)
+                lines.append(f"| {prog} | `{pin}` | {len(ys)} | {aborted} | {controls} |")
+            shown += bool(ok)
+        num("nMBIAutoLtwoReplayPrograms", len(reps_))
+        num("nMBIAutoLtwoReplayShown", shown)
+        num("nMBIAutoLtwoReplayAlts", alts)
+        if len(per) == 1:
+            num("nMBIAutoLtwoReplayPerAlt", per.pop())
+        out += ["", "L1 plus forced replay (`experiments/results/l2auto/replay-*.csv`): each L1 alternative of the programs the",
+                f"corpus run missed, replayed with its horizon pins next to a control. {len(reps_)} programs have replays; in "
+                f"{shown} of them an alternative aborts in every replay with every pin matched while every control finishes.", "",
+                "| program | pin | replays | aborted, pins matched | controls finished |", "|---|---|---|---|---|"] + lines
     return "\n".join(out) + "\n"
 
 
@@ -3856,6 +3898,7 @@ def cluster():
                          f"{int(r['peak_kb']) * 1024 / 1e9:.1f}" if done or (rc and r["peak_kb"]) else "-"]
                 if rc == "124" or not r["analysis_s"]:
                     gaps.append(f"{label} at {np_}, the analysis ran past {limit(r)}")
+                    num(f"Cluster{key}{NP_WORD[np_]}Limit", limit(r)[:-2])     # hours
                 elif rc == "1":
                     # before scale.sh took it as success, status 1 (an error class reported) dropped the time and the sample
                     gaps.append(f"{label} at {np_}, the analysis's time and its sample (it reported an error class, status 1, "
@@ -3886,6 +3929,18 @@ def cluster():
     num("nClusterSampleMatched", sum(x.get("matched") == "True" for x in every))
     num("nClusterSampleFinished", sum(x.get("replay") == "FINISHED" for x in every))
     num("nClusterSampleControls", sum(x.get("control") == "FINISHED" for x in every))
+    # the cells whose sampled replays did not all match their pins
+    unmatched = {k: sum(x.get("matched") != "True" for x in v) for k, v in samples.items()}
+    unmatched = {k: n for k, n in unmatched.items() if n}
+    num("nClusterSampleUnmatched", sum(unmatched.values()))
+    num("nClusterSampleUnmatchedCells", len(unmatched))
+    labels = {a: lab for a, _, lab in CLUSTER_APPS}
+    if unmatched:
+        num("ClusterSampleUnmatchedWhere", "; ".join(f"{labels.get(a, a)} at {n}" for a, n in sorted(unmatched)))
+    for (a, n), m in unmatched.items():
+        key = next(k for b, k, _ in CLUSTER_APPS if b == a)
+        num(f"nCluster{key}{NP_WORD[n]}Unmatched", m)
+        num(f"nCluster{key}{NP_WORD[n]}Sampled", len(samples[a, n]))
     big = sum(int(x["np"]) >= 128 for x in died)
     num("nClusterRunsDiedBig", big)
     old = sorted({j for v in superseded.values() for j in v})

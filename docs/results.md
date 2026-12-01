@@ -1820,6 +1820,23 @@ the L1 number of the single corpus run.
 
 Per pass, 760 re-executions and 212 s of analysis on average. Commits: f6367f4 (11).
 
+The 4 programs that some run misses without L2 (MessageRace_Irecv_Isend_nok, MessageRace_Irecv_Send_nok, MessageRace_Recv_Isend_nok, MessageRace_Recv_Send_nok) get the L2 abort in 44 of their 44 traced runs; correct programs get 0 L2 claims in all runs.
+
+L1 plus forced replay (`experiments/results/l2auto/replay-*.csv`): each L1 alternative of the programs the
+corpus run missed, replayed with its horizon pins next to a control. 3 programs have replays; in 3 of them an alternative aborts in every replay with every pin matched while every control finishes.
+
+| program | pin | replays | aborted, pins matched | controls finished |
+|---|---|---|---|---|
+| MessageRace_Irecv_Isend_nok | `STRETTO_PIN=0:1:3:42` | 5 | 5 | 5 |
+| MessageRace_Irecv_Isend_nok | `STRETTO_PIN=0:0:3:42` | 5 | 5 | 5 |
+| MessageRace_Irecv_Isend_nok | `STRETTO_PIN=0:0:2:42` | 5 | 0 | 5 |
+| MessageRace_Irecv_Send_nok | `STRETTO_PIN=0:1:3:42` | 5 | 5 | 5 |
+| MessageRace_Irecv_Send_nok | `STRETTO_PIN=0:0:3:42` | 5 | 5 | 2 |
+| MessageRace_Irecv_Send_nok | `STRETTO_PIN=0:0:2:42` | 5 | 1 | 3 |
+| MessageRace_Recv_Send_nok | `STRETTO_PIN=0:1:3:42` | 5 | 5 | 5 |
+| MessageRace_Recv_Send_nok | `STRETTO_PIN=0:0:3:42` | 5 | 5 | 5 |
+| MessageRace_Recv_Send_nok | `STRETTO_PIN=0:0:2:42` | 5 | 1 | 5 |
+
 ## E8: the buffer guard (local concurrency, class 3-local)
 
 MPI-BugBench local-concurrency programs traced with the guard (`lc.txt`): openmpi: 3-local in 20 of 20 programs built; mpich: 3-local in 22 of 22 programs built.
