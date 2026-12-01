@@ -12,11 +12,15 @@ superseded rows left out) as run.py analysed it, with the subject's classifier a
 setting, and with cross_check on: the generic check judges every acceptance of the fast check,
 and report.CrossCheckStats records each verdict. --rejections also has the generic check judge
 every rejection of the fast check (the report keeps the fast verdict), to count those it would
-accept.
+accept. --bug-only confirms only the acceptances of the steals the subject's classifier names
+as the bug, on traces where confirming all of them takes too long: the report is made without
+cross_check, and each fast acceptance of such a steal is judged by the generic check afterwards,
+at the same threshold (bug_checks).
 
   experiments/generic_recheck.py run --traces DIR --out FILE.jsonl [--jobs N] [--timeout S]
-      [--subjects RE] [--configs RE] [--versions bug,fix] [--rejections] [--sample N]
-  experiments/generic_recheck.py one --subject S --version V --archive A.tar.xz [--rejections]
+      [--subjects RE] [--configs RE] [--versions bug,fix] [--rejections | --bug-only] [--sample N]
+  experiments/generic_recheck.py one --subject S --version V --archive A.tar.xz
+      [--rejections | --bug-only]
   experiments/generic_recheck.py summary FILE.jsonl ... --traces-csv OUT --subjects-csv OUT
 
 DIR is the campaign's KEEP_TRACES directory (its archives are
@@ -114,10 +118,14 @@ def one(a) -> int:
             shutil.rmtree(d, ignore_errors=True)
             os._exit(124)
         signal.signal(signal.SIGTERM, unfinished)
-        rep = analyze(t, with_sp=s["sp"], cross_check=True, cross_stats=stats)
-        el = time.monotonic() - t0
+        rep = analyze(t, with_sp=s["sp"], cross_check=not a.bug_only, cross_stats=stats)
         cls = s["stretto"][a.version] if isinstance(s["stretto"], dict) else s["stretto"]
-        bug = len(cls(t, rep))
+        found = cls(t, rep)
+        bug = len(found)
+        extra = {}
+        if a.bug_only:
+            stats, extra = bug_checks(t, stats, found)
+        el = time.monotonic() - t0
     finally:
         shutil.rmtree(d, ignore_errors=True)
     counts = {}
@@ -127,8 +135,41 @@ def one(a) -> int:
     print(json.dumps({"records": sum(len(v) for v in t.ranks.values()), "seconds": round(el, 1),
                       "status": "complete" if not rep.degraded else "degraded: " + ",".join(x for x, _ in rep.degraded),
                       "findings": ";".join("%s=%d" % kv for kv in sorted(counts.items())), "bug": bug,
-                      "rejections": a.rejections, "tally": tally(stats.checks)}))
+                      "rejections": a.rejections, "bug_only": a.bug_only, **extra, "tally": tally(stats.checks)}))
     return 0
+
+
+def bug_checks(t, stats, found):
+    """The fast acceptances in stats of the steals that the classifier's findings found name,
+    each judged again by the fast check, for its horizon, and by the generic check at the same
+    threshold: a CrossCheckStats of those checks, and how many of the findings' steals the fast
+    check accepted somewhere (the others the report judged with the generic check itself)."""
+    from stretto import fast
+    from stretto.feasible import check
+    from stretto.matching import candidates_full
+    from stretto.report import CrossCheckStats
+    pairs = {(f.recv, f.send) for f in found if f.recv is not None and f.send is not None and f.probe is None}
+    alts = candidates_full(t, fast.Observed(t, None).reaches)[0]     # as report.analyze enumerates them
+    ix = t.fast_indexes()
+    obs, out, fast_pairs = {}, CrossCheckStats(), set()
+    for kind, item, B, ok, _, _, _ in stats.checks:
+        if kind != "steal" or not ok:
+            continue
+        index, what = item.split(" ", 1)
+        alt = alts[int(index[1:])]
+        if what != alt.describe(t):
+            raise SystemExit("HARNESS-ERROR: the alternatives are not the report's (%s, %s)" % (item, alt.describe(t)))
+        if (alt.recv, alt.send) not in pairs:
+            continue
+        fast_pairs.add((alt.recv, alt.send))
+        ob = obs.get(B)
+        if ob is None:
+            ob = obs[B] = fast.Observed(t, B, ix)
+        fv = ob.check_alternative(alt)
+        t0 = time.perf_counter()
+        g = check(t, alt.M, alt.changed, B, "L1")
+        out.add(kind, item, B, fv, g, time.perf_counter() - t0)
+    return out, {"bug_steals": len(pairs), "bug_steals_fast": len(fast_pairs)}
 
 
 def run(a) -> int:
@@ -146,7 +187,8 @@ def run(a) -> int:
 
     def job(r):
         cmd = [sys.executable, os.path.abspath(__file__), "one", "--subject", r["subject"], "--version", r["version"],
-               "--archive", archive_path(a.traces, r)] + (["--rejections"] if a.rejections else [])
+               "--archive", archive_path(a.traces, r)] + (["--rejections"] if a.rejections else []) + \
+              (["--bug-only"] if a.bug_only else [])
         t0 = time.monotonic()
         try:
             p = subprocess.run(["/usr/bin/timeout", "-k", "10", str(a.timeout)] + cmd, stdout=subprocess.PIPE,
@@ -310,12 +352,14 @@ def main(argv=None) -> int:
     r.add_argument("--configs", default=".")
     r.add_argument("--versions", default="bug")
     r.add_argument("--rejections", action="store_true")
+    r.add_argument("--bug-only", action="store_true")
     r.add_argument("--sample", type=int, default=0)
     o = sub.add_parser("one")
     o.add_argument("--subject", required=True)
     o.add_argument("--version", required=True)
     o.add_argument("--archive", required=True)
     o.add_argument("--rejections", action="store_true")
+    o.add_argument("--bug-only", action="store_true")
     s = sub.add_parser("summary")
     s.add_argument("inputs", nargs="+")
     s.add_argument("--traces-csv", required=True)
