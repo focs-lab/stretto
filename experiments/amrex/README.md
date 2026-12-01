@@ -78,8 +78,43 @@ per matrix and per exchange, so that a probe cannot report the next exchange's m
 predicted)? A4: which caller of the wrappers runs the dynamic writer selection of `VisMF`, and
 what does it do when its `Iprobe` finds nothing or another message?
 
+## Verdicts (after the pre-registration, from reading the code at the sites)
+
+Read from 14:47 +08 (after 846af90): `Src/Particle/AMReX_ParticleCommunication.cpp:330-400`,
+`Src/LinearSolvers/AMReX_SpMatrix.H:1430-1560` and `:2195-2300`, the callers of
+`ParallelDescriptor::IProbe` and of wildcard `Recv` (`grep`), `Src/Base/AMReX_VisMF.cpp:1930-2075`,
+and `ParallelDescriptor::SeqNum` (`AMReX_ParallelDescriptor.H:678`, `AMReX_ParallelContext.H`).
+Line numbers are those of 1dfb2b7.
+
+| # | Verdict | Why |
+|---|---|---|
+| A1 | harmless by design | `doHandShakeReduceScatter` (`:355-399`) learns how many ranks send to it from a blocking `MPI_Reduce_scatter`, posts that many `MPI_Irecv(MPI_ANY_SOURCE, SeqNum)` of one count each, and stores each count by its status's source (`Rcvs[Who]`): any order gives the same `Rcvs`. The tag is a fresh `SeqNum()` per call, the same on every rank, so a receive cannot take another call's count |
+| A2 | harmless by design | `prepare_comm_mv` (`:2224-2289`): each rank sends the column indices it needs to their owners, and an owner takes as many messages as `set_num_neighbors`'s `MPI_Reduce_scatter` says, each by `MPI_Probe(MPI_ANY_SOURCE, tag)`, `MPI_Get_count` and an `MPI_Recv` from the probed source of the probed count, recording sender and count together (`send_to`, `send_counts`); any order gives the same plan, with the entries in another order. The tag is a fresh `SeqNum()` per call |
+| A3 | harmless by design | `startComm_tr` (`:1437-1530`): the same pattern for the transpose's sizes (`MPI_Probe(MPI_ANY_SOURCE)` then a named `MPI_Recv` of two ints, recorded with the sender), a fresh `SeqNum()` tag, then the data with four more fresh tags from named sources |
+| A4 | harmless by design | `VisMF::Read`'s dynamic scheduler (`AMReX_VisMF.cpp:1985-2075`): the coordinator hands out reads, reads its own share, and between its own reads polls `IProbe(MPI_ANY_SOURCE, doneTag)` only to stop reading and serve a finished reader; `Recv(MPI_ANY_SOURCE, doneTag)` takes whichever reader is done and frees that reader's file and slot. Any order, and either outcome of the poll, ends with every FAB read; the tags are fresh `SeqNum()`s per call |
+
+**Forced replays** (`replay.sh`, 14:47-14:49 +08, [replay-openmpi.csv](replay-openmpi.csv)): 5
+alternatives sampled from each of seven kept traces at 4 ranks and one at 2 (A1:
+`Particles_InitRandom`, `Particles_RedistributeSingleBox`; A2, A3: `Algebra_SpGEMM`,
+`Algebra_Transpose`, `LinearSolvers_NodalPoisson`; A4: `Base_VisMFHeader` at 2 and 4 ranks, with
+the failed probes), 35 in all. 2 get no pins (`horizon_pins` returns none
+for them: no single change, or not feasible at the threshold it pins at). The other 33 replays and their 33 controls all finish with exit status 0 and
+no failed check in their output; 30 replays took every pin, and 3 of `Base_VisMFHeader` (a probe
+flip, a probe report) ran past a pin that its scheduler's timing did not reach.
+
+No bug found, by the tool or by reading. The fresh tag per call (`ParallelDescriptor::SeqNum`,
+an incremented counter of the parallel context) is what keeps every exchange of these sites
+apart, which is why no alternative crosses an exchange.
+
+## What the tool did here
+
+The scan's alternatives are all steals and probe reports within one exchange of order-free
+patterns: a count or a request taken from any source and stored by source. The explorer could
+not be run on all traces in the time (`--no-sp` from the 355th analysis; tool limits in
+docs/findings.md), and the Fortran tests are not traced under Open MPI (known).
+
 ## Files
 
 `Dockerfile`, `build.sh` (AMReX and its CTest suite), `scan.sh` (the traced runs and their
-analyses), and the tables named above (written by `experiments/dolfinx/scan_csv.py` and
+analyses), `replay.sh` (forced replays, `replay-openmpi.csv`), and the tables named above (written by `experiments/dolfinx/scan_csv.py` and
 `alt_calls.py`).
