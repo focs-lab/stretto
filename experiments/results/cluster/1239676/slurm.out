@@ -1,0 +1,7 @@
+job 1239676 on xcnf6, 1 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	cray_shasta 	pmi2 	pmix specific pmix plugin versions available: pmix_v5 
+== setup (2026-12-01T09:19:40Z)
+xcnf6 shared
+== scaleanalyse (2026-12-01T09:19:41Z)
+mg-bug,64,mpich,FINISHED,230176,43296,0,1f 480,141.26,1069184,1218801,1239676,xcnf6,7069be4,21600
+mg-bug,128,mpich,FINISHED,430752,80672,0,1f 1686;2-buffering 1,844.12,1212360,1218801,1239676,xcnf6,7069be4,21600
