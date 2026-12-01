@@ -81,6 +81,7 @@ class Coll:
     comm: int = 0
     req: Optional[str] = None       # set => nonblocking collective, completed by Wait/Waitany
     root: Optional[int] = None      # root rank of bcast/scatter/reduce/gather; None: synchronise all
+    srcs: Optional[Tuple[int, ...]] = None   # in-neighbours of a neighbourhood collective; None: all
 
 
 @dataclass(frozen=True)
@@ -209,7 +210,8 @@ def program_from_trace(t, positions: Optional[Dict[int, List[int]]] = None, prob
                 # comm: a communicator's creation or release, a collective of the communicator it is
                 # collective over (trace.ON_PARENT)
                 c = colls[(rank, rec.idx)]
-                ops.append(Coll(c.name, c.comm, f"q{c.req}" if c.req is not None else None, c.root))
+                ops.append(Coll(c.name, c.comm, f"q{c.req}" if c.req is not None else None, c.root,
+                                getattr(c, "srcs", None)))
             where.extend([rec.idx] * (len(ops) - len(where)))
         prog[rank] = ops
         if positions is not None:

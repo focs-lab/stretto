@@ -91,7 +91,9 @@ Buffering threshold `B ∈ ℕ ∪ {∞}`: a send with bytes > B completes only 
      have taken (§2b, cancellation);
    - collectives, by shape: barrier-like (barrier, allreduce, allgather(v), alltoall(v/w),
      reduce_scatter) all-to-all; bcast/scatter(v) root → others; reduce/gather(v)
-     others → root; scan/exscan i → j for i < j. Unknown collectives are treated as barriers,
+     others → root; scan/exscan i → j for i < j; a neighbourhood collective (MPI 4.1 §8.6)
+     each in-neighbour of the member in the communicator's topology → the member, from the
+     sources the tracer records (`srcs`; without them, a barrier). Unknown collectives are treated as barriers,
      which is sound for feasibility claims but *not* for deadlock claims (the family-②
      report uses guaranteed edges only);
    - probes: `issue(seen) → complete(probe)` for the send the probe observed, and the order
@@ -313,7 +315,7 @@ effect at its call (below, cancellation); and σ records every communication cal
 
 The report enforces the last premise as far as the trace shows it, and states observed findings
 only (with a note that names the reason) when it fails: a call the tracer marks `unmodelled`
-(one-sided windows, neighbourhood collectives, dynamic processes, generalised requests, MPI-IO,
+(one-sided windows, persistent neighbourhood collectives, dynamic processes, generalised requests, MPI-IO,
 whose collective calls synchronise and whose library communicates underneath, unless traced with
 `STRETTO_MPIIO=coll`, which records them as barrier-shaped collectives (threads.md §18), and the MPI-4
 calls it does not model: large-count, partitioned, sessions, Isendrecv,
@@ -618,7 +620,7 @@ set closed under (`horizon.compute_cut`):
    present when its *posting* is kept, since a rendezvous send matches a posted receive
    whether or not the receive's wait is kept;
 4. a collective completes for a member only if the members its shape requires (§2: everyone,
-   the root, everyone for the root, the members before it) issue it inside the kept prefix;
+   the root, everyone for the root, the members before it, its in-neighbours) issue it inside the kept prefix;
    otherwise that member's completion is removed;
 5. a probe whose observed send is removed observes something else: the probe and what
    follows it are removed;
@@ -824,8 +826,8 @@ reduction: branch evaluation, send issue, receive posting, enabled waits, enable
 and matches of specific-source receives (unique by non-overtaking) are taken alone; only
 wildcard-source matches and `Waitany` choices branch. Collectives complete by the same shapes
 as the checker's edges (§2): a bcast root returns once it has issued, a reduce root waits for
-everyone, a scan member for those before it; a collective without a known root synchronises
-everyone. A ready-mode send that no receive posted before its issue takes is an error on the
+everyone, a scan member for those before it, a neighbourhood collective's member for its
+in-neighbours; a collective without a known root or sources synchronises everyone. A ready-mode send that no receive posted before its issue takes is an error on the
 path (rsend-no-receive): it is recorded at the issue when no posted receive accepts the send,
 at the match when a receive posted later takes it, once every receive that accepted it at its
 issue has taken another message, or at the end of a path on which nothing takes it (§2, ready

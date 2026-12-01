@@ -91,6 +91,7 @@ class CollIssue:
     name: str
     req: Optional[str]      # None: blocking, the process is parked at it
     root: Optional[int] = None
+    srcs: Optional[Tuple[int, ...]] = None   # a neighbourhood collective's in-neighbours
 
 
 @dataclass(frozen=True)
@@ -536,9 +537,10 @@ class _Ctx:
                 if (c.rank, comm, k) in st.completed_coll:
                     continue
                 shape, _ = coll_shape(c.name)
-                if c.root is None and shape != "prefix":
+                if (c.root is None and shape in ("root-out", "root-in")) or (shape == "in" and c.srcs is None):
                     shape = "all"
                 ok = (issued == set(need) if shape == "all" else
+                      all(r in issued for r in c.srcs) if shape == "in" else
                       c.rank == c.root or c.root in issued if shape == "root-out" else
                       c.rank != c.root or issued == set(need) if shape == "root-in" else
                       all(r in issued for r in need if pos.get(r, 0) < pos.get(c.rank, 0)))
@@ -655,7 +657,7 @@ class _Ctx:
         if isinstance(op, Coll):
             comm = op.comm
             k = _ncoll(p, comm)
-            c = CollIssue(rank, comm, k, op.name, op.req, op.root)
+            c = CollIssue(rank, comm, k, op.name, op.req, op.root, op.srcs)
             if op.req is None:
                 np_ = _with(p, ncoll=_bump_ncoll(p, comm), blocked_coll=(comm, k))
             else:

@@ -319,7 +319,7 @@ JSON. The reasons:
 | `guard-off` | the buffer guard was asked for and off (MPI_THREAD_MULTIPLE) |
 | `threads` | several threads called MPI and the tracer did not follow them (`STRETTO_THREADS=0`, or a trace older than format 3): no alternative is predicted. Followed threads are analysed at L1, and at L1+L where two critical sections that contain MPI calls may run in the other order ([docs/threads.md](docs/threads.md) §13) |
 | `threads-tasks`, `threads-unordered`, `threads-handoff`, `threads-cancel` | a followed thread called MPI inside an OpenMP task the tracer does not follow (a `taskloop`'s, or after a detached task was created; other explicit tasks are threads of their own since 30 Oct 2026), issued a call whose posting the tracer does not order or completed another thread's request, or a receive was withdrawn by a successful cancel: observed findings only |
-| `unmodelled` | a call outside the modelled fragment (one-sided, neighbourhood collectives, ...): no alternative is predicted |
+| `unmodelled` | a call outside the modelled fragment (one-sided, persistent collectives, ...): no alternative is predicted |
 | `ready-send` | the run issued a ready send before its receive: no alternative is predicted |
 | `explorer-skipped` | the trace has more events than `--sp-max-events`: no L1+SP consequence was looked for |
 | `explorer-incomplete` | an exploration of the single-path explorer hit its state cap or failed |

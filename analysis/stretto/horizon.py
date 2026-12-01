@@ -56,12 +56,17 @@ class Cut(dict):
 def coll_can_complete(c, issued: Set[int], need: Set[int], pos: Dict[int, int]) -> bool:
     """Can collective record c complete when `issued` are the members whose issue is kept?
     By the shape of the collective; a root-shaped collective without a known root, or an
-    unknown collective, needs everyone."""
+    unknown collective, needs everyone; a neighbourhood one, its in-neighbours (everyone without
+    its recorded sources)."""
     shape, _ = coll_shape(c.name)
     if c.root is None and shape in ("root-out", "root-in"):
         shape = "all"
+    if shape == "in" and getattr(c, "srcs", None) is None:
+        shape = "all"
     if shape == "all":
         return issued >= need
+    if shape == "in":
+        return all(r in issued for r in c.srcs)
     if shape == "root-out":
         return c.proc == c.root or c.root in issued
     if shape == "root-in":

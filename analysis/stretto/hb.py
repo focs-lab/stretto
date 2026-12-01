@@ -115,6 +115,8 @@ class Clocks:
             shape, _ = coll_shape(cs[0].name)
             if shape in ("root-out", "root-in") and any(c.root is None for c in cs):
                 shape = "all"
+            if shape == "in" and any(c.srcs is None for c in cs):
+                shape = "all"
             members = t.comm_members.get(cs[0].comm, [])
             order = {r: i for i, r in enumerate(members)}
             done = [c for c in cs if c.completed]
@@ -126,6 +128,7 @@ class Clocks:
                     if (shape == "all"
                             or (shape == "root-out" and a.rank == a.root)
                             or (shape == "root-in" and b.rank == b.root)
+                            or (shape == "in" and a.proc in b.srcs)
                             or (shape == "prefix" and order.get(a.rank, 0) < order.get(b.rank, 0))):
                         dep(target, (a.rank, a.idx))
         sources = {d for v in deps.values() for d in v} | {(s.rank, s.idx) for s in t.sends.values()}
