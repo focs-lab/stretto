@@ -1,0 +1,1203 @@
+job 1228901 on xcni[5-7], 1 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	cray_shasta 	pmix 	pmi2 specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-30T05:08:11Z)
+xcni5 shared
+xcni6 shared
+xcni7 shared
+== calibrate (2026-11-30T05:08:11Z)
+superlu3d nos2-openmpi fix plain - run 1: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 2: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 3: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 4: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 5: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 6: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 7: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 8: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 9: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 10: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 1: FINISHED 77.9 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 2: FINISHED 77.8 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 3: FINISHED 22.7 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 4: FINISHED 28.3 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 5: FINISHED 55.8 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 6: FINISHED 7.4 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 7: FINISHED 22.8 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 8: FINISHED 55.8 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 9: FINISHED 28.5 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 10: FINISHED 55.8 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 1: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 2: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 3: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 4: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 5: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 6: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 7: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 8: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 9: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 10: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi delays D50: slowest 77.9 s -> T 779
+superlu3d nos2-openmpi plain -: slowest 0.6 s -> T 30
+superlu3d nos2-openmpi stretto traced: slowest 0.6 s -> T 30
+superlu3d mhd3200b-openmpi fix plain - run 1: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 2: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 3: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 4: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 5: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 6: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 7: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 8: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 9: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 10: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 1: FINISHED 276.9 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 2: FINISHED 274.4 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 3: FINISHED 79.6 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 4: FINISHED 104.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 5: FINISHED 206.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 6: FINISHED 26.5 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 7: FINISHED 83.2 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 8: FINISHED 206.1 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 9: FINISHED 105.7 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 10: FINISHED 194.1 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 1: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 2: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 3: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 4: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 5: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 6: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 7: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 8: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 9: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 10: FINISHED 1.1 s ok -> missed
+superlu3d mhd3200b-openmpi delays D50: slowest 276.9 s -> T 2769
+superlu3d mhd3200b-openmpi plain -: slowest 1.0 s -> T 30
+superlu3d mhd3200b-openmpi stretto traced: slowest 1.1 s -> T 30
+superlu3d nos2-openmpi delays D50: slowest 77.9 s -> T 779
+superlu3d nos2-openmpi plain -: slowest 0.6 s -> T 30
+superlu3d nos2-openmpi stretto traced: slowest 0.6 s -> T 30
+superlu3d blk12x6-openmpi fix plain - run 1: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 2: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 3: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 4: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 5: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 6: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 7: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 8: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 9: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 10: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 1: FINISHED 12.8 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 2: FINISHED 12.8 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 3: FINISHED 4.0 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 4: FINISHED 4.9 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 5: FINISHED 9.3 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 6: FINISHED 1.6 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 7: FINISHED 4.0 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 8: FINISHED 9.3 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 9: FINISHED 4.9 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 10: FINISHED 9.3 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 1: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 2: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 3: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 4: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 5: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 6: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 7: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 8: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 9: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 10: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi delays D50: slowest 12.8 s -> T 128
+superlu3d blk12x6-openmpi plain -: slowest 0.5 s -> T 30
+superlu3d blk12x6-openmpi stretto traced: slowest 0.5 s -> T 30
+superlu3d mhd3200b-openmpi delays D50: slowest 276.9 s -> T 2769
+superlu3d mhd3200b-openmpi plain -: slowest 1.0 s -> T 30
+superlu3d mhd3200b-openmpi stretto traced: slowest 1.1 s -> T 30
+superlu3d nos2-openmpi delays D50: slowest 77.9 s -> T 779
+superlu3d nos2-openmpi plain -: slowest 0.6 s -> T 30
+superlu3d nos2-openmpi stretto traced: slowest 0.6 s -> T 30
+superlu3d g20-openmpi fix plain - run 1: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 2: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 3: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 4: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 5: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 6: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 7: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 8: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 9: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 10: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 1: FINISHED 8.9 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 2: FINISHED 9.3 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 3: FINISHED 3.1 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 4: FINISHED 3.8 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 5: FINISHED 7.1 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 6: FINISHED 1.4 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 7: FINISHED 3.1 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 8: FINISHED 7.1 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 9: FINISHED 4.0 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 10: FINISHED 6.3 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 1: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 2: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 3: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 4: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 5: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 6: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 7: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 8: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 9: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 10: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi delays D50: slowest 12.8 s -> T 128
+superlu3d blk12x6-openmpi plain -: slowest 0.5 s -> T 30
+superlu3d blk12x6-openmpi stretto traced: slowest 0.5 s -> T 30
+superlu3d g20-openmpi delays D50: slowest 9.3 s -> T 93
+superlu3d g20-openmpi plain -: slowest 0.5 s -> T 30
+superlu3d g20-openmpi stretto traced: slowest 0.5 s -> T 30
+superlu3d mhd3200b-openmpi delays D50: slowest 276.9 s -> T 2769
+superlu3d mhd3200b-openmpi plain -: slowest 1.0 s -> T 30
+superlu3d mhd3200b-openmpi stretto traced: slowest 1.1 s -> T 30
+superlu3d nos2-openmpi delays D50: slowest 77.9 s -> T 779
+superlu3d nos2-openmpi plain -: slowest 0.6 s -> T 30
+superlu3d nos2-openmpi stretto traced: slowest 0.6 s -> T 30
+== subjects (2026-11-30T05:44:28Z)
+superlu3d nos2-openmpi bug plain - run 1: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi bug delays D50 run 1: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 1: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 2: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 2: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 2: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 3: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 3: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 3: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 4: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 4: FINISHED 28.3 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 4: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 5: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi bug delays D50 run 5: FINISHED 55.8 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 5: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 6: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 6: FINISHED 7.5 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 6: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 7: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi bug delays D50 run 7: FINISHED 22.7 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 7: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 8: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi bug delays D50 run 8: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 8: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 9: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 9: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 9: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 10: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi bug delays D50 run 10: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 10: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 11: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi bug delays D50 run 11: FINISHED 23.9 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 11: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 12: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 12: FINISHED 55.9 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 12: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 13: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi bug delays D50 run 13: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 13: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 14: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 14: FINISHED 1.8 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 14: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 15: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 15: FINISHED 2.9 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 15: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 16: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 16: FINISHED 77.8 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 16: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 17: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 17: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 17: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 18: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 18: FINISHED 77.8 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 18: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 19: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi bug delays D50 run 19: FINISHED 24.3 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 19: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 20: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 20: FINISHED 23.9 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 20: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 21: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 21: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 21: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 22: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 22: FINISHED 110.9 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 22: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 23: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 23: FINISHED 6.3 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 23: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 24: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi bug delays D50 run 24: FINISHED 44.8 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 24: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 25: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 25: FINISHED 61.3 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 25: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 26: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 26: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 26: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 27: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi bug delays D50 run 27: FINISHED 7.4 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 27: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 28: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 28: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 28: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 29: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi bug delays D50 run 29: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 29: FINISHED 0.7 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 30: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 30: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 30: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 31: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi bug delays D50 run 31: FINISHED 57.0 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 31: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 32: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 32: FINISHED 78.0 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 32: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 33: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi bug delays D50 run 33: FINISHED 55.8 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 33: FINISHED 0.7 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 34: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 34: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 34: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 35: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 35: FINISHED 57.0 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 35: FINISHED 0.7 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 36: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 36: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 36: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 37: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 37: FINISHED 1.8 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 37: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 38: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 38: FINISHED 57.4 s ok -> missed
+superlu3d nos2-openmpi bug stretto traced run 38: FINISHED 0.7 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 39: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 39: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 39: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi bug plain - run 40: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug delays D50 run 40: TIMEOUT 781.0 s no x error -> observed-reported
+superlu3d nos2-openmpi bug stretto traced run 40: FINISHED 0.6 s ok -> predicted
+superlu3d nos2-openmpi fix plain - run 1: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 1: FINISHED 78.1 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 1: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 2: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 2: FINISHED 78.1 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 2: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 3: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 3: FINISHED 22.9 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 3: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 4: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 4: FINISHED 28.7 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 4: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 5: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 5: FINISHED 55.9 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 5: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 6: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 6: FINISHED 7.4 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 6: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 7: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 7: FINISHED 22.7 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 7: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 8: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 8: FINISHED 55.8 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 8: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 9: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 9: FINISHED 28.4 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 9: FINISHED 0.7 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 10: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 10: FINISHED 55.9 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 10: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 11: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 11: FINISHED 24.3 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 11: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 12: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 12: FINISHED 55.9 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 12: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 13: FINISHED 0.7 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 13: FINISHED 78.3 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 13: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 14: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 14: FINISHED 1.8 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 14: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 15: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 15: FINISHED 2.9 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 15: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 16: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 16: FINISHED 78.1 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 16: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 17: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 17: FINISHED 61.4 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 17: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 18: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 18: FINISHED 77.8 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 18: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 19: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 19: FINISHED 24.3 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 19: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 20: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 20: FINISHED 23.9 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 20: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 21: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 21: FINISHED 55.9 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 21: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 22: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 22: FINISHED 110.9 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 22: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 23: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 23: FINISHED 6.2 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 23: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 24: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 24: FINISHED 44.8 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 24: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 25: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 25: FINISHED 61.3 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 25: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 26: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 26: FINISHED 111.1 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 26: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 27: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 27: FINISHED 7.4 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 27: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 28: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 28: FINISHED 23.9 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 28: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 29: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 29: FINISHED 56.0 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 29: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 30: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 30: FINISHED 28.3 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 30: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 31: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 31: FINISHED 57.0 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 31: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 32: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 32: FINISHED 78.0 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 32: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 33: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 33: FINISHED 55.8 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 33: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 34: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 34: FINISHED 110.8 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 34: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 35: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 35: FINISHED 56.9 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 35: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 36: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 36: FINISHED 55.7 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 36: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 37: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 37: FINISHED 1.8 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 37: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 38: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 38: FINISHED 57.4 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 38: FINISHED 0.7 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 39: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 39: FINISHED 57.1 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 39: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix plain - run 40: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi fix delays D50 run 40: FINISHED 110.9 s ok -> missed
+superlu3d nos2-openmpi fix stretto traced run 40: FINISHED 0.6 s ok -> missed
+superlu3d nos2-openmpi: 40 traces, 40 findings, 1 distinct alternatives, 1 to replay
+superlu3d nos2-openmpi replay 1: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi bug plain - run 1: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 1: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 1: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 2: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 2: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 2: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 3: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 3: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 3: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 4: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 4: FINISHED 103.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 4: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 5: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 5: FINISHED 206.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 5: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 6: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 6: FINISHED 26.5 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 6: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 7: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 7: FINISHED 83.1 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 7: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 8: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 8: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 8: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 9: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 9: FINISHED 105.6 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 9: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 10: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 10: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 10: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 11: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 11: FINISHED 87.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 11: FINISHED 1.1 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 12: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 12: FINISHED 193.8 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 12: FINISHED 1.1 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 13: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 13: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 13: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 14: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 14: FINISHED 5.4 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 14: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 15: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 15: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 15: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 16: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 16: FINISHED 288.7 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 16: FINISHED 1.1 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 17: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug delays D50 run 17: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 17: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 18: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 18: FINISHED 288.7 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 18: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 19: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 19: FINISHED 90.8 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 19: FINISHED 1.1 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 20: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 20: FINISHED 87.7 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 20: FINISHED 1.1 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 21: FINISHED 0.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 21: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 21: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 22: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 22: FINISHED 411.6 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 22: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 23: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 23: FINISHED 22.1 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 23: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 24: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 24: FINISHED 165.6 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 24: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 25: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 25: FINISHED 226.9 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 25: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 26: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 26: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 26: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 27: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 27: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 27: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 28: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 28: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 28: FINISHED 1.1 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 29: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 29: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 29: FINISHED 1.1 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 30: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 30: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 30: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 31: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 31: FINISHED 201.5 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 31: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 32: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 32: FINISHED 272.6 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 32: FINISHED 1.1 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 33: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug delays D50 run 33: FINISHED 206.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 33: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 34: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 34: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 34: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 35: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 35: FINISHED 211.7 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 35: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 36: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 36: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 36: FINISHED 1.1 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 37: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 37: FINISHED 5.3 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 37: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 38: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 38: FINISHED 215.8 s ok -> missed
+superlu3d mhd3200b-openmpi bug stretto traced run 38: FINISHED 1.1 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 39: FINISHED 1.1 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 39: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 39: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi bug plain - run 40: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi bug delays D50 run 40: TIMEOUT 2771.0 s no x error -> observed-reported
+superlu3d mhd3200b-openmpi bug stretto traced run 40: FINISHED 1.0 s ok -> predicted
+superlu3d mhd3200b-openmpi fix plain - run 1: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 1: FINISHED 276.9 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 1: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 2: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 2: FINISHED 274.4 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 2: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 3: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 3: FINISHED 79.5 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 3: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 4: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 4: FINISHED 104.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 4: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 5: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 5: FINISHED 206.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 5: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 6: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 6: FINISHED 26.9 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 6: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 7: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 7: FINISHED 83.2 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 7: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 8: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 8: FINISHED 206.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 8: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 9: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 9: FINISHED 105.7 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 9: FINISHED 1.1 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 10: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 10: FINISHED 194.1 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 10: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 11: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 11: FINISHED 88.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 11: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 12: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 12: FINISHED 193.9 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 12: FINISHED 1.1 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 13: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 13: FINISHED 274.5 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 13: FINISHED 2.2 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 14: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 14: FINISHED 5.4 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 14: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 15: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 15: FINISHED 9.2 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 15: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 16: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 16: FINISHED 288.7 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 16: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 17: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 17: FINISHED 221.9 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 17: FINISHED 1.1 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 18: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 18: FINISHED 288.8 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 18: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 19: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 19: FINISHED 90.9 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 19: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 20: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 20: FINISHED 87.7 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 20: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 21: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 21: FINISHED 194.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 21: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 22: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 22: FINISHED 411.6 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 22: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 23: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 23: FINISHED 22.1 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 23: FINISHED 1.1 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 24: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 24: FINISHED 165.7 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 24: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 25: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 25: FINISHED 226.9 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 25: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 26: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 26: FINISHED 390.2 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 26: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 27: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 27: FINISHED 25.6 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 27: FINISHED 1.1 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 28: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 28: FINISHED 82.5 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 28: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 29: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 29: FINISHED 194.2 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 29: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 30: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 30: FINISHED 100.5 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 30: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 31: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 31: FINISHED 201.5 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 31: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 32: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 32: FINISHED 272.7 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 32: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 33: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 33: FINISHED 206.1 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 33: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 34: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 34: FINISHED 395.1 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 34: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 35: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 35: FINISHED 210.4 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 35: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 36: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 36: FINISHED 194.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 36: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 37: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 37: FINISHED 5.3 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 37: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 38: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 38: FINISHED 214.3 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 38: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 39: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 39: FINISHED 201.7 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 39: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix plain - run 40: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi fix delays D50 run 40: FINISHED 390.8 s ok -> missed
+superlu3d mhd3200b-openmpi fix stretto traced run 40: FINISHED 1.0 s ok -> missed
+superlu3d mhd3200b-openmpi: 40 traces, 40 findings, 40 distinct alternatives, 40 to replay
+superlu3d mhd3200b-openmpi replay 1: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 2: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 3: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 4: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 5: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 6: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 7: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 8: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 9: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 10: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 11: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 12: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 13: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 14: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 15: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 16: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 17: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 18: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 19: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 20: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 21: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 22: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 23: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 24: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 25: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 26: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 27: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 28: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 29: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 30: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 31: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 32: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 33: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 34: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 35: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 36: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 37: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 38: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 39: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d mhd3200b-openmpi replay 40: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi bug plain - run 1: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug delays D50 run 1: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 1: FINISHED 0.5 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 2: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug delays D50 run 2: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 2: FINISHED 0.5 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 3: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 3: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 3: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug plain - run 4: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 4: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 4: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug plain - run 5: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug delays D50 run 5: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 5: FINISHED 0.5 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 6: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 6: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 6: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 7: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 7: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 7: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug plain - run 8: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug delays D50 run 8: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 8: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 9: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug delays D50 run 9: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 9: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 10: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 10: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 10: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug plain - run 11: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 11: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 11: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 12: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug delays D50 run 12: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 12: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 13: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 13: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 13: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 14: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 14: FINISHED 0.7 s ok -> missed
+superlu3d blk12x6-openmpi bug stretto traced run 14: FINISHED 0.5 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 15: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 15: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 15: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 16: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug delays D50 run 16: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 16: FINISHED 0.5 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 17: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug delays D50 run 17: FINISHED 10.3 s ok -> missed
+superlu3d blk12x6-openmpi bug stretto traced run 17: FINISHED 0.5 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 18: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 18: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 18: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 19: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug delays D50 run 19: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 19: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 20: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug delays D50 run 20: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 20: FINISHED 0.5 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 21: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug delays D50 run 21: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 21: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug plain - run 22: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 22: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 22: FINISHED 0.5 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 23: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 23: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 23: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 24: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug delays D50 run 24: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 24: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug plain - run 25: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 25: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 25: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 26: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug delays D50 run 26: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 26: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug plain - run 27: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 27: FINISHED 1.7 s ok -> missed
+superlu3d blk12x6-openmpi bug stretto traced run 27: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug plain - run 28: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 28: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 28: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 29: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 29: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 29: FINISHED 0.5 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 30: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 30: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 30: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 31: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 31: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 31: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 32: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 32: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 32: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 33: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 33: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 33: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 34: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 34: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 34: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 35: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 35: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 35: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 36: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 36: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 36: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 37: TIMEOUT 32.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug delays D50 run 37: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 37: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 38: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 38: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 38: FINISHED 0.5 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 39: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 39: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 39: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi bug plain - run 40: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi bug delays D50 run 40: TIMEOUT 130.0 s no x error -> observed-reported
+superlu3d blk12x6-openmpi bug stretto traced run 40: FINISHED 0.6 s ok -> predicted
+superlu3d blk12x6-openmpi fix plain - run 1: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 1: FINISHED 12.9 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 1: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 2: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 2: FINISHED 12.9 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 2: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 3: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 3: FINISHED 4.1 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 3: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 4: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 4: FINISHED 5.0 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 4: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 5: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 5: FINISHED 9.3 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 5: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 6: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 6: FINISHED 1.7 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 6: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 7: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 7: FINISHED 4.1 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 7: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 8: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 8: FINISHED 9.3 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 8: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 9: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 9: FINISHED 5.0 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 9: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 10: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 10: FINISHED 9.3 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 10: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 11: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 11: FINISHED 4.3 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 11: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 12: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 12: FINISHED 9.3 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 12: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 13: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 13: FINISHED 12.9 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 13: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 14: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 14: FINISHED 0.7 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 14: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 15: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 15: FINISHED 0.9 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 15: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 16: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 16: FINISHED 12.8 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 16: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 17: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 17: FINISHED 10.3 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 17: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 18: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 18: FINISHED 12.8 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 18: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 19: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 19: FINISHED 4.3 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 19: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 20: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 20: FINISHED 4.2 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 20: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 21: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 21: FINISHED 9.3 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 21: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 22: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 22: FINISHED 18.2 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 22: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 23: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 23: FINISHED 1.5 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 23: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 24: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 24: FINISHED 7.6 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 24: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 25: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 25: FINISHED 10.3 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 25: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 26: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 26: FINISHED 18.1 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 26: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 27: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 27: FINISHED 1.7 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 27: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 28: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 28: FINISHED 4.2 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 28: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 29: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 29: FINISHED 9.3 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 29: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 30: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 30: FINISHED 5.0 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 30: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 31: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 31: FINISHED 9.5 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 31: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 32: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 32: FINISHED 12.8 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 32: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 33: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 33: FINISHED 9.3 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 33: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 34: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 34: FINISHED 18.1 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 34: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 35: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 35: FINISHED 9.6 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 35: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 36: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 36: FINISHED 9.3 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 36: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 37: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 37: FINISHED 0.7 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 37: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 38: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 38: FINISHED 9.6 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 38: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 39: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 39: FINISHED 9.6 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 39: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix plain - run 40: FINISHED 0.5 s ok -> missed
+superlu3d blk12x6-openmpi fix delays D50 run 40: FINISHED 18.1 s ok -> missed
+superlu3d blk12x6-openmpi fix stretto traced run 40: FINISHED 0.6 s ok -> missed
+superlu3d blk12x6-openmpi: 40 traces, 218 findings, 218 distinct alternatives, 40 to replay
+superlu3d blk12x6-openmpi replay 1: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 2: TIMEOUT matched=True symptom=True; control TIMEOUT -> inconclusive
+superlu3d blk12x6-openmpi replay 3: TIMEOUT matched=True symptom=True; control TIMEOUT -> inconclusive
+superlu3d blk12x6-openmpi replay 4: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 5: TIMEOUT matched=True symptom=True; control TIMEOUT -> inconclusive
+superlu3d blk12x6-openmpi replay 6: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 7: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 8: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 9: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 10: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 11: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 12: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 13: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 14: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 15: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 16: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 17: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 18: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 19: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 20: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 21: TIMEOUT matched=True symptom=True; control TIMEOUT -> inconclusive
+superlu3d blk12x6-openmpi replay 22: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 23: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 24: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 25: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 26: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 27: TIMEOUT matched=True symptom=True; control TIMEOUT -> inconclusive
+superlu3d blk12x6-openmpi replay 28: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 29: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 30: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 31: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 32: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 33: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 34: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 35: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 36: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 37: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 38: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d blk12x6-openmpi replay 39: TIMEOUT matched=True symptom=True; control TIMEOUT -> inconclusive
+superlu3d blk12x6-openmpi replay 40: TIMEOUT matched=True symptom=True; control FINISHED -> confirmed
+superlu3d g20-openmpi bug plain - run 1: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 1: FINISHED 9.0 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 1: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 2: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 2: FINISHED 9.4 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 2: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 3: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 3: FINISHED 3.2 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 3: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 4: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 4: FINISHED 3.9 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 4: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 5: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 5: FINISHED 7.2 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 5: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 6: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 6: FINISHED 1.4 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 6: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 7: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 7: FINISHED 3.2 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 7: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 8: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 8: FINISHED 7.2 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 8: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 9: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 9: FINISHED 4.1 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 9: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 10: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 10: FINISHED 6.4 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 10: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 11: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 11: FINISHED 3.3 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 11: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 12: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 12: FINISHED 7.4 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 12: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 13: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 13: FINISHED 9.4 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 13: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 14: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 14: FINISHED 0.7 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 14: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 15: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 15: FINISHED 0.8 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 15: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 16: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 16: FINISHED 10.0 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 16: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 17: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 17: FINISHED 9.1 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 17: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 18: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 18: FINISHED 10.0 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 18: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi bug plain - run 19: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 19: FINISHED 3.9 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 19: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 20: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 20: FINISHED 3.4 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 20: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 21: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 21: FINISHED 7.4 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 21: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi bug plain - run 22: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 22: FINISHED 14.0 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 22: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi bug plain - run 23: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 23: FINISHED 1.2 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 23: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 24: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 24: FINISHED 5.9 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 24: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 25: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 25: FINISHED 7.8 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 25: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 26: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 26: FINISHED 15.1 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 26: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 27: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 27: FINISHED 1.5 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 27: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 28: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 28: FINISHED 3.5 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 28: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 29: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 29: FINISHED 7.5 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 29: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 30: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 30: FINISHED 4.3 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 30: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 31: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 31: FINISHED 8.4 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 31: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 32: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 32: FINISHED 10.6 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 32: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi bug plain - run 33: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 33: FINISHED 7.2 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 33: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 34: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 34: FINISHED 12.9 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 34: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 35: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 35: FINISHED 7.3 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 35: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi bug plain - run 36: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 36: FINISHED 6.4 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 36: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi bug plain - run 37: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 37: FINISHED 0.7 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 37: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 38: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 38: FINISHED 7.3 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 38: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug plain - run 39: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 39: FINISHED 7.4 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 39: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi bug plain - run 40: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi bug delays D50 run 40: FINISHED 12.9 s ok -> missed
+superlu3d g20-openmpi bug stretto traced run 40: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi fix plain - run 1: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 1: FINISHED 9.0 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 1: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 2: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 2: FINISHED 9.4 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 2: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 3: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 3: FINISHED 3.2 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 3: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 4: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 4: FINISHED 3.9 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 4: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi fix plain - run 5: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 5: FINISHED 7.2 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 5: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 6: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 6: FINISHED 1.4 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 6: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 7: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 7: FINISHED 3.2 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 7: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi fix plain - run 8: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 8: FINISHED 7.2 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 8: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 9: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 9: FINISHED 4.1 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 9: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 10: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 10: FINISHED 6.4 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 10: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 11: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 11: FINISHED 3.3 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 11: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 12: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 12: FINISHED 7.4 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 12: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 13: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 13: FINISHED 9.4 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 13: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 14: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 14: FINISHED 0.7 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 14: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 15: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 15: FINISHED 0.8 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 15: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 16: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 16: FINISHED 10.0 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 16: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi fix plain - run 17: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 17: FINISHED 9.1 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 17: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 18: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 18: FINISHED 10.0 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 18: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 19: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 19: FINISHED 3.9 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 19: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 20: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 20: FINISHED 3.5 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 20: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 21: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 21: FINISHED 7.4 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 21: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 22: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 22: FINISHED 14.0 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 22: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi fix plain - run 23: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 23: FINISHED 1.3 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 23: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 24: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 24: FINISHED 6.0 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 24: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 25: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 25: FINISHED 7.9 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 25: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 26: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 26: FINISHED 15.1 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 26: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 27: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 27: FINISHED 1.5 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 27: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 28: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 28: FINISHED 3.6 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 28: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi fix plain - run 29: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 29: FINISHED 7.5 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 29: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi fix plain - run 30: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 30: FINISHED 4.3 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 30: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi fix plain - run 31: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 31: FINISHED 8.4 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 31: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 32: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 32: FINISHED 10.5 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 32: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 33: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 33: FINISHED 7.2 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 33: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 34: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 34: FINISHED 12.9 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 34: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 35: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 35: FINISHED 7.4 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 35: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi fix plain - run 36: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 36: FINISHED 6.4 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 36: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 37: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 37: FINISHED 0.7 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 37: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 38: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 38: FINISHED 7.3 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 38: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix plain - run 39: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 39: FINISHED 7.4 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 39: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi fix plain - run 40: FINISHED 0.6 s ok -> missed
+superlu3d g20-openmpi fix delays D50 run 40: FINISHED 12.9 s ok -> missed
+superlu3d g20-openmpi fix stretto traced run 40: FINISHED 0.5 s ok -> missed
+superlu3d g20-openmpi: 40 traces, 0 findings, 0 distinct alternatives, 0 to replay

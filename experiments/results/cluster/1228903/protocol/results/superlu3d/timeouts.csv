@@ -1,0 +1,4 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+superlu3d,blk8x10-openmpi,delays,D50,10,8.7,87,0,FINISHED=10,ab9b27f,
+superlu3d,blk8x10-openmpi,plain,-,10,0.6,30,0,FINISHED=10,ab9b27f,
+superlu3d,blk8x10-openmpi,stretto,traced,10,0.5,30,0,FINISHED=10,ab9b27f,

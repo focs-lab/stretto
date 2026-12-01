@@ -1,0 +1,13 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+superlu3d,blk12x6-mpich,delays,D50,10,12.6,126,0,FINISHED=10,ab9b27f,
+superlu3d,blk12x6-mpich,plain,-,10,0.3,30,0,FINISHED=10,ab9b27f,
+superlu3d,blk12x6-mpich,stretto,traced,10,0.3,30,0,FINISHED=10,ab9b27f,
+superlu3d,g20-mpich,delays,D50,10,9.1,91,0,FINISHED=10,ab9b27f,
+superlu3d,g20-mpich,plain,-,10,0.3,30,0,FINISHED=10,ab9b27f,
+superlu3d,g20-mpich,stretto,traced,10,0.3,30,0,FINISHED=10,ab9b27f,
+superlu3d,mhd3200b-mpich,delays,D50,10,276.6,2766,0,FINISHED=10,ab9b27f,
+superlu3d,mhd3200b-mpich,plain,-,10,0.8,30,0,FINISHED=10,ab9b27f,
+superlu3d,mhd3200b-mpich,stretto,traced,10,0.8,30,0,FINISHED=10,ab9b27f,
+superlu3d,nos2-mpich,delays,D50,10,77.7,777,0,FINISHED=10,ab9b27f,
+superlu3d,nos2-mpich,plain,-,10,0.5,30,0,FINISHED=10,ab9b27f,
+superlu3d,nos2-mpich,stretto,traced,10,0.4,30,0,FINISHED=10,ab9b27f,

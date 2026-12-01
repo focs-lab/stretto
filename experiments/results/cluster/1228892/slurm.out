@@ -1,0 +1,321 @@
+job 1228892 on xcni[7-8], 4 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	pmi2 	pmix 	cray_shasta specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-30T05:00:44Z)
+xcni7 shared
+xcni8 shared
+== calibrate (2026-11-30T05:00:44Z)
+mfem332 np8 fix plain - run 1: FINISHED 0.7 s ok -> missed
+mfem332 np8 fix plain - run 2: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 3: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 4: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 5: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 6: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 7: FINISHED 0.6 s ok -> missed
+mfem332 np8 fix plain - run 8: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 9: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 10: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 1: FINISHED 3.1 s ok -> missed
+mfem332 np8 fix delays D50 run 2: FINISHED 2.9 s ok -> missed
+mfem332 np8 fix delays D50 run 3: FINISHED 1.9 s ok -> missed
+mfem332 np8 fix delays D50 run 4: FINISHED 4.0 s ok -> missed
+mfem332 np8 fix delays D50 run 5: FINISHED 2.4 s ok -> missed
+mfem332 np8 fix delays D50 run 6: FINISHED 2.3 s ok -> missed
+mfem332 np8 fix delays D50 run 7: FINISHED 4.7 s ok -> missed
+mfem332 np8 fix delays D50 run 8: FINISHED 2.0 s ok -> missed
+mfem332 np8 fix delays D50 run 9: FINISHED 3.6 s ok -> missed
+mfem332 np8 fix delays D50 run 10: FINISHED 3.2 s ok -> missed
+mfem332 np8 fix stretto traced run 1: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix stretto traced run 2: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix stretto traced run 3: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix stretto traced run 4: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix stretto traced run 5: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix stretto traced run 6: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix stretto traced run 7: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix stretto traced run 8: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix stretto traced run 9: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix stretto traced run 10: FINISHED 0.5 s ok -> missed
+mfem332 np8 delays D50: slowest 4.7 s -> T 47
+mfem332 np8 plain -: slowest 0.7 s -> T 30
+mfem332 np8 stretto traced: slowest 0.5 s -> T 30
+== subjects (2026-11-30T05:01:27Z)
+mfem332 np8 bug plain - run 1: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 1: MPI-ERROR:MPI_ERR_TRUNCATE 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 1: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 2: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 2: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 2: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug plain - run 3: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 3: FINISHED 1.9 s ok -> missed
+mfem332 np8 bug stretto traced run 3: FINISHED 0.6 s ok -> predicted
+mfem332 np8 bug plain - run 4: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 4: MPI-ERROR:MPI_ERR_TRUNCATE 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 4: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug plain - run 5: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 5: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 5: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 6: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 6: MPI-ERROR:MPI_ERR_TRUNCATE 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 6: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 7: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 7: APP-ERROR:1 2.6 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 7: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 8: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 8: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 8: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug plain - run 9: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 9: FINISHED 3.8 s ok -> missed
+mfem332 np8 bug stretto traced run 9: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 10: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 10: MPI-ERROR:MPI_ERR_TRUNCATE 1.6 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 10: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 11: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 11: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 11: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 12: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 12: APP-ERROR:1 2.6 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 12: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug plain - run 13: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 13: MPI-ERROR:MPI_ERR_TRUNCATE 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 13: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 14: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 14: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 14: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 15: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 15: MPI-ERROR:MPI_ERR_TRUNCATE 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 15: FINISHED 0.6 s ok -> predicted
+mfem332 np8 bug plain - run 16: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 16: MPI-ERROR:MPI_ERR_TRUNCATE 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 16: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 17: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 17: MPI-ERROR:MPI_ERR_TRUNCATE 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 17: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 18: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 18: MPI-ERROR:MPI_ERR_TRUNCATE 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 18: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug plain - run 19: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 19: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 19: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 20: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 20: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 20: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug plain - run 21: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 21: MPI-ERROR:MPI_ERR_TRUNCATE 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 21: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 22: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 22: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 22: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 23: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 23: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 23: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 24: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 24: MPI-ERROR:MPI_ERR_TRUNCATE 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 24: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 25: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 25: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 25: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 26: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 26: MPI-ERROR:MPI_ERR_TRUNCATE 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 26: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug plain - run 27: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 27: MPI-ERROR:MPI_ERR_TRUNCATE 1.6 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 27: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 28: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 28: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 28: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug plain - run 29: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 29: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 29: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 30: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 30: MPI-ERROR:MPI_ERR_TRUNCATE 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 30: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 31: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 31: MPI-ERROR:MPI_ERR_TRUNCATE 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 31: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 32: MPI-ERROR:MPI_ERR_TRUNCATE 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 32: MPI-ERROR:MPI_ERR_TRUNCATE 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 32: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 33: MPI-ERROR:MPI_ERR_TRUNCATE 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 33: APP-ERROR:1 2.7 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 33: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 34: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 34: MPI-ERROR:MPI_ERR_TRUNCATE 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 34: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 35: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 35: MPI-ERROR:MPI_ERR_TRUNCATE 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 35: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 36: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 36: APP-ERROR:1 2.7 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 36: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 37: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 37: APP-ERROR:1 2.5 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 37: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 38: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 38: MPI-ERROR:MPI_ERR_TRUNCATE 1.8 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 38: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 39: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 39: FINISHED 3.8 s ok -> missed
+mfem332 np8 bug stretto traced run 39: FINISHED 0.5 s ok -> predicted
+mfem332 np8 bug plain - run 40: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug delays D50 run 40: APP-ERROR:1 2.4 s no '(?s)mesh 1:[^\n]* ok.*mesh 2:[^\n]* ok' -> observed-reported
+mfem332 np8 bug stretto traced run 40: FINISHED 0.5 s ok -> predicted
+mfem332 np8 fix plain - run 1: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 1: FINISHED 3.2 s ok -> missed
+mfem332 np8 fix stretto traced run 1: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 2: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 2: FINISHED 2.9 s ok -> missed
+mfem332 np8 fix stretto traced run 2: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 3: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 3: FINISHED 1.9 s ok -> missed
+mfem332 np8 fix stretto traced run 3: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 4: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 4: FINISHED 4.0 s ok -> missed
+mfem332 np8 fix stretto traced run 4: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 5: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 5: FINISHED 2.5 s ok -> missed
+mfem332 np8 fix stretto traced run 5: FINISHED 0.6 s ok -> missed
+mfem332 np8 fix plain - run 6: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 6: FINISHED 2.4 s ok -> missed
+mfem332 np8 fix stretto traced run 6: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 7: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 7: FINISHED 4.6 s ok -> missed
+mfem332 np8 fix stretto traced run 7: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 8: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 8: FINISHED 2.0 s ok -> missed
+mfem332 np8 fix stretto traced run 8: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 9: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 9: FINISHED 3.6 s ok -> missed
+mfem332 np8 fix stretto traced run 9: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 10: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 10: FINISHED 3.2 s ok -> missed
+mfem332 np8 fix stretto traced run 10: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 11: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 11: FINISHED 3.3 s ok -> missed
+mfem332 np8 fix stretto traced run 11: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 12: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 12: FINISHED 2.8 s ok -> missed
+mfem332 np8 fix stretto traced run 12: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 13: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 13: FINISHED 3.1 s ok -> missed
+mfem332 np8 fix stretto traced run 13: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 14: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 14: FINISHED 2.3 s ok -> missed
+mfem332 np8 fix stretto traced run 14: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 15: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 15: FINISHED 2.6 s ok -> missed
+mfem332 np8 fix stretto traced run 15: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 16: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 16: FINISHED 1.4 s ok -> missed
+mfem332 np8 fix stretto traced run 16: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 17: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 17: FINISHED 2.7 s ok -> missed
+mfem332 np8 fix stretto traced run 17: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 18: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 18: FINISHED 3.0 s ok -> missed
+mfem332 np8 fix stretto traced run 18: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 19: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 19: FINISHED 3.1 s ok -> missed
+mfem332 np8 fix stretto traced run 19: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 20: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 20: FINISHED 3.3 s ok -> missed
+mfem332 np8 fix stretto traced run 20: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 21: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 21: FINISHED 3.1 s ok -> missed
+mfem332 np8 fix stretto traced run 21: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 22: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 22: FINISHED 3.1 s ok -> missed
+mfem332 np8 fix stretto traced run 22: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 23: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 23: FINISHED 2.7 s ok -> missed
+mfem332 np8 fix stretto traced run 23: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 24: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 24: FINISHED 2.2 s ok -> missed
+mfem332 np8 fix stretto traced run 24: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 25: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 25: FINISHED 4.3 s ok -> missed
+mfem332 np8 fix stretto traced run 25: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 26: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 26: FINISHED 3.9 s ok -> missed
+mfem332 np8 fix stretto traced run 26: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 27: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 27: FINISHED 2.5 s ok -> missed
+mfem332 np8 fix stretto traced run 27: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 28: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 28: FINISHED 2.8 s ok -> missed
+mfem332 np8 fix stretto traced run 28: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 29: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 29: FINISHED 4.6 s ok -> missed
+mfem332 np8 fix stretto traced run 29: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 30: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 30: FINISHED 2.5 s ok -> missed
+mfem332 np8 fix stretto traced run 30: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 31: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 31: FINISHED 2.2 s ok -> missed
+mfem332 np8 fix stretto traced run 31: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 32: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 32: FINISHED 2.5 s ok -> missed
+mfem332 np8 fix stretto traced run 32: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 33: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 33: FINISHED 3.5 s ok -> missed
+mfem332 np8 fix stretto traced run 33: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 34: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 34: FINISHED 2.8 s ok -> missed
+mfem332 np8 fix stretto traced run 34: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 35: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 35: FINISHED 2.8 s ok -> missed
+mfem332 np8 fix stretto traced run 35: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 36: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 36: FINISHED 4.5 s ok -> missed
+mfem332 np8 fix stretto traced run 36: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 37: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 37: FINISHED 2.7 s ok -> missed
+mfem332 np8 fix stretto traced run 37: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 38: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 38: FINISHED 4.0 s ok -> missed
+mfem332 np8 fix stretto traced run 38: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 39: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 39: FINISHED 3.6 s ok -> missed
+mfem332 np8 fix stretto traced run 39: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix plain - run 40: FINISHED 0.5 s ok -> missed
+mfem332 np8 fix delays D50 run 40: FINISHED 2.9 s ok -> missed
+mfem332 np8 fix stretto traced run 40: FINISHED 0.5 s ok -> missed
+mfem332 np8: 40 traces, 426 findings, 274 distinct alternatives, 40 to replay
+mfem332 np8 replay 1: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 2: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 3: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control APP-ERROR:1 -> inconclusive
+mfem332 np8 replay 4: APP-ERROR:1 matched=True symptom=True; control APP-ERROR:1 -> inconclusive
+mfem332 np8 replay 5: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 6: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 7: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 8: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control APP-ERROR:1 -> inconclusive
+mfem332 np8 replay 9: APP-ERROR:1 matched=True symptom=True; control APP-ERROR:1 -> inconclusive
+mfem332 np8 replay 10: APP-ERROR:1 matched=True symptom=True; control APP-ERROR:1 -> inconclusive
+mfem332 np8 replay 11: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 12: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 13: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 14: APP-ERROR:1 matched=True symptom=True; control APP-ERROR:1 -> inconclusive
+mfem332 np8 replay 15: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 16: APP-ERROR:1 matched=True symptom=True; control APP-ERROR:1 -> inconclusive
+mfem332 np8 replay 17: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 18: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 19: APP-ERROR:1 matched=True symptom=True; control APP-ERROR:1 -> inconclusive
+mfem332 np8 replay 20: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 21: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 22: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 23: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 24: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 25: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control APP-ERROR:1 -> inconclusive
+mfem332 np8 replay 26: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control APP-ERROR:1 -> inconclusive
+mfem332 np8 replay 27: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control APP-ERROR:1 -> inconclusive
+mfem332 np8 replay 28: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 29: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control APP-ERROR:1 -> inconclusive
+mfem332 np8 replay 30: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 31: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 32: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 33: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 34: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 35: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 36: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 37: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 38: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 39: MPI-ERROR:MPI_ERR_TRUNCATE matched=True symptom=True; control FINISHED -> confirmed
+mfem332 np8 replay 40: APP-ERROR:1 matched=True symptom=True; control FINISHED -> confirmed
