@@ -4364,7 +4364,53 @@ def campaign() -> str:
     out += _camp_applications(C, kept)
     out += [""] + _camp_threads(C)
     out += [""] + _camp_suites(C)
+    out += [""] + _camp_overhead(C)
     return "\n".join(out) + "\n"
+
+
+def _camp_overhead(C, least: float = 1.0) -> list:
+    """The tracer's cost on the applications: per configuration and version, the median wall time of
+    Stretto's traced runs against that of the plain runs, over the configurations whose plain median
+    lasts at least `least` seconds (shorter ones are the launcher's start-up at the times' 0.1 s
+    resolution), and the median analysis time per traced run."""
+    ratios, analyses = [], []
+    for subj, _, _ in C.BUGS:
+        med = {}
+        for block in ("plain", "stretto-traced"):
+            by = collections.defaultdict(list)
+            for r in C.read(f"{subj}/{block}"):
+                if r["result"] == "FINISHED" and r["seconds"]:
+                    by[(r["config"], r["version"])].append(float(r["seconds"]))
+                if block == "stretto-traced" and r["detail"].startswith("{"):
+                    a = json.loads(r["detail"]).get("analyse_s")
+                    if a is not None:
+                        analyses.append((subj, r["config"], r["version"], float(a)))
+            med[block] = {k: statistics.median(v) for k, v in by.items()}
+        for k, p in med["plain"].items():
+            t = med["stretto-traced"].get(k)
+            if t is not None and p >= least:
+                ratios.append((t / p, subj, *k))
+    if not ratios:
+        return []
+    ratios.sort()
+    per = collections.defaultdict(list)
+    for subj, cfg, ver, a in analyses:
+        per[(subj, cfg, ver)].append(a)
+    amed = sorted((statistics.median(v), k) for k, v in per.items())
+    num("CampOverheadConfigs", len(ratios))
+    num("CampOverheadMin", f"{ratios[0][0]:.2f}")
+    num("CampOverheadMax", f"{ratios[-1][0]:.2f}")
+    num("CampAnalyseMedianMax", f"{amed[-1][0]:.0f}")
+    num("CampAnalyseUnderSecond", sum(1 for a, _ in amed if a < 1))
+    num("CampAnalyseConfigs", len(amed))
+    return ["### The tracer's cost on the applications", "",
+            f"Median wall time of Stretto's traced runs over that of the plain runs, per configuration and version, where the",
+            f"plain median lasts at least {least:g} s ({len(ratios)} of them; the others are the launcher's start-up): "
+            f"{ratios[0][0]:.2f} to {ratios[-1][0]:.2f} "
+            f"(the greatest {ratios[-1][1]} {ratios[-1][2]}, {ratios[-1][3]}). Runs shared the machine, on disjoint processors "
+            "(RULE.md Section 1). Median analysis time per traced run: under a second in "
+            f"{sum(1 for a, _ in amed if a < 1)} of {len(amed)} configurations and versions, at most {amed[-1][0]:.0f} s "
+            f"({' '.join(amed[-1][1])}).", ""]
 
 
 def cluster_vs_campaign() -> str:

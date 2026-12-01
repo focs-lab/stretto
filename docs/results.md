@@ -3131,6 +3131,12 @@ Sign tests on the labelled errors, Stretto's first pass against each other tool'
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 9 only Stretto, 10 only the other, p = 1; DelaysBudget: 14 only Stretto, 12 only the other, p = 0.85; NinjaRandomBudget: 14 only Stretto, 10 only the other, p = 0.54; over the passes, Must: paired permutation p = 0.78 (18 labelled errors more often with Stretto, 15 less); over the passes, Delays: paired permutation p = 0.37 (18 labelled errors more often with Stretto, 12 less); MUST's first pass and the delays' budget together find 28; Stretto's first pass finds 20, 8 of them found by neither.
 
 
+### The tracer's cost on the applications
+
+Median wall time of Stretto's traced runs over that of the plain runs, per configuration and version, where the
+plain median lasts at least 1 s (22 of them; the others are the launcher's start-up): 1.00 to 1.07 (the greatest dealii np4, fix). Runs shared the machine, on disjoint processors (RULE.md Section 1). Median analysis time per traced run: under a second in 46 of 68 configurations and versions, at most 1875 s (npbmg np32 bug).
+
+
 ## E12b: the campaign on the cluster
 
 Each cluster job of the campaign's protocol (`experiments/cluster/submit-protocol.sh`, and step 3 of the first

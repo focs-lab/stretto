@@ -753,7 +753,8 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
 [docs/results.md](results.md), E12; the cluster's replication, E12b.
 
 - **What held.** Stretto reveals every application bug in nearly every traced run (MFEM's in 67 of
-  80, the others 73 to 320 of as many), with no finding on any fix. MBI: 61 of 65 at L1 in every
+  80, the others 73 to 320 of as many), with no finding on any fix. A traced run takes 1.00 to
+  1.07 times the plain one's wall time where that lasts a second or more (22 configurations). MBI: 61 of 65 at L1 in every
   pass, 65 of 65 with L2 by re-execution, no false report.
 - **What changed.** On MBI the lead over random delays with 30 runs per program is 12 against 4,
   p = 0.077, no longer significant. MPI-BugBench: Stretto and MUST score alike (212 and 213). On
