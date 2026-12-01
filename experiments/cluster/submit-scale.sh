@@ -12,6 +12,11 @@
 #   STEP3    1 (default): the step-3 runs on four nodes too; 0: not
 #   EARLIER  finished jobs whose results collect keeps as well (default: step 3's last three)
 #   ANALYSE_TIME  an analyse job's time limit (default 1-00:00:00; partition long allows 3 days)
+#   RUNS_FROM  analyse (and replay) traces an earlier runs job kept, with no build and no runs:
+#            "<runs job>:<counts>[:<replayed counts>] ...", e.g. "1218801:64,128:128 1225327:256";
+#            each entry is one analyse job of APPS (one application) at those counts, and a replays
+#            job at the replayed ones (default: all of them; "-": none). Implies STEP3=0, and
+#            collect keeps no earlier jobs unless EARLIER_RUNS_FROM names them
 #   DRY      1: print the sbatch commands, submit nothing (no --test-only checks either)
 #   EMULATE  1: the same chain on the two-node emulation (experiments/cluster/emulate/), at 4 and 8
 #            ranks on class S, with small jobs, the image's MPICH, and collect without git
@@ -22,6 +27,7 @@ APPS="${APPS:-hypre amg lu mg-bug mg-fix}"
 export NPS="${NPS:-16 32 64 128 256}"
 STEP3="${STEP3:-1}"
 EARLIER="${EARLIER:-1218019 1218021 1218022}"
+[ -z "${RUNS_FROM:-}" ] || { STEP3=0; EARLIER="${EARLIER_RUNS_FROM:-}"; }
 export MACHINE=soc-cluster RUNTIME=native LAUNCHER=mpirun
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "submit-scale.sh: the checkout has changes; commit or stash them" >&2; exit 1; }
 [ "${EMULATE:-0}" = 1 ] || [ "$(git rev-parse --abbrev-ref HEAD)" = cluster-runs ] \
@@ -75,8 +81,27 @@ if [ "${DRY:-0}" != 1 ]; then
     # a refusal half-way cancels what was submitted before it
     trap '[ ${#ids[@]} -gt 0 ] && scancel "${ids[@]}"; echo "submit-scale.sh: failed; cancelled ${ids[*]:-nothing}" >&2' ERR
 fi
-build=$(sub stretto-scale-build STEPS="setup scalebuild" -- "${O_BUILD[@]}")
-ids+=("$build"); echo "build      $build"
+if [ -n "${RUNS_FROM:-}" ]; then
+    set -- $APPS
+    [ $# = 1 ] || { echo "submit-scale.sh: RUNS_FROM takes one application in APPS" >&2; exit 1; }
+    app=$1; mem="${ANALYSE_MEM:-$(analyse_mem "$app")}"
+    for entry in $RUNS_FROM; do
+        IFS=: read -r runs nps rnps <<< "$entry"
+        nps=${nps//,/ }; rnps=${rnps:-$nps}; rnps=${rnps//,/ }
+        [ -d "$R/build/cluster/$runs" ] || { echo "submit-scale.sh: no build/cluster/$runs to analyse" >&2; exit 1; }
+        an=$(sub "stretto-scale-$app-analyse" APP="$app" NPS="$nps" STEPS="setup scaleanalyse" \
+             FROM="$R/build/cluster/$runs" -- "${O_ANALYSE[@]}" ${mem:+--mem "$mem"})
+        ids+=("$an")
+        if [ "$rnps" = - ]; then printf '%-10s from %s at %s: analyse %s\n' "$app" "$runs" "$nps" "$an"; continue; fi
+        rep=$(sub "stretto-scale-$app-replays" APP="$app" NPS="$rnps" STEPS="setup scalereplays" \
+              FROM="$R/build/cluster/$runs" PLAN="$R/build/cluster/$an" -- "${O_REPLAYS[@]}" --dependency=afterany:"$an")
+        ids+=("$rep"); printf '%-10s from %s at %s: analyse %s, replays %s at %s\n' "$app" "$runs" "$nps" "$an" "$rep" "$rnps"
+    done
+    APPS=""
+else
+    build=$(sub stretto-scale-build STEPS="setup scalebuild" -- "${O_BUILD[@]}")
+    ids+=("$build"); echo "build      $build"
+fi
 for app in $APPS; do
     runs=$(sub "stretto-scale-$app" APP="$app" STEPS="setup scaleruns" RUNS=5 -- "${O_RUNS[@]}" --dependency=afterok:"$build")
     ids+=("$runs")
