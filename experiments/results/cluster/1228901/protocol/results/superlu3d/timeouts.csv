@@ -1,0 +1,13 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+superlu3d,blk12x6-openmpi,delays,D50,10,12.8,128,0,FINISHED=10,ab9b27f,
+superlu3d,blk12x6-openmpi,plain,-,10,0.5,30,0,FINISHED=10,ab9b27f,
+superlu3d,blk12x6-openmpi,stretto,traced,10,0.5,30,0,FINISHED=10,ab9b27f,
+superlu3d,g20-openmpi,delays,D50,10,9.3,93,0,FINISHED=10,ab9b27f,
+superlu3d,g20-openmpi,plain,-,10,0.5,30,0,FINISHED=10,ab9b27f,
+superlu3d,g20-openmpi,stretto,traced,10,0.5,30,0,FINISHED=10,ab9b27f,
+superlu3d,mhd3200b-openmpi,delays,D50,10,276.9,2769,0,FINISHED=10,ab9b27f,
+superlu3d,mhd3200b-openmpi,plain,-,10,1.0,30,0,FINISHED=10,ab9b27f,
+superlu3d,mhd3200b-openmpi,stretto,traced,10,1.1,30,0,FINISHED=10,ab9b27f,
+superlu3d,nos2-openmpi,delays,D50,10,77.9,779,0,FINISHED=10,ab9b27f,
+superlu3d,nos2-openmpi,plain,-,10,0.6,30,0,FINISHED=10,ab9b27f,
+superlu3d,nos2-openmpi,stretto,traced,10,0.6,30,0,FINISHED=10,ab9b27f,

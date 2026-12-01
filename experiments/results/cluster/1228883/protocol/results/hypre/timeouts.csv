@@ -1,0 +1,4 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+hypre,np4,delays,D50,10,6.1,61,0,FINISHED=10,ab9b27f,
+hypre,np4,plain,-,10,0.4,30,0,FINISHED=10,ab9b27f,
+hypre,np4,stretto,traced,10,0.3,30,0,FINISHED=10,ab9b27f,

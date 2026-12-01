@@ -1,0 +1,81 @@
+subject,config,np,mpi,version,label,tool,setting,run,result,seconds,says,symptom,reported,failure,detail,host,cpus,jobs,timeout,seed,commit,superseded,outcome,nodes,ppn,map,scheduler,job
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,1,APP-ERROR:3,1.4,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,108,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,2,APP-ERROR:3,1.4,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,208,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,3,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,308,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,4,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,408,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,5,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,508,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,6,APP-ERROR:3,1.4,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,608,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,7,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,708,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,8,APP-ERROR:3,2.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,808,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,9,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,908,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,10,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,1008,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,11,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,1108,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,12,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,1208,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,13,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,1308,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,14,APP-ERROR:3,1.6,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,1408,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,15,APP-ERROR:3,1.6,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,1508,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,16,FINISHED,0.5,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,1608,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,17,APP-ERROR:3,3.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,1708,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,18,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,1808,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,19,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,1908,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,20,APP-ERROR:3,2.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,2008,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,21,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,2108,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,22,APP-ERROR:3,2.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,2208,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,23,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,2308,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,24,APP-ERROR:3,1.6,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,2408,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,25,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,2508,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,26,APP-ERROR:3,2.6,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,2608,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,27,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,2708,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,28,APP-ERROR:3,1.6,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,2808,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,29,APP-ERROR:3,1.6,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,2908,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,30,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,3008,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,31,APP-ERROR:3,1.6,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,3108,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,32,APP-ERROR:3,2.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,3208,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,33,APP-ERROR:3,1.4,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,3308,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,34,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,3408,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,35,APP-ERROR:3,2.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,3508,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,36,APP-ERROR:3,2.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,3608,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,37,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,3708,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,38,APP-ERROR:3,1.6,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,3808,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,39,APP-ERROR:3,1.4,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,3908,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,bug,3.3.5,delays,D50,40,APP-ERROR:3,1.5,no 'gather ok',True,True,,,soc-cluster,"0-1,64-65",1,30,4008,ab9b27f,,observed-reported,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,1,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,108,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,2,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,208,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,3,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,308,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,4,FINISHED,1.2,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,408,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,5,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,508,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,6,FINISHED,0.5,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,608,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,7,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,708,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,8,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,808,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,9,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,908,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,10,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,1008,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,11,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,1108,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,12,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,1208,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,13,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,1308,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,14,FINISHED,1.2,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,1408,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,15,FINISHED,1.2,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,1508,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,16,FINISHED,0.5,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,1608,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,17,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,1708,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,18,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,1808,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,19,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,1908,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,20,FINISHED,0.8,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,2008,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,21,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,2108,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,22,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,2208,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,23,FINISHED,0.8,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,2308,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,24,FINISHED,1.2,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,2408,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,25,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,2508,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,26,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,2608,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,27,FINISHED,0.8,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,2708,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,28,FINISHED,1.2,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,2808,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,29,FINISHED,1.2,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,2908,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,30,FINISHED,0.8,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,3008,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,31,FINISHED,1.2,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,3108,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,32,FINISHED,0.7,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,3208,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,33,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,3308,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,34,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,3408,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,35,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,3508,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,36,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,3608,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,37,FINISHED,0.7,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,3708,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,38,FINISHED,1.2,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,3808,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,39,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,3908,ab9b27f,,missed,2,4,block,slurm,1228889
+stempy,np8,8,openmpi,fix,3.3.6,delays,D50,40,FINISHED,0.6,ok,False,False,,,soc-cluster,"0-1,64-65",1,30,4008,ab9b27f,,missed,2,4,block,slurm,1228889

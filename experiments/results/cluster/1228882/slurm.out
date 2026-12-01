@@ -1,0 +1,321 @@
+job 1228882 on xcni[7-8], 16 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	pmi2 	pmix 	cray_shasta specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-30T05:00:16Z)
+xcni7 shared
+xcni8 shared
+== calibrate (2026-11-30T05:00:17Z)
+npbmg np32 fix plain - run 1: FINISHED 0.4 s ok -> missed
+npbmg np32 fix plain - run 2: FINISHED 0.4 s ok -> missed
+npbmg np32 fix plain - run 3: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 4: FINISHED 0.4 s ok -> missed
+npbmg np32 fix plain - run 5: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 6: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 7: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 8: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 9: FINISHED 0.4 s ok -> missed
+npbmg np32 fix plain - run 10: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 1: FINISHED 31.1 s ok -> missed
+npbmg np32 fix delays D50 run 2: FINISHED 31.1 s ok -> missed
+npbmg np32 fix delays D50 run 3: FINISHED 30.8 s ok -> missed
+npbmg np32 fix delays D50 run 4: FINISHED 42.0 s ok -> missed
+npbmg np32 fix delays D50 run 5: FINISHED 25.5 s ok -> missed
+npbmg np32 fix delays D50 run 6: FINISHED 30.4 s ok -> missed
+npbmg np32 fix delays D50 run 7: FINISHED 42.6 s ok -> missed
+npbmg np32 fix delays D50 run 8: FINISHED 45.9 s ok -> missed
+npbmg np32 fix delays D50 run 9: FINISHED 25.4 s ok -> missed
+npbmg np32 fix delays D50 run 10: FINISHED 30.4 s ok -> missed
+npbmg np32 fix stretto traced run 1: FINISHED 0.5 s ok -> missed
+npbmg np32 fix stretto traced run 2: FINISHED 0.5 s ok -> missed
+npbmg np32 fix stretto traced run 3: FINISHED 0.5 s ok -> missed
+npbmg np32 fix stretto traced run 4: FINISHED 0.5 s ok -> missed
+npbmg np32 fix stretto traced run 5: FINISHED 0.5 s ok -> missed
+npbmg np32 fix stretto traced run 6: FINISHED 0.5 s ok -> missed
+npbmg np32 fix stretto traced run 7: FINISHED 0.5 s ok -> missed
+npbmg np32 fix stretto traced run 8: FINISHED 0.5 s ok -> missed
+npbmg np32 fix stretto traced run 9: FINISHED 0.5 s ok -> missed
+npbmg np32 fix stretto traced run 10: FINISHED 0.5 s ok -> missed
+npbmg np32 delays D50: slowest 45.9 s -> T 459
+npbmg np32 plain -: slowest 0.5 s -> T 30
+npbmg np32 stretto traced: slowest 0.5 s -> T 30
+== subjects (2026-11-30T05:06:04Z)
+npbmg np32 bug plain - run 1: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 1: FINISHED 31.1 s ok -> missed
+npbmg np32 bug stretto traced run 1: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 2: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 2: FINISHED 30.9 s norm 0.530770736305E-04 -> observed-reported
+npbmg np32 bug stretto traced run 2: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 3: FINISHED 0.4 s ok -> missed
+npbmg np32 bug delays D50 run 3: FINISHED 30.7 s norm 0.530770736305E-04 -> observed-reported
+npbmg np32 bug stretto traced run 3: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 4: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 4: FINISHED 42.0 s ok -> missed
+npbmg np32 bug stretto traced run 4: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 5: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 5: FINISHED 25.4 s ok -> missed
+npbmg np32 bug stretto traced run 5: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 6: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 6: FINISHED 30.4 s norm 0.530757827750E-04 -> observed-reported
+npbmg np32 bug stretto traced run 6: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 7: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 7: FINISHED 42.6 s ok -> missed
+npbmg np32 bug stretto traced run 7: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 8: FINISHED 0.4 s norm 0.530773929254E-04 -> observed-reported
+npbmg np32 bug delays D50 run 8: FINISHED 45.9 s ok -> missed
+npbmg np32 bug stretto traced run 8: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 9: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 9: FINISHED 25.4 s ok -> missed
+npbmg np32 bug stretto traced run 9: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 10: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 10: FINISHED 30.4 s ok -> missed
+npbmg np32 bug stretto traced run 10: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 11: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 11: FINISHED 22.7 s ok -> missed
+npbmg np32 bug stretto traced run 11: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 12: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 12: FINISHED 30.1 s ok -> missed
+npbmg np32 bug stretto traced run 12: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 13: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 13: FINISHED 30.4 s ok -> missed
+npbmg np32 bug stretto traced run 13: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 14: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 14: FINISHED 45.9 s ok -> missed
+npbmg np32 bug stretto traced run 14: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 15: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 15: FINISHED 32.0 s norm 0.530771368237E-04 -> observed-reported
+npbmg np32 bug stretto traced run 15: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 16: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 16: FINISHED 41.3 s ok -> missed
+npbmg np32 bug stretto traced run 16: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 17: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 17: FINISHED 39.9 s ok -> missed
+npbmg np32 bug stretto traced run 17: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 18: FINISHED 0.4 s ok -> missed
+npbmg np32 bug delays D50 run 18: FINISHED 32.0 s ok -> missed
+npbmg np32 bug stretto traced run 18: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 19: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 19: FINISHED 29.7 s norm 0.530785870193E-04 -> observed-reported
+npbmg np32 bug stretto traced run 19: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 20: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 20: FINISHED 41.6 s ok -> missed
+npbmg np32 bug stretto traced run 20: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 21: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 21: FINISHED 45.9 s ok -> missed
+npbmg np32 bug stretto traced run 21: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 22: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 22: FINISHED 41.7 s norm 0.530785870193E-04 -> observed-reported
+npbmg np32 bug stretto traced run 22: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 23: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 23: FINISHED 45.9 s ok -> missed
+npbmg np32 bug stretto traced run 23: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 24: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 24: FINISHED 45.9 s norm 0.530760671464E-04 -> observed-reported
+npbmg np32 bug stretto traced run 24: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 25: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 25: FINISHED 24.0 s ok -> missed
+npbmg np32 bug stretto traced run 25: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 26: FINISHED 0.4 s ok -> missed
+npbmg np32 bug delays D50 run 26: FINISHED 32.0 s norm 0.530770761675E-04 -> observed-reported
+npbmg np32 bug stretto traced run 26: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 27: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 27: FINISHED 42.0 s norm 0.530768506464E-04 -> observed-reported
+npbmg np32 bug stretto traced run 27: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 28: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 28: FINISHED 45.9 s ok -> missed
+npbmg np32 bug stretto traced run 28: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 29: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 29: FINISHED 32.6 s ok -> missed
+npbmg np32 bug stretto traced run 29: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 30: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 30: FINISHED 32.0 s norm 0.530783998062E-04 -> observed-reported
+npbmg np32 bug stretto traced run 30: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 31: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 31: FINISHED 29.6 s ok -> missed
+npbmg np32 bug stretto traced run 31: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 32: FINISHED 0.5 s norm 0.530776688335E-04 -> observed-reported
+npbmg np32 bug delays D50 run 32: FINISHED 30.1 s norm 0.530772649152E-04 -> observed-reported
+npbmg np32 bug stretto traced run 32: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 33: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 33: FINISHED 45.9 s ok -> missed
+npbmg np32 bug stretto traced run 33: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 34: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 34: FINISHED 30.8 s ok -> missed
+npbmg np32 bug stretto traced run 34: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 35: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 35: FINISHED 32.6 s ok -> missed
+npbmg np32 bug stretto traced run 35: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 36: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 36: FINISHED 32.0 s ok -> missed
+npbmg np32 bug stretto traced run 36: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 37: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 37: FINISHED 29.8 s norm 0.530777918200E-04 -> observed-reported
+npbmg np32 bug stretto traced run 37: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 38: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 38: FINISHED 45.9 s ok -> missed
+npbmg np32 bug stretto traced run 38: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 39: FINISHED 0.4 s ok -> missed
+npbmg np32 bug delays D50 run 39: FINISHED 32.0 s ok -> missed
+npbmg np32 bug stretto traced run 39: FINISHED 0.5 s ok -> predicted
+npbmg np32 bug plain - run 40: FINISHED 0.5 s ok -> missed
+npbmg np32 bug delays D50 run 40: FINISHED 41.4 s ok -> missed
+npbmg np32 bug stretto traced run 40: FINISHED 0.5 s ok -> predicted
+npbmg np32 fix plain - run 1: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 1: FINISHED 31.1 s ok -> missed
+npbmg np32 fix stretto traced run 1: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 2: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 2: FINISHED 31.1 s ok -> missed
+npbmg np32 fix stretto traced run 2: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 3: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 3: FINISHED 30.7 s ok -> missed
+npbmg np32 fix stretto traced run 3: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 4: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 4: FINISHED 42.0 s ok -> missed
+npbmg np32 fix stretto traced run 4: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 5: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 5: FINISHED 25.4 s ok -> missed
+npbmg np32 fix stretto traced run 5: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 6: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 6: FINISHED 30.4 s ok -> missed
+npbmg np32 fix stretto traced run 6: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 7: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 7: FINISHED 42.6 s ok -> missed
+npbmg np32 fix stretto traced run 7: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 8: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 8: FINISHED 45.9 s ok -> missed
+npbmg np32 fix stretto traced run 8: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 9: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 9: FINISHED 25.4 s ok -> missed
+npbmg np32 fix stretto traced run 9: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 10: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 10: FINISHED 30.4 s ok -> missed
+npbmg np32 fix stretto traced run 10: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 11: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 11: FINISHED 22.7 s ok -> missed
+npbmg np32 fix stretto traced run 11: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 12: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 12: FINISHED 30.1 s ok -> missed
+npbmg np32 fix stretto traced run 12: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 13: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 13: FINISHED 30.4 s ok -> missed
+npbmg np32 fix stretto traced run 13: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 14: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 14: FINISHED 45.9 s ok -> missed
+npbmg np32 fix stretto traced run 14: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 15: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 15: FINISHED 32.0 s ok -> missed
+npbmg np32 fix stretto traced run 15: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 16: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 16: FINISHED 41.3 s ok -> missed
+npbmg np32 fix stretto traced run 16: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 17: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 17: FINISHED 39.9 s ok -> missed
+npbmg np32 fix stretto traced run 17: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 18: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 18: FINISHED 32.0 s ok -> missed
+npbmg np32 fix stretto traced run 18: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 19: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 19: FINISHED 29.7 s ok -> missed
+npbmg np32 fix stretto traced run 19: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 20: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 20: FINISHED 41.6 s ok -> missed
+npbmg np32 fix stretto traced run 20: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 21: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 21: FINISHED 45.9 s ok -> missed
+npbmg np32 fix stretto traced run 21: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 22: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 22: FINISHED 42.0 s ok -> missed
+npbmg np32 fix stretto traced run 22: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 23: FINISHED 0.6 s ok -> missed
+npbmg np32 fix delays D50 run 23: FINISHED 45.9 s ok -> missed
+npbmg np32 fix stretto traced run 23: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 24: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 24: FINISHED 45.9 s ok -> missed
+npbmg np32 fix stretto traced run 24: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 25: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 25: FINISHED 24.0 s ok -> missed
+npbmg np32 fix stretto traced run 25: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 26: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 26: FINISHED 32.0 s ok -> missed
+npbmg np32 fix stretto traced run 26: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 27: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 27: FINISHED 42.0 s ok -> missed
+npbmg np32 fix stretto traced run 27: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 28: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 28: FINISHED 45.9 s ok -> missed
+npbmg np32 fix stretto traced run 28: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 29: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 29: FINISHED 32.6 s ok -> missed
+npbmg np32 fix stretto traced run 29: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 30: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 30: FINISHED 32.0 s ok -> missed
+npbmg np32 fix stretto traced run 30: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 31: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 31: FINISHED 29.6 s ok -> missed
+npbmg np32 fix stretto traced run 31: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 32: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 32: FINISHED 30.1 s ok -> missed
+npbmg np32 fix stretto traced run 32: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 33: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 33: FINISHED 45.9 s ok -> missed
+npbmg np32 fix stretto traced run 33: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 34: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 34: FINISHED 30.8 s ok -> missed
+npbmg np32 fix stretto traced run 34: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 35: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 35: FINISHED 32.6 s ok -> missed
+npbmg np32 fix stretto traced run 35: FINISHED 0.4 s ok -> missed
+npbmg np32 fix plain - run 36: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 36: FINISHED 32.0 s ok -> missed
+npbmg np32 fix stretto traced run 36: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 37: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 37: FINISHED 29.8 s ok -> missed
+npbmg np32 fix stretto traced run 37: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 38: FINISHED 0.4 s ok -> missed
+npbmg np32 fix delays D50 run 38: FINISHED 45.9 s ok -> missed
+npbmg np32 fix stretto traced run 38: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 39: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 39: FINISHED 32.0 s ok -> missed
+npbmg np32 fix stretto traced run 39: FINISHED 0.5 s ok -> missed
+npbmg np32 fix plain - run 40: FINISHED 0.5 s ok -> missed
+npbmg np32 fix delays D50 run 40: FINISHED 41.4 s ok -> missed
+npbmg np32 fix stretto traced run 40: FINISHED 0.5 s ok -> missed
+npbmg np32: 40 traces, 12800 findings, 320 distinct alternatives, 40 to replay
+npbmg np32 replay 1: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 2: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 3: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 4: FINISHED matched=True symptom=False; control FINISHED -> not-confirmed
+npbmg np32 replay 5: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 6: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 7: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 8: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 9: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 10: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 11: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 12: FINISHED matched=True symptom=False; control FINISHED -> not-confirmed
+npbmg np32 replay 13: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 14: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 15: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 16: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 17: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 18: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 19: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 20: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 21: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 22: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 23: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 24: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 25: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 26: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 27: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 28: FINISHED matched=True symptom=False; control FINISHED -> not-confirmed
+npbmg np32 replay 29: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 30: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 31: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 32: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 33: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 34: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 35: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 36: FINISHED matched=True symptom=False; control FINISHED -> not-confirmed
+npbmg np32 replay 37: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 38: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 39: FINISHED matched=True symptom=True; control FINISHED -> confirmed
+npbmg np32 replay 40: FINISHED matched=True symptom=True; control FINISHED -> confirmed

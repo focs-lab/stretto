@@ -1,0 +1,284 @@
+job 1228888 on xcni[5-6], 2 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	cray_shasta 	pmix 	pmi2 specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-30T04:59:47Z)
+xcni5 shared
+xcni6 shared
+== calibrate (2026-11-30T04:59:48Z)
+stempy np4 fix plain - run 1: FINISHED 0.6 s ok -> missed
+stempy np4 fix plain - run 2: FINISHED 0.6 s ok -> missed
+stempy np4 fix plain - run 3: FINISHED 0.6 s ok -> missed
+stempy np4 fix plain - run 4: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 5: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 6: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 7: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 8: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 9: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 10: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 1: FINISHED 0.8 s ok -> missed
+stempy np4 fix delays D50 run 2: FINISHED 0.6 s ok -> missed
+stempy np4 fix delays D50 run 3: FINISHED 0.8 s ok -> missed
+stempy np4 fix delays D50 run 4: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 5: FINISHED 0.6 s ok -> missed
+stempy np4 fix delays D50 run 6: FINISHED 0.6 s ok -> missed
+stempy np4 fix delays D50 run 7: FINISHED 0.6 s ok -> missed
+stempy np4 fix delays D50 run 8: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 9: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 10: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 1: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 2: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 3: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 4: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 5: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 6: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 7: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 8: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 9: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 10: FINISHED 0.5 s ok -> missed
+stempy np4 delays D50: slowest 0.8 s -> T 30
+stempy np4 plain -: slowest 0.6 s -> T 30
+stempy np4 stretto traced: slowest 0.5 s -> T 30
+== subjects (2026-11-30T05:00:06Z)
+stempy np4 bug plain - run 1: FINISHED 0.5 s ok -> missed
+stempy np4 bug delays D50 run 1: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 1: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 2: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 2: FINISHED 0.6 s ok -> missed
+stempy np4 bug stretto traced run 2: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 3: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 3: FINISHED 0.8 s ok -> missed
+stempy np4 bug stretto traced run 3: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 4: FINISHED 0.5 s ok -> missed
+stempy np4 bug delays D50 run 4: FINISHED 0.5 s ok -> missed
+stempy np4 bug stretto traced run 4: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 5: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 5: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 5: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 6: APP-ERROR:3 1.4 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 6: FINISHED 0.6 s ok -> missed
+stempy np4 bug stretto traced run 6: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 7: APP-ERROR:3 2.4 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 7: FINISHED 0.5 s ok -> missed
+stempy np4 bug stretto traced run 7: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 8: APP-ERROR:3 2.4 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 8: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 8: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 9: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 9: FINISHED 0.5 s ok -> missed
+stempy np4 bug stretto traced run 9: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 10: FINISHED 0.5 s ok -> missed
+stempy np4 bug delays D50 run 10: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 10: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 11: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 11: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 11: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 12: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 12: APP-ERROR:3 1.4 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 12: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 13: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 13: FINISHED 0.6 s ok -> missed
+stempy np4 bug stretto traced run 13: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 14: APP-ERROR:3 1.4 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 14: FINISHED 0.8 s ok -> missed
+stempy np4 bug stretto traced run 14: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 15: APP-ERROR:3 1.4 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 15: FINISHED 0.6 s ok -> missed
+stempy np4 bug stretto traced run 15: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 16: APP-ERROR:3 2.4 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 16: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 16: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 17: APP-ERROR:3 1.4 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 17: APP-ERROR:3 1.6 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 17: FINISHED 0.6 s ok -> predicted
+stempy np4 bug plain - run 18: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 18: FINISHED 0.6 s ok -> missed
+stempy np4 bug stretto traced run 18: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 19: FINISHED 0.5 s ok -> missed
+stempy np4 bug delays D50 run 19: FINISHED 0.6 s ok -> missed
+stempy np4 bug stretto traced run 19: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 20: APP-ERROR:3 2.4 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 20: FINISHED 0.6 s ok -> missed
+stempy np4 bug stretto traced run 20: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 21: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 21: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 21: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 22: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 22: FINISHED 0.6 s ok -> missed
+stempy np4 bug stretto traced run 22: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 23: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 23: APP-ERROR:3 1.4 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 23: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 24: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 24: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 24: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 25: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 25: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 25: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 26: APP-ERROR:3 2.4 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 26: FINISHED 0.5 s ok -> missed
+stempy np4 bug stretto traced run 26: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 27: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 27: APP-ERROR:3 2.4 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 27: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 28: APP-ERROR:3 2.4 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 28: FINISHED 0.6 s ok -> missed
+stempy np4 bug stretto traced run 28: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 29: FINISHED 0.5 s ok -> missed
+stempy np4 bug delays D50 run 29: APP-ERROR:3 2.4 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 29: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 30: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 30: FINISHED 0.5 s ok -> missed
+stempy np4 bug stretto traced run 30: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 31: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 31: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 31: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 32: APP-ERROR:3 2.4 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 32: FINISHED 0.6 s ok -> missed
+stempy np4 bug stretto traced run 32: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 33: APP-ERROR:3 2.4 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 33: FINISHED 0.5 s ok -> missed
+stempy np4 bug stretto traced run 33: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 34: APP-ERROR:3 1.4 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 34: FINISHED 0.6 s ok -> missed
+stempy np4 bug stretto traced run 34: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 35: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 35: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 35: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 36: APP-ERROR:3 1.4 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 36: APP-ERROR:3 2.5 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 36: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 37: APP-ERROR:3 2.4 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 37: FINISHED 0.5 s ok -> missed
+stempy np4 bug stretto traced run 37: FINISHED 0.6 s ok -> predicted
+stempy np4 bug plain - run 38: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 38: FINISHED 0.6 s ok -> missed
+stempy np4 bug stretto traced run 38: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 39: APP-ERROR:3 3.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 39: FINISHED 0.5 s ok -> missed
+stempy np4 bug stretto traced run 39: FINISHED 0.5 s ok -> predicted
+stempy np4 bug plain - run 40: APP-ERROR:3 1.5 s no 'gather ok' -> observed-reported
+stempy np4 bug delays D50 run 40: APP-ERROR:3 2.4 s no 'gather ok' -> observed-reported
+stempy np4 bug stretto traced run 40: FINISHED 0.5 s ok -> predicted
+stempy np4 fix plain - run 1: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 1: FINISHED 0.8 s ok -> missed
+stempy np4 fix stretto traced run 1: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 2: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 2: FINISHED 0.6 s ok -> missed
+stempy np4 fix stretto traced run 2: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 3: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 3: FINISHED 0.8 s ok -> missed
+stempy np4 fix stretto traced run 3: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 4: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 4: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 4: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 5: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 5: FINISHED 0.6 s ok -> missed
+stempy np4 fix stretto traced run 5: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 6: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 6: FINISHED 0.6 s ok -> missed
+stempy np4 fix stretto traced run 6: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 7: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 7: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 7: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 8: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 8: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 8: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 9: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 9: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 9: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 10: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 10: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 10: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 11: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 11: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 11: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 12: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 12: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 12: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 13: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 13: FINISHED 0.6 s ok -> missed
+stempy np4 fix stretto traced run 13: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 14: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 14: FINISHED 0.8 s ok -> missed
+stempy np4 fix stretto traced run 14: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 15: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 15: FINISHED 0.6 s ok -> missed
+stempy np4 fix stretto traced run 15: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 16: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 16: FINISHED 0.6 s ok -> missed
+stempy np4 fix stretto traced run 16: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 17: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 17: FINISHED 0.8 s ok -> missed
+stempy np4 fix stretto traced run 17: FINISHED 0.6 s ok -> missed
+stempy np4 fix plain - run 18: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 18: FINISHED 0.6 s ok -> missed
+stempy np4 fix stretto traced run 18: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 19: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 19: FINISHED 0.6 s ok -> missed
+stempy np4 fix stretto traced run 19: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 20: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 20: FINISHED 0.6 s ok -> missed
+stempy np4 fix stretto traced run 20: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 21: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 21: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 21: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 22: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 22: FINISHED 0.6 s ok -> missed
+stempy np4 fix stretto traced run 22: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 23: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 23: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 23: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 24: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 24: FINISHED 0.6 s ok -> missed
+stempy np4 fix stretto traced run 24: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 25: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 25: FINISHED 0.7 s ok -> missed
+stempy np4 fix stretto traced run 25: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 26: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 26: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 26: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 27: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 27: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 27: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 28: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 28: FINISHED 0.6 s ok -> missed
+stempy np4 fix stretto traced run 28: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 29: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 29: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 29: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 30: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 30: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 30: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 31: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 31: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 31: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 32: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 32: FINISHED 0.6 s ok -> missed
+stempy np4 fix stretto traced run 32: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 33: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 33: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 33: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 34: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 34: FINISHED 0.6 s ok -> missed
+stempy np4 fix stretto traced run 34: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 35: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 35: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 35: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 36: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 36: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 36: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 37: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 37: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 37: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 38: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 38: FINISHED 0.6 s ok -> missed
+stempy np4 fix stretto traced run 38: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 39: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 39: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 39: FINISHED 0.5 s ok -> missed
+stempy np4 fix plain - run 40: FINISHED 0.5 s ok -> missed
+stempy np4 fix delays D50 run 40: FINISHED 0.5 s ok -> missed
+stempy np4 fix stretto traced run 40: FINISHED 0.5 s ok -> missed
+stempy np4: 40 traces, 120 findings, 3 distinct alternatives, 3 to replay
+stempy np4 replay 1: APP-ERROR:3 matched=True symptom=True; control FINISHED -> confirmed
+stempy np4 replay 2: APP-ERROR:3 matched=True symptom=True; control FINISHED -> confirmed
+stempy np4 replay 3: APP-ERROR:3 matched=True symptom=True; control FINISHED -> confirmed

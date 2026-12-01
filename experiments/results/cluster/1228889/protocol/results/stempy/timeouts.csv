@@ -1,0 +1,4 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+stempy,np8,delays,D50,10,1.2,30,0,FINISHED=10,ab9b27f,
+stempy,np8,plain,-,10,0.7,30,0,FINISHED=10,ab9b27f,
+stempy,np8,stretto,traced,10,0.6,30,0,FINISHED=10,ab9b27f,

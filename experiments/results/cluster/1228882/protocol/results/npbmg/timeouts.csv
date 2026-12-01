@@ -1,0 +1,4 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+npbmg,np32,delays,D50,10,45.9,459,0,FINISHED=10,ab9b27f,
+npbmg,np32,plain,-,10,0.5,30,0,FINISHED=10,ab9b27f,
+npbmg,np32,stretto,traced,10,0.5,30,0,FINISHED=10,ab9b27f,

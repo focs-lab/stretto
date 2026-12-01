@@ -1,0 +1,7 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+lammps,np8,delays,D50,10,15.9,159,0,FINISHED=10,ab9b27f,
+lammps,np8,plain,-,10,0.6,30,0,FINISHED=10,ab9b27f,
+lammps,np8,stretto,traced,10,0.6,30,0,FINISHED=10,ab9b27f,
+lammps,np8-eager0,delays,D50,10,16.0,160,0,FINISHED=10,ab9b27f,
+lammps,np8-eager0,plain,-,10,0.6,30,0,FINISHED=10,ab9b27f,
+lammps,np8-eager0,stretto,traced,10,0.6,30,0,FINISHED=10,ab9b27f,

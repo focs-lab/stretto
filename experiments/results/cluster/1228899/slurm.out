@@ -1,0 +1,6 @@
+job 1228899 on xcni6, 1 tasks per node; srun slurm 26.05.2
+MPI plugin types are... 	none 	pmix 	cray_shasta 	pmi2 specific pmix plugin versions available: pmix_v5 
+== setup (2026-11-30T04:59:31Z)
+xcni6 shared
+== buildsubjects (2026-11-30T04:59:31Z)
+superlu3d: ok (395 s)

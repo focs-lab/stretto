@@ -1,0 +1,4 @@
+subject,config,tool,setting,runs,slowest,T,capped,results,commit,cannot_run
+superlu3d,blk8x10-mpich,delays,D50,10,8.5,85,0,FINISHED=10,ab9b27f,
+superlu3d,blk8x10-mpich,plain,-,10,0.5,30,0,FINISHED=10,ab9b27f,
+superlu3d,blk8x10-mpich,stretto,traced,10,0.4,30,0,FINISHED=10,ab9b27f,
