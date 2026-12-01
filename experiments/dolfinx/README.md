@@ -108,10 +108,54 @@ with a listener whose cancel fails (does it check `MPI_Test_cancelled`, or drop 
 Which caller runs two NBX calls on one communicator with only a graph communicator's creation
 between them, and does anything else order them?
 
+## Verdicts (after the pre-registration, from reading the code at the sites)
+
+Read from 13:54 +08 (after a6b5435): `cpp/dolfinx/common/MPI.cpp:100-330` (the PCX and NBX
+consensus), the documentation of both in `MPI.h:115-205`, the callers of
+`compute_graph_edges_nbx` and `_pcx` (by `grep`), `io/utils.h:60-330`
+(`distribute_entity_data`) and `MPI.h:500-780` (the post-office exchange). Line numbers are those
+of a7b1840.
+
+| # | Verdict | Why |
+|---|---|---|
+| D1-D4 | harmless by design | `nbx_consensus_rounds` (`MPI.cpp:179-290`) posts one `Irecv(MPI_ANY_SOURCE, tag)` listener per edge set, sends `MPI_Issend`s, drains the listener with `MPI_Test` (pushing each `MPI_SOURCE` and reposting, `:236`), and starts its `MPI_Ibarrier` once all its `Issend`s have completed: the result is the set of senders, whatever order they arrive in. The documentation says the order is not deterministic (`MPI.h:160`); callers that need an order sort (`io/utils.h:181,284`, `graph/sfc.cpp:107`), the others use the one list for both the graph communicator and their buffers |
+| D5 | harmless by design | `compute_graph_edges_pcx` (`MPI.cpp:103-165`) counts its in-edges with an `MPI_Ireduce_scatter_block` and then takes exactly that many messages with `MPI_Recv(MPI_ANY_SOURCE, consensus_pcx)`, recording their sources; within one call the order does not matter (documented, `MPI.h:134`) |
+| the lead | latent under the MPI standard, not reachable with Open MPI 4.1.6 or MPICH 4.2.0; no bug confirmed | the code checks the cancelled listener (`MPI.cpp:271-287`): when `MPI_Test_cancelled` says the cancel failed, the message's source is recorded as an in-edge of the current call. Within one call that is right (an `Issend` matched by the posted listener completes at its sender, who may reach the barrier before this rank tests the listener again). A message of the next call reaches the listener only if the next call's `Issend` can be issued before this rank's `MPI_Cancel`. In the shipped programs that needs exactly one pattern: two NBX calls on one communicator with the same tag separated by nothing but a graph communicator's creation and free, in `io::distribute_entity_data` (`io/utils.h`: `send_entities_to_postmaster`'s NBX at `:180`, its `MPI_Dist_graph_create_adjacent`, neighbourhood collectives at `:195-226` and `MPI_Comm_free`, then `indices_to_postoffice`'s NBX at `:283`, which `XDMFFile::read_meshtags` reaches; the traced pairs are those). There the steal would record the next call's sender as a source of the first call and drop it from the second, so the two graph communicators would disagree on their edges (erroneous neighbourhood collectives: a hang or wrong data). It needs `MPI_Dist_graph_create_adjacent` not to synchronise, which the standard allows (MPI 4.1 section 7.4) and neither MPI does: with `ctor_sync.c` (rank 0 of 3 enters an `MPI_Dist_graph_create_adjacent` of an empty graph 2 s late), the other ranks' calls take 2.0 s under Open MPI and MPICH alike, while `MPI_Comm_free` returns at once. The NBX documentation asks callers for "an implicit or explicit barrier before and after the call" or a tag of their own (`MPI.h:166-174`); these callers count the constructor as that implicit barrier. `MPI::distribute_to_postoffice` (`MPI.h:619-646`, an NBX followed by `postoffice_exchange`'s graph communicator) has the same shape, but no shipped program calls it twice in a row |
+
+**Forced replays** (`replay.sh`, 13:56-14:14 +08, [replay-openmpi.csv](replay-openmpi.csv)): 5
+alternatives sampled from each of six traces (`custom_kernel` at 3 and 4 ranks, `interpolation-io`
+at 3, `interpolation_different_meshes` at 3 and 4, the unit tests at 2), 30 in all (D1 18, D2 7,
+D3 2, D4 1, D5 2), each forced with the pins of its horizon and run with its control. 30 of 30
+replays took every pin, were runs of the program, and finished with exit status 0 (the unit
+tests: all 123 test cases pass), and so did their 30 controls. The sample of a 3-rank unit-test
+trace was cut by the disk guard during its re-analysis.
+
+Also by reading, not by the tool, and not run: `compute_graph_edges_pcx` sends its messages with
+`MPI_Isend` before it waits for its reduce-scatter, so in two calls in a row on one communicator a
+rank that finished the first call (its sends buffered) can send its second call's messages while
+another rank still receives the first call's, and that rank's `MPI_Recv(MPI_ANY_SOURCE)` can take
+one (a wrong set of in-edges in both calls). Every library caller creates a graph communicator
+right after the call (`graph/partition.cpp:441`, `graph/partitioners.cpp:137`, `graph/sfc.cpp:105`),
+the same implicit barrier; unlike the NBX, the PCX documentation (`MPI.h:115-145`) asks for no
+separation. A lead for a driver over the public API, not traced.
+
+## What the tool did here
+
+The first scan predicted nothing: neighbourhood collectives were outside the modelled fragment
+(db32b41 adds them). With them, the 12 306 alternatives the analysis reports are all within one
+exchange and harmless, which the forced replays confirm. The lead itself is out of the
+analysis's reach by design: a receive whose cancel succeeded in the run is withdrawn in every
+alternative, so the analysis never asks whether its cancel could fail; the happens-before survey
+(`cancel_race.py`) asked it, and the answer turns on the synchronisation of communicator
+constructors, which the analysis takes as a barrier (the sound direction for acceptance,
+docs/model.md section 2), so it could not have predicted the steal even with withdrawn receives
+as candidates. Both are recorded as limits in docs/findings.md.
+
 ## Files
 
 `Dockerfile`, `build.sh` (Basix, UFL, FFCx and DOLFINx with its tests and demos), `scan.sh` (the
 traced runs and their analyses), `scan_csv.py` (the runs and sites tables; also used for the
 other scans of this hunt), `alt_calls.py` (alternatives within or across exchanges),
-`cancel_race.py` (sends concurrent with a withdrawn listener's cancel), and the tables named
+`cancel_race.py` (sends concurrent with a withdrawn listener's cancel), `replay.sh` (forced
+replays), `ctor_sync.c` (does a graph communicator's creation synchronise), and the tables named
 above.
