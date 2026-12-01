@@ -5,7 +5,9 @@ from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from .horizon import closure_index, compute_cut, compute_cuts, witness_kept
-from .matching import Overlay, affected_ranks, build_graph, matching_order_ok
+from bisect import bisect_right
+
+from .matching import Overlay, affected_ranks, build_graph, match_node, matching_order_ok, send_blocks
 from .trace import Key, Trace
 
 
@@ -78,6 +80,95 @@ class _Horizon:
         if cyc:
             return Verdict(False, "constraint cycle", self.cut, cyc, self.hangs, self.issued, self.deprived)
         return Verdict(True, self.hang_text or "ok", self.cut, None, self.hangs, self.issued, self.deprived)
+
+
+def _acyclic_by_clocks(h: "_Horizon", B: Optional[int], ob, gkw: dict) -> bool:
+    """Is the constraint graph of horizon h at B (h.graph(B)) certainly acyclic, by the vector
+    clocks of the observed run's graph at a threshold B' <= B (ob, a fast.Observed), without
+    building it? False when that is not known; the caller then searches the graph.
+
+    For an alternative that changes one pair of the observed matching (a receive r that takes
+    send s), every edge of h's graph that is not an edge of the observed graph at B' is
+    incident to r's match node m. The others are edges of pairs of the observed matching,
+    which at B' has every rendezvous edge it has at B; dropped pairs (the one r had, the one
+    s had, those of receives rule 6 deprived) only remove edges; and the matching-order edges
+    of a pair depend on the pair alone, except that the match of the receive that takes a
+    message precedes those of later messages of its channel, which for s is now m. Chained
+    hubs of a scan renumber with its kept members but connect the same nodes. So a cycle of
+    h's graph passes through m (the observed graph is acyclic), and leaves it by an edge
+    m -> v and returns by an edge u -> m, v reaching u in h's graph without m, hence in the
+    observed graph: if for no pair (u, v) of m's predecessors and successors in h's graph
+    the clocks say that v reaches u, the graph is acyclic. The predecessors and successors
+    listed here include those of the graph (build_graph's edges at m, enumerated from the
+    same matching-order functions) and possibly more (nodes the horizon does not keep), which
+    can only make the answer False. A successor that is a match node is replaced by its
+    receive's issue, which precedes it and so reaches all it reaches. NPB MG's steals at
+    nonblocking receives had about 1.3 to 1.9 graph searches each (all acyclic), each
+    building the graph over the kept prefix."""
+    t, M = h.t, h.M
+    if gkw.get("extra_edges") or h.probe_alt or t.multi or t.withdrawn() or t.reserved_sends:
+        return False
+    if not isinstance(M, Overlay) or M.base is not t.observed or ob is None:
+        return False
+    if ob.B is not None and (B is None or ob.B > B):
+        return False
+    new = [(rk, sk) for rk, sk in M.changed.items() if t.observed.get(rk) != sk]
+    if len(new) != 1 or not ob.acyclic():
+        return False
+    (rk, sk), = new
+    r, s = t.recvs[rk], t.sends[sk]
+    if s.ready_mode or r.mrecv or r.cancelled:
+        return False
+    cut, issued = h.cut, h.issued
+    if r.idx >= cut[r.rank] or (s.idx >= cut[s.rank] and issued.get(s.rank) != s.idx):
+        return True                    # no match node: a subgraph of the observed graph
+    recv_of0 = t.fast_indexes().recv_of0
+    ins = [s.issue_node(), r.issue_node()]
+    ins += [match_node(x) for x in t.earlier_competitors(r, s)]
+    for s2 in t.earlier_sends(r, s):
+        x = recv_of0.get(s2.key)
+        if x is not None and x != rk:
+            ins.append(match_node(t.recvs[x]))
+    outs = [(r.rank, r.idx + 1, "i")] if r.blocking else [r.complete_node()]
+    if send_blocks(s, B):
+        outs.append(s.complete_node())
+    # matching order: m precedes the match of each later receive of r's rank of which r is an
+    # earlier competitor (r is the latest receive of its class posted before it), and of each
+    # receiver of a later message of s's channel of which s is the earlier send of its tag
+    # (s is the latest send of its tag issued before it)
+    cls = t._recv_class_idx.get((r.rank, r.comm, r.src, r.tag), [])
+    j = bisect_right(cls, r.idx)
+    last = cls[j] if j < len(cls) else None
+    for x in t.recvs_of(r.rank):
+        if x.idx <= r.idx or (last is not None and x.idx > last):
+            continue
+        xs = M.get(x.key)
+        if xs is not None and r in t.earlier_competitors(x, t.sends[xs]):
+            outs.append(match_node(x))
+    tl = t._send_tag_idx.get((s.rank, s.dst, s.comm, s.tag), [])
+    j = bisect_right(tl, s.idx)
+    last = tl[j] if j < len(tl) else None
+    for sx in t.sends_to(s.proc, s.dst, s.comm):
+        if sx.idx <= s.idx or (last is not None and sx.idx > last):
+            continue
+        x = recv_of0.get(sx.key)
+        if x is not None and x != rk and M.get(x) == sx.key and s in t.earlier_sends(t.recvs[x], sx):
+            outs.append(match_node(t.recvs[x]))
+    for p in t.probes.values():
+        if p.seen is not None and p.completed and p.rank in (r.rank, s.dst):
+            sp = t.sends[p.seen]
+            if r in t.earlier_competitors(p, sp) or s in t.earlier_sends(p, sp):
+                outs.append(p.complete_node())
+    m = match_node(r)
+    for v in outs:
+        if v is None or v == m:
+            continue
+        if v[2] == "m":
+            v = (v[0], v[1], "i")      # the receive's issue precedes its match node
+        for u in ins:
+            if u == v or ob.reaches(v, u):
+                return False
+    return True
 
 
 def _invalid(t: Trace, M: Dict[Key, Key]) -> Optional[str]:
@@ -185,7 +276,7 @@ def _judge(t: Trace, M: Dict[Key, Key], changed, mode: str, cut: Dict[int, int],
 
 
 def check_profile(t: Trace, M: Dict[Key, Key], changed, Bs: List[Optional[int]], mode: str = "L1",
-                  **kw) -> Dict[Optional[int], Verdict]:
+                  clocks=None, **kw) -> Dict[Optional[int], Verdict]:
     """check(t, M, changed, B, mode, **kw) at every threshold of Bs (ascending, None, infinity,
     last), with the work shared between thresholds: for an alternative judged at every
     breakpoint (one that theorem T2 does not cover), one closure and one graph search per run
@@ -211,6 +302,10 @@ def check_profile(t: Trace, M: Dict[Key, Key], changed, Bs: List[Optional[int]],
     threshold (horizon.compute_cuts: its work is that of one closure at the least), and the
     checks before the graph run once per horizon (_judge); MG's alternatives had about five
     horizons over 14 to 17 thresholds, and a closure at each threshold was most of their cost.
+    clocks, if given, maps a threshold B to the observed run's fast.Observed at B (the
+    report's, built once per threshold for every alternative): a graph that its vector clocks
+    show acyclic is not built (_acyclic_by_clocks). Each of MG's graph searches was acyclic,
+    and each was certified so by the clocks.
     The verdicts are check()'s, except that one at a cyclic threshold whose graph was not
     searched has no cycle (Verdict.cycle None); the profiles read only Verdict.feasible and,
     at B = None, Verdict.reason, and None is searched whenever it is cyclic."""
@@ -235,7 +330,10 @@ def check_profile(t: Trace, M: Dict[Key, Key], changed, Bs: List[Optional[int]],
 
             def cyclic(k: int) -> bool:
                 if k not in cyc:
-                    cyc[k] = h.graph(run[k], **gkw).find_cycle()
+                    if clocks is not None and _acyclic_by_clocks(h, run[k], clocks(run[k]), gkw):
+                        cyc[k] = None
+                    else:
+                        cyc[k] = h.graph(run[k], **gkw).find_cycle()
                 return bool(cyc[k])
 
             first = 0                                # the least acyclic threshold of the run

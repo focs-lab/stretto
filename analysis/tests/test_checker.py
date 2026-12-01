@@ -2874,6 +2874,41 @@ class C_CheckProfile(unittest.TestCase):
                             ("threads: verdict changes with B", 50)):
             self.assertGreater(shapes[what], least, (what, dict(shapes)))
 
+    def test_clock_prefilter(self):
+        """check_profile with the observed run's vector clocks at each threshold
+        (feasible._acyclic_by_clocks, as the report passes them): the verdicts of check() at
+        every threshold, and every graph the clocks call acyclic is acyclic (searched here)."""
+        from collections import Counter
+        from unittest import mock
+        import stretto.feasible as F
+        real = F._acyclic_by_clocks
+        n = Counter()
+
+        def clocked(h, B, ob, gkw):
+            ok = real(h, B, ob, gkw)
+            n["certified" if ok else "searched"] += 1
+            if ok:
+                self.assertIsNone(h.graph(B, **gkw).find_cycle(), (B, h.cut))
+            return ok
+
+        for i, t in enumerate(self.corpus()):
+            obs = {}
+
+            def at(B, t=t, obs=obs):
+                if B not in obs:
+                    obs[B] = fast.Observed(t, B)
+                return obs[B]
+
+            bps = breakpoints(t) + [None]
+            for a in candidates_full(t, at(None).reaches)[0]:
+                for floor in (0, len(bps) // 2):
+                    with mock.patch.object(F, "_acyclic_by_clocks", clocked):
+                        got = F.check_profile(t, a.M, a.changed, bps[floor:], "L1", clocks=at)
+                    for B in got:
+                        self.same(got[B], check(t, a.M, a.changed, B, "L1"), f"trace {i} {a.describe(t)} B={B}")
+        # on 1 Dec 2026: 5 562 graphs certified acyclic by the clocks, 5 100 searched
+        self.assertGreater(n["certified"], 2000, dict(n))
+
     def test_cost_on_many_thresholds(self):
         """The analysis of irecv_sizes_trace() judges each swap and each steal at a nonblocking
         receive over its 38 thresholds with a few closures and graph searches, and reports
@@ -2912,13 +2947,14 @@ class C_CheckProfile(unittest.TestCase):
         # (29 184); on 29 Oct 2026 it took 1 993 closures (an alternative's horizon changes
         # where its observed message, left without a receive, stops blocking) and 1 432 searches;
         # on 1 Dec 2026, one closure per profile continued over its thresholds
-        # (horizon.compute_cuts)
+        # (horizon.compute_cuts) and 138 searches, the others answered by the observed run's
+        # clocks (feasible._acyclic_by_clocks)
         self.assertEqual(calls["profiles"], len(alts))
         self.assertEqual(calls["closures"], len(alts))
-        self.assertLessEqual(calls["graphs"], 2 * len(alts))
+        self.assertLessEqual(calls["graphs"], len(alts) // 4)
         self.assertGreater(len(rep.findings), 100)
 
-        def per_threshold(t, M, changed, Bs, mode="L1", **kw):
+        def per_threshold(t, M, changed, Bs, mode="L1", clocks=None, **kw):
             return {B: check(t, M, changed, B, mode, **kw) for B in Bs}
 
         with mock.patch.object(R, "check_profile", per_threshold):

@@ -1195,7 +1195,7 @@ def _profiles_fast(t: Trace, alts, probes, waits, full: bool = False, reads=None
 
             def alt_h1(B, a=a, generic=generic):
                 if not generic:
-                    generic.update(check_profile(t, a.M, a.changed, bps[floor:], "L1"))
+                    generic.update(check_profile(t, a.M, a.changed, bps[floor:], "L1", clocks=at))
                 v = generic.get(B)
                 return v if v is not None else check(t, a.M, a.changed, B, "L1")
         else:
