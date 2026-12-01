@@ -303,6 +303,14 @@ replays behind these results (every MBI replay, samples of the application campa
 again under the tracer and each one's own trace judged as a run of the program without the
 pins: {t('nValidRuns')} of {t('nValidReplays')} are, and {t('nValidConfNew')} of the {t('nValidConfOld')} confirmations among them
 stand when a confirmation needs that too."""
+    verifiers = ""
+    if v("VerIspFound") is not None:     # E12c: the exhaustive verifiers through MBI's own scripts
+        verifiers = (f"\nMBI's own scripts run the exhaustive verifiers on the same programs: ISP 0.3.1 finds "
+                     f"{t('VerIspFound')} with {t('VerIspFP')} false reports (F1 {t('VerIspFOne')}), and F1 "
+                     f"{t('VerIspRestFOne')} on the {t('VerIspRestPrograms')} programs without MPI_Bsend or persistent "
+                     f"requests, which its wrappers lose; MPI-SV finds {t('VerMpisvFound')} with {t('VerMpisvFP')} "
+                     f"(F1 {t('VerMpisvFOne')}); CIVL 1.21, which has no MPI_Isend, MPI_Irecv or MPI_Wait, can judge "
+                     f"{t('VerCivlConclusive')} of them.")
     block = f"""<!-- results:begin -->
 <!-- Written by experiments/tables.py from experiments/results/; do not edit by hand. -->
 
@@ -322,7 +330,7 @@ pass, and {t('CampMBIStrettoLtwoFoundMin')} with L2 by re-execution, with no fal
 {t('CampMBIMustFoundMin')} to {t('CampMBIMustFoundMax')} per pass with {t('CampMBIMustFPMin')} false reports. Its
 lead over a run of delays and over MUST is significant; over delays with 30 runs per program it is
 {t('CampMBISignDelaysBudgetStretto')} errors against {t('CampMBISignDelaysBudgetOther')} (p = {t('CampMBISignDelaysBudgetP').replace(chr(92) + 'cdot10^{', 'e').rstrip('}')}),
-not significant. The earlier campaigns' details follow.
+not significant.{verifiers} The earlier campaigns' details follow.
 
 Every MBI error that stress testing never exposes ({t('nMBIStressPredMissed')} programs, the
 buffering-dependent deadlocks) is predicted from a run that finished. With Open MPI's eager limit

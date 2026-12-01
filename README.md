@@ -76,7 +76,8 @@ pass, and 65 with L2 by re-execution, with no false report; MUST finds
 48 to 56 per pass with 6 false reports. Its
 lead over a run of delays and over MUST is significant; over delays with 30 runs per program it is
 12 errors against 4 (p = 0.077),
-not significant. The earlier campaigns' details follow.
+not significant.
+MBI's own scripts run the exhaustive verifiers on the same programs: ISP 0.3.1 finds 62 with 5 false reports (F1 0.94), and F1 1.00 on the 97 programs without MPI_Bsend or persistent requests, which its wrappers lose; MPI-SV finds 34 with 12 (F1 0.61); CIVL 1.21, which has no MPI_Isend, MPI_Irecv or MPI_Wait, can judge 13 of them. The earlier campaigns' details follow.
 
 Every MBI error that stress testing never exposes (12 programs, the
 buffering-dependent deadlocks) is predicted from a run that finished. With Open MPI's eager limit

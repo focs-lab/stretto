@@ -3674,6 +3674,64 @@ Compared: 326 cells and 6 replay rows of 8 subjects in 23 jobs, 43 of the cells 
 | plain - | 1/35 | 0 | 2/280 | 2 | 0 | 0 |
 | stretto traced | 35/35 | 0 | 280/280 | 0 | 0 | 0 |
 
+## E12c: the exhaustive verifiers on MBI (ISP, CIVL, MPI-SV)
+
+ISP, CIVL and MPI-SV on the campaign's 115 MBI programs, each run once through MBI's own driver and tool script
+(MBI c065725, `MBI.py -c run`, its default timeout of 300 s per program, compilation included) and classified by
+MBI's code (`MBIutils.categorize`; `experiments/mbi/verifiers/`, whose README gives the images and where they
+differ from MBI's recipe). *Unsupported* is MBI's coverage class (a call the tool lacks, or a program that does
+not compile for it), *error* a tool failure or an output MBI's parser does not recognise. *Campaign*: errors found,
+false reports and F1 over all 115 programs as the campaign scores every tool (E12), a labelled error that is not
+found for any reason counting as missed. *Conclusive*: MBI's scoring, over the programs with a TP, TN, FP or FN
+verdict, with Stretto (one traced run, and with L2 by re-execution) on the same programs from the campaign's first
+pass, whose MBI verdicts are the same in every pass. Aislinn and McSimGrid were not run (README).
+Rows by code commit: cbb7bcf (345).
+
+| tool | version | found | false reports | F1, campaign | conclusive | unsupported | timeouts | errors | F1, conclusive | Stretto there | Stretto with L2 there |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ISP | 0.3.1 | 62 | 5 | 0.94 | 108 | 0 | 1 | 6 | 0.96 | 0.97 | 1.00 |
+| CIVL | 1.21_5476 | 5 | 0 | 0.14 | 13 | 102 | 0 | 0 | 0.77 | 0.93 | 1.00 |
+| MPI-SV | 1.0 | 34 | 12 | 0.61 | 111 | 4 | 0 | 0 | 0.62 | 0.97 | 1.00 |
+
+Stretto over the same 115 programs: 61 found, 0 false reports, F1 0.97; with L2 1.00; MUST 1.11.2's first pass 0.85.
+
+ISP 0.3.1 loses MPI_Bsend and persistent requests: a buffered send is not among its rank's transitions, so
+the receive has no match and ISP reports a deadlock; a persistent send fails in MPI_Start on a null request; a
+persistent receive is reported as a leak or hangs.
+On the 18 programs with such calls its classes do not follow the label (labelled erroneous: TP 6, error 3; correct: FP 5, error 3, timeout 1).
+On the other 97, ISP has 56 TP, 41 TN, 0 FP and 0 FN (F1 1.00); Stretto F1 0.96, with L2 1.00.
+Of the 4 labelled errors Stretto's traced run misses, ISP finds 4 and Stretto with L2 4.
+
+The classes by MBI's label:
+
+| label | programs | ISP | CIVL | MPI-SV |
+|---|---|---|---|---|
+| BufferingHazard | 12 | TP 12 | unsupported 9, FN 3 | TP 6, FN 6 |
+| CallMatching | 4 | TP 4 | unsupported 4 | FN 4 |
+| MessageRace | 34 | TP 34 | unsupported 30, TP 4 | TP 22, FN 10, unsupported 2 |
+| TagMatching | 15 | TP 12, error 3 | unsupported 14, TP 1 | FN 9, TP 6 |
+| OK | 50 | TN 41, FP 5, error 3, timeout 1 | unsupported 45, TN 5 | TN 36, FP 12, unsupported 2 |
+
+Conclusive verdicts that differ from Stretto's traced run (its first pass), with Stretto with L2 and MUST 1.11.2's
+first pass on the same programs (*reports*: an error):
+
+| tool | label | class | tool's verdict | Stretto | Stretto with L2 | MUST | programs |
+|---|---|---|---|---|---|---|---|
+| ISP | MessageRace | TP | MBI_MSG_RACE | - | reports | - | 4: `MessageRace_Irecv_Isend_nok`, `MessageRace_Irecv_Send_nok`, `MessageRace_Recv_Isend_nok`, `MessageRace_Recv_Send_nok` |
+| ISP | OK | FP | deadlock | - | - | - | 3: `ParamMatching_Tag_Bsend_Irecv_ok`, `ParamMatching_Tag_Bsend_Recv_init_ok`, `ParamMatching_Tag_Bsend_Recv_ok` |
+| ISP | OK | FP | resleak | - | - | - | 2: `ParamMatching_Tag_Isend_Recv_init_ok`, `ParamMatching_Tag_Send_Recv_init_ok` |
+| CIVL | MessageRace | TP | MBI_MSG_RACE | - | reports | - | 1: `MessageRace_Recv_Send_nok` |
+| CIVL | BufferingHazard | FN | OK | reports | reports | reports | 3: `P2PBuffering_Circular_Send_Recv_nok`, `P2PBuffering_SameProcess_Send_Recv_nok`, `P2PBuffering_Send_Recv_Send_Recv_nok` |
+| MPI-SV | CallMatching | FN | OK | reports | reports | - | 4: `CallOrdering_Probe_Irecv_Isend_nok`, `CallOrdering_Probe_Irecv_Send_nok`, `CallOrdering_Probe_Recv_Isend_nok`, `CallOrdering_Probe_Recv_Send_nok` |
+| MPI-SV | OK | FP | deadlock | - | - | reports | 6: `MessageRace_Allgather_Isend_Irecv_ok`, `MessageRace_Allgather_Send_Irecv_ok`, `MessageRace_Allgatherv_Isend_Irecv_ok`, `MessageRace_Allgatherv_Send_Irecv_ok`, `MessageRace_Allreduce_Isend_Irecv_ok`, `MessageRace_Allreduce_Send_Irecv_ok` |
+| MPI-SV | OK | FP | deadlock | - | - | - | 6: `MessageRace_Alltoall_Isend_Irecv_ok`, `MessageRace_Alltoall_Send_Irecv_ok`, `MessageRace_Alltoallv_Isend_Irecv_ok`, `MessageRace_Alltoallv_Send_Irecv_ok`, `MessageRace_Bcast_Isend_Irecv_ok`, `MessageRace_Bcast_Send_Irecv_ok` |
+| MPI-SV | MessageRace | FN | OK | reports | reports | - | 2: `MessageRace_Gather_Isend_Irecv_nok`, `MessageRace_Gather_Send_Irecv_nok` |
+| MPI-SV | MessageRace | FN | OK | reports | reports | reports | 4: `MessageRace_Scan_Isend_Irecv_nok`, `MessageRace_Scan_Send_Irecv_nok`, `MessageRace_Scatter_Isend_Irecv_nok`, `MessageRace_Scatter_Send_Irecv_nok` |
+| MPI-SV | BufferingHazard | FN | OK | reports | reports | reports | 6: `P2PBuffering_Circular_Send_Irecv_nok`, `P2PBuffering_Circular_Send_Recv_nok`, `P2PBuffering_SameProcess_Send_Irecv_nok`, `P2PBuffering_SameProcess_Send_Recv_nok`, `P2PBuffering_Send_Irecv_Send_Irecv_nok`, `P2PBuffering_Send_Recv_Send_Recv_nok` |
+| MPI-SV | TagMatching | FN | OK | reports | reports | reports | 9: `ParamMatching_Tag_Bsend_Irecv_nok`, `ParamMatching_Tag_Bsend_Recv_init_nok`, `ParamMatching_Tag_Bsend_Recv_nok`, `ParamMatching_Tag_Isend_Recv_init_nok`, `ParamMatching_Tag_Send_Recv_init_nok`, `ParamMatching_Tag_Send_init_Irecv_nok`, `ParamMatching_Tag_Send_init_Recv_init_nok`, `ParamMatching_Tag_Send_init_Recv_nok`, `ParamMatching_Tag_Ssend_Recv_init_nok` |
+
+Median seconds per program, timeouts left out (twelve batches at once, one physical core each; no timed leg): ISP 0.6, CIVL 7.5, MPI-SV 7.7.
+
 ## E13: reading the code with a language model (condition 3)
 
 Condition 3 of `experiments/llm/` (the source trees alone, no packet; scored by `tools/score.py` against

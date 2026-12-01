@@ -4757,6 +4757,131 @@ def cluster_vs_campaign() -> str:
     return "\n".join(out) + "\n"
 
 
+VERIFIERS = (("isp", "Isp", "ISP"), ("civl", "Civl", "CIVL"), ("mpisv", "Mpisv", "MPI-SV"))
+# the MPI calls whose ISP 0.3.1 wrappers lose the operation (E12c)
+ISP_LOST = {"MPI_Bsend", "MPI_Send_init", "MPI_Recv_init", "MPI_Ssend_init", "MPI_Bsend_init", "MPI_Rsend_init",
+            "MPI_Start", "MPI_Startall"}
+
+
+def _ver_f1(tp: int, fp: int, fn: int) -> float:
+    return 2 * tp / (2 * tp + fp + fn) if tp + fp + fn else 1.0
+
+
+def verifiers() -> str:
+    """E12c: the exhaustive verifiers ISP, CIVL and MPI-SV on the campaign's MBI programs, each
+    through MBI's own tool script with its 300 s timeout (experiments/mbi/verifiers: run.sh,
+    collect.py; results/mbi/verifiers.csv), next to Stretto's and MUST's first campaign pass on the
+    same programs. Two scores per tool: the campaign's, over all 115 programs, where a labelled error
+    that is not a TP is not found whatever the reason (campaign.confusion); and MBI's, over the
+    programs with a conclusive verdict only (TP, TN, FP, FN), against Stretto on the same programs.
+    Macros, with T in Isp, Civl, Mpisv: Ver<T>{Programs,Found,FP,FOne,Conclusive,Unsupported,Timeout,
+    Error,FOneConclusive,StrettoFOneConclusive,StrettoLtwoFOneConclusive}."""
+    import campaign as C
+    rs = rows(os.path.join(RES, "mbi", "verifiers.csv"))
+    if not rs:
+        return "## E12c: the exhaustive verifiers on MBI\n\n_no results_\n"
+
+    def first_pass(block):
+        return {C.program(r): r["outcome"] in C.REVEALED for r in C.passes(C.suite_rows("mbi", "openmpi", block, "stretto" if block.startswith("stretto") else "")).get(1, [])}
+    st, l2, must = first_pass("stretto-traced"), first_pass("stretto-L2"), first_pass("must-1.11.2")
+    label = {r["name"]: r["expect"] == "ERROR" for r in rs}
+
+    def on(found, names):
+        """tp, fp, fn of a campaign column on the given programs."""
+        tp = sum(1 for n in names if label[n] and found.get(n))
+        fp = sum(1 for n in names if not label[n] and found.get(n))
+        return tp, fp, sum(1 for n in names if label[n]) - tp
+
+    out = ["## E12c: the exhaustive verifiers on MBI (ISP, CIVL, MPI-SV)", "",
+           "ISP, CIVL and MPI-SV on the campaign's 115 MBI programs, each run once through MBI's own driver and tool script",
+           "(MBI c065725, `MBI.py -c run`, its default timeout of 300 s per program, compilation included) and classified by",
+           "MBI's code (`MBIutils.categorize`; `experiments/mbi/verifiers/`, whose README gives the images and where they",
+           "differ from MBI's recipe). *Unsupported* is MBI's coverage class (a call the tool lacks, or a program that does",
+           "not compile for it), *error* a tool failure or an output MBI's parser does not recognise. *Campaign*: errors found,",
+           "false reports and F1 over all 115 programs as the campaign scores every tool (E12), a labelled error that is not",
+           "found for any reason counting as missed. *Conclusive*: MBI's scoring, over the programs with a TP, TN, FP or FN",
+           "verdict, with Stretto (one traced run, and with L2 by re-execution) on the same programs from the campaign's first",
+           "pass, whose MBI verdicts are the same in every pass. Aislinn and McSimGrid were not run (README).",
+           f"Rows by code commit: {commits(rs)}.", "",
+           "| tool | version | found | false reports | F1, campaign | conclusive | unsupported | timeouts | errors | F1, conclusive | Stretto there | Stretto with L2 there |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    tp_s, fp_s, fn_s = on(st, list(label))
+    out_disagree = []
+    for tool, key, name in VERIFIERS:
+        t = [r for r in rs if r["tool"] == tool]
+        if not t:
+            continue
+        cls = collections.Counter(r["class"] for r in t)
+        tp, fp = cls["TP"], cls["FP"]
+        err = sum(1 for r in t if r["expect"] == "ERROR")
+        f1 = _ver_f1(tp, fp, err - tp)
+        conc = [r["name"] for r in t if r["class"] in ("TP", "TN", "FP", "FN")]
+        f1c = _ver_f1(tp, fp, cls["FN"])
+        s, s2 = _ver_f1(*on(st, conc)), _ver_f1(*on(l2, conc))
+        version = re.split(r" \(|,", t[0]["version"])[0].removeprefix(name).strip()
+        out.append(f"| {name} | {version} | {tp} | {fp} | {f1:.2f} | {len(conc)} | {cls['unsupported']} | {cls['timeout']} | "
+                   f"{cls['error']} | {f1c:.2f} | {s:.2f} | {s2:.2f} |")
+        for suffix, v in (("Programs", len(t)), ("Found", tp), ("FP", fp), ("FOne", f1), ("Conclusive", len(conc)),
+                          ("Unsupported", cls["unsupported"]), ("Timeout", cls["timeout"]), ("Error", cls["error"]),
+                          ("FOneConclusive", f1c), ("StrettoFOneConclusive", s), ("StrettoLtwoFOneConclusive", s2)):
+            num(f"Ver{key}{suffix}", v)
+        # where the tool and Stretto's traced run disagree on a conclusive verdict, grouped
+        groups = collections.defaultdict(list)
+        for r in t:
+            if r["class"] in ("TP", "TN", "FP", "FN") and (r["class"] in ("TP", "FP")) != bool(st.get(r["name"])):
+                yes = lambda col: "reports" if col.get(r["name"]) else "-"
+                groups[(name, r["detail"] or "OK", r["class"], r["outcome"], yes(st), yes(l2), yes(must))].append(r["name"])
+        out_disagree += [(*k, f"{len(v)}: {', '.join(f'`{n}`' for n in sorted(v))}") for k, v in groups.items()]
+    out += ["", f"Stretto over the same 115 programs: {tp_s} found, {fp_s} false reports, F1 {_ver_f1(tp_s, fp_s, fn_s):.2f}; "
+            f"with L2 {_ver_f1(*on(l2, list(label))):.2f}; MUST 1.11.2's first pass {_ver_f1(*on(must, list(label))):.2f}.", ""]
+    # ISP's wrappers lose MPI_Bsend (the send is not among the rank's transitions, so the receive has
+    # no match) and persistent requests (MPI_Start of a null request, a leaked one, or a hang): on
+    # those programs its verdict does not follow the label
+    isp = [r for r in rs if r["tool"] == "isp"]
+    if isp:
+        rest = [r for r in isp if not set(r["calls"].split()) & ISP_LOST]
+        cls = collections.Counter(r["class"] for r in rest)
+        names = [r["name"] for r in rest]
+        missed = {n for n in label if label[n] and not st.get(n)}
+        lost = {e: collections.Counter(r["class"] for r in isp if r not in rest and r["expect"] == e) for e in ("ERROR", "OK")}
+        f1r = _ver_f1(cls["TP"], cls["FP"], sum(label[n] for n in names) - cls["TP"])
+        num("VerIspRestPrograms", len(rest))
+        num("VerIspRestFOne", f1r)
+        num("VerIspRestStrettoFOne", _ver_f1(*on(st, names)))
+        out += ["ISP 0.3.1 loses MPI_Bsend and persistent requests: a buffered send is not among its rank's transitions, so",
+                "the receive has no match and ISP reports a deadlock; a persistent send fails in MPI_Start on a null request; a",
+                "persistent receive is reported as a leak or hangs.",
+                f"On the {len(isp) - len(rest)} programs with such calls its classes do not follow the label "
+                f"(labelled erroneous: {', '.join(f'{k} {v}' for k, v in lost['ERROR'].most_common())}; correct: "
+                f"{', '.join(f'{k} {v}' for k, v in lost['OK'].most_common())}).",
+                f"On the other {len(rest)}, ISP has {cls['TP']} TP, {cls['TN']} TN, {cls['FP']} FP and {cls['FN']} FN "
+                f"(F1 {f1r:.2f}); Stretto F1 {_ver_f1(*on(st, names)):.2f}, with L2 {_ver_f1(*on(l2, names)):.2f}.",
+                f"Of the {len(missed)} labelled errors Stretto's traced run misses, ISP finds "
+                f"{sum(1 for r in isp if r['name'] in missed and r['class'] == 'TP')} and Stretto with L2 "
+                f"{sum(1 for n in missed if l2.get(n))}.", ""]
+    # the classes by MBI's error kind
+    kinds = sorted({(r["expect"], r["detail"]) for r in rs}, key=lambda k: (k[0] != "ERROR", k[1]))
+    out += ["The classes by MBI's label:", "", "| label | programs | " + " | ".join(n for _, _, n in VERIFIERS) + " |",
+            "|---|---|" + "---|" * len(VERIFIERS)]
+    for e, d in kinds:
+        cells = []
+        for tool, _, _ in VERIFIERS:
+            c = collections.Counter(r["class"] for r in rs if r["tool"] == tool and (r["expect"], r["detail"]) == (e, d))
+            cells.append(", ".join(f"{k} {v}" for k, v in sorted(c.items(), key=lambda kv: -kv[1])))
+        n = len({r["name"] for r in rs if (r["expect"], r["detail"]) == (e, d)})
+        out.append(f"| {e if e == 'OK' else d} | {n} | " + " | ".join(cells) + " |")
+    if out_disagree:
+        out += ["", "Conclusive verdicts that differ from Stretto's traced run (its first pass), with Stretto with L2 and MUST 1.11.2's",
+                "first pass on the same programs (*reports*: an error):", "",
+                "| tool | label | class | tool's verdict | Stretto | Stretto with L2 | MUST | programs |", "|---|---|---|---|---|---|---|---|"]
+        out += [f"| {' | '.join(x)} |" for x in out_disagree]
+    t_med = {name: statistics.median(float(r["seconds"]) for r in rs if r["tool"] == tool and r["class"] != "timeout")
+             for tool, _, name in VERIFIERS if any(r["tool"] == tool for r in rs)}
+    out += ["", "Median seconds per program, timeouts left out (twelve batches at once, one physical core each; no timed leg): "
+            + ", ".join(f"{k} {v:.1f}" for k, v in t_med.items()) + "."]
+    return "\n".join(out) + "\n"
+
+
 def write_campaign_tex(gen: str) -> None:
     """experiments/generated/campcost.tex (the body of a table of what each tool reveals per run of
     each application bug, the campaign's replacement for tab:cost) and camprq2.tex (the suites'
@@ -5762,6 +5887,7 @@ def main():
            cluster(),
            campaign(),
            cluster_vs_campaign(),
+           verifiers(),
            "## E13: reading the code with a language model (condition 3)", "", llm_tree(),
            "## E14: synchronisation through atomics recorded (experiments/atomics)", "", atomics(),
            "## E15: the blind scans (Global Arrays, Smilei, Athena++, MADNESS, StarPU-MPI)", "", scans(),
