@@ -222,12 +222,12 @@ within 12 h at 256: each of its receives is a nonblocking wildcard, which the ge
 threshold; since 1 Dec the same analysis takes 45 s at 64 ranks on one host, with the same reports
 (`experiments/RUNBOOK.md`). AMG's took 7 423 s at 128 ranks. 12 of 250 runs did not finish, all at 128 or 256 ranks.
 
-The campaign on 2 or 3 nodes, every tool: 22 of 491 cells and 1 of 26 replay rows differ from one
+The campaign on 2 or 3 nodes, every tool: 23 of 515 cells and 1 of 30 replay rows differ from one
 machine's after Holm's correction (43 cells, in which the tool failed in most runs on either machine, are not
-tested), and no fixed version reveals anything. Stretto's traced runs predicted 954 of 1 123 bug
-runs there against 1 220 of 1 400, no cell differing, and the random delays none either. The
-difference is the nodes themselves: uninstrumented runs revealed 373 of 1 124 bug runs there against
-118 of 1 400 on one machine, higher in 10 cells (stempy, MFEM, Cabana, and SuperLU_DIST's
+tested), and no fixed version reveals anything. Stretto's traced runs predicted 1 101 of 1 283 bug
+runs there against 1 380 of 1 560, no cell differing, and the random delays none either. The
+difference is the nodes themselves: uninstrumented runs revealed 416 of 1 284 bug runs there against
+123 of 1 560 on one machine, higher in 11 cells (stempy, MFEM, Cabana, and SuperLU_DIST's
 new 3D-solve race in 14 to 38 of 40 runs), and NINJA's random noise 534 of 1 120 against
 372, higher in Cabana's cells, where the plain runs did not rise, and in stempy's, where they did. The one replay row lower on the nodes is SuperLU_DIST's
 blk8x10 under MPICH, whose controls hang there as its plain runs do ([docs/results.md](docs/results.md), E12b).

@@ -855,12 +855,13 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   wildcards and 1f findings for LU, AMG and HYPRE. AMG's replays at 128 ranks on two nodes left a
   probe pin unmatched in 3 of 10, where every replay up to 64 ranks matched. The campaign's protocol
   ran there for 8 subjects on 2 or 3 nodes, every tool (NINJA and MUST 1 Dec, plain, Stretto and
-  delays collect 1228904; MUST built natively, its release URL now a landing page): 22 of 491
-  cells and 1 of 26 replay rows differ after Holm's correction (43 cells where a tool failed in
+  delays collect 1228904; MUST built natively, its release URL now a landing page): 23 of 515
+  cells and 1 of 30 replay rows differ after Holm's correction (43 cells where a tool failed in
   most runs not tested), no fixed version revealing anything. Stretto's traced runs and the
-  random delays differ in no cell (Cabana at 4 ranks reported 32 of 40: 8 traced runs hung with
-  the bug unreported; its rerun 1233414 is running). The nodes themselves reveal more: plain runs show the bug in 373
-  of 1 124 bug runs against 118 of 1 400, higher in 10 cells, among them SuperLU_DIST's new 3D-solve
+  random delays differ in no cell (Cabana at 4 ranks reported 32 of 40, and its rerun
+  1233414 32 and 35 of 40, against 40 of 40 on one machine, not significant after Holm: 8, 8 and 5
+  traced runs hung while traced and their reports miss the bug's receive). The nodes themselves reveal more: plain runs show the bug in 416
+  of 1 284 bug runs against 123 of 1 560, higher in 11 cells, among them SuperLU_DIST's new 3D-solve
   race in 14 to 38 of 40 (0 to 3 on one machine), stempy 31 and 35 of 40 (0), MFEM at 8 ranks
   and Cabana. NINJA's gains follow the plain rates on stempy and SuperLU_DIST; on Cabana at 3
   ranks they do not (plain 1 of 40, NINJA 36 and 40, its no-noise check 10 of 10). NINJA's
