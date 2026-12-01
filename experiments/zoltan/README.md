@@ -76,8 +76,51 @@ receives, so that each rank waits in a send that only buffering completes; do th
 the library buffers nothing (an untraced run with the eager limit forced down), and does a send
 that cannot block (or a receive posted first) remove that?
 
+## Verdicts (after the pre-registration, from reading the code at the sites)
+
+Read from 15:01 +08 (after a45efd3): `src/Utilities/Communication/comm_exchange_sizes.c`,
+`comm_invert_map.c:55-170`, `src/par/par_median.c:590-655` (`Zoltan_RB_reduce`) and
+`src/par/par_tflops_special.c` (the binary exchanges). Line numbers are those of 6c620af.
+
+| # | Verdict | Why |
+|---|---|---|
+| Z1 | harmless by design | `Zoltan_Comm_Invert_Map` learns how many messages it gets (`MPI_Reduce`, `MPI_Scatter`), posts that many `MPI_Irecv(MPI_ANY_SOURCE, tag)` of one length each before it sends, and records each length with its status's source (`procs_from[i] = status.MPI_SOURCE`, `:154-158`): any order gives the same map. The collectives at its start keep two calls apart |
+| Z2 | **a real bug, latent at the default eager limits**: the routine deadlocks when the MPI library does not buffer a 4-byte message | `Zoltan_Comm_Exchange_Sizes` (`:44-58`) sends every size with a blocking `MPI_Send` before it posts any receive. When the sends form a cycle (rank 0 to 1, 1 to 2, 2 to 0, as in the traces), every rank waits in its `MPI_Send` for a receive that its peer posts only after its own send returns; only buffering lets the sends return. The MPI standard calls such a program unsafe (MPI 4.1 section 3.5: a send may block until the matching receive is posted). It is called by `Zoltan_Comm_Resize` (`comm_resize.c:241`), which every plan whose items vary in size goes through: object migration (`lb_migrate.c:485`), the hypergraph partitioner (`phg_comm.c`, `phg_coarse.c`, `phg_build_calls.c`), hierarchical partitioning, and reverse communication (`comm_do_reverse.c:130`) |
+| Z3, Z4 | **the same bug** in the reductions of RCB and RIB with `TFLOPS_SPECIAL` (`Zoltan_RB_reduce`, `par_median.c:635-636`; `Zoltan_RB_sum_double` and `Zoltan_RB_max_double`, `par_tflops_special.c:142-143`, `:209-210`; and the exchange at `:74-75`) | each step of the binary exchange is a blocking `MPI_Send` to the partner followed by the `MPI_Recv` from it, head to head: both partners wait in their sends unless the library buffers the message (up to 72 bytes in the traced runs) |
+
+The fix (`fix-buffering.patch`, 28 changed lines): `MPI_Isend` and an `MPI_Waitall` after the receives in
+`Zoltan_Comm_Exchange_Sizes`, `MPI_Sendrecv` for the four head-to-head exchanges.
+
+**Confirmation** (`eager.sh`, untraced, 15:02-15:19 +08, [eager-openmpi.csv](eager-openmpi.csv)):
+`zdrive` on six inputs whose traces have an observed cycle (Z2: `ch_drake` `rcb`, `ch_degenerate`
+`rcb-1D`, `ch_ewgt` `adaptive-partless-v3` with ParMETIS, `hg_simple` `phg`; Z3: `ch_bug` `rcb-ts`;
+Z4: `ch_bug` `rcb-partlocal3-ts`) and on one without (`ch_bug` `rcb`), at the test's process
+count, 5 runs per cell, with Open MPI's eager limit forced down to 0 payload bytes (TCP on the
+loopback, `btl_tcp_eager_limit` 56, the least Open MPI accepts) and at the defaults, plain and
+fixed. Plain at the forced limit: 30 of 30 runs of the six inputs hang (each stopped after 30 s),
+and 5 of 5 of the input without a cycle pass; at the defaults 35 of 35 pass. Fixed: 70 of 70
+pass, at the forced limit and at the defaults.
+
+Whether the fix changes an answer (`same_answers.sh`, [same-answers-openmpi.csv](same-answers-openmpi.csv)):
+on 137 inputs of `ch_drake`, `ch_bug`, `ch_degenerate` and `hg_simple` (the `Zoltan` package), the
+harness gives the plain and the fixed build the same verdict for every input (58 pass, 79 fail
+their comparison with the stored answers, as in the scan), and every partition file of the two
+builds is identical byte for byte.
+
+A report is drafted (with the hunt's notes, outside this repository), not sent.
+
+## What the tool did here
+
+Z2 to Z4 came from the scan's observed class, as StarPU's `large_set` did: the analysis judged the
+observed run itself and found that it needs buffering, in 258 of 293 calls, with the threshold;
+the reading only located the sends. No alternative was needed. Z1's 233 823 alternatives are
+the same kind of order-free steal as AMReX's and DOLFINx's. The scan was cut by time and disk to
+nine of 25 directories, and ran without the single-path explorer.
+
 ## Files
 
-`build.sh` (Zoltan and `zdrive`), `mpiexec` (the traced launcher the harness calls), `scan.sh`
-(the harness per directory and package, and the analyses), `scan_csv.py` and `cycles.py` (the
-tables), and the tables named above.
+`build.sh` (Zoltan and `zdrive`, `VARIANT=fix PATCH=fix-buffering.patch` for the fix), `mpiexec`
+(the traced launcher the harness calls), `scan.sh` (the harness per directory and package, and the
+analyses), `scan_csv.py` and `cycles.py` (the tables), `eager.sh` (untraced runs at a forced eager
+limit), `same_answers.sh` (the harness with both builds), `fix-buffering.patch`, and the tables named
+above.
