@@ -63,6 +63,7 @@ and compact result tables: [experiments/latent](../experiments/latent/README.md)
 | DOLFINx a7b1840 NBX and PCX consensus (`compute_graph_edges_nbx`, `_pcx`, MPI.cpp:103-290): wildcard listeners and receives of in-edges | the result is the set of senders, whatever their order (documented as unordered); a listener whose cancel fails is recorded as an in-edge of its call (MPI.cpp:271-287) | hunt of 1 Dec: 104 analysed traces of the unit tests and three demos, 12 306 alternatives, all within one exchange; 30 of 30 forced replays pass like their controls; read after the pre-registration |
 | AMReX 1dfb2b7 particle handshake (`doHandShakeReduceScatter`, AMReX_ParticleCommunication.cpp:378), `SpMatrix` wildcard probes (`prepare_comm_mv`, `startComm_tr`, AMReX_SpMatrix.H:2263, :1517), `VisMF::Read`'s scheduler (AMReX_VisMF.cpp:2046-2053) | counts and requests taken from any source are stored by source; every call takes a fresh tag (`ParallelDescriptor::SeqNum`) | blind scan of 1 Dec, 159 tests, 2 and 4 ranks of 2 threads, 954 runs: 75 804 probe and 17 586 receive alternatives, all within one exchange; 33 of 33 forced replays finish like their controls; read after the pre-registration |
 | Zoltan (Trilinos 6c620af) `Zoltan_Comm_Invert_Map` (comm_invert_map.c:142), wildcard `Irecv` of message lengths | lengths are stored with their status's source; the receives are posted before the sends, and collectives open every call | blind scan of 1 Dec, 289 calls, 233 823 alternatives, all within one exchange in the 125 traces kept; read after the pre-registration |
+| MUMPS 5.9.2 solve dispatcher, `Iprobe(ANY_SOURCE, ANY_TAG)` then receive by status (dsol_bwd_aux.F:1043, dsol_fwd_aux.F:1095); `GatherSol` and `ScatterRhsI` receives from any source (dsol_c.F:1474, :2210, :2239) | each message is dispatched on its tag and names its node and rows; `TERMBWD` is counted per sender and FIFO keeps a sender's nodes ahead of it; the scatter answers the status's source | blind scan of 3 Dec, 54 runs, MPICH: 2 014 alternatives and flips, 166 across tags, all of one phase; 20 of 40 forced replays finish with the control's solution, 19 misapply their probe pins (inconclusive); read after the pre-registration |
 | SLATE 878439b `ttmqr` (internal_ttmqr.cc:155-189): a freed tile `Isend`, then an `Irecv` into the same tile | the two are not ordered (the program cannot know when a freed send ends), but the peer sends the tile back only after receiving it, so the first transfer ends before the second starts at every eager threshold | `geqrf` tester traced with buffer ranges (`STRETTO_BUFS=1`, 2x2, 4 threads): 84 such pairs, all harmless (docs/model.md section 7) |
 
 The 26 Oct screen of 70 codes, and the 29 Oct screen of ~85 more (deal.II master, PETSc main,
@@ -273,7 +274,10 @@ with the hunt notes, outside this repository.
   serves other requests (StarPU-MPI, 2 Nov: 61 of the 79 traces with the class, one cycle
   checked record by record; the other 18 are `large_set`'s, a real bug; 60 of 60 untraced runs of those tests
   pass at 0 eager bytes). Not changed; the class could demote a cycle
-  through a successful test of a loop to a warning.
+  through a successful test of a loop to a warning. Again in MUMPS 5.9.2 (3 Dec): 21 of 54
+  traces, every wait node of every cycle a successful test of the buffer module's
+  request-freeing (76 of 76); 60 of 60 untraced runs pass at 0 eager bytes
+  ([experiments/mumps](../experiments/mumps/README.md)).
 - Found by writing the proofs of the thread theorems (6 Nov, [threads.md](threads.md) section
   21). (1) L1 of several threads accepted a steal that no execution has: the orientation of a
   judged pair (r, s) against a concurrent receive x that accepts s was left out whenever x's
@@ -696,6 +700,26 @@ modelled fragment (above). Trilinos's Tpetra distributor and Zoltan2 directory: 
 (wildcard receives in `Tpetra_Details_DistributorPlan.cpp`, `Zoltan2_Directory_Comm.cpp`), not
 built (Kokkos and the Tpetra stack exceed the hunt's disk); Zoltan, of the same project, was
 scanned instead (above).
+
+## Blind scans of MPI codes without threads (3 Dec)
+
+Declared additions after the uniform campaign, on apollo (a-p13's disk was full that day). The
+three new bugs found before (HYPRE, SuperLU_DIST, QE) are in MPI codes without threads that
+take messages with wildcards or probes, so these scans aim there; each follows the protocol
+above (trace and analyse the shipped tests, commit the findings, then read).
+
+**MUMPS 5.9.2 (Nov 2026)**, MPICH: its example drivers and `?simpletest` on two generated grids
+(a declared deviation: the shipped inputs have 5 unknowns), 54 runs at 2 to 4 ranks; findings
+committed (678a080) before `src/` was read. Probe alternatives and flag flips at the solve's
+`Iprobe(ANY_SOURCE, ANY_TAG)` dispatcher, receive alternatives of the gather and scatter of the
+solution, and in 21 runs an observed `2-buffering` below 4 bytes. Read after: the dispatcher
+receives what it probed by status and dispatches on the tag, termination counts `TERMBWD` per
+sender (FIFO keeps each sender's nodes ahead of it), the gather unpacks row indices: harmless.
+The `2-buffering` is the known false alarm of a cycle through successful `MPI_Test`s (defects,
+above): every one of the 76 wait nodes is the buffer module's request-freeing test; 60 of 60
+untraced runs pass at 0 eager bytes. 20 of 40 forced replays finished with the control's
+solution; 19 misapplied their probe pins in replay and control alike (MUMPS's polling loops
+change the probe ordinal). No bug. Evidence: [experiments/mumps](../experiments/mumps/README.md).
 
 ## Labelled benchmarks: MBI's value checks without hand-written twins (2 Nov)
 

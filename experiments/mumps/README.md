@@ -62,7 +62,37 @@ eager limit forced to 0 payload bytes); does a wait that keeps receiving, or a r
 first, remove that? M1-M3: does the dispatcher take any message in any order (each handled by its
 tag and source), and do the tag-13 and tag-54 receives store what they get by source?
 
+## Verdicts (after the pre-registration, 678a080)
+
+Read from 01:40 +08: `src/mumps_tags.h`, `src/mumps_comm_buffer_common.F` (`MUMPS_BUF_SEND_1INT`,
+`BUF_LOOK`, `MUMPS_BUF_FREEREQUESTS`), `src/dbcast_int.F`, the receive loops of the solve
+(`dsol_bwd_aux.F:1020-1060`, `dsol_fwd_aux.F:1080-1100`), `DMUMPS_BACKSLV_TRAITER_MESSAGE`
+(`dsol_bwd_aux.F:1150-1200`) and the gather and scatter loops of `dsol_c.F` (1460-1500,
+2195-2260). The tags of the findings are those of the solve: 3 `NOEUD` (reused by the backward
+solve), 11 `ContVec`, 13 `GatherSol`, 14 `RACINE_SOLVE`, 21 `TERMBWD`, 27 `UPDATE_LOAD`, 54
+`ScatterRhsI`.
+
+| # | Verdict | Why |
+|---|---|---|
+| M4 | **false alarm, the tool's known one** (docs/findings.md, defects: StarPU-MPI's polling loop) | every node of the 21 cycles that `cycles-mpich.csv` lists as a wait is a successful `MPI_Test` (76 of 76, record by record), not a wait: before each send, `BUF_LOOK` (`mumps_comm_buffer_common.F:336`) frees the buffer slots of completed sends with `MPI_TEST` (`MUMPS_BUF_FREEREQUESTS`, :241, :257). Without buffering the test returns false, the slot stays taken, and the rank goes on to its probe and receive. Untraced, Open MPI's eager limit forced to 0 payload bytes (`eager.sh`, [eager-openmpi.csv](eager-openmpi.csv), the Open MPI build of `build.sh`): 50 of 50 runs of the five cases with a cycle and 10 of 10 of one without pass with the right solution, and 60 of 60 at the defaults |
+| M1, M2 | harmless by design | the solve's loops probe `(ANY_SOURCE, ANY_TAG)`, receive the probed message by its status's source and tag, and dispatch on the tag; every message names its node and rows in its contents. A rank leaves the backward solve when it has counted a `TERMBWD` from every other rank (`NBFINF`, :1186-1187); a rank sends `TERMBWD` after its last `NOEUD`, and messages of one sender on one communicator do not overtake, so no `NOEUD` is left behind. The 166 cross-tag alternatives (a probe that saw tag 3 could see a 21, or 11 against 14) are of the same phase |
+| M3 | harmless by design | the master's `GatherSol` receives (`dsol_c.F:1474`) unpack the row indices each message carries and count the rows; the `ScatterRhsI` receives (:2210, :2239) answer the status's source (`PROC_WHO_ASKS`) |
+
+**Forced replays** (`replay.sh`, [replay-mpich.csv](replay-mpich.csv)): 10 sampled alternatives,
+flips included, of each of four traces (`c_example`, `dsimpletest` 20 x 20 at 3 ranks and
+40 x 40 at 4, `zsimpletest` 20 x 20 at 4). 20 of 40 replays applied their pins and finished with
+the control's solution, byte for byte; 19 ended with the replay library's misapplied-pin exit
+(86), 18 of them with their control too, and one finished without its pin applied. The
+library names a wildcard probe by its ordinal among the rank's wildcard probes, and MUMPS's
+polling loops make that count differ from run to run (the same limit as VTK's two drain loops,
+docs/findings.md, "Not yet traced"): inconclusive, not a failure.
+
+No bug found. What the tool did: M4 was the scan's only finding that claimed a consequence, and
+it is the documented false alarm of a cycle through successful tests; the rest are order-free
+dispatch, as the 26 Oct screen had said by reading.
+
 ## Files
 
-`Dockerfile`, `build.sh` (`VARIANT`/`PATCH` for a patched copy), `gen_input.py`, `cases.tsv`,
-`scan.sh`, and the tables named above.
+`Dockerfile`, `build.sh` (`MPI=openmpi` for the untraced build, `VARIANT`/`PATCH` for a patched
+copy), `gen_input.py`, `cases.tsv`, `scan.sh`, `eager.sh`, `replay.sh` with `mumps-input.sh`,
+and the tables named above.
