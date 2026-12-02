@@ -34,6 +34,8 @@ def main():
     ap.add_argument("prefix")
     ap.add_argument("--obj", action="append", default=[], help="NAME=PATH of a traced object")
     ap.add_argument("--skip", default=r"mpistubs\.c|/memory\.c", help="files of frames to skip")
+    ap.add_argument("--no-tags", action="store_true", help="one row per site and class, the tags left out "
+                    "(a program whose every exchange takes a fresh tag)")
     a = ap.parse_args()
     objs = dict(o.split("=", 1) for o in a.obj)
     skip = re.compile(a.skip)
@@ -88,6 +90,7 @@ def main():
             # name the message kind where the site does not (a Fortran program's calls all
             # return into the MPI library's Fortran bindings)
             per = collections.Counter((f.get("site") or "-", f["cls"], f["level"],
+                                       "-" if a.no_tags else
                                        "/".join(TAG.findall(f.get("title", ""))[:2]) or "-") for f in fs)
             for (site, cls, level, tag), n in sorted(per.items()):
                 sites.append({"run": name, "site": site, "where": names.get(site, ""), "cls": cls,
