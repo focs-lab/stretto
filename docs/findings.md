@@ -879,7 +879,9 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   application mode is lower on HYPRE 3.2.0 at 8 ranks. The one replay row lower on the nodes,
   SuperLU_DIST's blk8x10 under MPICH (17 against 35 of 40 confirmed), is controls that hang there as
   the plain runs do. So the claim that the bugs need prediction to be seen holds on one node; across
-  nodes several show up unaided, and Stretto's predictions agree with the server's.
+  nodes, in the configurations chosen to trigger them, several show up unaided: the documented
+  bugs of stempy, MFEM and Cabana, which users hit, and SuperLU_DIST's new race. Stretto's
+  predictions agree with the server's (paper wording of 3 Dec).
 - **Exhaustive verifiers measured** (E12c, 1 Dec; `experiments/mbi/verifiers`). MBI's own scripts
   and 300 s timeout on the same 115 programs. ISP 0.3.1 finds 62 of 65 with 5 false reports (F1
   0.94), 6 tool errors and 1 timeout, all on the 18 programs with `MPI_Bsend` or persistent

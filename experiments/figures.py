@@ -295,8 +295,8 @@ machine's after Holm's correction ({t('nClusterCampFailedCells')} cells, in whic
 tested), and no fixed version reveals anything. Stretto's traced runs predicted {t('nClusterCampStrettoK')} of {t('nClusterCampStrettoN')} bug
 runs there against {t('nClusterCampStrettoHereK')} of {t('nClusterCampStrettoHereN')}, no cell differing, and the random delays none either. The
 difference is the nodes themselves: uninstrumented runs revealed {t('nClusterCampPlainK')} of {t('nClusterCampPlainN')} bug runs there against
-{t('nClusterCampPlainHereK')} of {t('nClusterCampPlainHereN')} on one machine, higher in {t('nClusterCampPlainHigher')} cells (stempy, MFEM, Cabana, and SuperLU_DIST's
-new 3D-solve race in 14 to 38 of 40 runs), and NINJA's random noise {t('nClusterCampNinjaRandomK')} of {t('nClusterCampNinjaRandomN')} against
+{t('nClusterCampPlainHereK')} of {t('nClusterCampPlainHereN')} on one machine, higher in {t('nClusterCampPlainHigher')} cells (stempy, MFEM and Cabana, documented bugs users hit, and
+SuperLU_DIST's new 3D-solve race in 14 to 38 of 40 runs, all in configurations chosen to trigger them), and NINJA's random noise {t('nClusterCampNinjaRandomK')} of {t('nClusterCampNinjaRandomN')} against
 {t('nClusterCampNinjaRandomHereK')}, higher in Cabana's cells, where the plain runs did not rise, and in stempy's, where they did. The one replay row lower on the nodes is SuperLU_DIST's
 blk8x10 under MPICH, whose controls hang there as its plain runs do ([docs/results.md](docs/results.md), E12b).
 """

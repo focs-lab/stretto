@@ -228,8 +228,8 @@ machine's after Holm's correction (43 cells, in which the tool failed in most ru
 tested), and no fixed version reveals anything. Stretto's traced runs predicted 1 101 of 1 283 bug
 runs there against 1 380 of 1 560, no cell differing, and the random delays none either. The
 difference is the nodes themselves: uninstrumented runs revealed 416 of 1 284 bug runs there against
-123 of 1 560 on one machine, higher in 11 cells (stempy, MFEM, Cabana, and SuperLU_DIST's
-new 3D-solve race in 14 to 38 of 40 runs), and NINJA's random noise 534 of 1 120 against
+123 of 1 560 on one machine, higher in 11 cells (stempy, MFEM and Cabana, documented bugs users hit, and
+SuperLU_DIST's new 3D-solve race in 14 to 38 of 40 runs, all in configurations chosen to trigger them), and NINJA's random noise 534 of 1 120 against
 372, higher in Cabana's cells, where the plain runs did not rise, and in stempy's, where they did. The one replay row lower on the nodes is SuperLU_DIST's
 blk8x10 under MPICH, whose controls hang there as its plain runs do ([docs/results.md](docs/results.md), E12b).
 
