@@ -1,0 +1,16 @@
+case,run,plain_lines,identical,commit
+cohesion-cohesion,1,66,yes,6dc71fc-dirty
+cohesion-cohesion,2,66,yes,6dc71fc-dirty
+cohesion-cohesion,3,66,yes,6dc71fc-dirty
+cohesion-cohesion,4,66,yes,6dc71fc-dirty
+cohesion-cohesion,5,66,yes,6dc71fc-dirty
+hysteresis-hysteresis,1,66,yes,6dc71fc-dirty
+hysteresis-hysteresis,2,66,yes,6dc71fc-dirty
+hysteresis-hysteresis,3,66,yes,6dc71fc-dirty
+hysteresis-hysteresis,4,66,yes,6dc71fc-dirty
+hysteresis-hysteresis,5,66,yes,6dc71fc-dirty
+meshGran-meshGran,1,94,yes,6dc71fc-dirty
+meshGran-meshGran,2,94,yes,6dc71fc-dirty
+meshGran-meshGran,3,94,yes,6dc71fc-dirty
+meshGran-meshGran,4,94,yes,6dc71fc-dirty
+meshGran-meshGran,5,94,yes,6dc71fc-dirty

@@ -25,6 +25,8 @@ Updated with every finding.
 | **LAMMPS develop 298d749 `RCB::compute` (rcb.cpp:519-524, :577-580, and `compute_old`): each rank's blocking `MPI_Send` of its count to its partner before its receive** | the observed run deadlocks without buffering (4-byte counts); with Open MPI's eager limit forced to 0 payload bytes 25 of 25 runs of five shipped examples (`balance`, `grid`) hang, every rank in `MPI_Send` at :519; 0 of 25 with the fix, output unchanged | new, Dec 2026, blind scan (observed `2-buffering` in every traced RCB run), latent at default eager limits; same class as LAMMPS's own 2017 `Irregular` fix | `experiments/lammps-suite` | report drafted |
 | **StarPU e736b00 (and master 105c052) StarPU-MPI `_starpu_mpi_mpi_handle_request_termination` (starpu_mpi_mpi.c:952): the communication thread waits (`MPI_Wait`) for a send's envelope once its data completed** | when the MPI buffers the data but not the 32-byte envelope, the communication threads wait for each other's envelopes and every rank hangs; with Open MPI's eager limit at 16 or 24 payload bytes 20 of 20 runs of the shipped `early_request` hang (all four ranks in that `MPI_Wait`), 0 of 40 with the fix, 0 at 0 bytes and at the defaults | new, Dec 2026, observed `2-buffering` of the 2 Nov blind scan, wrongly called a false alarm then, kept by the poll fix of 3 Dec; latent at default eager limits | `experiments/starpu`, `experiments/poll-recheck` | report drafted |
 | **SPARTA dc8edf9 (master) `Irregular::create_procs`, `create_data_uniform(_grouped)`, `create_data_variable`, `augment_data_uniform` (irregular.cpp:174, 330, 502, 664, 754), and `RCB::compute` (rcb.cpp:492-497, 555-558): blocking `MPI_Send` of counts before the receives** | the observed run deadlocks without buffering (4-byte counts), at start-up (`Grid::acquire_ghosts`); with Open MPI's eager limit forced to 0 payload bytes 15 of 15 runs of five shipped examples hang, every rank in `MPI_Send` at irregular.cpp:330; 0 of 15 with the fix, output unchanged | new, Dec 2026, blind scan (observed `2-buffering` in 27 of 29 runs); the code LAMMPS fixed in 2017, never ported; latent at default eager limits | `experiments/sparta` | report drafted |
+| **SPPARKS fb933dd (master) `Irregular::create_data` (irregular.cpp:186/197), used by `dump_modify ... sort`: blocking `MPI_Send` of counts before `MPI_Recv(ANY_SOURCE)`** | the observed run deadlocks without buffering (4-byte counts) at the first sorted dump; with Open MPI's eager limit forced to 0 payload bytes 15 of 15 runs of three shipped examples with a sorted dump hang, every rank in `MPI_Send` at irregular.cpp:186; 9 of 9 pass without the sort; 0 of 15 hang with the fix, output unchanged | new, Dec 2026, targeted after SPARTA (not blind: same code by `grep`); latent at default eager limits | `experiments/sparta` | report drafted |
+| **LIGGGHTS-PUBLIC 3d5c00f (master) `Irregular::create_data` (irregular.cpp:599/610), used by `dump_modify ... sort`, and `create_atom` (:378/389): the same** | as SPPARKS: 15 of 15 runs of three tutorials with a sorted dump hang at 0 eager bytes (`SortBuffer::sort`), 9 of 9 pass without the sort, 0 of 15 with the fix, output unchanged | new, Dec 2026, targeted after SPARTA (not blind); `create_atom` not reached by any traced run | `experiments/sparta` | report drafted |
 | PETSc 3.26, `-pc_hypre_parasails_nlevels` ignored without `_thresh` | option handling (not a race); found while reproducing HYPRE 3.2.0 | by reading | none needed (deterministic) | report drafted |
 
 The four drafted reports were reproduced on 29 Oct 2026 from their text alone, on the then
@@ -779,8 +781,18 @@ eager limits. Untraced at 0 eager bytes: 15 of 15 runs of five examples hang at 
 rank in `MPI_Send` at irregular.cpp:330 (gdb); with a 36-line fix 15 of 15 pass, output unchanged
 at the defaults. Report drafted, not sent. Evidence: [experiments/sparta](../experiments/sparta/README.md). SPPARKS fb933dd (8 inputs) and LIGGGHTS-PUBLIC 3d5c00f (22 tutorials, dumps left out)
 were scanned the same day, not blind for this shape (a `grep` had shown it in their
-`irregular.cpp`): no receive from any source in any trace, no finding; the same count exchange is
-there by reading, in code their examples do not reach (not confirmed).
+`irregular.cpp`): no receive from any source in any trace, no finding. **Targeted after SPARTA**
+(4 Dec, not blind): with a sorted dump added to the shipped inputs (`dump_modify ... sort id`,
+which sends the dump's lines through `Irregular::create_data`), both reach the count exchange
+and show the observed `2-buffering` below 4 bytes (SPPARKS 3 of 3 analysed runs that exit 0,
+`irregular.cpp:186`/`:197`; LIGGGHTS 6 of 7, receive at `:610`): **real bugs**, the same as
+SPARTA's, latent at default eager limits and reached through a documented option. Untraced at 0
+eager bytes: SPPARKS 15 of 15 runs of three examples hang, every rank in `MPI_Send` at
+irregular.cpp:186 from `Dump::sort()`, 9 of 9 pass without the sort, fix 30 of 30 pass with
+output unchanged; LIGGGHTS 15 of 15 runs of three tutorials hang (ranks in `MPI_Send` at
+:599 and the receive at :610 from `SortBuffer::sort()`), 9 of 9 pass without the sort, fix 30 of
+30 pass with output unchanged. Reports drafted (21, 22), not sent. Evidence:
+[experiments/sparta](../experiments/sparta/README.md).
 
 **PETSc 9a50b67 (main, 2 Dec)**: a sample of its own harness (AO, IS utilities, SF, sys and PC
 tests and 120 of the 832 Mat tests), 639 traced `mpiexec` calls, 291 on several ranks analysed;

@@ -1,0 +1,24 @@
+== rank.0
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  LAMMPS_NS::Irregular::create_data () at ../irregular.cpp:599
+#8  LAMMPS_NS::SortBuffer::sort () at ../sort_buffer.cpp:363
+#9  LAMMPS_NS::Dump::write () at ../dump.cpp:320
+#10 LAMMPS_NS::Output::write () at ../output.cpp:343
+== rank.1
+#6  PMPI_Recv () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  LAMMPS_NS::Irregular::create_data () at ../irregular.cpp:610
+#8  LAMMPS_NS::SortBuffer::sort () at ../sort_buffer.cpp:363
+#9  LAMMPS_NS::Dump::write () at ../dump.cpp:320
+#10 LAMMPS_NS::Output::write () at ../output.cpp:343
+== rank.2
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  LAMMPS_NS::Irregular::create_data () at ../irregular.cpp:599
+#8  LAMMPS_NS::SortBuffer::sort () at ../sort_buffer.cpp:363
+#9  LAMMPS_NS::Dump::write () at ../dump.cpp:320
+#10 LAMMPS_NS::Output::write () at ../output.cpp:343
+== rank.3
+#7  PMPI_Barrier () from /lib/x86_64-linux-gnu/libmpi.so.40
+#8  LAMMPS_NS::Irregular::create_data () at ../irregular.cpp:619
+#9  LAMMPS_NS::SortBuffer::sort () at ../sort_buffer.cpp:363
+#10 LAMMPS_NS::Dump::write () at ../dump.cpp:320
+#11 LAMMPS_NS::Output::write () at ../output.cpp:343

@@ -8,19 +8,21 @@
 #     --user "$(id -u):$(id -g)" -e HOME=/tmp -v ~/bscan:/h -w /h bscan-exp:24.04 \
 #     /h/repo/experiments/sparta/backtrace.sh ablation ablation.3d 4 > backtrace.txt
 # Arguments: example directory, input name, ranks. Settings: CODE (sparta), VARIANT (plain),
-# WAIT (20).
+# WAIT (20), EDIT (a sed -E script applied to the input, as scan.sh).
 set -u
 ex=${1:?usage: backtrace.sh DIR INPUT NP}; n=${2:?}; np=${3:?}
 CODE=${CODE:-sparta}; VARIANT=${VARIANT:-plain}; WAIT=${WAIT:-20}
 case $CODE in sparta) S=/h/src/sparta/examples;; spparks) S=/h/src/spparks/examples;;
               liggghts) S=/h/src/LIGGGHTS-PUBLIC/examples/LIGGGHTS/Tutorials_public;; esac
+SCREEN=none; [ "$CODE" = liggghts ] && SCREEN=/dev/null   # as eager.sh
 export OMPI_MCA_rmaps_base_oversubscribe=1 OMPI_MCA_btl_vader_single_copy_mechanism=none OMP_NUM_THREADS=1
 r=$(mktemp -d); mkdir -p "$r/out"; cp -r "$S/$ex" "$r/$ex"
+[ -n "${EDIT:-}" ] && sed -i -E -e "$EDIT" "$r/$ex/in.$n"
 exe=$(readlink -f "/h/build/$CODE-$VARIANT/exe")
 (cd "$r/$ex" && timeout -k 5 $((WAIT + 60)) /usr/bin/mpirun --bind-to none -np "$np" --mca btl self,tcp \
    --mca btl_tcp_if_include lo --mca btl_tcp_eager_limit 56 --mca btl_self_eager_limit 56 \
    --output-filename "$r/out" gdb -q -batch -ex run -ex bt \
-   --args "$exe" -in "in.$n" -log none -screen none) > /dev/null 2>&1 < /dev/null &
+   --args "$exe" -in "in.$n" -log none -screen "$SCREEN") > /dev/null 2>&1 < /dev/null &
 sleep "$WAIT"
 pkill -INT -f "^$exe -in in.$n"; sleep 20   # gdb prints the stacks, mpirun forwards them
 for f in "$r"/out/1/rank.*/stdout; do

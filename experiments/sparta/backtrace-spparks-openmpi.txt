@@ -1,0 +1,24 @@
+== rank.0
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  SPPARKS_NS::Irregular::create_data () at ../irregular.cpp:186
+#8  SPPARKS_NS::Dump::sort () at ../dump.cpp:517
+#9  SPPARKS_NS::Dump::write () at ../dump.cpp:308
+#10 SPPARKS_NS::Output::setup () at ../output.cpp:92
+== rank.1
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  SPPARKS_NS::Irregular::create_data () at ../irregular.cpp:186
+#8  SPPARKS_NS::Dump::sort () at ../dump.cpp:517
+#9  SPPARKS_NS::Dump::write () at ../dump.cpp:308
+#10 SPPARKS_NS::Output::setup () at ../output.cpp:92
+== rank.2
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  SPPARKS_NS::Irregular::create_data () at ../irregular.cpp:186
+#8  SPPARKS_NS::Dump::sort () at ../dump.cpp:517
+#9  SPPARKS_NS::Dump::write () at ../dump.cpp:308
+#10 SPPARKS_NS::Output::setup () at ../output.cpp:92
+== rank.3
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  SPPARKS_NS::Irregular::create_data () at ../irregular.cpp:186
+#8  SPPARKS_NS::Dump::sort () at ../dump.cpp:517
+#9  SPPARKS_NS::Dump::write () at ../dump.cpp:308
+#10 SPPARKS_NS::Output::setup () at ../output.cpp:92

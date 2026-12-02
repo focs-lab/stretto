@@ -97,7 +97,65 @@ or by the limit (`2-blocked`, `1c`, one `2-buffering` of a run that aborted). So
 in either; by reading, both carry SPARTA's (and pre-2017 LAMMPS's) unsafe count exchange, in
 code the shipped examples do not reach (named in report 20's notes, not confirmed).
 
+## SPPARKS and LIGGGHTS: targeted after SPARTA (sorted dumps, 4 Dec)
+
+**Not blind.** These runs were chosen after SPARTA's verdict and after the `grep` above, to reach
+the count exchanges the shipped examples do not reach. Reading what calls `Irregular` (4 Dec,
+before these runs): in SPPARKS only `Dump::sort()` (`dump.cpp:517`, for `dump_modify ... sort`);
+in LIGGGHTS `SortBuffer` (`sort_buffer.cpp:363`, the same option), `fix insert` (migration of
+inserted particles), `displace_atoms`, `change_box`, `fix deform`, `read_dump` and
+`read_restart`. The inputs are the shipped ones with one edit (`EDIT`, a `sed -E` script of
+`scan.sh`, `eager.sh` and `backtrace.sh`): SPPARKS, `dump_modify 1 sort id` after the `dump 1 text`
+line; LIGGGHTS, the VTK dumps made plain `custom` dumps, the mesh dumps and other `dump_modify`
+lines left out, and `dump_modify dmp sort id` added.
+
+**Traced** (`scan.sh`, 4 ranks, 1 run each, as the scans above). SPPARKS (8 inputs): of the four
+that exit 0, three (`ising`, `membrane`, `erbium`) each show an observed
+`2-buffering` below 4 bytes whose cycle is the count exchange head to head, `irregular.cpp:186`
+(`MPI_Send`) and `:197` (`MPI_Recv` from any source) on ranks 0 and 1
+([cycles-spparks-sorted-openmpi.csv](cycles-spparks-sorted-openmpi.csv)); `potts` was too large
+to analyse; the other four stop with errors of their own, as before. LIGGGHTS (22 inputs): 17
+exit 0; of the 7 analysed among them, 6 (`cohesion`, `noCohesion`, `newModels`, `hysteresis`,
+`noHysteresis`, `meshGran`) show an observed `2-buffering` below 4 bytes and receive alternatives
+(`1f`) at `irregular.cpp:610`, the count receive of `Irregular::create_data`; the traces were
+above the 40 MB kept, so the cycle is not named record by record; `mesh_tet` has 3 receives
+from any source and no finding; 7 were above the 400 MB analysed and 3 ran past the 600-second
+analysis limit. Tables: [scan-spparks-sorted-openmpi-runs.csv](scan-spparks-sorted-openmpi-runs.csv),
+[scan-liggghts-sorted-openmpi-runs.csv](scan-liggghts-sorted-openmpi-runs.csv) and their
+`-sites.csv` (analysis of 6dc71fc with the `EDIT` option uncommitted, hence `-dirty`).
+
+**Confirmation** (untraced, `eager.sh`, Open MPI's eager limit forced to 0 payload bytes and at
+the defaults, 5 runs per cell). SPPARKS (`ising`, `membrane`, `erbium`, 60-second limit,
+[eager-spparks-openmpi.csv](eager-spparks-openmpi.csv)): plain at the forced limit 15 of 15
+hang, at the defaults 15 of 15 pass; with [fix-spparks-irregular.patch](fix-spparks-irregular.patch)
+(the counts sent with `MPI_Isend`, waited for after the receives) 30 of 30 pass. Control without
+the `dump_modify` line, plain at the forced limit: 9 of 9 pass
+([eager-spparks-unsorted-openmpi.csv](eager-spparks-unsorted-openmpi.csv)). Stacks of a hanging
+`ising` ([backtrace-spparks-openmpi.txt](backtrace-spparks-openmpi.txt)): all four ranks in
+`MPI_Send` at `irregular.cpp:186`, from `Dump::sort()` in `Output::setup()`. Output
+([same-answers-spparks-openmpi.csv](same-answers-spparks-openmpi.csv)): 15 of 15 pairs at the
+defaults identical (CPU column aside). LIGGGHTS (`cohesion`, `hysteresis`, `meshGran`,
+120-second limit, [eager-liggghts-openmpi.csv](eager-liggghts-openmpi.csv); `eager.sh` gives
+LIGGGHTS `-screen /dev/null`, since it crashes in `fprintf` with `-screen none`): plain at the
+forced limit 15 of 15 hang, at the defaults 15 of 15 pass; with
+[fix-liggghts-irregular.patch](fix-liggghts-irregular.patch) (the same change in
+`Irregular::create_atom` and `create_data`) 30 of 30 pass. Control without the `dump_modify`
+line, plain at the forced limit: 9 of 9 pass
+([eager-liggghts-unsorted-openmpi.csv](eager-liggghts-unsorted-openmpi.csv)). Stacks of a
+hanging `cohesion` ([backtrace-liggghts-openmpi.txt](backtrace-liggghts-openmpi.txt)): ranks 0
+and 2 in `MPI_Send` at `irregular.cpp:599`, rank 1 in the count receive at `:610`, rank 3 in the
+barrier after it (`:619`), all from `SortBuffer::sort()` in `Dump::write()`. Output
+([same-answers-liggghts-openmpi.csv](same-answers-liggghts-openmpi.csv)): 15 of 15 pairs at the
+defaults identical.
+
+So both carry SPARTA's bug, reached through a documented option of their dump command rather
+than by the shipped inputs: **real bugs**, latent at default eager limits. Report 21 (SPPARKS)
+and report 22 (LIGGGHTS) are drafted, not sent. LIGGGHTS's `Irregular::create_atom` (`:378`,
+called by `migrate_atoms()`, which `fix insert` and the other callers above use) has the same
+shape and is fixed by the same patch; no traced run here reached it (no site at `:389`).
+
 ## Files
 
 `build.sh` (the three codes, `VARIANT`/`PATCH` for patched copies), `scan.sh` (`CODE`,
-`NODUMPS`), `eager.sh`, `backtrace.sh`, `fix-irregular-rcb.patch`, and the tables named above.
+`NODUMPS`, `EDIT`), `eager.sh`, `backtrace.sh`, `fix-irregular-rcb.patch`,
+`fix-spparks-irregular.patch`, `fix-liggghts-irregular.patch`, and the tables named above.

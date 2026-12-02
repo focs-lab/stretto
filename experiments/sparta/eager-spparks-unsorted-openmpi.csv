@@ -1,0 +1,10 @@
+case,np,variant,eager,run,result,rc,seconds,commit
+ising-ising,4,plain,0,1,pass,0,.533888057,6dc71fc-dirty
+membrane-membrane,4,plain,0,1,pass,0,1.335987966,6dc71fc-dirty
+erbium-erbium,4,plain,0,1,pass,0,1.029856336,6dc71fc-dirty
+ising-ising,4,plain,0,2,pass,0,.431412416,6dc71fc-dirty
+membrane-membrane,4,plain,0,2,pass,0,.984493497,6dc71fc-dirty
+erbium-erbium,4,plain,0,2,pass,0,1.056554864,6dc71fc-dirty
+ising-ising,4,plain,0,3,pass,0,.448213099,6dc71fc-dirty
+membrane-membrane,4,plain,0,3,pass,0,1.304666751,6dc71fc-dirty
+erbium-erbium,4,plain,0,3,pass,0,1.051354420,6dc71fc-dirty
