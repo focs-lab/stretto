@@ -2980,6 +2980,121 @@ All configurations, version with the bug: 1360 analysed traces (0 not analysed),
 All configurations, version with the fix: 1360 analysed traces (0 not analysed), median 124 findings per trace (at most 6203); 1160 with a finding, 680 with a finding of the bug's class (median 14 per trace) in 6 of 12 subjects, 0 in which the classifier names the bug.
 
 
+### What a user sees, and a triage rule (declared addition, 3 Dec 2026)
+
+Every finding of each traced run's report on the main configurations, the versions with the bug and the fix,
+grouped by the call site whose outcome it changes (`experiments/protocol/triage.py`; a Fortran program's sites
+are the MPI binding's, told apart by tag). *sites*: distinct sites of predicted findings per trace, median
+(range); *bug's site*: traces whose report has a finding at the bug's site; T: sites with a predicted finding
+in at least half of the configuration's traces; T-err: the same over the tool's error classes only.
+
+| bug | configuration | version | traces | findings | sites | bug's site | T: sites | T: bug's site | T-err: sites | T-err: bug's site | replays' s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | np4 | bug | 40 | 58 (57-60) | 7 | 40 | 7 | 2 | 0 | no | 221.2 |
+| HYPRE 3.2.0, PETSc's `ex2` | np4 | fix | 40 | 56 (54-59) | 7 | 40 | 7 | 2 | 0 | no | 221.2 |
+| HYPRE 3.2.0, PETSc's `ex2` | np8 | bug | 40 | 157 (154-161) | 7 | 40 | 7 | 2 | 0 | no | 222.6 |
+| HYPRE 3.2.0, PETSc's `ex2` | np8 | fix | 40 | 152 (149-155) | 7 | 40 | 7 | 2 | 0 | no | 222.6 |
+| HYPRE 3.2.0, hypre's `ex5` | np4 | bug | 40 | 49 (47-50) | 5 | 40 | 5 | 2 | 0 | no | 157.5 |
+| HYPRE 3.2.0, hypre's `ex5` | np4 | fix | 40 | 47 (46-48) | 5 | 40 | 5 | 3 | 0 | no | 157.5 |
+| HYPRE 3.2.0, hypre's `ex5` | np8 | bug | 40 | 126 (124-128) | 5 | 40 | 5 | 2 | 0 | no | 158.5 |
+| HYPRE 3.2.0, hypre's `ex5` | np8 | fix | 40 | 120 (119-122) | 5 | 40 | 5 | 3 | 0 | no | 158.5 |
+| SuperLU_DIST 9.3.1 | blk12x6-mpich | bug | 40 | 262 (210-288) | 3 | 40 | 3 | 3 | 0 | no | 148.5 |
+| SuperLU_DIST 9.3.1 | blk12x6-mpich | fix | 40 | 261 (210-289) | 3 | 40 | 3 | 3 | 0 | no | 148.5 |
+| SuperLU_DIST 9.3.1 | blk12x6-openmpi | bug | 40 | 198 (174-239) | 3 | 40 | 3 | 2 | 0 | no | 95.1 |
+| SuperLU_DIST 9.3.1 | blk12x6-openmpi | fix | 40 | 195 (165-229) | 3 | 40 | 3 | 2 | 0 | no | 95.1 |
+| SuperLU_DIST 9.3.1 | blk8x10-mpich | bug | 40 | 200 (172-241) | 4 | 40 | 4 | 1 | 0 | no | 206.4 |
+| SuperLU_DIST 9.3.1 | blk8x10-mpich | fix | 40 | 175 (143-205) | 4 | 40 | 4 | 2 | 0 | no | 206.4 |
+| SuperLU_DIST 9.3.1 | blk8x10-openmpi | bug | 40 | 197 (170-232) | 4 | 40 | 4 | 1 | 0 | no | 126.8 |
+| SuperLU_DIST 9.3.1 | blk8x10-openmpi | fix | 40 | 183 (154-200) | 4 | 40 | 4 | 3 | 0 | no | 126.8 |
+| SuperLU_DIST 9.3.1 | mhd3200b-mpich | bug | 40 | 5741.5 (4296-6429) | 3 | 40 | 3 | 3 | 0 | no | 175.5 |
+| SuperLU_DIST 9.3.1 | mhd3200b-mpich | fix | 40 | 5488.5 (4258-6203) | 3 | 40 | 3 | 3 | 0 | no | 175.5 |
+| SuperLU_DIST 9.3.1 | mhd3200b-openmpi | bug | 40 | 5278.5 (3446-6046) | 3 | 40 | 3 | 3 | 0 | no | 109.8 |
+| SuperLU_DIST 9.3.1 | mhd3200b-openmpi | fix | 40 | 5144.5 (3487-6108) | 3 | 40 | 3 | 3 | 0 | no | 109.8 |
+| SuperLU_DIST 9.3.1 | nos2-mpich | bug | 40 | 832.5 (741-1034) | 2 | 40 | 2 | 2 | 0 | no | 106.4 |
+| SuperLU_DIST 9.3.1 | nos2-mpich | fix | 40 | 833.5 (728-1066) | 1 | 0 | 1 | no | 0 | no | 53.2 |
+| SuperLU_DIST 9.3.1 | nos2-openmpi | bug | 40 | 632 (269-939) | 2 | 40 | 2 | 2 | 0 | no | 66.2 |
+| SuperLU_DIST 9.3.1 | nos2-openmpi | fix | 40 | 566.5 (278-1001) | 1 | 0 | 1 | no | 0 | no | 33.1 |
+| QE, `elph_prt` | np3 | bug | 40 | 4 (3-5) | 2 | 40 | 2 | 1 | 0 | no | 59.8 |
+| QE, `elph_prt` | np3 | fix | 40 | 0 | 0 | 0 | 0 | no | 0 | no | - |
+| HYPRE 2.10.1 | np4 | bug | 40 | 62 (59-68) | 5 | 40 | 5 | 4 | 0 | no | 247.0 |
+| HYPRE 2.10.1 | np4 | fix | 40 | 62 (59-64) | 5 | 40 | 5 | 4 | 0 | no | 247.0 |
+| HYPRE 2.10.1 | np8 | bug | 40 | 210 (206-215) | 7 | 40 | 7 | 3 | 0 | no | 353.5 |
+| HYPRE 2.10.1 | np8 | fix | 40 | 196 (193-202) | 7 | 40 | 7 | 4 | 0 | no | 353.5 |
+| NPB MG 2.4.1 | np16 | bug | 40 | 160 | 2 | 40 | 2 | 1 | 0 | no | 21.2 |
+| NPB MG 2.4.1 | np16 | fix | 40 | 0 | 0 | 0 | 0 | no | 0 | no | - |
+| NPB MG 2.4.1 | np32 | bug | 40 | 320 | 4 | 40 | 4 | 1 | 0 | no | 49.6 |
+| NPB MG 2.4.1 | np32 | fix | 40 | 0 | 0 | 0 | 0 | no | 0 | no | - |
+| deal.II 9.3.0-rc1 | np4 | bug | 40 | 582 (573-589) | 11 | 40 | 11 | 1 | 0 | no | 110.0 |
+| deal.II 9.3.0-rc1 | np4 | fix | 40 | 510 (499-515) | 11 | 40 | 11 | 2 | 0 | no | 110.0 |
+| deal.II, NBX | np4 | bug | 40 | 109 (96-114) | 1 | 40 | 1 | 1 | 0 | no | 1.3 |
+| deal.II, NBX | np4 | fix | 40 | 72 (72-78) | 1 | 40 | 1 | 1 | 0 | no | 1.3 |
+| deal.II, NBX | np8 | bug | 40 | 845.5 (796-891) | 1 | 40 | 1 | 1 | 0 | no | 2.0 |
+| deal.II, NBX | np8 | fix | 40 | 672 (672-693) | 1 | 40 | 1 | 1 | 0 | no | 2.0 |
+| Cabana | np3 | bug | 40 | 38 (37-38) | 1 | 40 | 1 | 1 | 1 | 1 | 32.6 |
+| Cabana | np3 | fix | 40 | 9 | 1 | 40 | 1 | 1 | 0 | no | 32.6 |
+| Cabana | np4 | bug | 40 | 22 (20-35) | 1 | 40 | 1 | 1 | 1 | 1 | 35.5 |
+| Cabana | np4 | fix | 40 | 12 | 1 | 40 | 1 | 1 | 0 | no | 35.5 |
+| stempy 3.3.5 | np4 | bug | 40 | 6 | 2 | 40 | 2 | 2 | 0 | no | 1.8 |
+| stempy 3.3.5 | np4 | fix | 40 | 0 | 0 | 0 | 0 | no | 0 | no | - |
+| stempy 3.3.5 | np8 | bug | 40 | 42 | 2 | 40 | 2 | 2 | 0 | no | 2.2 |
+| stempy 3.3.5 | np8 | fix | 40 | 0 | 0 | 0 | 0 | no | 0 | no | - |
+| MFEM 3.3.2 | np4 | bug | 40 | 70 (16-75) | 4 (1-4) | 40 | 4 | 1 | 0 | no | 3.6 |
+| MFEM 3.3.2 | np4 | fix | 40 | 67 (64-73) | 4 | 40 | 4 | 4 | 0 | no | 3.6 |
+| MFEM 3.3.2 | np8 | bug | 40 | 70.5 (46-242) | 2 (2-4) | 40 | 2 | 1 | 0 | no | 2.2 |
+| MFEM 3.3.2 | np8 | fix | 40 | 210.5 (192-226) | 4 | 40 | 4 | 4 | 0 | no | 4.4 |
+| LAMMPS | np4 | bug | 40 | 13 | 1 | 40 | 1 | 1 | 0 | no | - |
+| LAMMPS | np4 | fix | 40 | 12 | 1 | 40 | 1 | 1 | 0 | no | - |
+| LAMMPS | np8 | bug | 40 | 169 | 1 | 40 | 1 | 1 | 0 | no | - |
+| LAMMPS | np8 | fix | 40 | 168 | 1 | 40 | 1 | 1 | 0 | no | - |
+
+Bug's version: 28 of 28 configurations have the bug's site among T's sites (14 first), T reports 3 sites per configuration (at most 11); fix: 83 sites over 28 configurations, 5 with none. T-err: bug's site in 2 of 28, 0 sites on the fixes. Every trace analysed again gives its campaign row's findings and classifier count in 2240 of 2240.
+
+Fixes with findings of the bug's class (`fixclass.csv`, every configuration): traces with one at the bug's
+function (the function, by name, of a site the classifier names on the bug's version), with one elsewhere too,
+and with them only elsewhere; the median of such findings and of their sites per trace.
+
+| bug | configuration | traces | with the class | at the bug's function | also elsewhere | only elsewhere | median per trace | sites |
+|---|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | np4 | 40 | 40 | 40 | 40 | 0 | 34.0 | 5.0 |
+| HYPRE 3.2.0, PETSc's `ex2` | np8 | 40 | 40 | 40 | 40 | 0 | 93.5 | 5.0 |
+| HYPRE 3.2.0, hypre's `ex5` | np4 | 40 | 40 | 40 | 40 | 0 | 29.0 | 4.0 |
+| HYPRE 3.2.0, hypre's `ex5` | np8 | 40 | 40 | 40 | 40 | 0 | 78.0 | 4.0 |
+| SuperLU_DIST 9.3.1 | blk12x6-mpich | 40 | 40 | 40 | 40 | 0 | 147.0 | 2.0 |
+| SuperLU_DIST 9.3.1 | blk12x6-openmpi | 40 | 40 | 40 | 40 | 0 | 146.0 | 2.0 |
+| SuperLU_DIST 9.3.1 | blk8x10-mpich | 40 | 40 | 40 | 40 | 0 | 90.0 | 2.0 |
+| SuperLU_DIST 9.3.1 | blk8x10-openmpi | 40 | 40 | 40 | 40 | 0 | 92.0 | 2.0 |
+| SuperLU_DIST 9.3.1 | g20-mpich | 40 | 40 | 40 | 40 | 0 | 106.5 | 2.0 |
+| SuperLU_DIST 9.3.1 | g20-openmpi | 40 | 40 | 40 | 40 | 0 | 106.0 | 2.0 |
+| SuperLU_DIST 9.3.1 | mhd3200b-mpich | 40 | 40 | 40 | 40 | 0 | 2190.5 | 2.0 |
+| SuperLU_DIST 9.3.1 | mhd3200b-openmpi | 40 | 40 | 40 | 40 | 0 | 2206.5 | 2.0 |
+| SuperLU_DIST 9.3.1 | nos2-mpich | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SuperLU_DIST 9.3.1 | nos2-openmpi | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| QE, `elph_prt` | np3 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| HYPRE 2.10.1 | np4 | 40 | 40 | 40 | 40 | 0 | 39.0 | 4.0 |
+| HYPRE 2.10.1 | np8 | 40 | 40 | 40 | 40 | 0 | 142.0 | 5.0 |
+| NPB MG 2.4.1 | np16 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| NPB MG 2.4.1 | np32 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| deal.II 9.3.0-rc1 | np4 | 40 | 40 | 40 | 40 | 0 | 420.0 | 9.0 |
+| deal.II, NBX | np4 | 40 | 40 | 40 | 0 | 0 | 72.0 | 1.0 |
+| deal.II, NBX | np8 | 40 | 40 | 40 | 0 | 0 | 672.0 | 1.0 |
+| Cabana | np3 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cabana | np3-repeat2 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cabana | np4 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cabana | np4-repeat2 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| stempy 3.3.5 | np4 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| stempy 3.3.5 | np8 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| MFEM 3.3.2 | np4 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| MFEM 3.3.2 | np8 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| LAMMPS | np4 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| LAMMPS | np4-eager0 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| LAMMPS | np8 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| LAMMPS | np8-eager0 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Thread bugs (`threads-triage.csv`): T reports the bug's site in 7 of 7 cells where the bug can strike; over the 18 fixed and control cells it reports 7 groups, 7 of them findings without a site (DLA-Future's completion orders).
+
+Forced replays of alternatives that are not the bug, before the campaign (`benign-replays.csv`): 7094 of 7099 ran like their control.
+
+
 ### The thread bugs
 
 Each cell's runs as the committed scripts make them, one run per job (RULE.md amendment 20). Series: untraced
