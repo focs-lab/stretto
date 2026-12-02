@@ -71,7 +71,26 @@ what their controls print.
 
 No bug found.
 
+## Addition: the ABglobal drivers (3 Dec 02:24-02:40)
+
+A declared addition, after the verdicts above and without a separate pre-registration: the
+`EXAMPLE` drivers of the global-matrix interface (`p?drive*_ABglobal`), which the CTest suite
+does not run and whose L- and U-solve share their tags (the 26 Oct screen's lead, never traced on
+the current code). `scan.sh` with `TSV=abglobal.tsv`: `pddrive`, `pddrive1` to `pddrive3_ABglobal`
+on `g20.rua` and `big.rua` at 3 x 1, 1 x 3, 2 x 2 and 2 x 3, and `pzdrive`, `pzdrive1_ABglobal` on
+`cg20.cua` at 3 x 1 and 2 x 3: 36 runs, all exit 0
+([abglobal-openmpi-runs.csv](abglobal-openmpi-runs.csv)). 97 960 receive alternatives in 28
+runs (none at 2 x 2), no observed finding. `alt_sites.py`
+([abglobal-alt-sites-openmpi.csv](abglobal-alt-sites-openmpi.csv)) names, for each, the sites
+of the receive, of its observed message and of the alternative's: every alternative at the
+L-solve's loops (`p?gstrs_Bglobal.c:415, :417`, `p?gstrs1.c:385, :386`) gives a message sent by
+the L-solve (`dlsum_fmod`, `pdgstrs_lsum.c:149, :150, :206, :210`, and the solves' own sends),
+and every one at the U-solve's loops (`:840, :847`; `:801, :803`) a message of the U-solve
+(`dlsum_bmod`, `:320, :329, :370, :381`). Read for this: the function boundaries of
+`pdgstrs_lsum.c` (a `grep`). As the 26 Oct screen argued, a crossing needs a matrix whose
+elimination forest has several trees, which no shipped matrix has; none was found.
+
 ## Files
 
-`build.sh`, `scan.sh`, `eager.sh`, `replay.sh` (with `../hypre-suite/with-args.sh`), and the
-tables named above.
+`build.sh`, `scan.sh` (`TSV=abglobal.tsv` for the addition), `abglobal.tsv`, `alt_sites.py`,
+`eager.sh`, `replay.sh` (with `../hypre-suite/with-args.sh`), and the tables named above.

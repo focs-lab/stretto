@@ -24,7 +24,12 @@ export PYTHONPATH=$REPO/analysis TRACER=$REPO/tracer/bin/openmpi/libstretto-trac
 export TIMEOUT KILLMB MAXMB KEEPMB ATIMEOUT AARGS
 make -s -C "$REPO/tracer" MPI=openmpi > /dev/null && make -s -C "$REPO/replay" MPI=openmpi > /dev/null
 mkdir -p "$W"
-# the tests: name, working directory, np, environment (VAR=value,...), command after the launcher
+# the tests: name, working directory, np, environment (VAR=value,...), command after the launcher;
+# TSV names a file of such lines instead of the CTest suite (B and S stand for the build tree and
+# the source; abglobal.tsv)
+if [ -n "${TSV:-}" ]; then
+  sed -e "s|\$B|$B|g" -e "s|\$S|/h/src/superlu_dist|g" "$TSV" | grep -v '^#' | grep -E "$TESTS" > "$W/tests.tsv"
+else
 (cd "$B" && ctest --show-only=json-v1) | python3 -c '
 import json, re, sys
 for t in json.load(sys.stdin)["tests"]:
@@ -36,6 +41,7 @@ for t in json.load(sys.stdin)["tests"]:
     props = {p["name"]: p["value"] for p in t.get("properties", [])}
     env = ",".join(e for e in props.get("ENVIRONMENT", [])) or "-"   # never empty: read splits at tabs
     print("\t".join([t["name"], props.get("WORKING_DIRECTORY", "."), cmd[2], env] + cmd[3:]))' "$TESTS" > "$W/tests.tsv"
+fi
 one() {   # one traced run and its analysis: trace directory, working directory, np, env, command ...
   local d=$1 wd=$2 np=$3 env=$4; shift 4
   [ -e "$d/report.rc" ] && return 0

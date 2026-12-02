@@ -760,7 +760,9 @@ shape: the 2D solve has a barrier between the phases, pdgstrs.c:2533); and an ob
 `2-buffering` in 96 runs, the known false alarm once more: the communication trees call
 `MPI_Test` once after each `MPI_Isend` and ignore the flag (comm_tree.c:161, :321; all 599 wait
 nodes of the kept cycles); 35 of 35 untraced runs pass at 0 eager bytes. 30 of 30 forced replays
-finish like their controls. No bug. Evidence:
+finish like their controls. Added the same day: the ABglobal example drivers, whose phases share
+tags (36 runs, 97 960 alternatives): every alternative pairs sends of the receive's own phase, on
+the shipped matrices (a crossing needs an elimination forest). No bug. Evidence:
 [experiments/superlu-suite](../experiments/superlu-suite/README.md).
 
 ## Labelled benchmarks: MBI's value checks without hand-written twins (2 Nov)
