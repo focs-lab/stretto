@@ -67,6 +67,31 @@ each call finish only when every rank has received its messages; are contacts an
 stored by their source? H3: does the assumed partition store what it receives by source, and do
 consecutive calls stay apart (this site was shown safe for MGR on 26 Oct)?
 
+## Verdicts (after the pre-registration, a3c10c1)
+
+Read from 02:08 +08: `utilities/exchange_data.c:95-520` (`hypre_DataExchangeList`), its callers'
+`rnum` arguments (the twelve calls, `grep`), `parcsr_mv/par_vector.c:987-1190`
+(`hypre_ParVectorToVectorAll`) and `parcsr_mv/par_csr_assumed_part.c:225-290`. The probe at
+:413 is the same contact probe as :324, repeated after each answered contact; responses are
+taken by receives posted to each contacted rank by name (:265).
+
+| # | Verdict | Why |
+|---|---|---|
+| H1, H2 within a call | harmless by design | each contact is received from its probe's source (:349-350) and answered to that source; the response function stores by source |
+| H1, H2 across calls | not reached in any traced run; kept apart by the callers' convention | a call with `rnum` k probes contacts of tag 1000k (:198) and ends on a rank when its parent's termination sweep arrives (:445-470), which the root sends only after every rank has its responses, so no contact of that call is left. A rank can leave a call before a deeper rank does; if it then entered a call with the same `rnum`, its contact could be taken by the deeper rank's probe of the old call. The code documents the guard: "two consequentive exchanges should have different rnums" (:134-140), and the callers pair 1 and 2 (`new_commpkg.c`, `IJMatrix_parcsr.c`), 3 and 4 (`box_manager.c`), 4 and 5 (`IJVector_parcsr.c`); `hypre_ParCSRMatrixToCSRMatrixAll_v2` and `hypre_ParVectorToVectorAll` take 1 alone, back to back in `par_amg_solveT.c:714-715` and in a loop in `par_sv_interp.c:385`, but they contact only rank 0, the tree's root, which leaves a call first. Measured (`dex_calls.py`, [dex-calls-openmpi.csv](dex-calls-openmpi.csv)): of the 351 433 alternatives and flips at these probes in the 811 kept traces, all pair messages of one call, though 545 of those traces call one `rnum` up to 22 times on one communicator |
+| H3 | harmless by design | the counted receive stores each range with its status's source (`par_csr_assumed_part.c:258-275`); the site was shown safe between calls on 26 Oct (`MPI_Scan`, `MPI_Bcast`) |
+
+**Forced replays** (`replay.sh`, [replay-openmpi.csv](replay-openmpi.csv)): 8 sampled alternatives
+and flips of each of six traces (`ij/agg_interp`, `sstruct/solvers`, `struct/smgvcycle`,
+`ams/solvers`, `lobpcg/ijoptions`, `sstructmat`). 8 of 48 replays applied their pins and finished
+like their controls; 40 ended with the replay library's misapplied-pin exit (86), 38 of them
+with their control too: `hypre_DataExchangeList` polls with `MPI_Iprobe` until termination, so the
+number of probes before the pinned one differs from run to run (the limit seen in MUMPS and
+VTK). Inconclusive, not a failure.
+
+No bug found.
+
 ## Files
 
-`build.sh`, `scan.sh`, and the tables named above.
+`build.sh`, `scan.sh`, `dex_calls.py`, `replay.sh` with `with-args.sh`, and the tables named
+above.
