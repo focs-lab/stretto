@@ -1,0 +1,9 @@
+# bscan-exp:24.04, the experiment image with what the blind scans of 3 Dec 2026 build with: CMake,
+# Ninja and pkg-config, the autotools, reference BLAS and LAPACK (SuperLU_DIST, MUMPS), and gdb
+# for hangs.
+# Build:  docker build -t bscan-exp:24.04 -f experiments/container/Dockerfile.scan experiments/container
+FROM stretto-exp:24.04
+USER root
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      cmake ninja-build pkg-config libblas-dev liblapack-dev gdb file autoconf automake libtool \
+    && rm -rf /var/lib/apt/lists/*
