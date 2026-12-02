@@ -1,0 +1,677 @@
+call,test,np,cmd,rc
+call-032wCB,sys/tests/runex71_0,1,-n 1 ../ex71 -petsc_ci -petsc_ci 0,0
+call-03Q5nN,sys/tests/options/runex55_4,1,-n 1 ../ex55 -petsc_ci -options_left 0 -options_view -options_monitor,0
+call-07soPh,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 0 -same_operator 1 -da_refine 2 -pc_use_amat 1,0
+call-0DqC7D,mat/tests/runex75_1,3,-n 3 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 5 -prob 1,0
+call-0EWMkr,ksp/pc/tests/runex13_1,1,-n 1 ../ex13 -petsc_ci,0
+call-0Ip0TM,sys/tests/runex39_1,1,-n 1 ../ex39 -petsc_ci -fp_trap 0,0
+call-0WFjf6,sys/tests/runex72_0,1,-n 1 ../ex72 -petsc_ci -log_view ::ascii_flamegraph -info :loghandler,0
+call-0b0mqg,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 0 -leave_step 3 -root_mode local,0
+call-0j1M9S,vec/is/sf/tests/runex19_1_b,1,-n 1 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 0 -leave_step 3,0
+call-0jzCiC,ksp/pc/tests/runex3_sor_seqsbaij,1,-n 1 ../ex3 -petsc_ci -ksp_type gmres -ksp_monitor -pc_type sor -pc_sor_symmetric -mat_type seqsbaij,0
+call-0mw1bM,sys/tests/runex3_1,1,-n 1 ../ex3 -petsc_ci -fp_trap -error_output_stdout,72
+call-0xFmo5,vec/is/utils/tests/runex1_kdtree_3D,1,-n 1 ../ex1 -petsc_ci -num_coords 35 -test_tree_points -test_rand_points -num_rand_points 300 -bucket_size 13 -view_performance false -view_tree true -kdtree_debug -dim 3,0
+call-1567it,sys/tests/runex47_3_env,1,-n 1 ../ex47 -petsc_ci -monitor,0
+call-1COMBV,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 0 -leave_step 1 -root_mode global,0
+call-1Nd5Qr,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode OWN_POINTER -n_leaves_per_rank 5 -leave_step 1,0
+call-1Nnijs,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 1 -leave_step 3 -root_mode shared,0
+call-1Y86ay,vec/is/sf/tests/runex5_2,7,-n 7 ../ex5 -petsc_ci -view -nl 5 -explicit_inverse 1,0
+call-1c4efp,ksp/pc/tests/runex14_cycles,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type kaskade -distinct_restriction 0,0
+call-1tuFI6,mat/tests/runex70_1,1,-n 1 ../ex70 -petsc_ci -testshellops -local 1,0
+call-1v2cCp,sys/tests/runex37_1,2,-n 2 ../ex37 -petsc_ci,0
+call-209TsS,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 5 -leave_step 1,0
+call-229VAn,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 3 -ov 1 -mat_size 13,0
+call-2FpkYC,ksp/pc/tests/runex14_cycles,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type additive -distinct_restriction 1,0
+call-2IAjCI,sys/tests/runex62_0,1,-n 1 ../ex62 -petsc_ci,0
+call-2JLi9C,mat/tests/runex75_1,3,-n 3 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 8 -prob 1,0
+call-2O4ykm,ksp/pc/tests/runex13_mat,1,-n 1 ../ex13 -petsc_ci -nrhs 1,0
+call-2dyaZX,mat/tests/runex21_1,1,-n 1 ../ex21 -petsc_ci -mat_type seqaij,0
+call-2nU5S9,sys/tests/options/runex55_6a,1,-n 1 ../ex55 -petsc_ci -skip_petscrc -options_left -options_view -options_monitor -options_file rc_help,0
+call-2sjem3,mat/tests/runex254_aij,1,-n 1 ../ex254 -petsc_ci -mat_type aij -ignore_remote 1 -missing_diagonal 0,0
+call-32i65Y,ksp/pc/tests/runex14_lu_coarse,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type preonly -mg_coarse_pc_type lu -pc_mg_type full -distinct_restriction 0,0
+call-37Zh8J,vec/is/sf/tests/runex19_1_b,1,-n 1 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 0 -leave_step 3,0
+call-3BvVNm,vec/is/sf/tests/runex19_1_b,1,-n 1 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 5 -leave_step 3,0
+call-3DeShS,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode OWN_POINTER -n_leaves_per_rank 0 -leave_step 3,0
+call-3FX3sV,sys/tests/runex47_3_str,2,-n 2 ../ex47 -petsc_ci -yamlstr name: value -monitor,0
+call-3NWTyQ,sys/tests/runex47_3_multidoc,2,-n 2 ../ex47 -petsc_ci -yaml ex47-multidoc.yaml,0
+call-3Xfpyd,ksp/pc/tests/runex14_cycles,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type kaskade -distinct_restriction 1,0
+call-3Z1hf7,sys/tests/runex56_no-yaml,1,-n 1 ../ex56 -petsc_ci -pkg yaml,0
+call-3dA47E,sys/tests/runex47_3_prefix,1,-n 1 ../ex47 -petsc_ci -yaml ex47-prefix.yaml,0
+call-3hluWu,ksp/pc/tests/runex14_cycles,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type additive -distinct_restriction 0,0
+call-3l30lK,ksp/pc/tests/runex14_cycles,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type full -distinct_restriction 1,0
+call-3lPh2K,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode OWN_POINTER -n_leaves_per_rank 0 -leave_step 3,0
+call-3sBRoa,ksp/pc/tests/runex14_w_cycle,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_cycle_type w -distinct_restriction 0,0
+call-3yZhkH,mat/tests/runex23_negrep_allowrep_nsize-3_m-7_n-7_negmap-0_repmap-1_diffmap-0,3,-n 3 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated -m 7 -n 7 -negmap 0 -repmap 1 -diffmap 0,0
+call-3zM2Mz,ksp/pc/tests/runex14_lu_coarse,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type preonly -mg_coarse_pc_type lu -pc_mg_type kaskade -distinct_restriction 1,0
+call-4MWKJ4,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 8 -ov 3 -mat_size 11,0
+call-4OYGi6,mat/tests/runex23_9,5,-n 5 ../ex23 -petsc_ci -m 12 -n 12 -test_trans -nr 2 -nc 3 -diffmap,0
+call-4RR961,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 0 -same_operator 0 -da_refine 2 -pc_use_amat 1,0
+call-4YlEpW,mat/tests/runex310_baij_seq,1,-n 1 ../ex310 -petsc_ci,0
+call-4ybSlL,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 4 -ov 3 -mat_size 11,0
+call-56QTQv,mat/tests/runex18_10,2,-n 2 ../ex18 -petsc_ci -bs 2 -nonlocal_bc,0
+call-56aouu,mat/tests/runex207_2,3,-n 3 ../ex207 -petsc_ci,0
+call-59QNbq,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 1 -ov 1 -mat_size 13,0
+call-5JF1Ky,ksp/pc/tests/runex12_1,1,-n 1 ../ex12 -petsc_ci -sub_pc_type ilu -sub_pc_factor_in_place,0
+call-5OHxEU,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 5 -leave_step 3 -root_mode local,0
+call-5RMSlf,ksp/pc/tests/runex14_w_cycle_distinct_smoothup,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_cycle_type w -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -distinct_restriction 0,0
+call-5SvKoC,mat/tests/runex96_seq_scalable,3,-n 3 ../ex96 -petsc_ci -Mx 10 -My 5 -Mz 10 -matmatmult_via scalable -matptap_via scalable -inner_diag_mat_product_algorithm scalable -inner_offdiag_mat_product_algorithm scalable,0
+call-5Vcmgr,mat/tests/runex2_12_A,1,-n 1 ../ex2 -petsc_ci -mat_type seqdense -rectA,0
+call-5fjkKv,mat/tests/runex70_1,1,-n 1 ../ex70 -petsc_ci -testshellops -local 0,0
+call-5gBx2o,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 0 -leave_step 3 -root_mode local,0
+call-5hClB9,mat/tests/runex92_4,3,-n 3 ../ex92 -petsc_ci -test_submat -test_allcols -ov 1 -mat_block_size 8,0
+call-5ngVU8,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 8 -ov 3 -mat_size 13,0
+call-61EILK,mat/tests/runex254_aij,1,-n 1 ../ex254 -petsc_ci -mat_type aij -ignore_remote 0 -missing_diagonal 0,0
+call-621tEV,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 0 -leave_step 3 -root_mode local,0
+call-62rm7g,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 5 -leave_step 1 -root_mode global,0
+call-66lBNW,mat/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci,0
+call-6IlOLm,mat/tests/runex23_negrep_nsize-3_m-7_n-7_negmap-0_repmap-1_diffmap-0,3,-n 3 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated 0 -m 7 -n 7 -negmap 0 -repmap 1 -diffmap 0,0
+call-6KoJSz,mat/tests/runex265_2_dm_mat_type-baij,2,-n 2 ../ex265 -petsc_ci -mat_view -dm_mat_type baij,0
+call-6QX4os,vec/is/utils/tests/runex1_kdtree_3D_large,1,-n 1 ../ex1 -petsc_ci -dim 3 -num_coords 350 -test_tree_points -test_rand_points -num_rand_points 300 -view_performance false -kdtree_debug -dim 3 -num_coords 350 -test_tree_points -test_rand_points -num_rand_points 300 -view_performance false -kdtree_debug,0
+call-6fWCES,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 0 -leave_step 3 -root_mode shared,0
+call-6iwbIn,ksp/pc/tests/runex3_sor_seqbaij,1,-n 1 ../ex3 -petsc_ci -ksp_type gmres -ksp_monitor -pc_type sor -pc_sor_symmetric -mat_type seqbaij,0
+call-6lAhi5,ksp/pc/tests/runex14_cycles_distinct_smoothup,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type kaskade -distinct_restriction 1,0
+call-6r67A9,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 4 -ov 3 -mat_size 13,0
+call-6raGCO,vec/is/sf/tests/runex11_1,2,-n 2 ../ex11 -petsc_ci,0
+call-6uGqnJ,mat/tests/runex37_nsize-1_mat_type-sbaij_mat_block_size-1,1,-n 1 ../ex37 -petsc_ci -view ::ascii_info -mat_type sbaij -mat_block_size 1,0
+call-6vjQuM,mat/tests/runex99_1,3,-n 3 ../ex99 -petsc_ci,0
+call-71WQsk,mat/tests/runex227_no_prefix,1,-n 1 ../ex227 -petsc_ci -mat_null_space_test_view -mat_view,0
+call-7E9qo9,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 0 -same_operator 1 -da_refine 0 -pc_use_amat 0,0
+call-7OIKUZ,vec/is/sf/tests/runex4_1,1,-n 1 ../ex4 -petsc_ci,0
+call-7PphMm,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 1 -ov 1 -mat_size 11,0
+call-7T9vaZ,mat/tests/runex272_a_diag_cpu,1,-n 1 ../ex272 -petsc_ci -a_mat_type diagonal -p_mat_type aij,0
+call-7Y3vHr,mat/tests/runex75_1,1,-n 1 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 3 -prob 2,0
+call-7dEqwZ,mat/tests/runex72_2,1,-n 1 ../ex72 -petsc_ci -fin /h/build/petsc-plain/share/petsc/datafiles/matrices/LFAT5.mtx -fout petscmat.sbaij,0
+call-7jaBJw,mat/tests/runex75_1,3,-n 3 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 1 -prob 1,0
+call-7uirRz,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 1 -leave_step 3 -root_mode global,0
+call-7z7KoT,mat/tests/runex23_12,3,-n 3 ../ex23 -petsc_ci -m 12 -n 12 -symmetric -mat_is_localmat_type sbaij -test_trans -nr 2 -nc 3 -test_setvalues 0,0
+call-800TGm,vec/is/sf/tests/runex19_1_b,1,-n 1 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 0 -leave_step 1,0
+call-80gAwE,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 1 -same_operator 0 -da_refine 1 -pc_use_amat 1,0
+call-8FxFrH,mat/tests/runex254_aij,2,-n 2 ../ex254 -petsc_ci -mat_type aij -ignore_remote 0 -missing_diagonal 0,0
+call-8IO39u,ksp/pc/tests/runex14_cycles_distinct_smoothup,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type full -distinct_restriction 0,0
+call-8X6gMf,ksp/pc/tests/runex14_cycles_distinct_smoothup,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type additive -distinct_restriction 0,0
+call-8Zwy48,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 5 -leave_step 3 -root_mode global,0
+call-8c4eMy,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 0 -leave_step 3 -root_mode local,0
+call-8dAskO,sys/tests/runex26_2,2,-n 2 ../ex26 -petsc_ci,0
+call-8fmSfr,ksp/pc/tests/runex14_cycles_distinct_smoothup,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type multiplicative -distinct_restriction 0,0
+call-8tWhuV,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 8 -ov 1 -mat_size 13,0
+call-92TK8U,mat/tests/runex2_11_B,1,-n 1 ../ex2 -petsc_ci -mat_type seqaij -rectB,0
+call-97v8E9,mat/tests/runex322_1,2,-n 2 ../ex322 -petsc_ci -type aij,0
+call-9BryiC,sys/tests/runex1_1,2,-n 2 ../ex1 -petsc_ci -petsc_ci_portable_error_output -error_output_stdout,0
+call-9TvpC7,mat/tests/runex75_1,1,-n 1 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 7 -prob 1,0
+call-9UiJg1,mat/tests/runex4_5,3,-n 3 ../ex4 -petsc_ci -mat_type aij -test_all,0
+call-9YETER,mat/tests/runex18_1,2,-n 2 ../ex18 -petsc_ci,0
+call-9i4eKR,ksp/pc/tests/runex14_cycles_distinct_smoothup,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type multiplicative -distinct_restriction 0,0
+call-9v75wH,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 8 -ov 1 -mat_size 11,0
+call-AASOeP,ksp/pc/tests/runex14_cycles_distinct_smoothup,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type full -distinct_restriction 1,0
+call-AIyM5l,sys/tests/runex47_2_prefix,1,-n 1 ../ex47 -petsc_ci -options_left false -options_monitor -options_file ex47-opt.txt -prefix_push p5_ -options_file ex47-opt.yml -prefix_pop -prefix_push p5_ -options_file ex47-opt.yml:yaml -prefix_pop -prefix_push p6_ -options_file_yaml ex47-opt.yml -prefix_pop -prefix_push p7_ -options_string_yaml name: value -prefix_pop -prefix_push p7_ -options_string_yaml name: value -prefix_pop -prefix_push p8_ -options_string_yaml name: value -prefix_pop -prefix_push p9_ -options_file ex47-opt.json -prefix_pop,0
+call-ARTICe,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 0 -same_operator 0 -da_refine 1 -pc_use_amat 1,0
+call-AUVq57,sys/tests/runex31_1,1,-n 1 ../ex31 -petsc_ci,0
+call-AckKA3,sys/tests/options/runex55_skip_petscrc-1_options_monitor_cancel-1_2,1,-n 1 ../ex55 -petsc_ci -options_left 0 -options_view -options_monitor_viewer ascii -skip_petscrc 1 -options_monitor_cancel 1 -options_monitor,0
+call-AgM7ye,sys/tests/runex47_3_merge,1,-n 1 ../ex47 -petsc_ci -yaml ex47-merge.yaml -monitor,0
+call-AhHmxn,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode COPY_VALUES -n_leaves_per_rank 0 -leave_step 3,0
+call-AlmCQm,sys/tests/runex21_1,1,-n 1 ../ex21 -petsc_ci,0
+call-AnbHqi,mat/tests/runex254_2_aij,1,-n 1 ../ex254 -petsc_ci -ncoos 3 -mat_type aij,0
+call-Anqjc8,mat/tests/runex222_matexpl_rect,3,-n 3 ../ex222 -petsc_ci -expl_type aij,0
+call-AopMhl,ksp/pc/tests/runex14_w_cycle_distinct_smoothup,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_cycle_type w -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -distinct_restriction 1,0
+call-ArH2kx,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 5 -leave_step 3 -root_mode global,0
+call-At52Ps,sys/tests/runex8_redscatter,4,-n 4 ../ex8 -petsc_ci -verbose -build_twosided redscatter,0
+call-BJwg5z,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 1 -leave_step 1 -root_mode global,0
+call-BLGwbO,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 5 -leave_step 3 -root_mode local,0
+call-BQeHtw,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 1 -leave_step 1 -root_mode local,0
+call-BQsDot,ksp/pc/tests/runex14_cycles_distinct_smoothup,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type multiplicative -distinct_restriction 1,0
+call-BR9bGf,mat/tests/runex316_1,1,-n 1 ../ex316 -petsc_ci,0
+call-Bf3bi3,sys/tests/options/runex55_5d,1,-n 1 ../ex55 -petsc_ci -options_left -options_view -options_monitor -help false,0
+call-Blm79P,vec/is/sf/tests/runex4_2,1,-n 1 ../ex4 -petsc_ci -sparse_sfB,0
+call-Bu7ITs,vec/is/sf/tests/runex12_1,3,-n 3 ../ex12 -petsc_ci,0
+call-C0xAeW,vec/is/sf/tests/runex19_1_b,3,-n 3 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode USE_POINTER -n_leaves_per_rank 0 -leave_step 1,0
+call-CFiIs4,mat/tests/runex254_aij,3,-n 3 ../ex254 -petsc_ci -mat_type aij -ignore_remote 0 -missing_diagonal 0,0
+call-CNq1Av,mat/tests/runex23_negrep_allowrep_nsize-3_m-7_n-5_negmap-1_repmap-0_diffmap-0,3,-n 3 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated -m 7 -n 5 -negmap 1 -repmap 0 -diffmap 0,0
+call-ClTus2,mat/tests/runex56_1,1,-n 1 ../ex56 -petsc_ci,0
+call-CpkMhS,sys/tests/runex63_3,3,-n 3 ../ex63 -petsc_ci,0
+call-Cr2dqh,ksp/pc/tests/runex1_1,1,-n 1 ../ex1 -petsc_ci,0
+call-CxPxqK,sys/tests/runex63_4,4,-n 4 ../ex63 -petsc_ci,0
+call-CxgGCI,sys/tests/runex42_1,1,-n 1 ../ex42 -petsc_ci -N 32,0
+call-CzAke7,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode COPY_VALUES -n_leaves_per_rank 5 -leave_step 1,0
+call-D3XYZv,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode COPY_VALUES -n_leaves_per_rank 0 -leave_step 3,0
+call-D8Dxxl,sys/tests/options/runex55_6b,1,-n 1 ../ex55 -petsc_ci -skip_petscrc -options_left -options_view -options_monitor -options_file rc_help_intro,0
+call-DF1v5t,ksp/pc/tests/runex14_lu_coarse,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type preonly -mg_coarse_pc_type lu -pc_mg_type multiplicative -distinct_restriction 1,0
+call-DH24CY,mat/tests/runex93_1,1,-n 1 ../ex93 -petsc_ci,0
+call-DJ3NQC,mat/tests/runex25_1,1,-n 1 ../ex25 -petsc_ci,0
+call-DL5e22,mat/tests/runex9_4_dense,3,-n 3 ../ex9 -petsc_ci -mat_type dense -nsubcomms 2 -view_mat -psubcomm_type interlaced,0
+call-DSY8JH,mat/tests/runex213_1,4,-n 4 ../ex213 -petsc_ci,0
+call-Dgo9bH,mat/tests/runex222_matexpl_rect,3,-n 3 ../ex222 -petsc_ci -expl_type dense,0
+call-Dmk5LP,sys/tests/runex9_1,2,-n 2 ../ex9 -petsc_ci,0
+call-DulO6X,mat/tests/runex37_nsize-1_mat_type-baij_mat_block_size-2,1,-n 1 ../ex37 -petsc_ci -view ::ascii_info -mat_type baij -mat_block_size 2,0
+call-Dzf6as,sys/tests/runex58_1,1,-n 1 ../ex58 -petsc_ci,0
+call-EZ6cja,vec/is/sf/tests/runex16_1,3,-n 3 ../ex16 -petsc_ci -testnum 1,0
+call-Ea1Wtz,sys/tests/runex50_2,4,-n 4 ../ex50 -petsc_ci -viewer -psubcomm_type interlaced,0
+call-EkYTqV,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode COPY_VALUES -n_leaves_per_rank 5 -leave_step 3,0
+call-El4Vbk,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 1 -same_operator 0 -da_refine 0 -pc_use_amat 0,0
+call-EzNVke,mat/tests/runex254_aij,2,-n 2 ../ex254 -petsc_ci -mat_type aij -ignore_remote 1 -missing_diagonal 1,0
+call-Ezr4Wp,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 0 -leave_step 1 -root_mode global,0
+call-F0DcBS,mat/tests/runex23_negrep_allowrep_nsize-3_m-7_n-7_negmap-1_repmap-1_diffmap-1,3,-n 3 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated -m 7 -n 7 -negmap 1 -repmap 1 -diffmap 1,0
+call-F481Nh,ksp/pc/tests/runex13_mat,1,-n 1 ../ex13 -petsc_ci -nrhs 3,0
+call-FAkC3Z,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 0 -leave_step 1,0
+call-FB2xPs,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 1 -ov 1 -mat_size 11,0
+call-FJmnHM,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 5 -leave_step 3 -root_mode shared,0
+call-FMt1w0,vec/is/sf/tests/runex19_1_b,1,-n 1 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode USE_POINTER -n_leaves_per_rank 5 -leave_step 1,0
+call-FUSpHn,mat/tests/runex215_qr,1,-n 1 ../ex215 -petsc_ci -ftype qr,0
+call-FX76se,mat/tests/runex37_nsize-2_mat_type-aij_mat_block_size-1,2,-n 2 ../ex37 -petsc_ci -view ::ascii_info -mat_type aij -mat_block_size 1,0
+call-FYenyE,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 1 -ov 3 -mat_size 13,0
+call-FZkglg,mat/tests/runex92_2,3,-n 3 ../ex92 -petsc_ci -test_overlap -test_submat -ov 1 -mat_block_size 2,0
+call-FmHFDV,mat/tests/runex36_seq,1,-n 1 ../ex36 -petsc_ci -mat_type seqaij,0
+call-G10iey,sys/tests/options/runex55_skip_petscrc-0_options_monitor_cancel-1_3,1,-n 1 ../ex55 -petsc_ci -options_left 0 -options_view -options_monitor_viewer ascii -skip_petscrc 0 -options_monitor_cancel 1 -options_monitor -option_cmd_1 option_cmd_1_val -option_cmd_2,0
+call-G91sg8,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 5 -leave_step 1,0
+call-GM9O2q,ksp/pc/tests/runex15_1,2,-n 2 ../ex15 -petsc_ci,0
+call-GjPnJC,sys/tests/runex30_8,2,-n 2 ../ex30 -petsc_ci -log_view -log_sync,0
+call-GxN9Sa,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 1 -leave_step 1 -root_mode shared,0
+call-HBt92d,vec/is/sf/tests/runex9_2,7,-n 7 ../ex9 -petsc_ci -sub2sub,0
+call-HC95WP,vec/is/sf/tests/runex19_1_b,1,-n 1 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode USE_POINTER -n_leaves_per_rank 0 -leave_step 3,0
+call-HD365j,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 0 -leave_step 3,0
+call-HDp74N,mat/tests/runex92_4,4,-n 4 ../ex92 -petsc_ci -test_submat -test_allcols -ov 3 -mat_block_size 2,0
+call-HEehsU,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 0 -same_operator 0 -da_refine 2 -pc_use_amat 0,0
+call-HSjejw,ksp/pc/tests/runex14_multiplicative_cycles_distinct_smoothup,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_multiplicative_cycles 2 -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -distinct_restriction 0,0
+call-HVOEIk,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 1 -leave_step 1 -root_mode shared,0
+call-HYf6il,sys/tests/runex47_3_merge,2,-n 2 ../ex47 -petsc_ci -yaml ex47-merge.yaml -monitor,0
+call-HgfO3Z,vec/is/ao/tests/runex2_2,2,-n 2 ../ex2 -petsc_ci,0
+call-HlBTEw,sys/tests/runex20_2,1,-n 1 ../ex20 -petsc_ci -cl -prefix_push cl_ -zero 10 -prefix_push a_ -one 11 -prefix_push bb_ -two 12 -prefix_pop -three 13 -prefix_push cc_ -prefix_push ddd_ -four 14 -prefix_pop -prefix_pop -prefix_pop -five 15 -prefix_pop,0
+call-HpkwHO,sys/tests/runex30_6,1,-n 1 ../ex30 -petsc_ci -log_perfstubs,0
+call-HtKJpn,ksp/pc/tests/runex3_sor_aij,1,-n 1 ../ex3 -petsc_ci -ksp_type gmres -ksp_monitor -pc_type sor -pc_sor_symmetric,0
+call-Hx6Pfd,vec/is/sf/tests/runex1_basic_1,1,-n 1 ../ex1 -petsc_ci,0
+call-I9CSpy,vec/is/sf/tests/runex21_1,1,-n 1 ../ex21 -petsc_ci,0
+call-IDhLNO,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 5 -leave_step 3,0
+call-IFCmO3,sys/tests/runex47_3_include,2,-n 2 ../ex47 -petsc_ci -yaml ex47-include.yaml,0
+call-IPKjK4,mat/tests/runex114_5,3,-n 3 ../ex114 -petsc_ci -testcase 0,0
+call-IR389c,mat/tests/runex77_1,1,-n 1 ../ex77 -petsc_ci -bs 2,0
+call-IXkh1X,sys/tests/runex47_3_include,1,-n 1 ../ex47 -petsc_ci -yaml ex47-include.yaml,0
+call-IYauqO,mat/tests/runex254_aij,3,-n 3 ../ex254 -petsc_ci -mat_type aij -ignore_remote 1 -missing_diagonal 1,0
+call-IZAba1,sys/tests/runex20_1,1,-n 1 ../ex20 -petsc_ci -old_option 1 -new_option 0,0
+call-IdNeZk,sys/tests/runex28_1,1,-n 1 ../ex28 -petsc_ci,0
+call-IdxlYH,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 5 -leave_step 1 -root_mode shared,0
+call-If42gX,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 5 -leave_step 3,0
+call-IlqCBE,vec/is/sf/tests/runex15_1,2,-n 2 ../ex15 -petsc_ci,0
+call-Im86VX,vec/is/sf/tests/runex19_1_b,1,-n 1 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode USE_POINTER -n_leaves_per_rank 5 -leave_step 3,0
+call-IwlVqz,mat/tests/runex23_negrep_allowrep_nsize-3_m-7_n-7_negmap-0_repmap-0_diffmap-1,3,-n 3 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated -m 7 -n 7 -negmap 0 -repmap 0 -diffmap 1,0
+call-J1EveI,mat/tests/runex110_1,3,-n 3 ../ex110 -petsc_ci,0
+call-J9T4Io,mat/tests/runex172_3,4,-n 4 ../ex172 -petsc_ci -skip,0
+call-JA17j7,ksp/pc/tests/runex13_mat,2,-n 2 ../ex13 -petsc_ci -nrhs 1,0
+call-JTpgZ2,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 0 -leave_step 1 -root_mode global,0
+call-JXmT7y,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 0 -leave_step 1 -root_mode local,0
+call-JYARxG,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 5 -leave_step 3 -root_mode shared,0
+call-JZZNO6,sys/tests/runex51_1,1,-n 1 ../ex51 -petsc_ci,0
+call-JgRjwL,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 1 -same_operator 0 -da_refine 2 -pc_use_amat 0,0
+call-JjZdMX,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 0 -leave_step 1 -root_mode shared,0
+call-JlA0Gi,vec/is/sf/tests/runex19_1_b,1,-n 1 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 5 -leave_step 3,0
+call-JpuBxf,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 0 -leave_step 3,0
+call-Jwr5oZ,ksp/pc/tests/runex14_w_cycle,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_cycle_type w -distinct_restriction 0,0
+call-JyAk8L,vec/is/ao/tests/runex1_3,3,-n 3 ../ex1 -petsc_ci,0
+call-JzPY4V,mat/tests/runex172_mpisbaij,4,-n 4 ../ex172 -petsc_ci -mat_type sbaij,0
+call-K1TNLn,mat/tests/runex49_r1_inplace,1,-n 1 ../ex49 -petsc_ci -rect1 -in_place,0
+call-KFe9kw,vec/is/sf/tests/runex19_1_b,3,-n 3 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 5 -leave_step 3,0
+call-KRZx72,ksp/pc/tests/runex13_mat,2,-n 2 ../ex13 -petsc_ci -nrhs 3,0
+call-KUDA9J,sys/tests/runex47_1,1,-n 1 ../ex47 -petsc_ci -options_left false -f petsc.yml,0
+call-KXJ0LI,ksp/pc/tests/runex8_1,1,-n 1 ../ex8 -petsc_ci,0
+call-KYQppq,mat/tests/runex195_2_null,1,-n 1 ../ex195 -petsc_ci -test_null,0
+call-KvqcZd,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 0 -leave_step 1,0
+call-KzkLjB,sys/tests/runex20_4,1,-n 1 ../ex20 -petsc_ci -deprecated_prefix yy_ -yy_old_option 1,0
+call-L7ljAV,mat/tests/runex92_4,3,-n 3 ../ex92 -petsc_ci -test_submat -test_allcols -ov 3 -mat_block_size 8,0
+call-L7sL2s,mat/tests/runex9_1,3,-n 3 ../ex9 -petsc_ci -view_info,0
+call-L9qqGS,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 5 -leave_step 1 -root_mode global,0
+call-LBpEc3,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 5 -leave_step 1 -root_mode local,0
+call-LIwFk4,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 0 -leave_step 1 -root_mode global,0
+call-LTjSiO,ksp/pc/tests/runex14_cycles,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type full -distinct_restriction 0,0
+call-LaqdxZ,vec/is/sf/tests/runex8_2_standard_onetoall,3,-n 3 ../ex8 -petsc_ci -onlylocal 1,0
+call-LgAi1o,ksp/pc/tests/runex12_2,1,-n 1 ../ex12 -petsc_ci -before_setup -petsc_ci_portable_error_output -error_output_stdout,0
+call-LgzytE,ksp/pc/tests/runex14_cycles_distinct_smoothup,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type additive -distinct_restriction 0,0
+call-LjbHcr,mat/tests/runex92_2,4,-n 4 ../ex92 -petsc_ci -test_overlap -test_submat -ov 3 -mat_block_size 8,0
+call-LyQ6ec,mat/tests/runex92_4,3,-n 3 ../ex92 -petsc_ci -test_submat -test_allcols -ov 3 -mat_block_size 2,0
+call-M8DXBe,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 5 -leave_step 1 -root_mode global,0
+call-M8rPqq,ksp/pc/tests/runex14_cycles_distinct_smoothup,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type additive -distinct_restriction 1,0
+call-MApQqT,mat/tests/runex77_1,1,-n 1 ../ex77 -petsc_ci -bs 5,0
+call-MBnNeS,sys/tests/runex23_1,1,-n 1 ../ex23 -petsc_ci -options_file_yaml ex23options,0
+call-MCIaK8,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 8 -ov 1 -mat_size 11,0
+call-MEkc3w,vec/is/sf/tests/runex18_2_irregular-true_leave_step-1_root_mode-shared,2,-n 2 ../ex18 -petsc_ci -sf_view -nsfs 3 -n 1 -irregular true -leave_step 1 -root_mode shared,0
+call-MaiXYt,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 0 -leave_step 3 -root_mode global,0
+call-MbMFe4,sys/tests/runex47_3_prefix,2,-n 2 ../ex47 -petsc_ci -yaml ex47-prefix.yaml,0
+call-MjqOpl,ksp/pc/tests/runex14_w_cycle,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_cycle_type w -distinct_restriction 1,0
+call-MoPtFQ,mat/tests/runex23_negrep_nsize-3_m-7_n-5_negmap-1_repmap-1_diffmap-1,3,-n 3 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated 0 -m 7 -n 5 -negmap 1 -repmap 1 -diffmap 1,0
+call-Mw5MPl,sys/tests/runex5_opt,1,-n 1 ../ex5 -petsc_ci -unused_petsc_option_1 -unused_petsc_option_2 -get_an_integer 10 -options_left no,0
+call-MzImQm,mat/tests/runex254_aij,2,-n 2 ../ex254 -petsc_ci -mat_type aij -ignore_remote 0 -missing_diagonal 1,0
+call-NC4Icl,vec/is/sf/tests/runex19_1_b,1,-n 1 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 5 -leave_step 1,0
+call-NEcEnb,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode COPY_VALUES -n_leaves_per_rank 5 -leave_step 3,0
+call-NRYP2s,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 1 -leave_step 3 -root_mode shared,0
+call-NeUyDz,mat/tests/runex319_host_change_lda,3,-n 3 ../ex319 -petsc_ci -transpose -change_lda,0
+call-Nqd2rT,vec/is/sf/tests/runex5_2,7,-n 7 ../ex5 -petsc_ci -view -nl 5 -explicit_inverse 0,0
+call-O1KrZD,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 1 -leave_step 3 -root_mode shared,0
+call-O1UvAz,vec/is/sf/tests/runex3_1,2,-n 2 ../ex3 -petsc_ci -op replace,0
+call-O3Spp5,mat/tests/runex92_2,4,-n 4 ../ex92 -petsc_ci -test_overlap -test_submat -ov 1 -mat_block_size 2,0
+call-O3kC9p,sys/tests/runex61_env_not_set,1,-n 1 ../ex61 -petsc_ci,0
+call-OAtb8j,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 0 -leave_step 1,0
+call-OBvuLg,sys/tests/runex53_1,1,-n 1 ../ex53 -petsc_ci,0
+call-OCOOwA,mat/tests/runex238_12,1,-n 1 ../ex238 -petsc_ci -mat_block_size 12 -mat_size 1000 -its 2,0
+call-OKj6zD,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 1 -ov 3 -mat_size 13,0
+call-ORrWj1,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 4 -ov 1 -mat_size 11,0
+call-OS3ZWO,ksp/pc/tests/runex14_cycles,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -distinct_restriction 0,0
+call-Ojq6SS,sys/tests/runex66_1,1,-n 1 ../ex66 -petsc_ci -petsc_ci_portable_error_output -error_output_stdout,0
+call-OlwUjN,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 5 -leave_step 1 -root_mode shared,0
+call-Oq4jB2,sys/tests/runex19_1,1,-n 1 ../ex19 -petsc_ci,0
+call-P9cygV,vec/is/sf/tests/runex16_0,3,-n 3 ../ex16 -petsc_ci -testnum 0,0
+call-PIPwIk,ksp/pc/tests/runex4_1,1,-n 1 ../ex4 -petsc_ci,0
+call-PKSmFP,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 1 -leave_step 1 -root_mode local,0
+call-PMHFZQ,mat/tests/runex308_aij,3,-n 3 ../ex308 -petsc_ci -mat_type mpiaij,0
+call-PUwgaI,sys/tests/runex47_2_string,1,"-n 1 ../ex47 -petsc_ci -options_left false -options_string_yaml vs0010: &clamped {tempBC: 1, temp:   0. }
+
+vs0020:
+    tempBC: 12
+    temp:   1.
+#vs0040: *clamped
+cs0001:
+    force:  0.
+cs0010:
+    force:  0.
+    hookeslaw: 1,2,3,4,5,6
+cs0020:
+    force:  0.
+temp:
+    snes:
+        type: ksponly
+    KSP:
+        type: cg
+        monitor:
+          true_residual:
+vs0030:
+    tempBC: 1
+    temp:   1.
+malloc:
+    test:",0
+call-PaMh5t,vec/is/sf/tests/runex19_1_b,3,-n 3 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 0 -leave_step 1,0
+call-Pe0ZCU,vec/is/sf/tests/runex14_1,4,-n 4 ../ex14 -petsc_ci,0
+call-Q2LAfp,vec/is/sf/tests/runex18_2_irregular-true_leave_step-3_root_mode-local,2,-n 2 ../ex18 -petsc_ci -sf_view -nsfs 3 -n 1 -irregular true -leave_step 3 -root_mode local,0
+call-Q4MDJG,ksp/pc/tests/runex14_multiplicative_cycles,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_multiplicative_cycles 2 -distinct_restriction 1,0
+call-QENmM2,vec/is/sf/tests/runex19_1_b,1,-n 1 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode USE_POINTER -n_leaves_per_rank 0 -leave_step 1,0
+call-QEx1AK,sys/tests/options/runex55_skip_petscrc-1_options_monitor_cancel-1_3,1,-n 1 ../ex55 -petsc_ci -options_left 0 -options_view -options_monitor_viewer ascii -skip_petscrc 1 -options_monitor_cancel 1 -options_monitor -option_cmd_1 option_cmd_1_val -option_cmd_2,0
+call-QMWv2L,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 0 -leave_step 1 -root_mode local,0
+call-QNiFI2,mat/tests/runex104_2,2,-n 2 ../ex104 -petsc_ci,0
+call-QZC40D,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 0 -leave_step 1,0
+call-Qbzqyh,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode OWN_POINTER -n_leaves_per_rank 0 -leave_step 1,0
+call-QdTrZL,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 5 -leave_step 1 -root_mode shared,0
+call-QerlPP,mat/tests/runex16_stdio_5,5,-n 5 ../ex16 -petsc_ci -viewer_binary_mpiio 0,0
+call-R9ALtA,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 1 -ov 3 -mat_size 11,0
+call-RCPVes,mat/tests/runex92_4,4,-n 4 ../ex92 -petsc_ci -test_submat -test_allcols -ov 1 -mat_block_size 8,0
+call-REGVBI,mat/tests/runex190_1,2,-n 2 ../ex190 -petsc_ci -mat_type aij -mat_view -f /h/build/petsc-plain/share/petsc/datafiles/matrices/ns-real-int32-float64,0
+call-REot38,mat/tests/runex222_matexpl_rect,3,-n 3 ../ex222 -petsc_ci -expl_type baij,0
+call-RJznAf,vec/is/sf/tests/runex19_1_b,3,-n 3 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode USE_POINTER -n_leaves_per_rank 0 -leave_step 3,0
+call-ROpJZr,ksp/pc/tests/runex12_1,2,-n 2 ../ex12 -petsc_ci -sub_pc_type ilu -sub_pc_factor_in_place,0
+call-RUk7fw,sys/tests/runex10_1,1,-n 1 ../ex10 -petsc_ci,0
+call-RWD2eI,mat/tests/runex272_a_diag_cpu,2,-n 2 ../ex272 -petsc_ci -a_mat_type diagonal -p_mat_type aij,0
+call-Ra3tJ5,mat/tests/runex161_5,1,-n 1 ../ex161 -petsc_ci -matmattransmult_via color -matrart_via coloring_rart,0
+call-RaSXoB,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 1 -leave_step 3 -root_mode shared,0
+call-RbxW9c,ksp/pc/tests/runex2_1,1,-n 1 ../ex2 -petsc_ci -ksp_type cg -ksp_monitor,0
+call-RjSZJ9,vec/is/utils/tests/runex1_kdtree_3D_large_copy,1,-n 1 ../ex1 -petsc_ci -dim 3 -num_coords 350 -test_tree_points -test_rand_points -num_rand_points 300 -view_performance false -kdtree_debug -copy_mode copy_values,0
+call-Rq3aOs,ksp/pc/tests/runex14_w_cycle,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_cycle_type w -distinct_restriction 1,0
+call-RynNws,vec/is/sf/tests/runex8_1_standard,2,-n 2 ../ex8 -petsc_ci,0
+call-S1c9J8,vec/is/sf/tests/runex18_2_irregular-false_leave_step-3_root_mode-shared,2,-n 2 ../ex18 -petsc_ci -sf_view -nsfs 3 -n 1 -irregular false -leave_step 3 -root_mode shared,0
+call-S7AYXx,vec/is/ao/tests/runex2_1,1,-n 1 ../ex2 -petsc_ci,0
+call-SSLg0h,mat/tests/runex151_2b,2,-n 2 ../ex151 -petsc_ci -mat_type baij -view_sparse,0
+call-SW0Zli,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 6 -ov 3 -mat_size 13,0
+call-SXzqrr,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 8 -ov 3 -mat_size 11,0
+call-SbdCTA,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode OWN_POINTER -n_leaves_per_rank 5 -leave_step 3,0
+call-SioQBa,sys/tests/runex6_1,1,-n 1 ../ex6 -petsc_ci,0
+call-Sjsr3k,vec/is/sf/tests/runex18_2_irregular-false_leave_step-3_root_mode-local,2,-n 2 ../ex18 -petsc_ci -sf_view -nsfs 3 -n 1 -irregular false -leave_step 3 -root_mode local,0
+call-SmLwZB,mat/tests/runex222_matexpl_rect,1,-n 1 ../ex222 -petsc_ci -expl_type aij,0
+call-Sv1RZ8,mat/tests/runex75_1,1,-n 1 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 8 -prob 2,0
+call-T2lyIO,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 0 -leave_step 3 -root_mode global,0
+call-TCEoPx,mat/tests/runex5_33,3,-n 3 ../ex5 -petsc_ci -mat_type mpiaij -test_diagonalscale,0
+call-TJ7EJn,ksp/pc/tests/runex14_cycles,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type full -distinct_restriction 1,0
+call-TNz3dk,vec/is/sf/tests/runex19_1_b,3,-n 3 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 0 -leave_step 1,0
+call-TOh8HA,sys/tests/runex30_7,1,-n 1 ../ex30 -petsc_ci -log_view ::ascii_info_detail -log_handler_default_use_threadsafe_events,0
+call-TPiHAJ,vec/is/sf/tests/runex5_1,1,-n 1 ../ex5 -petsc_ci -view -explicit_inverse 1,0
+call-TVI9JK,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 3 -ov 3 -mat_size 11,0
+call-TaKJ4o,vec/is/ao/tests/runex1_2,2,-n 2 ../ex1 -petsc_ci,0
+call-Td262K,vec/is/sf/tests/runex19_1_b,3,-n 3 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 5 -leave_step 1,0
+call-TeVgKp,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 0 -leave_step 3 -root_mode shared,0
+call-TfEGpj,vec/is/ao/tests/runex1_1,1,-n 1 ../ex1 -petsc_ci,0
+call-Tlwg3N,mat/tests/runex75_1,1,-n 1 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 1 -prob 1,0
+call-TmZ6RW,vec/is/sf/tests/runex3_2,2,-n 2 ../ex3 -petsc_ci -op sum,0
+call-Tna7HL,mat/tests/runex247_2,2,-n 2 ../ex247 -petsc_ci,0
+call-To9Q5N,sys/tests/runex35_1,1,-n 1 ../ex35 -petsc_ci,0
+call-TpBpNQ,vec/is/sf/tests/runex19_1_b,1,-n 1 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 0 -leave_step 1,0
+call-Tyrrx0,ksp/pc/tests/runex14_multiplicative_cycles,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_multiplicative_cycles 2 -distinct_restriction 0,0
+call-UC70ne,mat/tests/runex161_4,1,-n 1 ../ex161 -petsc_ci -matmattransmult_via color -matrart_via r*art,0
+call-UGsL0l,sys/tests/runex50_1,4,-n 4 ../ex50 -petsc_ci -viewer,0
+call-UJ6bYG,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 0 -same_operator 1 -da_refine 0 -pc_use_amat 1,0
+call-UMJ9lS,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 6 -ov 3 -mat_size 13,0
+call-UMg3Vu,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 4 -ov 1 -mat_size 13,0
+call-UP1Xoy,sys/tests/runex30_12,1,"-n 1 ../ex30 -petsc_ci -log_view :flamegraph.log:ascii_flamegraph,:default.log",0
+call-UY6hpK,sys/tests/runex34_1,1,-n 1 ../ex34 -petsc_ci -fp_trap 0,0
+call-Udllx6,vec/is/sf/tests/runex18_2_irregular-true_leave_step-1_root_mode-local,2,-n 2 ../ex18 -petsc_ci -sf_view -nsfs 3 -n 1 -irregular true -leave_step 1 -root_mode local,0
+call-UfFluw,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 0 -leave_step 1 -root_mode local,0
+call-UhRvKK,mat/tests/runex182_14,2,-n 2 ../ex182 -petsc_ci -info ex182info::~self,0
+call-UtS9V9,mat/tests/runex37_nsize-2_mat_type-mpisbaij_mat_block_size-2,2,-n 2 ../ex37 -petsc_ci -view ::ascii_info -mat_type mpisbaij -mat_block_size 2,0
+call-V9e6KH,mat/tests/runex23_negrep_nsize-3_m-7_n-7_negmap-1_repmap-1_diffmap-1,3,-n 3 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated 0 -m 7 -n 7 -negmap 1 -repmap 1 -diffmap 1,0
+call-V9eBYX,ksp/pc/tests/runex14_cycles,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type kaskade -distinct_restriction 1,0
+call-VExbql,mat/tests/runex222_matexpl_rect,1,-n 1 ../ex222 -petsc_ci -expl_type baij,0
+call-VYIC2f,mat/tests/runex23_negrep_nsize-3_m-5_n-5_negmap-0_repmap-0_diffmap-0,3,-n 3 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated 0 -m 5 -n 5 -negmap 0 -repmap 0 -diffmap 0,0
+call-Va8HXW,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 0 -leave_step 3 -root_mode global,0
+call-VhZ44N,ksp/pc/tests/runex14_w_cycle_distinct_smoothup,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_cycle_type w -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -distinct_restriction 1,0
+call-VjciWt,ksp/pc/tests/runex18_petsc,1,-n 1 ../ex18 -petsc_ci -n 1 -pc_factor_zeropivot 1.5 -pc_type cholesky,0
+call-VpxV9j,sys/tests/runex57_1,1,-n 1 ../ex57 -petsc_ci -info,0
+call-VsI6E8,sys/tests/runex47_3_options,1,-n 1 ../ex47 -petsc_ci -yaml ex47-options.yaml,0
+call-W4Gnwk,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 5 -leave_step 3 -root_mode global,0
+call-W6kuNQ,mat/tests/runex75_1,3,-n 3 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 7 -prob 2,0
+call-W85iA1,mat/tests/runex75_1,1,-n 1 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 8 -prob 1,0
+call-WBp5qD,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 3 -ov 3 -mat_size 13,0
+call-WCXuNs,mat/tests/runex23_5,6,-n 6 ../ex23 -petsc_ci -m 12 -n 12 -test_trans -nr 3 -nc 1 -rbs 2 -test_variableblocksizes -mat_is_view_variableblocksizes,0
+call-WEkayZ,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 5 -leave_step 3 -root_mode local,0
+call-WOnq4C,sys/tests/runex8_1,4,-n 4 ../ex8 -petsc_ci -verbose -build_twosided allreduce,0
+call-WVrWB8,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 4 -ov 3 -mat_size 11,0
+call-WWfcw8,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 1 -leave_step 1 -root_mode global,0
+call-WWqCSH,mat/tests/runex77_1,1,-n 1 ../ex77 -petsc_ci -bs 1,0
+call-WXRM4v,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 0 -leave_step 3 -root_mode global,0
+call-WbhQfG,mat/tests/runex92_4,4,-n 4 ../ex92 -petsc_ci -test_submat -test_allcols -ov 3 -mat_block_size 8,0
+call-WdAoAq,vec/is/utils/tests/runex1_kdtree_2D,1,-n 1 ../ex1 -petsc_ci -num_coords 35 -test_tree_points -test_rand_points -num_rand_points 300 -bucket_size 13 -view_performance false -view_tree true -kdtree_debug -dim 2,0
+call-WoLVys,sys/tests/options/runex55_skip_petscrc-1_options_monitor_cancel-0_3,1,-n 1 ../ex55 -petsc_ci -options_left 0 -options_view -options_monitor_viewer ascii -skip_petscrc 1 -options_monitor_cancel 0 -options_monitor -option_cmd_1 option_cmd_1_val -option_cmd_2,0
+call-XGumoi,mat/tests/runex75_1,1,-n 1 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 7 -prob 2,0
+call-XWWpbN,mat/tests/runex257_1,1,-n 1 ../ex257 -petsc_ci,0
+call-XcIgI7,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 8 -ov 3 -mat_size 13,0
+call-XddOFV,sys/tests/runex47_3_str,1,-n 1 ../ex47 -petsc_ci -yamlstr name: value -monitor,0
+call-XmxCse,ksp/pc/tests/runex14_lu_coarse,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type preonly -mg_coarse_pc_type lu -pc_mg_type kaskade -distinct_restriction 0,0
+call-Xq0l68,mat/tests/runex77_1,1,-n 1 ../ex77 -petsc_ci -bs 7,0
+call-Xr6x5Z,sys/tests/runex26_1,1,-n 1 ../ex26 -petsc_ci,0
+call-XvtOlG,sys/tests/runex81_1,1,-n 1 ../ex81 -petsc_ci,0
+call-XvvIe4,sys/tests/runex68_0,1,-n 1 ../ex68 -petsc_ci -log_view -unrelated_visible -log_view_memory,0
+call-Y9I5KR,mat/tests/runex92_4,3,-n 3 ../ex92 -petsc_ci -test_submat -test_allcols -ov 1 -mat_block_size 2,0
+call-YEkEe5,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 5 -leave_step 3 -root_mode global,0
+call-YHjpEM,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 1 -same_operator 0 -da_refine 1 -pc_use_amat 0,0
+call-YIv2wd,vec/is/ao/tests/runex2_3,3,-n 3 ../ex2 -petsc_ci,0
+call-YMLE10,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 1 -same_operator 0 -da_refine 0 -pc_use_amat 1,0
+call-YRqBgP,sys/tests/runex17_1,3,-n 3 ../ex17 -petsc_ci,0
+call-YTJ4mp,ksp/pc/tests/runex14_multiplicative_cycles_distinct_smoothup,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_multiplicative_cycles 2 -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -distinct_restriction 1,0
+call-YTySM5,sys/tests/options/runex55_5c,1,-n 1 ../ex55 -petsc_ci -options_left -options_view -options_monitor -version,0
+call-YY2xil,sys/tests/runex56_no-hdf5,1,-n 1 ../ex56 -petsc_ci -pkg hdf5,0
+call-Yb7XCl,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 0 -leave_step 3 -root_mode shared,0
+call-YfRjvE,mat/tests/runex222_matexpl_rect,1,-n 1 ../ex222 -petsc_ci -expl_type dense,0
+call-Ykefst,sys/tests/runex47_3_multidoc,1,-n 1 ../ex47 -petsc_ci -yaml ex47-multidoc.yaml,0
+call-YmnJOL,sys/tests/runex8_f,4,-n 4 ../ex8 -petsc_ci -verbose -build_twosided_f -build_twosided allreduce,0
+call-YnteqC,mat/tests/runex254_aij,1,-n 1 ../ex254 -petsc_ci -mat_type aij -ignore_remote 0 -missing_diagonal 1,0
+call-YpIich,ksp/pc/tests/runex14_cycles,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -distinct_restriction 1,0
+call-YvNClz,sys/tests/runex1_1,3,-n 3 ../ex1 -petsc_ci -petsc_ci_portable_error_output -error_output_stdout,0
+call-YvZR5Y,sys/tests/runex1_1,1,-n 1 ../ex1 -petsc_ci -petsc_ci_portable_error_output -error_output_stdout,0
+call-Z4WQg7,ksp/pc/tests/runex14_lu_coarse,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type preonly -mg_coarse_pc_type lu -pc_mg_type additive -distinct_restriction 0,0
+call-ZUudlh,mat/tests/runex11_2,1,-n 1 ../ex11 -petsc_ci -mat_type seqbaij -mat_block_size 5,0
+call-ZlA8wu,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 0 -same_operator 1 -da_refine 1 -pc_use_amat 1,0
+call-ZmEe8l,mat/tests/runex254_aij,2,-n 2 ../ex254 -petsc_ci -mat_type aij -ignore_remote 1 -missing_diagonal 0,0
+call-a5JoiE,vec/is/sf/tests/runex19_1_b,3,-n 3 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode USE_POINTER -n_leaves_per_rank 5 -leave_step 1,0
+call-aC6jCA,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 1 -same_operator 1 -da_refine 1 -pc_use_amat 0,0
+call-aF0ZCm,sys/tests/runex24_1,1,-n 1 ../ex24 -petsc_ci,0
+call-aFNFZW,mat/tests/runex254_aij,1,-n 1 ../ex254 -petsc_ci -mat_type aij -ignore_remote 1 -missing_diagonal 1,0
+call-aMNe1u,vec/is/sf/tests/runex19_1_b,3,-n 3 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode USE_POINTER -n_leaves_per_rank 5 -leave_step 3,0
+call-aOoIzr,mat/tests/runex23_2,4,-n 4 ../ex23 -petsc_ci -mat_is_convert_local_nest -nr 3 -nc 4,0
+call-aVmAk5,vec/is/sf/tests/runex24_0,4,-n 4 ../ex24 -petsc_ci,0
+call-aZ8JrH,mat/tests/runex34_1,2,-n 2 ../ex34 -petsc_ci,0
+call-acDAT7,vec/is/sf/tests/runex7_1,2,-n 2 ../ex7 -petsc_ci,0
+call-aeb2LH,mat/tests/runex4_4,3,-n 3 ../ex4 -petsc_ci -mat_type dense,0
+call-afdqTU,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode COPY_VALUES -n_leaves_per_rank 0 -leave_step 1,0
+call-ajGhvC,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 4 -ov 3 -mat_size 13,0
+call-aoOZEI,sys/tests/runex80_1,1,"-n 1 ../ex80 -petsc_ci -with_vec false -log_view ascii,:flamegraph.log:ascii_flamegraph,:default.log",0
+call-azytDd,vec/is/sf/tests/runex18_2_irregular-false_leave_step-1_root_mode-global,2,-n 2 ../ex18 -petsc_ci -sf_view -nsfs 3 -n 1 -irregular false -leave_step 1 -root_mode global,0
+call-b6qo28,mat/tests/runex75_1,1,-n 1 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 5 -prob 2,0
+call-bCp87i,mat/tests/runex77_1,1,-n 1 ../ex77 -petsc_ci -bs 4,0
+call-bCzZEI,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 1 -leave_step 1 -root_mode global,0
+call-bPNbBe,mat/tests/runex70_1_par_reuse,2,-n 2 ../ex70 -petsc_ci -testmatmatt 0 -testreusemodified,0
+call-bqV4LS,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 1 -leave_step 3 -root_mode global,0
+call-bsqHwE,mat/tests/runex272_a_diag_cpu,1,-n 1 ../ex272 -petsc_ci -a_mat_type diagonal -p_mat_type dense,0
+call-c1ZPIg,vec/is/sf/tests/runex10_0,1,-n 1 ../ex10 -petsc_ci,0
+call-cEYQCz,mat/tests/runex23_negrep_nsize-3_m-5_n-7_negmap-1_repmap-0_diffmap-0,3,-n 3 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated 0 -m 5 -n 7 -negmap 1 -repmap 0 -diffmap 0,0
+call-cONOFs,sys/tests/options/runex55_skip_petscrc-1_options_monitor_cancel-0_1,1,-n 1 ../ex55 -petsc_ci -options_left 0 -options_view -options_monitor_viewer ascii -skip_petscrc 1 -options_monitor_cancel 0,0
+call-cPSYI4,sys/tests/runex30_4,2,-n 2 ../ex30 -petsc_ci -log_view ::ascii_csv -log_sync,0
+call-cQaTX0,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 3 -ov 1 -mat_size 11,0
+call-ccSY2t,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode OWN_POINTER -n_leaves_per_rank 5 -leave_step 3,0
+call-cfwfcd,mat/tests/runex162_1,1,-n 1 ../ex162 -petsc_ci,0
+call-cjUP1b,mat/tests/runex59_2_baij,3,-n 3 ../ex59 -petsc_ci -mat_type baij,0
+call-cu5Szy,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 1 -ov 1 -mat_size 13,0
+call-cvu5fl,sys/tests/runex30_0,2,-n 2 ../ex30 -petsc_ci,0
+call-cw86X8,vec/is/sf/tests/runex4_2_window_shared,1,-n 1 ../ex4 -petsc_ci -sparse_sfB -sf_type window -sf_window_flavor shared -sf_window_sync active,0
+call-cx13Ep,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode COPY_VALUES -n_leaves_per_rank 5 -leave_step 1,0
+call-d3Go6L,mat/tests/runex75_1,3,-n 3 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 2 -prob 2,0
+call-d3aLxF,mat/tests/runex18_3,1,-n 1 ../ex18 -petsc_ci -mat_type baij,0
+call-dAeyZj,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 5 -leave_step 3 -root_mode shared,0
+call-dDbVtg,vec/is/sf/tests/runex18_2_irregular-true_leave_step-3_root_mode-global,2,-n 2 ../ex18 -petsc_ci -sf_view -nsfs 3 -n 1 -irregular true -leave_step 3 -root_mode global,0
+call-dMgq7B,vec/is/sf/tests/runex9_3,7,-n 7 ../ex9 -petsc_ci -world2subs,0
+call-dWZm7o,ksp/pc/tests/runex14_cycles,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type additive -distinct_restriction 0,0
+call-dcgkae,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 1 -leave_step 1 -root_mode shared,0
+call-dsi6a7,mat/tests/runex18_0,1,-n 1 ../ex18 -petsc_ci,0
+call-dvnTMQ,sys/tests/runex47_3_options,2,-n 2 ../ex47 -petsc_ci -yaml ex47-options.yaml,0
+call-dwciux,sys/tests/runex68_1,1,-n 1 ../ex68 -petsc_ci -log_view -main_visible -log_view_memory,0
+call-eFUA78,mat/tests/runex45_mpiio_2,2,-n 2 ../ex45 -petsc_ci -viewer_binary_mpiio 1,0
+call-eKjrmj,vec/is/sf/tests/runex6_1,2,-n 2 ../ex6 -petsc_ci,0
+call-eLvBK6,sys/tests/runex7_1,1,-n 1 ../ex7 -petsc_ci,0
+call-eNe4JF,vec/is/sf/tests/runex13_1,3,-n 3 ../ex13 -petsc_ci,0
+call-eOFURD,mat/tests/runex272_a_diag_cpu,2,-n 2 ../ex272 -petsc_ci -a_mat_type diagonal -p_mat_type dense,0
+call-eSHEbS,sys/tests/options/runex55_skip_petscrc-1_options_monitor_cancel-1_1,1,-n 1 ../ex55 -petsc_ci -options_left 0 -options_view -options_monitor_viewer ascii -skip_petscrc 1 -options_monitor_cancel 1,0
+call-ecUOYo,ksp/pc/tests/runex14_multiplicative_cycles,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_multiplicative_cycles 2 -distinct_restriction 1,0
+call-ei2Zzu,sys/tests/runex47_3_env,2,-n 2 ../ex47 -petsc_ci -monitor,0
+call-ekOdWz,vec/is/sf/tests/runex19_1_b,3,-n 3 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 5 -leave_step 1,0
+call-epAg9Y,vec/is/sf/tests/runex19_1_b,3,-n 3 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 0 -leave_step 3,0
+call-erzpMo,ksp/pc/tests/runex3_sor_seqsell,1,-n 1 ../ex3 -petsc_ci -ksp_type gmres -ksp_monitor -pc_type sor -pc_sor_symmetric -mat_type seqsell,0
+call-ewrN96,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode OWN_POINTER -n_leaves_per_rank 0 -leave_step 1,0
+call-f8ZXxb,mat/tests/runex23_negrep_nsize-3_m-7_n-5_negmap-1_repmap-1_diffmap-0,3,-n 3 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated 0 -m 7 -n 5 -negmap 1 -repmap 1 -diffmap 0,0
+call-fBXLvu,ksp/pc/tests/runex5_1,1,-n 1 ../ex5 -petsc_ci,0
+call-fPDH6Y,mat/tests/runex77_1,1,-n 1 ../ex77 -petsc_ci -bs 6,0
+call-fYdRKp,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 5 -leave_step 1,0
+call-fZd52T,mat/tests/runex92_2,4,-n 4 ../ex92 -petsc_ci -test_overlap -test_submat -ov 1 -mat_block_size 8,0
+call-fdTS6L,ksp/pc/tests/runex14_w_cycle_distinct_smoothup,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_cycle_type w -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -distinct_restriction 0,0
+call-fhG8JM,mat/tests/runex92_2,3,-n 3 ../ex92 -petsc_ci -test_overlap -test_submat -ov 3 -mat_block_size 8,0
+call-fo1h8P,vec/is/utils/tests/runex1_kdtree_3D_small,1,-n 1 ../ex1 -petsc_ci -num_coords 35 -test_tree_points -test_rand_points -num_rand_points 300 -bucket_size 13 -view_performance false -view_tree true -kdtree_debug -dim 3 -num_coords 13,0
+call-fpMNep,vec/is/ao/tests/runex4_2,2,-n 2 ../ex4 -petsc_ci,0
+call-fqAWte,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 6 -ov 1 -mat_size 13,0
+call-frEvXq,vec/is/ao/tests/runex7_1,2,-n 2 ../ex7 -petsc_ci,0
+call-frLYd3,ksp/pc/tests/runex6_1,1,-n 1 ../ex6 -petsc_ci -m 7,0
+call-g5Cmbf,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 1 -leave_step 1 -root_mode local,0
+call-gBty6m,sys/tests/runex61_env_set_quoted,1,-n 1 ../ex61 -petsc_ci -env_vars_def FOO=hello,0
+call-gCGzlx,sys/tests/runex54_0,1,-n 1 ../ex54 -petsc_ci -options_left 0 -options_view,0
+call-gFDCDK,sys/tests/runex43_1,1,-n 1 ../ex43 -petsc_ci -N 32,0
+call-gKvSlv,mat/tests/runex92_2,3,-n 3 ../ex92 -petsc_ci -test_overlap -test_submat -ov 1 -mat_block_size 8,0
+call-gSHULw,mat/tests/runex77_1,1,-n 1 ../ex77 -petsc_ci -bs 8,0
+call-gTqiSZ,ksp/pc/tests/runex14_cycles,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type full -distinct_restriction 0,0
+call-gWTdBv,sys/tests/runex23_string,1,"-n 1 ../ex23 -petsc_ci -options_string_yaml 
+  foo: &foo
+    view: true
+    max: &foomax
+      steps: 3
+      time: 1.4
+  bar: &bar
+    max_it: 5
+  ts:
+    <<: *foo
+    max:
+      <<: *foomax
+      steps: 10
+  snes: *bar",0
+call-gkr2xV,mat/tests/runex75_1,3,-n 3 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 8 -prob 2,0
+call-gmgfMT,mat/tests/runex9_3,3,-n 3 ../ex9 -petsc_ci -nsubcomms 2 -view_mat -psubcomm_type contiguous,0
+call-goDLdM,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 1 -leave_step 3 -root_mode local,0
+call-gvEjru,sys/tests/options/runex55_7,1,-n 1 ../ex55 -petsc_ci -options_monitor -options_left 0,0
+call-hEDmUX,vec/is/sf/tests/runex18_2_irregular-true_leave_step-3_root_mode-shared,2,-n 2 ../ex18 -petsc_ci -sf_view -nsfs 3 -n 1 -irregular true -leave_step 3 -root_mode shared,0
+call-hI6kR2,sys/tests/runex81_2,1,-n 1 ../ex81 -petsc_ci foo,0
+call-hTAnO2,sys/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci,0
+call-hUjp6g,sys/tests/runex49_1,1,-n 1 ../ex49 -petsc_ci,0
+call-hW2Wwm,sys/tests/runex63_2,2,-n 2 ../ex63 -petsc_ci,0
+call-hh8T55,mat/tests/runex75_1,3,-n 3 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 7 -prob 1,0
+call-hi9FSX,vec/is/sf/tests/runex8_2_standard,3,-n 3 ../ex8 -petsc_ci,0
+call-hpI3Vn,sys/tests/runex30_0,1,-n 1 ../ex30 -petsc_ci,0
+call-i6hatE,ksp/pc/tests/runex14_cycles,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type kaskade -distinct_restriction 0,0
+call-iBZPcc,mat/tests/runex10_1,1,-n 1 ../ex10 -petsc_ci,0
+call-iEAmkR,sys/tests/runex61_env_set_all_one_line,1,-n 1 ../ex61 -petsc_ci -env_vars_def FOO=1,0
+call-iLPELv,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 6 -ov 1 -mat_size 11,0
+call-iZHzln,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 6 -ov 3 -mat_size 11,0
+call-ikFsTo,vec/is/sf/tests/runex19_1_b,3,-n 3 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 5 -leave_step 3,0
+call-imEPTv,mat/tests/runex194_1,2,-n 2 ../ex194 -petsc_ci,0
+call-io30kQ,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 5 -leave_step 3,0
+call-izac5h,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 5 -leave_step 3,0
+call-jB1qdu,vec/is/sf/tests/runex19_1_b,1,-n 1 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 5 -leave_step 1,0
+call-jO53Ri,mat/tests/runex92_4,4,-n 4 ../ex92 -petsc_ci -test_submat -test_allcols -ov 1 -mat_block_size 2,0
+call-jRchbT,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 0 -same_operator 0 -da_refine 1 -pc_use_amat 0,0
+call-jUuZdQ,mat/tests/runex23_negrep_nsize-1_m-5_n-7_negmap-1_repmap-1_diffmap-0,1,-n 1 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated 0 -m 5 -n 7 -negmap 1 -repmap 1 -diffmap 0,0
+call-jacOOl,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 5 -leave_step 1 -root_mode shared,0
+call-jfOLhj,sys/tests/options/runex55_skip_petscrc-0_options_monitor_cancel-1_2,1,-n 1 ../ex55 -petsc_ci -options_left 0 -options_view -options_monitor_viewer ascii -skip_petscrc 0 -options_monitor_cancel 1 -options_monitor,0
+call-jmfO4s,vec/is/sf/tests/runex4_2_window_shared,1,-n 1 ../ex4 -petsc_ci -sparse_sfB -sf_type window -sf_window_flavor shared -sf_window_sync lock,0
+call-jvc0tg,mat/tests/runex172_sbaij,1,-n 1 ../ex172 -petsc_ci -mat_type sbaij,0
+call-k5cchH,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 1 -leave_step 1 -root_mode local,0
+call-kDF2qw,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 1 -same_operator 1 -da_refine 1 -pc_use_amat 1,0
+call-kGKttd,mat/tests/runex16_stdio_2,2,-n 2 ../ex16 -petsc_ci -viewer_binary_mpiio 0,0
+call-kMKM8z,mat/tests/runex184_seqbaij,1,-n 1 ../ex184 -petsc_ci -mat_type seqbaij -mat_size 12 -mat_block_size 3,0
+call-kNJ4QV,mat/tests/runex23_negrep_allowrep_nsize-1_m-5_n-7_negmap-0_repmap-1_diffmap-0,1,-n 1 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated -m 5 -n 7 -negmap 0 -repmap 1 -diffmap 0,0
+call-kUfEu7,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 1 -same_operator 1 -da_refine 0 -pc_use_amat 1,0
+call-kV1s2c,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 3 -ov 1 -mat_size 11,0
+call-kfPe1t,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 1 -leave_step 1 -root_mode global,0
+call-l79eCK,mat/tests/runex75_1,1,-n 1 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 2 -prob 2,0
+call-lJkFw8,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 0 -same_operator 0 -da_refine 0 -pc_use_amat 0,0
+call-lNwZJJ,mat/tests/runex12_1,2,-n 2 ../ex12 -petsc_ci,0
+call-lOMWcg,mat/tests/runex182_2,2,-n 2 ../ex182 -petsc_ci -info ex182info,0
+call-lfwsX1,ksp/pc/tests/runex14_cycles_distinct_smoothup,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type full -distinct_restriction 0,0
+call-lk5t38,mat/tests/runex92_2,3,-n 3 ../ex92 -petsc_ci -test_overlap -test_submat -ov 3 -mat_block_size 2,0
+call-lkhwc9,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 5 -leave_step 3 -root_mode local,0
+call-lkr5ez,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 0 -same_operator 0 -da_refine 0 -pc_use_amat 1,0
+call-ll1Emp,ksp/pc/tests/runex14_cycles_distinct_smoothup,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type multiplicative -distinct_restriction 1,0
+call-llFBjm,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 1 -same_operator 1 -da_refine 2 -pc_use_amat 1,0
+call-m4Pmx3,sys/tests/runex30_3,1,-n 1 ../ex30 -petsc_ci -log_include_actions -log_include_objects -log_all,0
+call-m5tqeS,mat/tests/runex180_4more,2,-n 2 ../ex180 -petsc_ci -mat_type baij -f /h/build/petsc-plain/share/petsc/datafiles/matrices/ns-real-int32-float64 -malloc_dump,0
+call-mH6XHG,vec/is/sf/tests/runex20_1,3,-n 3 ../ex20 -petsc_ci -sf_view,0
+call-mMle5b,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 6 -ov 1 -mat_size 11,0
+call-mOeRmF,sys/tests/runex74_1,1,-n 1 ../ex74 -petsc_ci,0
+call-mW4hYq,ksp/pc/tests/runex14_multiplicative_cycles_distinct_smoothup,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_multiplicative_cycles 2 -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -distinct_restriction 0,0
+call-mZq5LE,vec/is/sf/tests/runex5_1,1,-n 1 ../ex5 -petsc_ci -view -explicit_inverse 0,0
+call-maRb7W,mat/tests/runex49_r1_par,2,-n 2 ../ex49 -petsc_ci -rect1,0
+call-meHBFM,ksp/pc/tests/runex14_cycles_distinct_smoothup,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type full -distinct_restriction 1,0
+call-mgXk8l,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 1 -ov 3 -mat_size 11,0
+call-mhx5NH,mat/tests/runex18_full_nsize-1_diag--0.13_convname-aij,1,-n 1 ../ex18 -petsc_ci -zerorhs 0 -diag -0.13 -convname aij,0
+call-mkcDYQ,mat/tests/runex75_1,3,-n 3 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 2 -prob 1,0
+call-n1jA6I,sys/tests/runex58_2,2,-n 2 ../ex58 -petsc_ci,0
+call-n8Sw8T,sys/tests/options/runex55_5b,1,-n 1 ../ex55 -petsc_ci -options_left -options_view -options_monitor -help intro,0
+call-n8flPh,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 1 -same_operator 1 -da_refine 2 -pc_use_amat 0,0
+call-nGEcOP,mat/tests/runex18_full_nsize-3_diag-0.12_convname-aij,3,-n 3 ../ex18 -petsc_ci -zerorhs 0 -diag 0.12 -convname aij,0
+call-nLa4G1,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 0 -same_operator 1 -da_refine 2 -pc_use_amat 0,0
+call-nOJ7AG,sys/tests/runex65_1,1,-n 1 ../ex65 -petsc_ci,0
+call-nP9uoQ,vec/is/sf/tests/runex18_2_irregular-false_leave_step-3_root_mode-global,2,-n 2 ../ex18 -petsc_ci -sf_view -nsfs 3 -n 1 -irregular false -leave_step 3 -root_mode global,0
+call-nVtVG0,mat/tests/runex23_negrep_allowrep_nsize-1_m-7_n-7_negmap-0_repmap-1_diffmap-1,1,-n 1 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated -m 7 -n 7 -negmap 0 -repmap 1 -diffmap 1,0
+call-nbKmgK,sys/tests/options/runex55_5a,1,-n 1 ../ex55 -petsc_ci -options_left -options_view -options_monitor -help,0
+call-nnZo7y,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 3 -ov 3 -mat_size 13,0
+call-nrjRBQ,vec/is/sf/tests/runex9_71,7,-n 7 ../ex9 -petsc_ci -world2sub -sf_type neighbor,0
+call-nvkEv4,mat/tests/runex75_1,1,-n 1 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 3 -prob 1,0
+call-o26NAM,sys/tests/runex80_1,1,"-n 1 ../ex80 -petsc_ci -with_vec true -log_view ascii,:flamegraph.log:ascii_flamegraph,:default.log",0
+call-o6NCD8,vec/is/sf/tests/runex16_2,3,-n 3 ../ex16 -petsc_ci -testnum 2,0
+call-oFdSwb,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 0 -leave_step 1 -root_mode local,0
+call-oGcVFG,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode COPY_VALUES -n_leaves_per_rank 0 -leave_step 1,0
+call-oLyhw4,sys/tests/options/runex55_6c,1,-n 1 ../ex55 -petsc_ci -skip_petscrc -options_left -options_view -options_monitor -options_file rc_version,0
+call-oNaIri,sys/tests/runex56_blaslapack,1,-n 1 ../ex56 -petsc_ci -pkg blaslapack,0
+call-oQWSdJ,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 0 -leave_step 3 -root_mode shared,0
+call-oRtWpi,vec/is/sf/tests/runex1_basic_3,3,-n 3 ../ex1 -petsc_ci,0
+call-oWIhHf,sys/tests/runex40_1,1,-n 1 ../ex40 -petsc_ci,0
+call-ojE6tP,vec/is/ao/tests/runex5_1,2,-n 2 ../ex5 -petsc_ci,0
+call-ongShM,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 0 -leave_step 1 -root_mode shared,0
+call-p0fWGU,sys/tests/runex30_9,1,-n 1 ../ex30 -petsc_ci -log_trace trace.log,0
+call-p15zhV,sys/tests/runex47_2_auto,1,-n 1 ../ex47 -petsc_ci -options_left false -options_monitor -options_file ex47-yaml_tag -options_file ex47-yaml_doc,0
+call-p3baT8,mat/tests/runex36_mpi_zero-0_ignorezero-1_insertvals-1,4,-n 4 ../ex36 -petsc_ci -mat_type mpiaij -zero 0 -ignorezero 1 -insertvals 1,0
+call-p7bsy8,sys/tests/runex56_no-parmetis,1,-n 1 ../ex56 -petsc_ci -pkg parmetis,0
+call-pKKkB9,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode COPY_VALUES -remotemode OWN_POINTER -n_leaves_per_rank 5 -leave_step 1,0
+call-pNFnQa,ksp/pc/tests/runex14_cycles_distinct_smoothup,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type additive -distinct_restriction 1,0
+call-pOioQm,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 1 -same_operator 0 -da_refine 2 -pc_use_amat 1,0
+call-pVc8Rg,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 8 -ov 1 -mat_size 13,0
+call-pktke7,vec/is/sf/tests/runex18_2_irregular-true_leave_step-1_root_mode-global,2,-n 2 ../ex18 -petsc_ci -sf_view -nsfs 3 -n 1 -irregular true -leave_step 1 -root_mode global,0
+call-ppmu2h,sys/tests/runex47_2_file,1,-n 1 ../ex47 -petsc_ci -options_left false -options_file_yaml petsc.yml,0
+call-pq57OT,mat/tests/runex75_1,3,-n 3 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 1 -prob 2,0
+call-pz1voJ,sys/tests/runex8_ibarrier,4,-n 4 ../ex8 -petsc_ci -verbose -build_twosided ibarrier,0
+call-q2cUdt,ksp/pc/tests/runex14_lu_coarse,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type preonly -mg_coarse_pc_type lu -pc_mg_type multiplicative -distinct_restriction 0,0
+call-q8B7UN,vec/is/sf/tests/runex18_2_irregular-false_leave_step-1_root_mode-local,2,-n 2 ../ex18 -petsc_ci -sf_view -nsfs 3 -n 1 -irregular false -leave_step 1 -root_mode local,0
+call-qL296O,mat/tests/runex275_1,1,-n 1 ../ex275 -petsc_ci -test_fwd false,0
+call-qQxBlZ,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 1 -leave_step 3 -root_mode global,0
+call-qaaTw0,sys/tests/options/runex55_skip_petscrc-0_options_monitor_cancel-1_1,1,-n 1 ../ex55 -petsc_ci -options_left 0 -options_view -options_monitor_viewer ascii -skip_petscrc 0 -options_monitor_cancel 1,0
+call-qkOWAD,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 4 -ov 1 -mat_size 13,0
+call-qtCr71,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 5 -leave_step 1 -root_mode local,0
+call-qvmHyK,mat/tests/runex23_negrep_nsize-3_m-7_n-7_negmap-0_repmap-1_diffmap-1,3,-n 3 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated 0 -m 7 -n 7 -negmap 0 -repmap 1 -diffmap 1,0
+call-qyJarj,mat/tests/runex275_1,1,-n 1 ../ex275 -petsc_ci -test_fwd true,0
+call-rL5U4z,mat/tests/runex75_1,1,-n 1 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 2 -prob 1,0
+call-rO0UER,sys/tests/runex61_env_set_all_separate_lines,1,-n 1 ../ex61 -petsc_ci -env_vars_def FOO=1,0
+call-rTvnSJ,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 1 -same_operator 1 -da_refine 0 -pc_use_amat 0,0
+call-ra66cs,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode OWN_POINTER -n_leaves_per_rank 0 -leave_step 3,0
+call-rddrMy,mat/tests/runex92_2,4,-n 4 ../ex92 -petsc_ci -test_overlap -test_submat -ov 3 -mat_block_size 2,0
+call-s0bGhD,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 1 -leave_step 3 -root_mode local,0
+call-sCOpMt,vec/is/sf/tests/runex19_1_b,3,-n 3 ../ex19 -petsc_ci -localmode USE_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 0 -leave_step 3,0
+call-sJM5WN,vec/is/ao/tests/runex4_1,1,-n 1 ../ex4 -petsc_ci,0
+call-sLZVJq,sys/tests/options/runex55_skip_petscrc-1_options_monitor_cancel-0_2,1,-n 1 ../ex55 -petsc_ci -options_left 0 -options_view -options_monitor_viewer ascii -skip_petscrc 1 -options_monitor_cancel 0 -options_monitor,0
+call-sQu88A,vec/is/sf/tests/runex19_1_a,3,-n 3 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 0 -leave_step 3,0
+call-sSnUsQ,sys/tests/runex32_1,1,-n 1 ../ex32 -petsc_ci -skip_petscrc -options_left 0 -use_gpu_aware_mpi 0,0
+call-sTkGx7,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 5 -leave_step 1 -root_mode local,0
+call-shCITN,mat/tests/runex37_nsize-2_mat_type-baij_mat_block_size-1,2,-n 2 ../ex37 -petsc_ci -view ::ascii_info -mat_type baij -mat_block_size 1,0
+call-snIaXa,vec/is/sf/tests/runex3_4,3,-n 3 ../ex3 -petsc_ci -op sum,0
+call-sqCWxD,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 1 -leave_step 3 -root_mode global,0
+call-szA67o,mat/tests/runex89_1,1,-n 1 ../ex89 -petsc_ci -M 10 -N 10 -Z 10,0
+call-t3lr8Q,sys/tests/runex30_11,1,"-n 1 ../ex30 -petsc_ci -log_view :default.log,:flamegraph.log:ascii_flamegraph",0
+call-t58eIe,mat/tests/runex75_1,1,-n 1 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 5 -prob 1,0
+call-tJdj3E,mat/tests/runex308_aij,2,-n 2 ../ex308 -petsc_ci -mat_type mpiaij,0
+call-tamLdU,mat/tests/runex75_1,3,-n 3 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 3 -prob 2,0
+call-tjq6MG,mat/tests/runex254_aij,3,-n 3 ../ex254 -petsc_ci -mat_type aij -ignore_remote 1 -missing_diagonal 0,0
+call-tpPgDO,sys/tests/runex8_f_ibarrier,4,-n 4 ../ex8 -petsc_ci -verbose -build_twosided_f -build_twosided ibarrier,0
+call-tvMqGI,mat/tests/runex104_4,4,-n 4 ../ex104 -petsc_ci -M 23 -N 31 -matmattransmult_mpidense_mpidense_via cyclic,0
+call-txG8v4,ksp/pc/tests/runex14_multiplicative_cycles_distinct_smoothup,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_multiplicative_cycles 2 -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -distinct_restriction 1,0
+call-u2Gpty,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 5 -leave_step 3 -root_mode shared,0
+call-u2VseL,ksp/pc/tests/runex14_cycles,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type additive -distinct_restriction 1,0
+call-uD8i5e,sys/tests/runex41_1,1,-n 1 ../ex41 -petsc_ci,0
+call-uHd05C,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 0 -leave_step 1 -root_mode shared,0
+call-uQQNrn,vec/is/utils/tests/runex1_kdtree_3D_large_use,1,-n 1 ../ex1 -petsc_ci -dim 3 -num_coords 350 -test_tree_points -test_rand_points -num_rand_points 300 -view_performance false -kdtree_debug -copy_mode use_pointer,0
+call-uRyneh,sys/tests/options/runex55_skip_petscrc-0_options_monitor_cancel-0_3,1,-n 1 ../ex55 -petsc_ci -options_left 0 -options_view -options_monitor_viewer ascii -skip_petscrc 0 -options_monitor_cancel 0 -options_monitor -option_cmd_1 option_cmd_1_val -option_cmd_2,0
+call-uSTPWy,vec/is/ao/tests/runex1_4,3,-n 3 ../ex1 -petsc_ci -ao_type basic,0
+call-uVr6ud,sys/tests/runex47_3_empty,1,-n 1 ../ex47 -petsc_ci -yaml ex47-empty.yaml,0
+call-ucSAzZ,ksp/pc/tests/runex13_1,2,-n 2 ../ex13 -petsc_ci,0
+call-ufUScq,sys/tests/runex30_1,1,-n 1 ../ex30 -petsc_ci -log_view ::ascii_flamegraph,0
+call-ukSB07,sys/tests/runex12_1,1,-n 1 ../ex12 -petsc_ci -values_view,0
+call-uoJY02,ksp/pc/tests/runex14_cycles_distinct_smoothup,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type kaskade -distinct_restriction 0,0
+call-usDZ6i,mat/tests/runex23_negrep_allowrep_nsize-1_m-5_n-5_negmap-0_repmap-1_diffmap-1,1,-n 1 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated -m 5 -n 5 -negmap 0 -repmap 1 -diffmap 1,0
+call-v0MYMG,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 1 -leave_step 3 -root_mode local,0
+call-vPkmH0,sys/tests/runex11_1,3,-n 3 ../ex11 -petsc_ci,0
+call-vV8Mem,mat/tests/runex31_1,1,-n 1 ../ex31 -petsc_ci,0
+call-vYrzp1,sys/tests/runex30_2,1,-n 1 ../ex30 -petsc_ci -log_trace,0
+call-veyiBq,vec/is/utils/tests/runex1_kdtree_1D,1,-n 1 ../ex1 -petsc_ci -num_coords 35 -test_tree_points -test_rand_points -num_rand_points 300 -bucket_size 13 -view_performance false -view_tree true -kdtree_debug -dim 1,0
+call-vnVTKF,vec/is/sf/tests/runex18_2_irregular-false_leave_step-1_root_mode-shared,2,-n 2 ../ex18 -petsc_ci -sf_view -nsfs 3 -n 1 -irregular false -leave_step 1 -root_mode shared,0
+call-vrcMfc,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 4 -ov 1 -mat_size 11,0
+call-w38PnP,mat/tests/runex75_1,3,-n 3 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 3 -prob 1,0
+call-wWqfTd,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 0 -leave_step 1 -root_mode shared,0
+call-waJwsw,vec/is/sf/tests/runex19_1_a,1,-n 1 ../ex19 -petsc_ci -localmode OWN_POINTER -remotemode COPY_VALUES -n_leaves_per_rank 5 -leave_step 1,0
+call-waW2PU,vec/is/sf/tests/runex9_1,7,-n 7 ../ex9 -petsc_ci -world2sub,0
+call-x2Ex7S,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 6 -ov 1 -mat_size 13,0
+call-x8GSIG,ksp/pc/tests/runex14_cycles,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -distinct_restriction 0,0
+call-xBPmY8,vec/is/sf/tests/runex4_2_window_shared,1,-n 1 ../ex4 -petsc_ci -sparse_sfB -sf_type window -sf_window_flavor shared -sf_window_sync fence,0
+call-xDP8Bo,mat/tests/runex254_aij,3,-n 3 ../ex254 -petsc_ci -mat_type aij -ignore_remote 0 -missing_diagonal 1,0
+call-xJ8GjV,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 3 -ov 3 -mat_size 11,0
+call-xSsN6L,ksp/pc/tests/runex11_1,1,-n 1 ../ex11 -petsc_ci -pc_mg_galerkin none -user_finest 0 -same_operator 1 -da_refine 1 -pc_use_amat 0,0
+call-xWBqyr,vec/is/sf/tests/runex1_basic_2,2,-n 2 ../ex1 -petsc_ci,0
+call-xXtYyx,mat/tests/runex321_state,2,-n 2 ../ex321 -petsc_ci -test_state -mat_is_keepassembled 0,0
+call-xaCfXD,sys/tests/runex47_3_empty,2,-n 2 ../ex47 -petsc_ci -yaml ex47-empty.yaml,0
+call-xgDEX1,ksp/pc/tests/runex14_cycles,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -distinct_restriction 1,0
+call-xlKhMV,ksp/pc/tests/runex14_lu_coarse,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type preonly -mg_coarse_pc_type lu -pc_mg_type full -distinct_restriction 1,0
+call-xpCa4B,mat/tests/runex54_1,3,-n 3 ../ex54 -petsc_ci -nd 7 -mat_block_size 3 -ov 1 -mat_size 13,0
+call-xsnVWf,vec/is/sf/tests/runex3_3,3,-n 3 ../ex3 -petsc_ci -op replace,0
+call-xts0hg,ksp/pc/tests/runex14_cycles_distinct_smoothup,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type kaskade -distinct_restriction 0,0
+call-xwT3k5,mat/tests/runex54_1,1,-n 1 ../ex54 -petsc_ci -nd 7 -mat_block_size 6 -ov 3 -mat_size 11,0
+call-xwWy4S,sys/tests/options/runex55_skip_petscrc-0_options_monitor_cancel-0_1,1,-n 1 ../ex55 -petsc_ci -options_left 0 -options_view -options_monitor_viewer ascii -skip_petscrc 0 -options_monitor_cancel 0,0
+call-y3AUcb,sys/tests/runex25_1,1,-n 1 ../ex25 -petsc_ci,0
+call-y4hD0r,ksp/pc/tests/runex18_petsc,1,-n 1 ../ex18 -petsc_ci -n 1 -pc_factor_zeropivot 1.5 -pc_type lu,0
+call-y6CJdB,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 1 -leave_step 3 -root_mode local,0
+call-yD6qmF,sys/tests/runex20_3,1,-n 1 ../ex20 -petsc_ci -str -deprecated_prefix zz_ -zz_old_option 0 -zz_new_option 1,0
+call-yPHZjr,mat/tests/runex77_1,1,-n 1 ../ex77 -petsc_ci -bs 3,0
+call-yShNSz,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 5 -leave_step 1 -root_mode global,0
+call-yTAWtg,vec/is/sf/tests/runex18_1,3,-n 3 ../ex18 -petsc_ci -compare_to_reference -nsfs 3 -n 1 -leave_step 1 -root_mode shared,0
+call-yVPrSj,mat/tests/runex321_state,2,-n 2 ../ex321 -petsc_ci -test_state -mat_is_keepassembled 1,0
+call-yY7WTz,mat/tests/runex319_host_change_lda,1,-n 1 ../ex319 -petsc_ci -transpose -change_lda,0
+call-ymMGxD,ksp/pc/tests/runex14_lu_coarse,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type preonly -mg_coarse_pc_type lu -pc_mg_type additive -distinct_restriction 1,0
+call-yn7p20,ksp/pc/tests/runex14_multiplicative_cycles,2,-n 2 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_type multiplicative -pc_mg_multiplicative_cycles 2 -distinct_restriction 0,0
+call-yo7GJn,mat/tests/runex75_1,3,-n 3 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 5 -prob 2,0
+call-yp6kD1,mat/tests/runex75_1,1,-n 1 ../ex75 -petsc_ci -mat_ignore_lower_triangular -bs 1 -prob 2,0
+call-zBhjf2,vec/is/sf/tests/runex18_1,1,-n 1 ../ex18 -petsc_ci -compare_to_reference -nsfs 1 -n 5 -leave_step 1 -root_mode local,0
+call-zHM0yk,sys/tests/options/runex55_skip_petscrc-0_options_monitor_cancel-0_2,1,-n 1 ../ex55 -petsc_ci -options_left 0 -options_view -options_monitor_viewer ascii -skip_petscrc 0 -options_monitor_cancel 0 -options_monitor,0
+call-zKpzJx,ksp/pc/tests/runex14_cycles_distinct_smoothup,1,-n 1 ../ex14 -petsc_ci -mg_levels_ksp_type richardson -mg_levels_pc_type jacobi -mg_levels_ksp_max_it 2 -mg_coarse_ksp_type richardson -mg_coarse_pc_type jacobi -mg_coarse_ksp_max_it 4 -mg_coarse_ksp_norm_type none -pc_mg_distinct_smoothup -mg_levels_up_ksp_type richardson -mg_levels_up_pc_type jacobi -mg_levels_up_ksp_max_it 1 -mg_levels_up_ksp_richardson_scale 0.7 -pc_mg_type kaskade -distinct_restriction 1,0
+call-zPlKNm,mat/tests/runex30_6,1,-n 1 ../ex30 -petsc_ci -lu -chol -triangular_solve,0
+call-zmVOb1,mat/tests/runex23_negrep_nsize-1_m-5_n-7_negmap-0_repmap-0_diffmap-1,1,-n 1 ../ex23 -petsc_ci -test_trans -nr 2 -nc 3 -permmap -allow_repeated 0 -m 5 -n 7 -negmap 0 -repmap 0 -diffmap 1,0
+call-zpHvaJ,sys/tests/runex22_1,1,-n 1 ../ex22 -petsc_ci,0
+call-ztAZTY,sys/tests/runex30_1,2,-n 2 ../ex30 -petsc_ci -log_view ::ascii_flamegraph,0
