@@ -1,0 +1,16 @@
+#!/bin/bash
+# dampi-run -n NP ./program [args]: DAMPI on one program (Dockerfile.dampi). The first run records
+# the alternative matches of every wildcard receive (<program>.__alt_matchings); DAMPI's scheduler
+# then reruns the program once per alternative it has not explored. Every run goes through
+# wrap/mpiexec, which bounds it by DAMPI_RUN_TIMEOUT seconds and prints "DAMPI-RUN rc=<status>"
+# (124: the run hung). The last line says how the exploration ended.
+D=/MBI-builds/dampi
+export PATH=$D/wrap:/opt/mpich2/bin:$PATH LD_LIBRARY_PATH=/opt/mpich2/lib:$D/pnmpi/lib/linux64_ubuntu
+export PNMPI_LIB_PATH=$D/pnmpi/lib/linux64_ubuntu PNMPI_CONF=$D/pnmpi/testpnmpi.conf HYDRA_LAUNCHER=fork
+[ "$1" = -n ] || { echo "usage: dampi-run -n NP ./program [args]" >&2; exit 2; }
+np=$2; prog=$3; shift 3
+EXEC_NAME=$(basename "$prog"); export EXEC_NAME
+rm -f "$EXEC_NAME".__alt_matchings* "$EXEC_NAME".__sched_decision*
+mpiexec -n "$np" "$prog" "$@"
+timeout -k 2 "${DAMPI_SCHED_TIMEOUT:-250}" "$D/scheduler/scheduler.exe" -n "$np" -p "$prog" "$@"
+echo "DAMPI-SCHEDULER rc=$?"

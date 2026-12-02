@@ -1,0 +1,32 @@
+# Hermes (FM 2018) for MBI's own tool script (scripts/tools/hermes.py), built as that script
+# builds it: the clang tool against the LLVM 3.8.0 binaries the repository ships, then ISP's
+# autotools with -fPIC and -lz3, installed under /MBI-builds/hermes. The repository is the one
+# the paper and MBI name, github.com/DhritiKhanna/Hermes (last commit 19 Jul 2021). Debian 12, as
+# the ISP image, has the paths MBI's script names (MPICH's headers under /usr/lib/x86_64-linux-gnu).
+# No package is purged afterwards: purging git and the autotools took MPICH's headers along
+# (libmpich-dev), which MBI's script compiles against. Of the LLVM tree only clang's own headers stay, which MBI's script puts on the include path; the
+# clang tool links LLVM statically.
+# Build: experiments/mbi/verifiers/run.sh build hermes
+FROM debian:12
+ARG HERMES_COMMIT=3113718
+ARG JOBS=8
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends build-essential mpich libmpich-dev libz3-dev autoconf automake libtool \
+        lsof procps psmisc python3 git ca-certificates libtinfo5 libncurses-dev zlib1g-dev \
+ && git clone -q --depth 1 https://github.com/DhritiKhanna/Hermes.git /tmp/hermes && cd /tmp/hermes \
+ && test "$(git rev-parse --short=7 HEAD)" = "$HERMES_COMMIT" \
+ && mkdir -p /MBI-builds/hermes \
+ && (cd clangTool && make -j"$JOBS" clangTool) \
+ && cp -r clangTool /MBI-builds/hermes \
+ && L=/MBI-builds/hermes/clangTool/clang+llvm-3.8.0-x86_64-linux-gnu-debian8 \
+ && find "$L" -mindepth 1 -maxdepth 1 ! -name lib -exec rm -rf {} + \
+ && find "$L/lib" -mindepth 1 -maxdepth 1 ! -name clang -exec rm -rf {} + \
+ && autoreconf --install \
+ && ./configure --disable-gui --prefix=/MBI-builds/hermes/ --enable-optional-ample-set-fix \
+        --with-mpi-inc-dir=/usr/lib/x86_64-linux-gnu/mpich/include CXXFLAGS=-fPIC LDFLAGS=-lz3 \
+ && make -j"$JOBS" && make install \
+ && mkdir -p /MBI-builds/hermes/profiler && cp profiler/Client.c profiler/*.h /MBI-builds/hermes/profiler/ \
+ && echo "Hermes (github.com/DhritiKhanna/Hermes $HERMES_COMMIT), $(mpichversion | head -1 | tr -s ' '), Z3 $(dpkg-query -W -f '${Version}' libz3-dev)" > /MBI-builds/VERSION \
+ && cd / && rm -rf /tmp/hermes \
+ && test -e /usr/lib/x86_64-linux-gnu/mpich/include/mpi.h \
+ && apt-get clean && rm -rf /var/lib/apt/lists/*

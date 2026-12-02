@@ -1,0 +1,35 @@
+# Hermes on Ubuntu 16.04 (gcc 5, MPICH 3.2, Z3 4.4.1), closer to the tool's own time than MBI's
+# Debian recipe (Dockerfile.hermes): under Debian 12 and MPICH 4.0.2, Hermes' scheduler stops on
+# most correct programs at the assertion `iter != _cli_socks.end ()' (ServerSocket.cpp:220), the
+# failure MBI's script already names (github.com/DhritiKhanna/Hermes/issues/2); here the same
+# programs end with "Program is free of any deadlock". The clang tool needs the ncurses and zlib
+# headers the repository's Makefile links against. MBI's script for Hermes runs as tools/hermes16.py,
+# which differs from it in the include path only (see there). MBI.py runs under the standalone
+# CPython of Dockerfile.mpisv.
+# Build: experiments/mbi/verifiers/run.sh build hermes16
+FROM ubuntu:16.04
+ARG HERMES_COMMIT=3113718
+ARG PYTHON_ARCHIVE=cpython-3.11.10+20241016-x86_64-unknown-linux-gnu-install_only.tar.gz
+ARG JOBS=8
+COPY ${PYTHON_ARCHIVE} /tmp/
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends build-essential mpich libmpich-dev libz3-dev autoconf automake libtool \
+        lsof procps psmisc git ca-certificates libncurses5-dev zlib1g-dev \
+ && tar xzf /tmp/${PYTHON_ARCHIVE} -C /opt && rm /tmp/${PYTHON_ARCHIVE} \
+ && ln -s /opt/python/bin/python3.11 /usr/local/bin/python3 \
+ && git clone -q --depth 1 https://github.com/DhritiKhanna/Hermes.git /tmp/hermes && cd /tmp/hermes \
+ && test "$(git rev-parse --short=7 HEAD)" = "$HERMES_COMMIT" \
+ && mkdir -p /MBI-builds/hermes \
+ && (cd clangTool && make -j"$JOBS" clangTool) \
+ && cp -r clangTool /MBI-builds/hermes \
+ && L=/MBI-builds/hermes/clangTool/clang+llvm-3.8.0-x86_64-linux-gnu-debian8 \
+ && find "$L" -mindepth 1 -maxdepth 1 ! -name lib -exec rm -rf {} + \
+ && find "$L/lib" -mindepth 1 -maxdepth 1 ! -name clang -exec rm -rf {} + \
+ && autoreconf --install \
+ && ./configure --disable-gui --prefix=/MBI-builds/hermes/ --enable-optional-ample-set-fix \
+        --with-mpi-inc-dir=/usr/include/mpich CXXFLAGS=-fPIC LDFLAGS=-lz3 \
+ && make -j"$JOBS" && make install \
+ && mkdir -p /MBI-builds/hermes/profiler && cp profiler/Client.c profiler/*.h /MBI-builds/hermes/profiler/ \
+ && mkdir -p /usr/lib/x86_64-linux-gnu/mpich && ln -s /usr/include/mpich /usr/lib/x86_64-linux-gnu/mpich/include \
+ && echo "Hermes (github.com/DhritiKhanna/Hermes $HERMES_COMMIT) on Ubuntu 16.04, $(mpichversion | head -1 | tr -s ' '), Z3 $(dpkg-query -W -f '${Version}' libz3-dev)" > /MBI-builds/VERSION \
+ && cd / && rm -rf /tmp/hermes && apt-get clean && rm -rf /var/lib/apt/lists/*
