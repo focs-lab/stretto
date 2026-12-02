@@ -58,6 +58,34 @@ take any message in any order? P5: are the `eco` presets only slow (an evolution
 time limit, its ranks polling between local work), or does the exchanger wait for a message that
 never comes; does an untraced run on idle processors finish?
 
+## Verdicts (after the pre-registration, 9935fbe)
+
+Read from 01:46 +08: `parallel/parallel_src/lib/data_structure/parallel_graph_access.h:95-130,
+955-1110` (the ghost-node exchange), `parallel_contraction.cpp:71-143` and the probes of
+`parallel_projection.cpp`, `lib/parallel_mh/exchange/exchanger.cpp`,
+`lib/parallel_mh/parallel_mh_async.cpp:36-133`, `interface/kaHIP_interface_mpi.cpp:60-75`,
+`parallel/parallel_src/lib/distributed_partitioning/distributed_partitioner.cpp:100-125` and
+`initial_partitioning/distributed_evolutionary_partitioning.cpp:120-175`, and
+`parallel/parallel_src/app/configuration.h:43-50` (the `eco` preset).
+
+| # | Verdict | Why |
+|---|---|---|
+| P1 | harmless by design | each round probes `(ANY_SOURCE, m_recv_tag)` and takes one message from each adjacent PE (`parallel_graph_access.h:1030-1048`); every message lists (global id, label) pairs of the sender's own nodes, applied by id, so their order does not matter. The round's tag is incremented on both sides (`m_send_tag++`, :959; `m_recv_tag++`, :1033) from `100*size`, so a round never takes the next round's message, and the send buffers are reused only after the previous round's `MPI_Waitall` (:1083) |
+| P2 | harmless by design | each exchange sends one message to every PE with the tag `receiver + c*size`, a constant `c` per exchange (`parallel_contraction.cpp:103`, `:121`; `parallel_projection.cpp:128`, `:167`), counts one message per PE and stores it by its status's source (`inc_messages[st.MPI_SOURCE]`, :131-133); every alternative stays within one exchange |
+| P3 | harmless by design | the evolutionary exchanger runs on a communicator of its own (`MPI_Comm_dup`, `kaHIP_interface_mpi.cpp:66-67`); every message is a whole partition map with the tag of its target, received by its status's source and inserted into the population by objective (`exchanger.cpp:252-292`), in any order. The destructor's drain (`:39-58`, a barrier, `Iprobe` drain, barrier, then `MPI_Cancel` of the sends) can miss a message in flight (the flips at :44, :55), but the communicator is freed after it and nothing reads it again |
+| P5 | not a hang: the `eco` presets run an evolutionary initial partitioning for `2048/size` seconds (`configuration.h:48`; `distributed_evolutionary_partitioning.cpp:155`), 1 024 s at 2 ranks and 512 s at 4, longer than the scan's 300-second limit; the ranks poll the exchanger between local runs, as designed. Untraced, `parhip rgg_n_2_15_s0.graph --k 4 --preconfiguration=ecomesh` at 4 ranks exits 0 after 512 s (01:44-01:53 +08) with an edge cut of 348, below every other preset's |
+
+**Forced replays** (`replay.sh`, [replay-openmpi.csv](replay-openmpi.csv); the programs'
+options pass through `with-args.sh`): up to 10 sampled alternatives, flips included, of four
+traces. Of `parhip` (`rgg` `fastmesh` at 4 ranks, `delaunay` `ultrafastsocial` at 4, binary `rgg`
+`fastsocial` at 2), 24 of 24 replays applied their pins and finished with their control's edge
+cut. Of `kaffpaE` (10), 8 ended with the replay library's misapplied-pin exit (86): its
+time-limited loop polls a varying number of times, so the probe ordinal the pin names moves
+(as in MUMPS and VTK); inconclusive.
+
+No bug found. The scan's runs of the README's other commands give the same edge cut in both runs
+of each case.
+
 ## Files
 
-`build.sh`, `cases.tsv`, `scan.sh`, and the tables named above.
+`build.sh`, `cases.tsv`, `scan.sh`, `replay.sh` with `with-args.sh`, and the tables named above.

@@ -64,6 +64,7 @@ and compact result tables: [experiments/latent](../experiments/latent/README.md)
 | AMReX 1dfb2b7 particle handshake (`doHandShakeReduceScatter`, AMReX_ParticleCommunication.cpp:378), `SpMatrix` wildcard probes (`prepare_comm_mv`, `startComm_tr`, AMReX_SpMatrix.H:2263, :1517), `VisMF::Read`'s scheduler (AMReX_VisMF.cpp:2046-2053) | counts and requests taken from any source are stored by source; every call takes a fresh tag (`ParallelDescriptor::SeqNum`) | blind scan of 1 Dec, 159 tests, 2 and 4 ranks of 2 threads, 954 runs: 75 804 probe and 17 586 receive alternatives, all within one exchange; 33 of 33 forced replays finish like their controls; read after the pre-registration |
 | Zoltan (Trilinos 6c620af) `Zoltan_Comm_Invert_Map` (comm_invert_map.c:142), wildcard `Irecv` of message lengths | lengths are stored with their status's source; the receives are posted before the sends, and collectives open every call | blind scan of 1 Dec, 289 calls, 233 823 alternatives, all within one exchange in the 125 traces kept; read after the pre-registration |
 | MUMPS 5.9.2 solve dispatcher, `Iprobe(ANY_SOURCE, ANY_TAG)` then receive by status (dsol_bwd_aux.F:1043, dsol_fwd_aux.F:1095); `GatherSol` and `ScatterRhsI` receives from any source (dsol_c.F:1474, :2210, :2239) | each message is dispatched on its tag and names its node and rows; `TERMBWD` is counted per sender and FIFO keeps a sender's nodes ahead of it; the scatter answers the status's source | blind scan of 3 Dec, 54 runs, MPICH: 2 014 alternatives and flips, 166 across tags, all of one phase; 20 of 40 forced replays finish with the control's solution, 19 misapply their probe pins (inconclusive); read after the pre-registration |
+| KaHIP 2b60f22 ParHIP ghost-node exchange (`receive_messages_of_neighbors`, parallel_graph_access.h:1037), contraction and projection exchanges (parallel_contraction.cpp:121, parallel_projection.cpp:128, :168), evolutionary exchanger (exchanger.cpp:252, :292) | a tag per round or per exchange; messages applied by global id or stored by source; the exchanger has a communicator of its own (`MPI_Comm_dup`, kaHIP_interface_mpi.cpp:67) | blind scan of 3 Dec, 86 runs: 548 670 alternatives, all between the same two collectives; 24 of 24 forced replays of `parhip` keep the control's edge cut; read after the pre-registration |
 | SLATE 878439b `ttmqr` (internal_ttmqr.cc:155-189): a freed tile `Isend`, then an `Irecv` into the same tile | the two are not ordered (the program cannot know when a freed send ends), but the peer sends the tile back only after receiving it, so the first transfer ends before the second starts at every eager threshold | `geqrf` tester traced with buffer ranges (`STRETTO_BUFS=1`, 2x2, 4 threads): 84 such pairs, all harmless (docs/model.md section 7) |
 
 The 26 Oct screen of 70 codes, and the 29 Oct screen of ~85 more (deal.II master, PETSc main,
@@ -720,6 +721,18 @@ above): every one of the 76 wait nodes is the buffer module's request-freeing te
 untraced runs pass at 0 eager bytes. 20 of 40 forced replays finished with the control's
 solution; 19 misapplied their probe pins in replay and control alike (MUMPS's polling loops
 change the probe ordinal). No bug. Evidence: [experiments/mumps](../experiments/mumps/README.md).
+
+**KaHIP 2b60f22 (master, 24 Nov)**: ParHIP with its six presets, kaffpaE and dspac on the shipped
+graphs (the README's commands at 2 to 8 ranks), 86 runs, Open MPI; findings committed (9935fbe)
+before the code was read. 548 670 probe alternatives at the ghost-node exchange and the
+contraction and projection exchanges, all between the same two collectives; alternatives and
+flips at the evolutionary exchanger; every run of the `eco` presets stopped at the 300-second
+limit with each rank polling the exchanger (observed `2-blocked`). Read after: each round or
+exchange has its own tag and stores by source or by global id; the exchanger runs on a
+communicator of its own; `eco` runs the evolutionary phase for `2048/size` seconds by design
+(untraced at 4 ranks: 512 s, exit 0). 24 of 24 forced replays of `parhip` finish with the
+control's edge cut; kaffpaE's misapply their probe pins. No bug. Evidence:
+[experiments/parhip](../experiments/parhip/README.md).
 
 ## Labelled benchmarks: MBI's value checks without hand-written twins (2 Nov)
 
