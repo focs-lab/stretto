@@ -74,6 +74,7 @@ def parse_header(path: str) -> dict:
     """MBI header: BEGIN_MBI_TESTS / $ mpirun -np N ${EXE} / | OK or | ERROR: detail.
     MBB header: BEGIN_MBB_TESTS / ... / | ERROR CallOrdering / | CallOrdering-ANY_SOURCE."""
     cmd = expect = detail = None
+    argv = None
     category = ""
     can_deadlock = False
     with open(path) as fh:
@@ -91,6 +92,10 @@ def parse_header(path: str) -> dict:
                 m = re.match(r"\s*\$ ?(.*)", line)
                 if m:
                     cmd = m.group(1).strip()
+                    if argv is None:
+                        # the program's arguments, of the first command, as MBI's own scripts run it
+                        # (only the InputHazardCallOrdering programs have any)
+                        argv = cmd.split("${EXE}", 1)[1].split() if "${EXE}" in cmd else []
                     continue
                 m = re.match(r"\s*\|\s*(OK|ERROR:?\s*(.*))", line)
                 if m and expect is None:
@@ -105,7 +110,8 @@ def parse_header(path: str) -> dict:
         m = re.search(r"-np\s+(\d+)", cmd)
         if m:
             np = int(m.group(1))
-    return {"cmd": cmd, "np": np, "expect": expect, "detail": detail, "can_deadlock": can_deadlock, "category": category}
+    return {"cmd": cmd, "np": np, "expect": expect, "detail": detail, "can_deadlock": can_deadlock, "category": category,
+            "args": argv or []}
 
 
 def features(path: str) -> dict:
@@ -140,7 +146,7 @@ def run_one(name: str, args) -> dict:
     os.makedirs(tracedir)
     env = ["-x", f"STRETTO_TRACE_DIR={tracedir}", "-x", f"LD_PRELOAD={TRACER}"] + (["-x", "STRETTO_GUARD=1"] if args.guard else []) \
         + (["-x", f"STRETTO_PAYLOAD={PAYLOAD}"] if args.rerun else [])
-    cmd = ["/usr/bin/timeout", "-k", "5", str(args.timeout), MPIRUN, "-np", str(row["np"]), *env, exe]
+    cmd = ["/usr/bin/timeout", "-k", "5", str(args.timeout), MPIRUN, "-np", str(row["np"]), *env, exe, *row["args"]]
     t0 = time.monotonic()
     r = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL,
                        env={**os.environ, "OMPI_MCA_rmaps_base_oversubscribe": "1"})
@@ -167,6 +173,7 @@ def replay_one(row: dict, args) -> dict:
     """--replay-only: analyse the kept trace again and redo the replays; the run and MUST
     columns of the row stay."""
     out = os.path.join(args.results, row["name"])
+    row["args"] = parse_header(os.path.join(args.gencodes, row["name"].replace("__", "/") + ".c"))["args"]
     analyse(row, out, os.path.join(out, "main"), os.path.join(out, "trace"), args)
     return row
 
@@ -175,7 +182,7 @@ def rerun_twin(t, exe: str, np: int, args):
     """--rerun: the traced program as a DSL program whose ranks are re-executed under the shim
     where their results leave the recorded ones (stretto.rerun.Oracle, every rank live), with the
     defaults of experiments/e7_rerun.py."""
-    runner = rerun.ShimRunner(exe, [], np=np, mpi="openmpi", timeout=args.rerun_timeout)
+    runner = rerun.ShimRunner(exe, list(getattr(args, "program_args", [])), np=np, mpi="openmpi", timeout=args.rerun_timeout)
     return rerun.Oracle(t, runner, max_runs=args.rerun_max_runs).program()
 
 
@@ -211,6 +218,7 @@ def analyse(row: dict, out: str, exe: str, tracedir: str, args) -> None:
             mp = os.path.join(args.reads, row["name"] + ".json")
             bounds = (reads.SiteMap.load(mp, reads.addr2line_resolver(out), t=t, objdir=out, unchecked=args.reads_unchecked)
                       if os.path.exists(mp) else None)
+        args.program_args = row.get("args") or []
         twin = rerun_twin(t, exe, int(row["np"]), args) if args.rerun else None
         t0 = time.monotonic()
         rep = report.analyze(t, with_sp=not args.no_sp, sp_max_events=args.sp_max_events, max_states=args.max_states,
@@ -239,7 +247,8 @@ def analyse(row: dict, out: str, exe: str, tracedir: str, args) -> None:
     with open(os.path.join(out, stem + ".json"), "w") as fh:
         json.dump(report.to_json(t, rep), fh, default=str, indent=1)
     if args.confirm:
-        res = confirm_mod.confirm(rep, row["np"], exe, timeout=args.timeout, t=t, keep_as=(kept_as(args), row["name"]))
+        res = confirm_mod.confirm(rep, row["np"], exe, row.get("args") or [], timeout=args.timeout, t=t,
+                                  keep_as=(kept_as(args), row["name"]))
         row["confirmed"] = sum(1 for c in res if c.verdict == "confirmed")
         row["confirmed_strict"] = sum(1 for c in res if c.strict == "confirmed")
         row["not_confirmed"] = sum(1 for c in res if c.verdict in ("not-confirmed", "inconclusive"))

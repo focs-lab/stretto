@@ -179,6 +179,8 @@ def must(a):
             env["OMPI_MCA_btl"] = "self,tcp"
     column = "must1112tsan" if a.tsan else "must1112"
     commit = os.environ.get("STRETTO_COMMIT", "")
+    sys.path.insert(0, os.path.join(ROOT, "experiments", "mbi"))
+    from run_mbi import parse_header
 
     def one(r, timeout=None):
         w = tempfile.mkdtemp(prefix="suite-must-")
@@ -191,7 +193,9 @@ def must(a):
             shutil.copy(src, os.path.join(w, "src", "prog.c"))
             e = dict(env, STRETTO_MUST_CFLAGS=" ".join(cflags(a.suite, src)))
             t0 = time.monotonic()
-            p = subprocess.run([os.path.join(ROOT, "scripts", "must_once.sh"), str(r["np"]), str(timeout or a.timeout)],
+            # the arguments of MBI's header (its InputHazardCallOrdering programs), as run_mbi.py passes them
+            argv = parse_header(src)["args"] if a.suite.startswith("mbi") else []
+            p = subprocess.run([os.path.join(ROOT, "scripts", "must_once.sh"), str(r["np"]), str(timeout or a.timeout), *argv],
                                cwd=os.path.join(w, "src"), env=e, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                universal_newlines=True)
             v = (p.stdout.strip().splitlines() or ["HARNESS-ERROR:must_once.sh printed nothing"])[-1]
