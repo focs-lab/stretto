@@ -4772,6 +4772,9 @@ def cluster_vs_campaign() -> str:
 
 
 VERIFIERS = (("isp", "Isp", "ISP"), ("civl", "Civl", "CIVL"), ("mpisv", "Mpisv", "MPI-SV"))
+# run after the campaign on the same programs (experiments/competitors; results/mbi/verifiers-competitors.csv)
+COMPETITORS = (("mopper", "Mopper", "MOPPER"), ("hermes", "Hermes", "Hermes"), ("hermes16", "HermesU", "Hermes, Ubuntu 16.04"),
+               ("simian", "Simian", "SIMIAN"), ("dampi", "Dampi", "DAMPI"))
 # the MPI calls whose ISP 0.3.1 wrappers lose the operation (E12c)
 ISP_LOST = {"MPI_Bsend", "MPI_Send_init", "MPI_Recv_init", "MPI_Ssend_init", "MPI_Bsend_init", "MPI_Rsend_init",
             "MPI_Start", "MPI_Startall"}
@@ -4791,9 +4794,10 @@ def verifiers() -> str:
     Macros, with T in Isp, Civl, Mpisv: Ver<T>{Programs,Found,FP,FOne,Conclusive,Unsupported,Timeout,
     Error,FOneConclusive,StrettoFOneConclusive,StrettoLtwoFOneConclusive}."""
     import campaign as C
-    rs = rows(os.path.join(RES, "mbi", "verifiers.csv"))
+    rs = rows(os.path.join(RES, "mbi", "verifiers.csv")) + rows(os.path.join(RES, "mbi", "verifiers-competitors.csv"))
     if not rs:
         return "## E12c: the exhaustive verifiers on MBI\n\n_no results_\n"
+    tools = [v for v in VERIFIERS + COMPETITORS if any(r["tool"] == v[0] for r in rs)]
 
     def first_pass(block):
         return {C.program(r): r["outcome"] in C.REVEALED for r in C.passes(C.suite_rows("mbi", "openmpi", block, "stretto" if block.startswith("stretto") else "")).get(1, [])}
@@ -4806,7 +4810,7 @@ def verifiers() -> str:
         fp = sum(1 for n in names if not label[n] and found.get(n))
         return tp, fp, sum(1 for n in names if label[n]) - tp
 
-    out = ["## E12c: the exhaustive verifiers on MBI (ISP, CIVL, MPI-SV)", "",
+    out = ["## E12c: the exhaustive verifiers and the closest competitors on MBI (ISP, CIVL, MPI-SV; MOPPER, Hermes, SIMIAN, DAMPI)", "",
            "ISP, CIVL and MPI-SV on the campaign's 115 MBI programs, each run once through MBI's own driver and tool script",
            "(MBI c065725, `MBI.py -c run`, its default timeout of 300 s per program, compilation included) and classified by",
            "MBI's code (`MBIutils.categorize`; `experiments/mbi/verifiers/`, whose README gives the images and where they",
@@ -4816,12 +4820,16 @@ def verifiers() -> str:
            "found for any reason counting as missed. *Conclusive*: MBI's scoring, over the programs with a TP, TN, FP or FN",
            "verdict, with Stretto (one traced run, and with L2 by re-execution) on the same programs from the campaign's first",
            "pass, whose MBI verdicts are the same in every pass. Aislinn and McSimGrid were not run (README).",
+           "MOPPER, Hermes, SIMIAN and DAMPI ran after the campaign, on the same programs in the same way, with tool scripts of",
+           "our own where MBI has none (experiments/competitors/README.md, 3 Dec 2026); Hermes ran twice, as MBI builds it",
+           "(Debian 12) and on Ubuntu 16.04. MOPPER's *predicted* deadlocks are those of its SAT encoding of the first",
+           "interleaving; its other reports are the interleaving's own.",
            f"Rows by code commit: {commits(rs)}.", "",
            "| tool | version | found | false reports | F1, campaign | conclusive | unsupported | timeouts | errors | F1, conclusive | Stretto there | Stretto with L2 there |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     tp_s, fp_s, fn_s = on(st, list(label))
     out_disagree = []
-    for tool, key, name in VERIFIERS:
+    for tool, key, name in tools:
         t = [r for r in rs if r["tool"] == tool]
         if not t:
             continue
@@ -4835,6 +4843,9 @@ def verifiers() -> str:
         version = re.split(r" \(|,", t[0]["version"])[0].removeprefix(name).strip()
         out.append(f"| {name} | {version} | {tp} | {fp} | {f1:.2f} | {len(conc)} | {cls['unsupported']} | {cls['timeout']} | "
                    f"{cls['error']} | {f1c:.2f} | {s:.2f} | {s2:.2f} |")
+        if tool == "mopper":
+            num("VerMopperPredicted", sum(1 for r in t if r["class"] == "TP" and r["outcome"] == "deadlock (predicted)"))
+            num("VerMopperPredictedFP", sum(1 for r in t if r["class"] == "FP" and r["outcome"] == "deadlock (predicted)"))
         for suffix, v in (("Programs", len(t)), ("Found", tp), ("FP", fp), ("FOne", f1), ("Conclusive", len(conc)),
                           ("Unsupported", cls["unsupported"]), ("Timeout", cls["timeout"]), ("Error", cls["error"]),
                           ("FOneConclusive", f1c), ("StrettoFOneConclusive", s), ("StrettoLtwoFOneConclusive", s2)):
@@ -4875,11 +4886,11 @@ def verifiers() -> str:
                 f"{sum(1 for n in missed if l2.get(n))}.", ""]
     # the classes by MBI's error kind
     kinds = sorted({(r["expect"], r["detail"]) for r in rs}, key=lambda k: (k[0] != "ERROR", k[1]))
-    out += ["The classes by MBI's label:", "", "| label | programs | " + " | ".join(n for _, _, n in VERIFIERS) + " |",
-            "|---|---|" + "---|" * len(VERIFIERS)]
+    out += ["The classes by MBI's label:", "", "| label | programs | " + " | ".join(n for _, _, n in tools) + " |",
+            "|---|---|" + "---|" * len(tools)]
     for e, d in kinds:
         cells = []
-        for tool, _, _ in VERIFIERS:
+        for tool, _, _ in tools:
             c = collections.Counter(r["class"] for r in rs if r["tool"] == tool and (r["expect"], r["detail"]) == (e, d))
             cells.append(", ".join(f"{k} {v}" for k, v in sorted(c.items(), key=lambda kv: -kv[1])))
         n = len({r["name"] for r in rs if (r["expect"], r["detail"]) == (e, d)})
@@ -4890,9 +4901,63 @@ def verifiers() -> str:
                 "| tool | label | class | tool's verdict | Stretto | Stretto with L2 | MUST | programs |", "|---|---|---|---|---|---|---|---|"]
         out += [f"| {' | '.join(x)} |" for x in out_disagree]
     t_med = {name: statistics.median(float(r["seconds"]) for r in rs if r["tool"] == tool and r["class"] != "timeout")
-             for tool, _, name in VERIFIERS if any(r["tool"] == tool for r in rs)}
+             for tool, _, name in tools}
     out += ["", "Median seconds per program, timeouts left out (twelve batches at once, one physical core each; no timed leg): "
             + ", ".join(f"{k} {v:.1f}" for k, v in t_med.items()) + "."]
+    return "\n".join(out) + "\n"
+
+
+# MBI's error labels by the paper's scope (experiments/mbi-p2p/README.md): decided by the matching
+P2P_MATCHING = ("CallMatching", "CommunicatorMatching")
+P2P_TOOLS = (("Stretto", "Stretto"), ("MUST 1.11.2", "Must"), ("delays D50", "Delays"))
+
+
+def mbi_p2p() -> str:
+    """E12e: the campaign's MBI pass over MBI's point-to-point programs outside the 115 (a declared
+    addition after the campaign, experiments/mbi-p2p), per MBI error label, beside the campaign's
+    115. Macros: MbiPtp{Programs,Errors,Correct,MatchingErrors}; with T in Stretto, Must, Delays:
+    MbiPtp<T>Found{Mean,Min,Max}, MbiPtp<T>FP{Min,Max}, MbiPtp<T>MatchingFound{Min,Max}, MbiPtp<T>Fail."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("p2p_summary", os.path.join(ROOT, "experiments", "mbi-p2p", "summary.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    rows_ = m.per_category()
+    p2p = [r for r in rows_ if r["scope"] == "p2p"]
+    if not p2p:
+        return "## E12e: MBI's other point-to-point categories\n\n_no results_\n"
+    sizes = {r["label"]: r["programs"] for r in p2p}
+    nerr = sum(v for k, v in sizes.items() if k != "OK")
+    num("MbiPtpPrograms", sum(sizes.values()))
+    num("MbiPtpErrors", nerr)
+    num("MbiPtpCorrect", sizes.get("OK", 0))
+    num("MbiPtpMatchingErrors", sum(sizes.get(k, 0) for k in P2P_MATCHING))
+    out = ["## E12e: MBI's other point-to-point categories (after the campaign)", "",
+           "MBI's programs with point-to-point calls and no one-sided ones that the campaign's selection leaves out",
+           f"({sum(sizes.values())} programs, {nerr} labelled erroneous; `experiments/mbi-p2p/select.py`), run as the",
+           "campaign runs MBI (RULE.md Section 5: Open MPI 4.1.6, T = 30 s, R = 10 passes of one run per program),",
+           "on a second machine (README there). Each cell: programs found per pass, the mean with the range; on",
+           "correct programs, false reports. Every MBI program that names a wildcard or a probe is among the campaign's",
+           f"115. Code commits of the rows: {', '.join(sorted({c for r in p2p for c in r['commit'].split()}))}.", "",
+           m.markdown(rows_), ""]
+    for tool, key in P2P_TOOLS:
+        t = [r for r in p2p if r["tool"] == tool]
+        if not t:
+            continue
+        npass = len(t[0]["per"])
+        found = [sum(r["per"][i] for r in t if r["label"] != "OK") for i in range(npass)]
+        fp = next((r["per"] for r in t if r["label"] == "OK"), [0] * npass)
+        match = [sum(r["per"][i] for r in t if r["label"] in P2P_MATCHING) for i in range(npass)]
+        num(f"MbiPtp{key}FoundMean", f"{sum(found) / npass:.1f}")
+        num(f"MbiPtp{key}FoundMin", min(found))
+        num(f"MbiPtp{key}FoundMax", max(found))
+        num(f"MbiPtp{key}FPMin", min(fp))
+        num(f"MbiPtp{key}FPMax", max(fp))
+        num(f"MbiPtp{key}MatchingFoundMin", min(match))
+        num(f"MbiPtp{key}MatchingFoundMax", max(match))
+        num(f"MbiPtp{key}Fail", sum(r["tool_failures"] for r in t))
+        out.append(f"{tool}: {min(found)} to {max(found)} of {nerr} labelled errors per pass over {npass} passes, "
+                   f"{min(match)} to {max(match)} of the {sum(sizes.get(k, 0) for k in P2P_MATCHING)} decided by the matching, "
+                   f"{min(fp)} to {max(fp)} false reports of {sizes.get('OK', 0)}.")
     return "\n".join(out) + "\n"
 
 
@@ -5952,6 +6017,7 @@ def main():
            campaign(),
            cluster_vs_campaign(),
            verifiers(),
+           mbi_p2p(),
            "## E12d: the fast check's verdicts rechecked by the generic check", "", generic_recheck(),
            "## E13: reading the code with a language model (condition 3)", "", llm_tree(),
            "## E14: synchronisation through atomics recorded (experiments/atomics)", "", atomics(),
