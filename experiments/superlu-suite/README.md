@@ -37,7 +37,7 @@ as ParMETIS orderings); two analyses ran past their 30-minute limit (`ci_d_2d_il
 |---|---|---|---|---|
 | S1 | the L-solve's receive loop of the 2D solve, `SRC/*/p?gstrs.c` (`pdgstrs.c:2328`, `psgstrs.c:1884`, `pzgstrs.c:1807`), `MPI_Recv(ANY_SOURCE, ANY_TAG)` | `1f` and `1b`, the receive taking another message of the L-solve's tags 1 and 2 | 17 (grids with 3 or more process rows, or 2 x 3) | 936-78 339, S1 and S2 together |
 | S2 | the U-solve's receive loop (`pdgstrs.c:3021`, `psgstrs.c:2577`, `pzgstrs.c:2508`) | `1f`, `1b`, tags 3 and 4 | the same 17 | |
-| S3 | observed `2-buffering`: the observed run deadlocks below an eager limit of 12 to 496 bytes | 96 | 1 |
+| S3 | (no site: a cycle of records) | observed `2-buffering`: the observed run deadlocks below an eager limit of 12 to 496 bytes | 96 | 1 |
 
 No S1 finding gives the L-solve's receive a message of the U-solve's tags (3, 4), and no S2
 finding the reverse (the shape of the 3D-solve bug). Every S3 cycle that was kept (85) runs
@@ -51,6 +51,27 @@ message out of the L-solve's loop here? S3: are the tests in `comm_tree.c` a pol
 without buffering the test returns false and the rank goes on to its receives (the tool's known
 false alarm), and do untraced runs pass with the eager limit forced to 0?
 
+## Verdicts (after the pre-registration, 4c079fa)
+
+Read from 02:20 +08: `SRC/prec-independent/comm_tree.c:140-330` (`C_BcTree_forwardMessageSimple`,
+`C_RdTree_forwardMessageSimple`, the `waitSendRequest`s) and the receive loops of
+`SRC/double/pdgstrs.c` (2315-2360, 2525-2540, 3010-3060).
+
+| # | Verdict | Why |
+|---|---|---|
+| S1, S2 | harmless by design | each loop receives a counted number of messages from any source with any tag, dispatches on the tag (`BC_L`, `RD_L` at `pdgstrs.c:2353`, `:2391`; `BC_U`, `RD_U` at `:3036`, `:3055`) and places each by the block number its first entry carries (`k = *recvbuf0`); the 2D solve puts an `MPI_Barrier` on the grid's communicator between the L-solve and the U-solve (`:2533`), so no U-solve message reaches the L-solve's loop, which the analysis confirms (no cross-phase alternative) |
+| S3 | **false alarm, the tool's known one** (docs/findings.md, defects: StarPU-MPI's polling loop; MUMPS above) | the trees forward each message with `MPI_Isend` and then call `MPI_Test` once on it, ignoring the flag (`comm_tree.c:159-161`, `:316-321`); the sends are waited for only after the solve (`C_BcTree_waitSendRequest`, `:168-172`). Without buffering the test returns false and the rank goes on to its receives. Untraced, Open MPI's eager limit forced to 0 payload bytes (`eager.sh`, [eager-openmpi.csv](eager-openmpi.csv)): 30 of 30 runs of six tests with a cycle and 5 of 5 of one without exit 0, and 35 of 35 at the defaults. With `COMM_TREE_MPI_WAIT` set in the environment the same calls become `MPI_Wait`s, and these cycles would then be real; nothing in the suite sets it |
+
+**Forced replays** (`replay.sh`, [replay-openmpi.csv](replay-openmpi.csv)): 10 sampled
+alternatives of each of `ci_d_2d_3x1_modes`, `ci_z_2d_2x3_modes` and `pdtest_1x3_1_2_8_20`. 30 of
+30 applied their pins and finished like their controls; the 20 CI replays pass the driver's own
+checks (`SLU_CI_RESULT: PASS`), with errors that differ from the control's in the last digits
+in 9 of them (another order of the received contributions), and the 10 `pdtest` replays print
+what their controls print.
+
+No bug found.
+
 ## Files
 
-`build.sh`, `scan.sh`, and the tables named above.
+`build.sh`, `scan.sh`, `eager.sh`, `replay.sh` (with `../hypre-suite/with-args.sh`), and the
+tables named above.

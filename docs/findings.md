@@ -66,6 +66,7 @@ and compact result tables: [experiments/latent](../experiments/latent/README.md)
 | MUMPS 5.9.2 solve dispatcher, `Iprobe(ANY_SOURCE, ANY_TAG)` then receive by status (dsol_bwd_aux.F:1043, dsol_fwd_aux.F:1095); `GatherSol` and `ScatterRhsI` receives from any source (dsol_c.F:1474, :2210, :2239) | each message is dispatched on its tag and names its node and rows; `TERMBWD` is counted per sender and FIFO keeps a sender's nodes ahead of it; the scatter answers the status's source | blind scan of 3 Dec, 54 runs, MPICH: 2 014 alternatives and flips, 166 across tags, all of one phase; 20 of 40 forced replays finish with the control's solution, 19 misapply their probe pins (inconclusive); read after the pre-registration |
 | KaHIP 2b60f22 ParHIP ghost-node exchange (`receive_messages_of_neighbors`, parallel_graph_access.h:1037), contraction and projection exchanges (parallel_contraction.cpp:121, parallel_projection.cpp:128, :168), evolutionary exchanger (exchanger.cpp:252, :292) | a tag per round or per exchange; messages applied by global id or stored by source; the exchanger has a communicator of its own (`MPI_Comm_dup`, kaHIP_interface_mpi.cpp:67) | blind scan of 3 Dec, 86 runs: 548 670 alternatives, all between the same two collectives; 24 of 24 forced replays of `parhip` keep the control's edge cut; read after the pre-registration |
 | hypre 5249ac9 `hypre_DataExchangeList` contact probe (exchange_data.c:324, :413) and `hypre_LocateAssumedPartition` (par_csr_assumed_part.c:259) | contacts received and answered by source; a call ends with the root's termination sweep; consecutive calls take different `rnum`s (tags 1000k), or contact only the root, which leaves first | blind scan of 3 Dec, 862 runs of the regression suite: 772 690 findings, all within one call in the 811 kept traces (`dex_calls.py`); read after the pre-registration |
+| SuperLU_DIST cbe6fa1 2D solve, `MPI_Recv(ANY_SOURCE, ANY_TAG)` loops of the L- and U-solve (pdgstrs.c:2328, :3021 and the s, z copies) | counted, dispatched on the tag, placed by the block number each message carries; an `MPI_Barrier` between the phases (:2533) | blind scan of 3 Dec, 147 tests: 371 945 alternatives in 17 runs, none across phases; 30 of 30 forced replays finish like their controls; read after the pre-registration |
 | SLATE 878439b `ttmqr` (internal_ttmqr.cc:155-189): a freed tile `Isend`, then an `Irecv` into the same tile | the two are not ordered (the program cannot know when a freed send ends), but the peer sends the tile back only after receiving it, so the first transfer ends before the second starts at every eager threshold | `geqrf` tester traced with buffer ranges (`STRETTO_BUFS=1`, 2x2, 4 threads): 84 such pairs, all harmless (docs/model.md section 7) |
 
 The 26 Oct screen of 70 codes, and the 29 Oct screen of ~85 more (deal.II master, PETSc main,
@@ -279,7 +280,10 @@ with the hunt notes, outside this repository.
   through a successful test of a loop to a warning. Again in MUMPS 5.9.2 (3 Dec): 21 of 54
   traces, every wait node of every cycle a successful test of the buffer module's
   request-freeing (76 of 76); 60 of 60 untraced runs pass at 0 eager bytes
-  ([experiments/mumps](../experiments/mumps/README.md)).
+  ([experiments/mumps](../experiments/mumps/README.md)). And in SuperLU_DIST master (3 Dec): 96
+  of 147 tests, every wait node of the 85 kept cycles a successful test after a tree's forward
+  (599 of 599); 35 of 35 untraced runs pass at 0 eager bytes
+  ([experiments/superlu-suite](../experiments/superlu-suite/README.md)).
 - Found by writing the proofs of the thread theorems (6 Nov, [threads.md](threads.md) section
   21). (1) L1 of several threads accepted a steal that no execution has: the orientation of a
   judged pair (r, s) against a concurrent receive x that accepts s was left out whenever x's
@@ -747,6 +751,17 @@ Measured: all 351 433 findings of the 811 kept traces pair messages of one call,
 that call one `rnum` up to 22 times. 8 of 48 forced replays applied their pins and finished like
 their controls, 40 misapplied them (polling). No bug. Evidence:
 [experiments/hypre-suite](../experiments/hypre-suite/README.md).
+
+**SuperLU_DIST cbe6fa1 (master, 29 Nov)**, MPI only: its CTest suite (the new CI driver and the
+examples), 147 tests at 2 to 15 ranks; findings committed (4c079fa) before the code was read.
+Receive alternatives at the 2D solve's `MPI_Recv(ANY_SOURCE, ANY_TAG)` loops in the 17 runs with
+three or more process rows, each within its own phase's tags (no L-to-U crossing, the 3D bug's
+shape: the 2D solve has a barrier between the phases, pdgstrs.c:2533); and an observed
+`2-buffering` in 96 runs, the known false alarm once more: the communication trees call
+`MPI_Test` once after each `MPI_Isend` and ignore the flag (comm_tree.c:161, :321; all 599 wait
+nodes of the kept cycles); 35 of 35 untraced runs pass at 0 eager bytes. 30 of 30 forced replays
+finish like their controls. No bug. Evidence:
+[experiments/superlu-suite](../experiments/superlu-suite/README.md).
 
 ## Labelled benchmarks: MBI's value checks without hand-written twins (2 Nov)
 
