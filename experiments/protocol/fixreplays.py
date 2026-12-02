@@ -12,10 +12,14 @@ traces of its counted Stretto rows, analysed again as run.py did (triage.py):
              reported_by_T), the first alternative at that site, in run order and then in the
              report's order, that has pins (stretto.confirm: the pins of its horizon and its
              control); a site none of whose alternatives has pins is listed with "no pin";
-  bug class  the distinct alternatives (by their set of pins) of the bug's class
-             (campaign.BUG_CLASSES) at the bug's function (sites.csv, at_bug_site) over all the
-             configuration's fix traces; at most 10, drawn by random.Random(SEED:subject:config)
-             with SEED = 20261203 when there are more.
+  bug class  the findings of the bug's class (campaign.BUG_CLASSES) at the bug's function
+             (sites.csv, at_bug_site) over all the configuration's fix traces, shuffled by
+             random.Random(SEED:subject:config) with SEED = 20261203, their pins computed in
+             that order until 10 distinct sets of pins are found or none is left. (Amended on
+             3 Dec before any replay: the first version drew 10 of the distinct pin sets of every
+             such finding, and computing them did not end in 50 minutes on SuperLU_DIST's
+             mhd3200b, about 88 000 findings. A pin set shared by several findings is now more
+             likely to be drawn.)
 An alternative in both sets is replayed once. The versions with the bug are not replayed again:
 the campaign's replay rows (results/<subject>/replay.csv) are their counterpart.
 
@@ -112,43 +116,60 @@ def pick_one(args):
     s = subjects_mod.subjects()[subject]
     rows_ = [r for r in gr.plan("^%s$" % subject, ["fix"], 0, "^%s$" % re.escape(config))]
     rows_.sort(key=lambda r: int(r["run"]))
-    need_class = todo["class"]
-    t_alt, pool = {}, {}
-    for r in rows_:
-        if not need_class and all(h in t_alt for h in todo["T"]):
-            break
+    def analysed(r):
         d = tempfile.mkdtemp(prefix="fixreplays-")
         try:
             with tarfile.open(gr.archive_path(traces, r)) as tf:
                 tf.extractall(d, filter="data")
             sub = [os.path.join(d, x) for x in os.listdir(d) if os.path.isdir(os.path.join(d, x))]
             t = trace.load(sub[0] if sub else d)
-            rep = analyze(t, with_sp=s["sp"])
-            for f in rep.findings:
-                if f.level == "observed":
-                    continue
-                h = triage.site_key(t, triage.change_point(t, f), triage.tag_of(t, f))
-                in_t = h in todo["T"] and h not in t_alt
-                in_c = h in todo["bugfn"] and C.of_bug_class(subject, "%s/%s" % (f.cls, f.level))
-                if not (in_t or in_c):
-                    continue
-                got = replays.pins_of(t, f, rep)
-                if got is None:
-                    continue
-                alt = {"run": r["archive"], "site": h, "function": todo["names"].get(h, ""), "cls": f.cls,
-                       "level": f.level, "pin": f.pin or "", "pins": json.dumps(got[0]),
-                       "control_pins": json.dumps(got[1]), "required": json.dumps(got[2])}
-                key = tuple(got[0])
-                if in_t:
-                    t_alt[h] = (key, alt)
-                if in_c and key not in pool:
-                    pool[key] = alt
         finally:
             shutil.rmtree(d, ignore_errors=True)
-    keys = list(pool)
-    sampled = len(keys) > SAMPLE
-    chosen = sorted(random.Random("%s:%s:%s" % (SEED, subject, config)).sample(range(len(keys)), SAMPLE)) \
-        if sampled else list(range(len(keys)))
+        return t, analyze(t, with_sp=s["sp"])
+
+    def alt_of(r, t, rep, f, h):
+        got = replays.pins_of(t, f, rep)
+        if got is None:
+            return None, None
+        return tuple(got[0]), {"run": r["archive"], "site": h, "function": todo["names"].get(h, ""), "cls": f.cls,
+                               "level": f.level, "pin": f.pin or "", "pins": json.dumps(got[0]),
+                               "control_pins": json.dumps(got[1]), "required": json.dumps(got[2])}
+
+    # pass 1: every trace in run order; the first alternative with pins at each T site, and the
+    # findings of the bug's class at the bug's function as (trace, index in the report, site)
+    t_alt, cands = {}, []
+    for r in rows_:
+        if not todo["class"] and all(h in t_alt for h in todo["T"]):
+            break
+        t, rep = analysed(r)
+        for i, f in enumerate(rep.findings):
+            if f.level == "observed":
+                continue
+            h = triage.site_key(t, triage.change_point(t, f), triage.tag_of(t, f))
+            if h in todo["T"] and h not in t_alt:
+                key, alt = alt_of(r, t, rep, f, h)
+                if key is not None:
+                    t_alt[h] = (key, alt)
+            if todo["class"] and h in todo["bugfn"] and C.of_bug_class(subject, "%s/%s" % (f.cls, f.level)):
+                cands.append((r["archive"], i, h))
+    # pass 2: the candidates in a seeded random order, their pins computed in that order until
+    # SAMPLE distinct sets of pins (the amendment of the module's docstring)
+    order = list(range(len(cands)))
+    random.Random("%s:%s:%s" % (SEED, subject, config)).shuffle(order)
+    by_run = {r["archive"]: r for r in rows_}
+    pool, pos = {}, 0
+    while len(pool) < SAMPLE and pos < len(order):
+        batch = order[pos:pos + (SAMPLE - len(pool))]
+        pos += len(batch)
+        for archive in sorted({cands[j][0] for j in batch}):
+            r = by_run[archive]
+            t, rep = analysed(r)
+            for j in batch:
+                if cands[j][0] == archive:
+                    key, alt = alt_of(r, t, rep, rep.findings[cands[j][1]], cands[j][2])
+                    if key is not None and key not in pool:
+                        pool[key] = alt
+    sampled = len(cands) > SAMPLE
     out, by_key = [], {}
     for h in sorted(todo["T"]):
         if h in t_alt:
@@ -157,16 +178,15 @@ def pick_one(args):
         else:
             out.append({"run": "", "site": h, "function": todo["names"].get(h, ""), "cls": "", "level": "",
                         "pin": "", "pins": "", "control_pins": "", "required": "", "source": "T, no pin"})
-    for i in chosen:
-        key = keys[i]
+    for key, alt in pool.items():
         if key in by_key:
             by_key[key]["source"] = "T+class"
         else:
-            by_key[key] = dict(pool[key], source="class")
+            by_key[key] = dict(alt, source="class")
     out = list(by_key.values()) + out
     c = s["configs"][config]
     for i, x in enumerate(out, 1):
-        x.update(subject=subject, config=config, np=c["np"], mpi=c["mpi"], index=i, pool=len(keys), sampled=sampled,
+        x.update(subject=subject, config=config, np=c["np"], mpi=c["mpi"], index=i, pool=len(cands), sampled=sampled,
                  seed=SEED if sampled else "")
     return out
 

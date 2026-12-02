@@ -641,9 +641,12 @@ and in [`fixreplays.py`](fixreplays.py)'s docstring was committed before the fir
 
 - **Which alternatives.** For every main configuration of a fixed version (the eleven MPI bugs):
   for each site the triage rule T reports on the fix (`results/triage/sites.csv`), the first
-  alternative with pins at that site, in run order and then in the report's order; and the
+  alternative with pins at that site, in run order and then in the report's order; and up to 10
   distinct alternatives (by their pins) of the bug's class at the bug's function over the
-  configuration's 40 fix traces, at most 10, drawn by `random.Random("20261203:<subject>:<config>")`.
+  configuration's 40 fix traces: the findings shuffled by `random.Random("20261203:<subject>:<config>")`,
+  their pins computed in that order until 10 distinct sets are found. (Amended the same day before
+  any replay: the first version drew from the distinct pin sets of every such finding, and computing
+  them did not end in 50 minutes on SuperLU_DIST's mhd3200b, about 88 000 findings.)
   A site with no alternative that has pins is listed as "no pin" and not replayed. QE, NPB MG and
   stempy have no finding on their fixes, so nothing there. The thread bugs' fixed and control cells
   have no receive finding (SLATE, PaRSEC) and only completion orders without a pin (DLA-Future), so
