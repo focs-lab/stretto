@@ -128,6 +128,10 @@ def pick_one(args):
         return t, analyze(t, with_sp=s["sp"])
 
     def alt_of(r, t, rep, f, h):
+        if f.cls == "waitany-order":
+            # the report's own words: "no replay mechanism for completion order: not confirmable by
+            # pin"; replays.pins_of would lend it the pin of another finding without a receive
+            return None, None
         got = replays.pins_of(t, f, rep)
         if got is None:
             return None, None
