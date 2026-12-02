@@ -22,6 +22,7 @@ Updated with every finding.
 | **SuperLU_DIST 9.3.1, 3D solve, barrier commented out (79644321)** | L-solve takes a U-solve message on reducible matrices; hang or wrong x | new, Oct 2026 | E5h, `experiments/superlu3d` | report drafted |
 | **Quantum ESPRESSO develop `elph_prt`, tags independent of spin** | ionode's receives take the other spin's data (LSDA, npool >= 3); wrong printed table | new, Oct 2026 | E5h, `experiments/qeelph` | report drafted |
 | **Zoltan (Trilinos 6c620af) `Zoltan_Comm_Exchange_Sizes`, RCB/RIB binary exchanges: blocking sends before receives** | the observed run deadlocks without buffering (4-byte sizes, reductions up to 72 B); with Open MPI's eager limit forced to 0 payload bytes 30 of 30 runs of six suite inputs hang, 0 of 70 with the fix | new, Dec 2026, blind scan (observed `2-buffering` in 258 of 293 calls), latent at default eager limits | `experiments/zoltan` | report drafted |
+| **LAMMPS develop 298d749 `RCB::compute` (rcb.cpp:519-524, :577-580, and `compute_old`): each rank's blocking `MPI_Send` of its count to its partner before its receive** | the observed run deadlocks without buffering (4-byte counts); with Open MPI's eager limit forced to 0 payload bytes 25 of 25 runs of five shipped examples (`balance`, `grid`) hang, every rank in `MPI_Send` at :519; 0 of 25 with the fix, output unchanged | new, Dec 2026, blind scan (observed `2-buffering` in every traced RCB run), latent at default eager limits; same class as LAMMPS's own 2017 `Irregular` fix | `experiments/lammps-suite` | report drafted |
 | PETSc 3.26, `-pc_hypre_parasails_nlevels` ignored without `_thresh` | option handling (not a race); found while reproducing HYPRE 3.2.0 | by reading | none needed (deterministic) | report drafted |
 
 The four drafted reports were reproduced on 29 Oct 2026 from their text alone, on the then
@@ -764,6 +765,22 @@ finish like their controls. Added the same day: the ABglobal example drivers, wh
 tags (36 runs, 97 960 alternatives): every alternative pairs sends of the receive's own phase, on
 the shipped matrices (a crossing needs an elimination forest). No bug. Evidence:
 [experiments/superlu-suite](../experiments/superlu-suite/README.md).
+
+**LAMMPS 298d749 (develop, 30 Nov)**, MPI only: every shipped example with a parallel log, 303
+runs at 2 to 8 ranks; findings committed (e9aeff2) before the code was read. Receive alternatives
+at `Irregular`'s count receives (harmless: stored by source), and in every traced run of RCB
+balancing (`examples/balance`, `examples/grid`; 6 runs) an observed `2-buffering` below 4 bytes
+whose cycle is two blocking sends and two receives, no test in it. Read after: `RCB::compute`
+sends its count to its partner with a blocking `MPI_Send` before receiving the partner's
+(rcb.cpp:519-524), and the 0-byte handshake (:577-580) and `compute_old` repeat it: **a real
+bug**, unsafe in the standard's terms, latent at default eager limits, the class LAMMPS fixed in
+`Irregular` in 2017. Untraced at a forced eager limit of 0 payload bytes: 25 of 25 runs of the
+five examples hang, every rank in `MPI_Send` at :519 (gdb); with a 22-line fix (`MPI_Isend`,
+waited after the receives) 25 of 25 pass, and the thermodynamic output of 35 runs at the defaults
+is identical. Report drafted, not sent. The third bug of this class found by the scans' observed
+check (StarPU's `large_set`, Zoltan), while the day's other `2-buffering` findings (MUMPS,
+SuperLU_DIST) were the known false alarm of successful tests. Evidence:
+[experiments/lammps-suite](../experiments/lammps-suite/README.md).
 
 ## Labelled benchmarks: MBI's value checks without hand-written twins (2 Nov)
 
