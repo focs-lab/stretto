@@ -73,6 +73,36 @@ found whatever the reason; and as MBI scores tools, on the programs with a concl
 only, next to Stretto on the same programs. It scores ISP once more without the programs whose
 calls it loses.
 
+## The closest competitors (after the campaign, 3 Dec 2026)
+
+MOPPER, Hermes, SIMIAN and DAMPI run the same way on the same programs, a declared addition
+after the campaign (`experiments/competitors/README.md` has where each tool's code was found
+and what building it took). Their rows go to `experiments/results/mbi/verifiers-competitors.csv`
+(`VERIFIERS_TOOLS="mopper hermes hermes16 simian dampi" collect.py <work> <that csv>`).
+
+| tool | code | image | how it runs |
+|---|---|---|---|
+| MOPPER | github.com/subodhvsharma/mopper-spo a11617c (ISP 0.2.0, SPO encoding, MiniSat 2.2.0) | `Dockerfile.mopper`: Ubuntu 16.04, MPICH 3.2 | `ispcc`, then `isp.exe -E 1 --minisat -n N [-b]` (`tools/mopper.py`) |
+| Hermes | github.com/DhritiKhanna/Hermes 3113718 | `Dockerfile.hermes`: Debian 12, MPICH 4.0.2, as MBI's script builds it | MBI's `scripts/tools/hermes.py` |
+| Hermes, Ubuntu 16.04 | the same | `Dockerfile.hermes16`: Ubuntu 16.04, MPICH 3.2, Z3 4.4.1 | `tools/hermes16.py`: MBI's script, its clang include path without `/usr/include/linux` |
+| SIMIAN | github.com/rishabh-ranjan/simian 7a67abb | `Dockerfile.simian`: Ubuntu 20.04, MPICH 3.3, LLVM 3.8.0, BLISS 0.73 | clang tool (or `single.sh`), `ispcxx`, `simian -n N [-b]` (`tools/simian.py`) |
+| DAMPI | DOE CODE 76533, 8dec12a (P^nMPI 1.3) | `Dockerfile.dampi`: Ubuntu 16.04, MPICH2 1.4.1p1 | `mpicc ... -lpnmpi`, then `dampi/dampi-run -n N` (`tools/dampi.py`) |
+
+MBI wraps only Hermes; the other scripts are ours. `run.sh` copies them into each batch's copy of
+MBI's scripts and adds them to the dictionary of tools in that copy of `MBI.py`, which is
+otherwise unchanged. MPICH 3.2 and MPICH2 1.4 resolve the container's host name, which
+`--network none` leaves out of `/etc/hosts`, so those containers are named `localhost`; MPICH 3.3
+(SIMIAN) does not start without a network interface besides loopback, so SIMIAN's containers have
+Docker's default bridge. The three scripts read verdicts as ISP's does, plus each tool's own:
+
+- MOPPER: `deadlock (predicted)` when its formula for the first interleaving is satisfiable; ISP's
+  verdicts when that interleaving itself fails; `OK` when the formula is unsatisfiable and the run
+  ended (MOPPER stops after the encoding, so ISP's closing line never comes);
+- SIMIAN: `DEADLOCK detected!` or "free of deadlocks"; an MPI call its verifier does not model
+  ("Probe: unknown call") is MBI's `unsupported`;
+- DAMPI: a run past `DAMPI_RUN_TIMEOUT` (20 s) is a deadlock; a run that fails on its own check or
+  in MPI is that error; every run ending well, with the scheduler done, is `OK`.
+
 ## Not run
 
 Aislinn and McSimGrid, also wrapped by MBI, are not near-free here: MBI builds Aislinn's own

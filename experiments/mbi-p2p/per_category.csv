@@ -1,0 +1,58 @@
+scope,label,meaning,programs,tool,passes,found_mean,found_min,found_max,tool_failures,commit
+campaign,BufferingHazard,matching under bounded buffering (the threshold),12,Stretto,10,12.0,12,12,0,8efa7016054c
+campaign,CallMatching,matching: an order of calls whose matches block each other,4,Stretto,10,4.0,4,4,0,8efa7016054c
+campaign,MessageRace,matching: which send a wildcard receive takes,34,Stretto,10,30.0,30,30,0,8efa7016054c
+campaign,TagMatching,matching: a tag that no send carries,15,Stretto,10,15.0,15,15,0,8efa7016054c
+campaign,OK,correct programs (false reports),50,Stretto,10,0.0,0,0,0,8efa7016054c
+campaign,BufferingHazard,matching under bounded buffering (the threshold),12,MUST 1.11.2,10,12.0,12,12,0,b4946e30c054
+campaign,CallMatching,matching: an order of calls whose matches block each other,4,MUST 1.11.2,10,0.0,0,0,0,b4946e30c054
+campaign,MessageRace,matching: which send a wildcard receive takes,34,MUST 1.11.2,10,24.7,21,29,0,b4946e30c054
+campaign,TagMatching,matching: a tag that no send carries,15,MUST 1.11.2,10,15.0,15,15,0,b4946e30c054
+campaign,OK,correct programs (false reports),50,MUST 1.11.2,10,6.0,6,6,0,b4946e30c054
+campaign,BufferingHazard,matching under bounded buffering (the threshold),12,delays D50,10,0.0,0,0,0,b4946e30c054
+campaign,CallMatching,matching: an order of calls whose matches block each other,4,delays D50,10,4.0,4,4,0,b4946e30c054
+campaign,MessageRace,matching: which send a wildcard receive takes,34,delays D50,10,19.0,15,23,0,b4946e30c054
+campaign,TagMatching,matching: a tag that no send carries,15,delays D50,10,15.0,15,15,0,b4946e30c054
+campaign,OK,correct programs (false reports),50,delays D50,10,0.0,0,0,0,b4946e30c054
+p2p,CallMatching,matching: an order of calls whose matches block each other,72,Stretto,10,56.0,56,56,0,9b5cce2c65f8
+p2p,CommunicatorMatching,matching: a communicator that no send uses,9,Stretto,10,9.0,9,9,0,9b5cce2c65f8
+p2p,DatatypeMatching,"type signature: the match is right, its datatypes differ",15,Stretto,10,0.0,0,0,0,9b5cce2c65f8
+p2p,IHCallMatching,input: the calls depend on the program's argument,4,Stretto,10,0.0,0,0,0,9b5cce2c65f8
+p2p,InvalidBuffer,argument: a local check of one call,1,Stretto,10,0.0,0,0,0,9b5cce2c65f8
+p2p,InvalidCommunicator,argument: a local check of one call,27,Stretto,10,0.0,0,0,0,9b5cce2c65f8
+p2p,InvalidDatatype,argument: a local check of one call,30,Stretto,10,0.0,0,0,0,9b5cce2c65f8
+p2p,InvalidSrcDest,argument: a local check of one call,18,Stretto,10,9.0,9,9,0,9b5cce2c65f8
+p2p,InvalidTag,argument: a local check of one call,15,Stretto,10,0.0,0,0,0,9b5cce2c65f8
+p2p,LocalConcurrency,local buffer access before completion (the buffer guard's cell),8,Stretto,10,0.0,0,0,0,9b5cce2c65f8
+p2p,MissingStart,request lifecycle,2,Stretto,10,2.0,2,2,0,9b5cce2c65f8
+p2p,MissingWait,request lifecycle,4,Stretto,10,0.0,0,0,0,9b5cce2c65f8
+p2p,RequestLeak,request lifecycle,2,Stretto,10,0.0,0,0,0,9b5cce2c65f8
+p2p,OK,correct programs (false reports),13,Stretto,10,4.0,4,4,0,9b5cce2c65f8
+p2p,CallMatching,matching: an order of calls whose matches block each other,72,MUST 1.11.2,10,72.0,72,72,0,9b5cce2c65f8
+p2p,CommunicatorMatching,matching: a communicator that no send uses,9,MUST 1.11.2,10,9.0,9,9,0,9b5cce2c65f8
+p2p,DatatypeMatching,"type signature: the match is right, its datatypes differ",15,MUST 1.11.2,10,15.0,15,15,0,9b5cce2c65f8
+p2p,IHCallMatching,input: the calls depend on the program's argument,4,MUST 1.11.2,10,0.0,0,0,0,9b5cce2c65f8
+p2p,InvalidBuffer,argument: a local check of one call,1,MUST 1.11.2,10,1.0,1,1,0,9b5cce2c65f8
+p2p,InvalidCommunicator,argument: a local check of one call,27,MUST 1.11.2,10,27.0,27,27,0,9b5cce2c65f8
+p2p,InvalidDatatype,argument: a local check of one call,30,MUST 1.11.2,10,30.0,30,30,0,9b5cce2c65f8
+p2p,InvalidSrcDest,argument: a local check of one call,18,MUST 1.11.2,10,17.2,16,18,0,9b5cce2c65f8
+p2p,InvalidTag,argument: a local check of one call,15,MUST 1.11.2,10,15.0,15,15,0,9b5cce2c65f8
+p2p,LocalConcurrency,local buffer access before completion (the buffer guard's cell),8,MUST 1.11.2,10,0.0,0,0,0,9b5cce2c65f8
+p2p,MissingStart,request lifecycle,2,MUST 1.11.2,10,2.0,2,2,0,9b5cce2c65f8
+p2p,MissingWait,request lifecycle,4,MUST 1.11.2,10,0.0,0,0,0,9b5cce2c65f8
+p2p,RequestLeak,request lifecycle,2,MUST 1.11.2,10,2.0,2,2,0,9b5cce2c65f8
+p2p,OK,correct programs (false reports),13,MUST 1.11.2,10,4.0,4,4,0,9b5cce2c65f8
+p2p,CallMatching,matching: an order of calls whose matches block each other,72,delays D50,10,44.0,44,44,0,9b5cce2c65f8
+p2p,CommunicatorMatching,matching: a communicator that no send uses,9,delays D50,10,9.0,9,9,0,9b5cce2c65f8
+p2p,DatatypeMatching,"type signature: the match is right, its datatypes differ",15,delays D50,10,0.0,0,0,0,9b5cce2c65f8
+p2p,IHCallMatching,input: the calls depend on the program's argument,4,delays D50,10,0.0,0,0,0,9b5cce2c65f8
+p2p,InvalidBuffer,argument: a local check of one call,1,delays D50,10,0.0,0,0,0,9b5cce2c65f8
+p2p,InvalidCommunicator,argument: a local check of one call,27,delays D50,10,27.0,27,27,0,9b5cce2c65f8
+p2p,InvalidDatatype,argument: a local check of one call,30,delays D50,10,30.0,30,30,0,9b5cce2c65f8
+p2p,InvalidSrcDest,argument: a local check of one call,18,delays D50,10,18.0,18,18,0,9b5cce2c65f8
+p2p,InvalidTag,argument: a local check of one call,15,delays D50,10,15.0,15,15,0,9b5cce2c65f8
+p2p,LocalConcurrency,local buffer access before completion (the buffer guard's cell),8,delays D50,10,0.0,0,0,0,9b5cce2c65f8
+p2p,MissingStart,request lifecycle,2,delays D50,10,2.0,2,2,0,9b5cce2c65f8
+p2p,MissingWait,request lifecycle,4,delays D50,10,0.0,0,0,0,9b5cce2c65f8
+p2p,RequestLeak,request lifecycle,2,delays D50,10,0.0,0,0,0,9b5cce2c65f8
+p2p,OK,correct programs (false reports),13,delays D50,10,0.0,0,0,0,9b5cce2c65f8

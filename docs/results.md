@@ -4032,7 +4032,7 @@ Compared: 515 cells and 30 replay rows of 8 subjects in 43 jobs, 43 of the cells
 | plain - | 416/1284 | 0 | 123/1560 | 3 | 11 | 0 |
 | stretto traced | 1101/1283 | 0 | 1380/1560 | 0 | 0 | 0 |
 
-## E12c: the exhaustive verifiers on MBI (ISP, CIVL, MPI-SV)
+## E12c: the exhaustive verifiers and the closest competitors on MBI (ISP, CIVL, MPI-SV; MOPPER, Hermes, SIMIAN, DAMPI)
 
 ISP, CIVL and MPI-SV on the campaign's 115 MBI programs, each run once through MBI's own driver and tool script
 (MBI c065725, `MBI.py -c run`, its default timeout of 300 s per program, compilation included) and classified by
@@ -4043,13 +4043,22 @@ false reports and F1 over all 115 programs as the campaign scores every tool (E1
 found for any reason counting as missed. *Conclusive*: MBI's scoring, over the programs with a TP, TN, FP or FN
 verdict, with Stretto (one traced run, and with L2 by re-execution) on the same programs from the campaign's first
 pass, whose MBI verdicts are the same in every pass. Aislinn and McSimGrid were not run (README).
-Rows by code commit: cbb7bcf (345).
+MOPPER, Hermes, SIMIAN and DAMPI ran after the campaign, on the same programs in the same way, with tool scripts of
+our own where MBI has none (experiments/competitors/README.md, 3 Dec 2026); Hermes ran twice, as MBI builds it
+(Debian 12) and on Ubuntu 16.04. MOPPER's *predicted* deadlocks are those of its SAT encoding of the first
+interleaving; its other reports are the interleaving's own.
+Rows by code commit: e498fccfe9919fb98c11339600b4ddb58e7905cc (575), cbb7bcf (345).
 
 | tool | version | found | false reports | F1, campaign | conclusive | unsupported | timeouts | errors | F1, conclusive | Stretto there | Stretto with L2 there |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | ISP | 0.3.1 | 62 | 5 | 0.94 | 108 | 0 | 1 | 6 | 0.96 | 0.97 | 1.00 |
 | CIVL | 1.21_5476 | 5 | 0 | 0.14 | 13 | 102 | 0 | 0 | 0.77 | 0.93 | 1.00 |
 | MPI-SV | 1.0 | 34 | 12 | 0.61 | 111 | 4 | 0 | 0 | 0.62 | 0.97 | 1.00 |
+| MOPPER |  | 61 | 10 | 0.90 | 114 | 0 | 1 | 0 | 0.90 | 0.97 | 1.00 |
+| Hermes |  | 54 | 6 | 0.86 | 60 | 0 | 0 | 55 | 0.95 | 1.00 | 1.00 |
+| Hermes, Ubuntu 16.04 | Hermes | 57 | 9 | 0.87 | 113 | 0 | 0 | 2 | 0.88 | 0.97 | 1.00 |
+| SIMIAN |  | 59 | 9 | 0.89 | 99 | 14 | 0 | 2 | 0.90 | 0.97 | 1.00 |
+| DAMPI |  | 52 | 5 | 0.85 | 115 | 0 | 0 | 0 | 0.85 | 0.97 | 1.00 |
 
 Stretto over the same 115 programs: 61 found, 0 false reports, F1 0.97; with L2 1.00; MUST 1.11.2's first pass 0.85.
 
@@ -4062,13 +4071,13 @@ Of the 4 labelled errors Stretto's traced run misses, ISP finds 4 and Stretto wi
 
 The classes by MBI's label:
 
-| label | programs | ISP | CIVL | MPI-SV |
-|---|---|---|---|---|
-| BufferingHazard | 12 | TP 12 | unsupported 9, FN 3 | TP 6, FN 6 |
-| CallMatching | 4 | TP 4 | unsupported 4 | FN 4 |
-| MessageRace | 34 | TP 34 | unsupported 30, TP 4 | TP 22, FN 10, unsupported 2 |
-| TagMatching | 15 | TP 12, error 3 | unsupported 14, TP 1 | FN 9, TP 6 |
-| OK | 50 | TN 41, FP 5, error 3, timeout 1 | unsupported 45, TN 5 | TN 36, FP 12, unsupported 2 |
+| label | programs | ISP | CIVL | MPI-SV | MOPPER | Hermes | Hermes, Ubuntu 16.04 | SIMIAN | DAMPI |
+|---|---|---|---|---|---|---|---|---|---|
+| BufferingHazard | 12 | TP 12 | unsupported 9, FN 3 | TP 6, FN 6 | TP 12 | TP 12 | TP 12 | TP 12 | FN 8, TP 4 |
+| CallMatching | 4 | TP 4 | unsupported 4 | FN 4 | TP 4 | TP 4 | TP 4 | TP 4 | TP 4 |
+| MessageRace | 34 | TP 34 | unsupported 30, TP 4 | TP 22, FN 10, unsupported 2 | TP 30, FN 4 | TP 26, error 8 | TP 26, FN 7, error 1 | TP 28, FN 4, error 2 | TP 29, FN 5 |
+| TagMatching | 15 | TP 12, error 3 | unsupported 14, TP 1 | FN 9, TP 6 | TP 15 | TP 12, error 3 | TP 15 | TP 15 | TP 15 |
+| OK | 50 | TN 41, FP 5, error 3, timeout 1 | unsupported 45, TN 5 | TN 36, FP 12, unsupported 2 | TN 39, FP 10, timeout 1 | error 44, FP 6 | TN 40, FP 9, error 1 | TN 27, unsupported 14, FP 9 | TN 45, FP 5 |
 
 Conclusive verdicts that differ from Stretto's traced run (its first pass), with Stretto with L2 and MUST 1.11.2's
 first pass on the same programs (*reports*: an error):
@@ -4087,8 +4096,58 @@ first pass on the same programs (*reports*: an error):
 | MPI-SV | MessageRace | FN | OK | reports | reports | reports | 4: `MessageRace_Scan_Isend_Irecv_nok`, `MessageRace_Scan_Send_Irecv_nok`, `MessageRace_Scatter_Isend_Irecv_nok`, `MessageRace_Scatter_Send_Irecv_nok` |
 | MPI-SV | BufferingHazard | FN | OK | reports | reports | reports | 6: `P2PBuffering_Circular_Send_Irecv_nok`, `P2PBuffering_Circular_Send_Recv_nok`, `P2PBuffering_SameProcess_Send_Irecv_nok`, `P2PBuffering_SameProcess_Send_Recv_nok`, `P2PBuffering_Send_Irecv_Send_Irecv_nok`, `P2PBuffering_Send_Recv_Send_Recv_nok` |
 | MPI-SV | TagMatching | FN | OK | reports | reports | reports | 9: `ParamMatching_Tag_Bsend_Irecv_nok`, `ParamMatching_Tag_Bsend_Recv_init_nok`, `ParamMatching_Tag_Bsend_Recv_nok`, `ParamMatching_Tag_Isend_Recv_init_nok`, `ParamMatching_Tag_Send_Recv_init_nok`, `ParamMatching_Tag_Send_init_Irecv_nok`, `ParamMatching_Tag_Send_init_Recv_init_nok`, `ParamMatching_Tag_Send_init_Recv_nok`, `ParamMatching_Tag_Ssend_Recv_init_nok` |
+| MOPPER | OK | FP | deadlock (predicted) | - | - | - | 4: `MessageRace_Loop_Isend_Irecv_ok`, `MessageRace_Loop_Isend_Recv_ok`, `MessageRace_Loop_Send_Irecv_ok`, `MessageRace_Loop_Send_Recv_ok` |
+| MOPPER | OK | FP | deadlock | - | - | - | 3: `ParamMatching_Tag_Bsend_Irecv_ok`, `ParamMatching_Tag_Bsend_Recv_init_ok`, `ParamMatching_Tag_Bsend_Recv_ok` |
+| MOPPER | OK | FP | invalid argument | - | - | - | 3: `ParamMatching_Tag_Send_init_Irecv_ok`, `ParamMatching_Tag_Send_init_Recv_init_ok`, `ParamMatching_Tag_Send_init_Recv_ok` |
+| Hermes | OK | FP | deadlock | - | - | - | 6: `ParamMatching_Tag_Bsend_Irecv_ok`, `ParamMatching_Tag_Bsend_Recv_init_ok`, `ParamMatching_Tag_Bsend_Recv_ok`, `ParamMatching_Tag_Ssend_Irecv_ok`, `ParamMatching_Tag_Ssend_Recv_init_ok`, `ParamMatching_Tag_Ssend_Recv_ok` |
+| Hermes, Ubuntu 16.04 | MessageRace | FN | OK | reports | reports | - | 3: `MessageRace_Loop_Isend_Irecv_nok`, `MessageRace_Loop_Isend_Recv_nok`, `MessageRace_Loop_Send_Recv_nok` |
+| Hermes, Ubuntu 16.04 | OK | FP | deadlock | - | - | - | 6: `ParamMatching_Tag_Bsend_Irecv_ok`, `ParamMatching_Tag_Bsend_Recv_init_ok`, `ParamMatching_Tag_Bsend_Recv_ok`, `ParamMatching_Tag_Ssend_Irecv_ok`, `ParamMatching_Tag_Ssend_Recv_init_ok`, `ParamMatching_Tag_Ssend_Recv_ok` |
+| Hermes, Ubuntu 16.04 | OK | FP | invalid argument | - | - | - | 3: `ParamMatching_Tag_Send_init_Irecv_ok`, `ParamMatching_Tag_Send_init_Recv_init_ok`, `ParamMatching_Tag_Send_init_Recv_ok` |
+| SIMIAN | OK | FP | deadlock | - | - | - | 6: `ParamMatching_Tag_Bsend_Irecv_ok`, `ParamMatching_Tag_Bsend_Recv_init_ok`, `ParamMatching_Tag_Bsend_Recv_ok`, `ParamMatching_Tag_Ssend_Irecv_ok`, `ParamMatching_Tag_Ssend_Recv_init_ok`, `ParamMatching_Tag_Ssend_Recv_ok` |
+| SIMIAN | OK | FP | invalid argument | - | - | - | 3: `ParamMatching_Tag_Send_init_Irecv_ok`, `ParamMatching_Tag_Send_init_Recv_init_ok`, `ParamMatching_Tag_Send_init_Recv_ok` |
+| DAMPI | MessageRace | FN | OK | reports | reports | reports | 3: `MessageRace_Allgatherv_Send_Irecv_nok`, `MessageRace_Exscan_Isend_Irecv_nok`, `MessageRace_Reduce_Send_Irecv_nok` |
+| DAMPI | MessageRace | FN | OK | reports | reports | - | 2: `MessageRace_Gather_Isend_Irecv_nok`, `MessageRace_Gather_Send_Irecv_nok` |
+| DAMPI | MessageRace | TP | MBI_MSG_RACE | - | reports | - | 4: `MessageRace_Irecv_Isend_nok`, `MessageRace_Irecv_Send_nok`, `MessageRace_Recv_Isend_nok`, `MessageRace_Recv_Send_nok` |
+| DAMPI | BufferingHazard | FN | OK | reports | reports | reports | 8: `P2PBuffering_Circular_Isend_Irecv_nok`, `P2PBuffering_Circular_Isend_Recv_nok`, `P2PBuffering_Circular_Send_Irecv_nok`, `P2PBuffering_Circular_Send_Recv_nok`, `P2PBuffering_Isend_Irecv_Isend_Irecv_nok`, `P2PBuffering_Isend_Recv_Isend_Recv_nok`, `P2PBuffering_Send_Irecv_Send_Irecv_nok`, `P2PBuffering_Send_Recv_Send_Recv_nok` |
+| DAMPI | OK | FP | mpierr | - | - | - | 4: `ParamMatching_Tag_Bsend_Recv_init_ok`, `ParamMatching_Tag_Isend_Recv_init_ok`, `ParamMatching_Tag_Send_Recv_init_ok`, `ParamMatching_Tag_Ssend_Recv_init_ok` |
+| DAMPI | OK | FP | abort | - | - | - | 1: `ParamMatching_Tag_Send_init_Recv_init_ok` |
 
-Median seconds per program, timeouts left out (twelve batches at once, one physical core each; no timed leg): ISP 0.6, CIVL 7.5, MPI-SV 7.7.
+Median seconds per program, timeouts left out (twelve batches at once, one physical core each; no timed leg): ISP 0.6, CIVL 7.5, MPI-SV 7.7, MOPPER 0.2, Hermes 1.7, Hermes, Ubuntu 16.04 0.8, SIMIAN 1.4, DAMPI 0.1.
+
+## E12e: MBI's other point-to-point categories (after the campaign)
+
+MBI's programs with point-to-point calls and no one-sided ones that the campaign's selection leaves out
+(220 programs, 207 labelled erroneous; `experiments/mbi-p2p/select.py`), run as the
+campaign runs MBI (RULE.md Section 5: Open MPI 4.1.6, T = 30 s, R = 10 passes of one run per program),
+on a second machine (README there). Each cell: programs found per pass, the mean with the range; on
+correct programs, false reports. Every MBI program that names a wildcard or a probe is among the campaign's
+115. Code commits of the rows: 9b5cce2c65f8.
+
+| scope | MBI label | programs | Stretto | MUST 1.11.2 | delays D50 | what decides it |
+|---|---|---|---|---|---|---|
+| campaign | BufferingHazard | 12 | 12 | 12 | 0 | matching under bounded buffering (the threshold) |
+| campaign | CallMatching | 4 | 4 | 0 | 4 | matching: an order of calls whose matches block each other |
+| campaign | MessageRace | 34 | 30 | 24.7 (21-29) | 19 (15-23) | matching: which send a wildcard receive takes |
+| campaign | TagMatching | 15 | 15 | 15 | 15 | matching: a tag that no send carries |
+| campaign | correct (false reports) | 50 | 0 | 6 | 0 | correct programs (false reports) |
+| p2p | CallMatching | 72 | 56 | 72 | 44 | matching: an order of calls whose matches block each other |
+| p2p | CommunicatorMatching | 9 | 9 | 9 | 9 | matching: a communicator that no send uses |
+| p2p | DatatypeMatching | 15 | 0 | 15 | 0 | type signature: the match is right, its datatypes differ |
+| p2p | IHCallMatching | 4 | 0 | 0 | 0 | input: the calls depend on the program's argument |
+| p2p | InvalidBuffer | 1 | 0 | 1 | 0 | argument: a local check of one call |
+| p2p | InvalidCommunicator | 27 | 0 | 27 | 27 | argument: a local check of one call |
+| p2p | InvalidDatatype | 30 | 0 | 30 | 30 | argument: a local check of one call |
+| p2p | InvalidSrcDest | 18 | 9 | 17.2 (16-18) | 18 | argument: a local check of one call |
+| p2p | InvalidTag | 15 | 0 | 15 | 15 | argument: a local check of one call |
+| p2p | LocalConcurrency | 8 | 0 | 0 | 0 | local buffer access before completion (the buffer guard's cell) |
+| p2p | MissingStart | 2 | 2 | 2 | 2 | request lifecycle |
+| p2p | MissingWait | 4 | 0 | 0 | 0 | request lifecycle |
+| p2p | RequestLeak | 2 | 0 | 2 | 0 | request lifecycle |
+| p2p | correct (false reports) | 13 | 4 | 4 | 0 | correct programs (false reports) |
+
+Stretto: 76 to 76 of 207 labelled errors per pass over 10 passes, 65 to 65 of the 81 decided by the matching, 4 to 4 false reports of 13.
+MUST 1.11.2: 189 to 191 of 207 labelled errors per pass over 10 passes, 81 to 81 of the 81 decided by the matching, 4 to 4 false reports of 13.
+delays D50: 145 to 145 of 207 labelled errors per pass over 10 passes, 53 to 53 of the 81 decided by the matching, 0 to 0 false reports of 13.
 
 ## E12d: the fast check's verdicts rechecked by the generic check
 
