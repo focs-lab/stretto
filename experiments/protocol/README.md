@@ -663,6 +663,37 @@ and in [`fixreplays.py`](fixreplays.py)'s docstring was committed before the fir
 - **The versions with the bug** are not replayed again: the campaign's replay rows are their side
   of the comparison (`results/<subject>/replay.csv`), except LAMMPS, whose finding has no pin.
 
+Two changes were made before any replay ran: the sample's pins are computed in the shuffled order
+(above), and a completion-order warning gets no pin (660bfdb; `replays.pins_of` would have lent it
+the pin of another finding without a receive). One harness failure: the first pass at 3 and 4
+ranks (134 alternatives, 3 Dec 04:30 to 04:40 UTC+8, CPUs 18-19,58-59) ran without `MACHINE`, so
+its rows' `host` is "unset". It was run again with it, and its rows are kept with `superseded` set
+(`results/fixreplays/replays-first.csv`; same verdicts, 133 like-control and 1 not-realised).
+
+```bash
+# focs: the alternatives, from the kept traces (as for triage.py)
+python3 experiments/protocol/fixreplays.py pick --traces TRACES --out experiments/results/fixreplays/alternatives.csv --jobs 16
+# a-p13, in a copy whose third_party/apps is repo43's (hard links) and whose tracer and replay library are built
+docker run --rm --log-driver none --hostname a-p13 --ipc host --cpuset-cpus 18-19,58-59 --memory 16g \
+  -e MACHINE=a-p13 -e STRETTO_COMMIT=<commit> -v $PWD:/w -w /w stretto-exp:24.04 \
+  python3 experiments/protocol/fixreplays.py replay --alts ALTS.csv --out replays-np3-4.csv --max-np 4
+# likewise on 0-3,40-43 and 4-7,44-47 with --min-np 5 and a split of the subjects (replays-np5-8-{a,b}.csv)
+python3 experiments/protocol/fixreplays.py summary experiments/results/fixreplays/replays-*.csv \
+  --alts experiments/results/fixreplays/alternatives.csv --out experiments/results/fixreplays/summary.csv
+```
+
+**Result** (3 Dec, a-p13, `results/fixreplays/summary.csv`). Eight of the eleven bugs' fixes have
+leads: 231 alternatives, 225 with pins (6 without: completion orders of deal.II and MFEM). All 225
+were replayed, each with its control. 224 ran like their control: every pin matched, and replay
+and control finished correctly. One was not realised: a SuperLU_DIST nos2 test flip under MPICH
+whose pins did not all match. None changed the outcome, and none was inconclusive. That covers
+the alternatives of the bug's class at the bug's own call on the fixes too: HYPRE 2.10.1's and
+3.2.0's ReceiveRequest probes, deal.II's RemotePointEvaluation probes and NBX flips, and
+SuperLU_DIST's forward-solve receives. On the versions with the bug the campaign confirmed 649 of
+732 replayed alternatives (`results/<subject>/replay.csv`, main configurations). The fixes of QE,
+NPB MG and stempy have no finding to replay, and neither do the thread bugs' fixed cells (no
+receive finding in SLATE's or PaRSEC's; DLA-Future's completion orders have no pin).
+
 ## Smoke test
 
 Every path ran with 2 runs (2 passes, a suite's first 4 programs) on a-p13 on 24 Nov 2026, into

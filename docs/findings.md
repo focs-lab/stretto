@@ -1000,6 +1000,15 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   bug's site the bug's alternatives can be few (40 of 19 393 on `mhd3200b`). Thread bugs separate
   cleanly: receive alternatives only where the bug can strike. One table of all bugs, how found and
   replay verdicts with reasons: `experiments/results/evidence/evidence.csv`.
+- **Forced replays on the fixes** (3 Dec, a declared addition; sampling and verdict rule committed
+  before the first replay, [protocol README](../experiments/protocol/README.md), "Forced replays on
+  the fixes"; `experiments/results/fixreplays/`). Every lead on the eight fixes that have any (one
+  alternative per site the triage rule reports, and up to 10 of the bug's class at the bug's
+  function, seeded) was forced with its control on the fixed program. Of the 225 with pins, 224 ran
+  like their control and 1 was not realised; none changed the outcome. On the versions with the bug
+  the campaign confirmed 649 of 732. So a forced replay tells each bug from its fix, including at
+  the bug's own call site. QE's, NPB MG's and stempy's fixes, and the thread bugs' fixed cells, have
+  nothing to replay.
 
 ## Not yet traced
 
