@@ -632,6 +632,34 @@ it on the bug and the fix, and the forced replays' verdicts with the reason of e
 not confirm. The new MPI bugs' entries say only "new, Oct 2026"; how they were first seen is not
 recorded in the repository.
 
+## Forced replays on the fixes (declared addition, 3 Dec 2026; stated before any replay ran)
+
+The campaign replays only the alternatives its classifiers name on the versions with the bug
+(Section 6), so it does not show that a forced replay tells a bug from its fix. This addition
+replays the fixed versions' own leads with the campaign's harness. Everything in this paragraph
+and in [`fixreplays.py`](fixreplays.py)'s docstring was committed before the first replay.
+
+- **Which alternatives.** For every main configuration of a fixed version (the eleven MPI bugs):
+  for each site the triage rule T reports on the fix (`results/triage/sites.csv`), the first
+  alternative with pins at that site, in run order and then in the report's order; and the
+  distinct alternatives (by their pins) of the bug's class at the bug's function over the
+  configuration's 40 fix traces, at most 10, drawn by `random.Random("20261203:<subject>:<config>")`.
+  A site with no alternative that has pins is listed as "no pin" and not replayed. QE, NPB MG and
+  stempy have no finding on their fixes, so nothing there. The thread bugs' fixed and control cells
+  have no receive finding (SLATE, PaRSEC) and only completion orders without a pin (DLA-Future), so
+  nothing there either.
+- **How.** Each alternative once with its pins and once with its control's, under the tracer, on
+  the fixed program, with the configuration's calibrated T, judged by the fixed version's
+  committed judge, on a-p13 in `stretto-exp:24.04` with the campaign's subject builds (repo43),
+  one job at a time per container, each rank on a hardware thread of its own.
+- **Verdict.** *like-control*: every required pin matched, none misapplied, replay and control
+  both finished correctly. *changed*: pins matched, the control correct, the replay not (a hang
+  past T, an abort, a wrong result): on a fix, a lead that a replay would wrongly confirm.
+  *not-realised*: some required pin not matched, none misapplied, the control correct.
+  *inconclusive*: a pin misapplied, a run killed, or the control not correct.
+- **The versions with the bug** are not replayed again: the campaign's replay rows are their side
+  of the comparison (`results/<subject>/replay.csv`), except LAMMPS, whose finding has no pin.
+
 ## Smoke test
 
 Every path ran with 2 runs (2 passes, a suite's first 4 programs) on a-p13 on 24 Nov 2026, into
