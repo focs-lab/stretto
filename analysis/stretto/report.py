@@ -401,11 +401,12 @@ def analyze(t: Trace, with_sp: bool = True, max_states: int = 300_000, sp_max_ev
     ordered = [B for B in unrealisable if prof_obs.get(B, False)]
     if ordered:
         rep.notes.append("the observed run is realisable only from B=" + _fmt_B(min(realisable, key=lambda B: (B is None, B)))
-                         + " when its probes report what they reported and collectives of unknown shape synchronise: "
+                         + " when its probes and successful tests report what they reported and collectives of unknown shape "
+                         "synchronise: "
                          "below that it need not deadlock, and no interval is stated at B in "
                          + ",".join(_fmt_B(B) for B in ordered))
     elif not any(pr.real.values()) and any(prof_obs.values()):
-        rep.notes.append("the observed run is realisable at no B when its probes report what they reported and "
+        rep.notes.append("the observed run is realisable at no B when its probes and successful tests report what they reported and "
                          "collectives of unknown shape synchronise: intervals are stated without theorem T2's hypothesis")
     if not at_inf:
         rep.findings.append(Finding("2", "2-buffering", "observed",

@@ -135,6 +135,65 @@ class C1_PostingIndex(unittest.TestCase):
             self.assertFalse(v.feasible, v.reason)
 
 
+class C_PollCompletions(unittest.TestCase):
+    """A send completed at a successful MPI_Test is the test's report, not a wait: below the
+    message's size the test returns false and the rank goes on, so a cycle through it is no
+    deadlock claim (docs/model.md section 4; MUMPS's buffer module and SuperLU_DIST's
+    communication trees, 3 Dec 2026). Two ranks each Isend 4 bytes to the other, complete the
+    send with KIND, then receive the other's message."""
+
+    def exchange(self, kind):
+        return mk({0: [send(1, 1, mode="isend", req=5), wait((5, 0, 0), kind=kind), recv(1, 1, 1, 1)],
+                   1: [send(0, 1, mode="isend", req=5), wait((5, 0, 0), kind=kind), recv(0, 1, 0, 1)]})
+
+    def test_wait_is_a_deadlock(self):
+        t = self.exchange("wait")
+        self.assertFalse(observed_feasible_at(t, 0).feasible)
+        for generic in (False, True):
+            rep = analyze(t, with_sp=False, generic=generic)
+            self.assertEqual([f.B for f in rep.by_class("2-buffering")], ["B < 4"])
+
+    def test_successful_test_is_not(self):
+        for kind in ("test", "testall", "testany", "testsome"):
+            t = self.exchange(kind)
+            self.assertTrue(observed_feasible_at(t, 0).feasible, kind)
+            self.assertFalse(observed_feasible_at(t, 0, strong_only=False).feasible, kind)
+            for generic in (False, True):
+                rep = analyze(t, with_sp=False, generic=generic)
+                self.assertEqual(rep.by_class("2-buffering"), [], kind)
+                self.assertTrue(any("realisable only from B=4" in n and "successful tests" in n for n in rep.notes),
+                                rep.notes)
+
+    def test_one_blocking_side_is_enough_to_stay_a_test(self):
+        """Rank 0 waits, rank 1 tests: rank 1's test would return false and rank 1 would
+        receive, which releases rank 0, so no deadlock is claimed either."""
+        t = mk({0: [send(1, 1, mode="isend", req=5), wait((5, 0, 0)), recv(1, 1, 1, 1)],
+                1: [send(0, 1, mode="isend", req=5), wait((5, 0, 0), kind="test"), recv(0, 1, 0, 1)]})
+        self.assertTrue(observed_feasible_at(t, 0).feasible)
+        self.assertEqual(analyze(t, with_sp=False).by_class("2-buffering"), [])
+
+    def test_blocking_sends_stay(self):
+        """The cycle of LAMMPS's RCB::compute and Zoltan's Zoltan_RB_reduce: blocking sends,
+        then receives, head to head. Unchanged."""
+        t = mk({0: [send(1, 1), recv(1, 1, 1, 1)], 1: [send(0, 1), recv(0, 1, 0, 1)]})
+        for generic in (False, True):
+            self.assertEqual([f.B for f in analyze(t, with_sp=False, generic=generic).by_class("2-buffering")],
+                             ["B < 4"])
+
+    def test_ring_of_blocking_sends_stays(self):
+        """Zoltan_Comm_Exchange_Sizes' cycle: each rank sends to the next with a blocking send
+        before it receives from the previous one. Unchanged."""
+        t = mk({0: [send(1, 1), recv(2, 1, 2, 1)], 1: [send(2, 1), recv(0, 1, 0, 1)],
+                2: [send(0, 1), recv(1, 1, 1, 1)]})
+        self.assertEqual([f.B for f in analyze(t, with_sp=False).by_class("2-buffering")], ["B < 4"])
+
+    def test_a_test_elsewhere_leaves_a_blocking_cycle(self):
+        """A successful test on rank 2 does not hide the blocking cycle of ranks 0 and 1."""
+        t = mk({0: [send(1, 1), recv(1, 1, 1, 1)], 1: [send(0, 1), recv(0, 1, 0, 1)],
+                2: [send(3, 2, mode="isend", req=7), wait((7, 0, 0), kind="test")], 3: [recv(2, 2, 2, 2)]})
+        self.assertEqual([f.B for f in analyze(t, with_sp=False).by_class("2-buffering")], ["B < 4"])
+
+
 class C3_CollectiveShapes(unittest.TestCase):
     def test_bcast_root_does_not_wait(self):
         # rank 0: Send(->1, 1000B); Bcast(root=1).  rank 1: Bcast(root=1); Recv(0).

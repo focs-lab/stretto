@@ -6,7 +6,7 @@ from collections.abc import Collection, ItemsView, Mapping
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, Iterator, List, Optional, Set, Tuple
 
-from .trace import ANY, Coll, Key, Probe, Recv, Send, Trace
+from .trace import ANY, POLL_KINDS, Coll, Key, Probe, Recv, Send, Trace
 
 Node = Tuple[int, int, str]
 
@@ -138,7 +138,13 @@ def build_graph(t: Trace, M: Dict[Key, Key], cut: Optional[Dict[int, int]], B: O
     included, a flag flip), or to None for one that now observes nothing. issued names, per rank, a
     blocking send at the cut whose issue node is kept although it never completes. ready
     names the ready-mode sends whose edge issue(r) -> issue(s) is drawn (None: every one),
-    for an execution in which the others are issued before their receive."""
+    for an execution in which the others are issued before their receive.
+
+    A completion recorded at a successful poll (MPI_Test*, MPI_Request_get_status) is the
+    poll's report, as a probe's is: where the operation cannot complete, the poll returns
+    false instead of blocking, and what the rank does then is not in the trace. So strong_only
+    leaves out the edges from a match into such a completion node (docs/model.md, section 4):
+    a cycle through one says the run is not realisable as recorded, not that it deadlocks."""
     def kept(rank: int, idx: int) -> bool:
         return cut is None or idx < cut.get(rank, 10**9)
 
@@ -169,6 +175,12 @@ def build_graph(t: Trace, M: Dict[Key, Key], cut: Optional[Dict[int, int]], B: O
     def both(a: Optional[Node], b: Optional[Node]) -> bool:
         return a is not None and b is not None and a in node_set and b in node_set
 
+    def polled(c: Node) -> bool:
+        """Is completion node c a successful poll's (the docstring above)?"""
+        recs = t.ranks.get(c[0])
+        rec = recs[c[1]] if recs is not None and 0 <= c[1] < len(recs) else None
+        return rec is not None and rec.op == "wait" and rec.raw is not None and rec.raw.get("kind") in POLL_KINDS
+
     # matches: a node per pair whose receive is posted and whose send is issued inside the
     # prefix (docs/model.md §2). Matching order binds the match, not a completion: a
     # nonblocking receive is matched long before its wait, a rendezvous send before its own
@@ -189,11 +201,11 @@ def build_graph(t: Trace, M: Dict[Key, Key], cut: Optional[Dict[int, int]], B: O
         if m[2] == "m":
             succ.setdefault(r.issue_node(), []).append(m)    # the receive is posted first
             rc = r.complete_node()
-            if rc is not None and rc in node_set:
+            if rc is not None and rc in node_set and not (strong_only and polled(rc)):
                 succ.setdefault(m, []).append(rc)            # it completes after the match
         if send_blocks(s, B):
             sc = s.complete_node()
-            if sc is not None and sc in node_set:
+            if sc is not None and sc in node_set and not (strong_only and polled(sc)):
                 g.add(m, sc)                                  # rendezvous: the send completes after it
         if s.ready_mode and (ready is None or s.key in ready):
             g.add(r.issue_node(), s.issue_node())             # ready send: receive posted first

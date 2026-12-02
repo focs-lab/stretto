@@ -811,6 +811,18 @@ E2 replays such programs with the implementation's eager limit forced down (`exp
 b_impl.py` measures the effective sizes); a bound below the smallest eager size the transport
 accepts (256 bytes on Open MPI 4.1.6) cannot be tested that way.
 
+The deadlock claim rests on guaranteed edges only (`strong_only`). Since 3 Dec 2026 these leave
+out the edge from a match into a completion recorded at a successful poll (`MPI_Test`,
+`Testall`, `Testany`, `Testsome`, `MPI_Request_get_status`), as they leave out a probe's report:
+where the operation cannot complete, the poll returns false instead of blocking, and what the
+rank does then is not in the trace. A cycle through such a node shows that the run is not
+realisable as recorded below the bound, which the report states as a note (the threshold from
+which it is realisable), not that it deadlocks. Before, polling progress loops (StarPU-MPI,
+MUMPS's buffer module, SuperLU_DIST's communication trees) were reported as observed
+deadlocks that untraced runs at 0 eager bytes do not have. A loop that polls one request until
+it succeeds would hang there, but that is a claim about the program's branch, which the trace
+does not record.
+
 ## 4b. Errors are not terminal
 
 The explorer records a count overflow or a collective name mismatch as an error on the path

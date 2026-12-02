@@ -1,0 +1,23 @@
+--- a/mpi/src/mpi/starpu_mpi_mpi.c
++++ b/mpi/src/mpi/starpu_mpi_mpi.c
+@@ -1136,8 +1136,19 @@
+ #ifdef STARPU_SIMGRID
+ 		req->ret = _starpu_mpi_simgrid_mpi_test(&req->done, &flag);
+ #else
+-		STARPU_MPI_ASSERT_MSG(req->backend->data_request != MPI_REQUEST_NULL, "Cannot test completion of the request MPI_REQUEST_NULL");
++		/* A send whose data completed while its envelope did not is tested again: its data
++		   request is then MPI_REQUEST_NULL */
++		STARPU_MPI_ASSERT_MSG(req->backend->data_request != MPI_REQUEST_NULL || req->request_type == SEND_REQ, "Cannot test completion of the request MPI_REQUEST_NULL");
+ 		req->ret = MPI_Test(&req->backend->data_request, &flag, MPI_STATUS_IGNORE);
++		if (req->ret == MPI_SUCCESS && flag && req->request_type == SEND_REQ && !req->backend->internal_req)
++		{
++			/* The envelope is received by the destination's progress thread, which may
++			   itself be waiting for one of its sends: below the size of an envelope, an
++			   MPI that does not buffer it would let both threads wait forever in the
++			   MPI_Wait of _starpu_mpi_mpi_handle_request_termination. Only test it here,
++			   and come back to this request until it is complete. */
++			req->ret = MPI_Test(&req->backend->size_req, &flag, MPI_STATUS_IGNORE);
++		}
+ #endif
+ 
+ 		STARPU_MPI_ASSERT_MSG(req->ret == MPI_SUCCESS, "MPI_Test returning %s", _starpu_mpi_get_mpi_error_code(req->ret));

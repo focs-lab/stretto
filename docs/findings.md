@@ -23,6 +23,8 @@ Updated with every finding.
 | **Quantum ESPRESSO develop `elph_prt`, tags independent of spin** | ionode's receives take the other spin's data (LSDA, npool >= 3); wrong printed table | new, Oct 2026 | E5h, `experiments/qeelph` | report drafted |
 | **Zoltan (Trilinos 6c620af) `Zoltan_Comm_Exchange_Sizes`, RCB/RIB binary exchanges: blocking sends before receives** | the observed run deadlocks without buffering (4-byte sizes, reductions up to 72 B); with Open MPI's eager limit forced to 0 payload bytes 30 of 30 runs of six suite inputs hang, 0 of 70 with the fix | new, Dec 2026, blind scan (observed `2-buffering` in 258 of 293 calls), latent at default eager limits | `experiments/zoltan` | report drafted |
 | **LAMMPS develop 298d749 `RCB::compute` (rcb.cpp:519-524, :577-580, and `compute_old`): each rank's blocking `MPI_Send` of its count to its partner before its receive** | the observed run deadlocks without buffering (4-byte counts); with Open MPI's eager limit forced to 0 payload bytes 25 of 25 runs of five shipped examples (`balance`, `grid`) hang, every rank in `MPI_Send` at :519; 0 of 25 with the fix, output unchanged | new, Dec 2026, blind scan (observed `2-buffering` in every traced RCB run), latent at default eager limits; same class as LAMMPS's own 2017 `Irregular` fix | `experiments/lammps-suite` | report drafted |
+| **StarPU e736b00 (and master 105c052) StarPU-MPI `_starpu_mpi_mpi_handle_request_termination` (starpu_mpi_mpi.c:952): the communication thread waits (`MPI_Wait`) for a send's envelope once its data completed** | when the MPI buffers the data but not the 32-byte envelope, the communication threads wait for each other's envelopes and every rank hangs; with Open MPI's eager limit at 16 or 24 payload bytes 20 of 20 runs of the shipped `early_request` hang (all four ranks in that `MPI_Wait`), 0 of 40 with the fix, 0 at 0 bytes and at the defaults | new, Dec 2026, observed `2-buffering` of the 2 Nov blind scan, wrongly called a false alarm then, kept by the poll fix of 3 Dec; latent at default eager limits | `experiments/starpu`, `experiments/poll-recheck` | report drafted |
+| **SPARTA dc8edf9 (master) `Irregular::create_procs`, `create_data_uniform(_grouped)`, `create_data_variable`, `augment_data_uniform` (irregular.cpp:174, 330, 502, 664, 754), and `RCB::compute` (rcb.cpp:492-497, 555-558): blocking `MPI_Send` of counts before the receives** | the observed run deadlocks without buffering (4-byte counts), at start-up (`Grid::acquire_ghosts`); with Open MPI's eager limit forced to 0 payload bytes 15 of 15 runs of five shipped examples hang, every rank in `MPI_Send` at irregular.cpp:330; 0 of 15 with the fix, output unchanged | new, Dec 2026, blind scan (observed `2-buffering` in 27 of 29 runs); the code LAMMPS fixed in 2017, never ported; latent at default eager limits | `experiments/sparta` | report drafted |
 | PETSc 3.26, `-pc_hypre_parasails_nlevels` ignored without `_thresh` | option handling (not a race); found while reproducing HYPRE 3.2.0 | by reading | none needed (deterministic) | report drafted |
 
 The four drafted reports were reproduced on 29 Oct 2026 from their text alone, on the then
@@ -272,19 +274,32 @@ with the hunt notes, outside this repository.
   wildcard receives (GA's shape; 40 of 40 untraced runs pass at 0 eager bytes), and a
   `2-thread-wait` under MPICH that is two distinct send requests completed at creation, which
   MPICH gives one builtin handle (`0x6c000001`): the tracer names requests by handle value. Not
-  fixed (a fix would treat MPICH's builtin request handles as completed at their call).
+  fixed (a fix would treat MPICH's builtin request handles as completed at their call). The
+  first again in PETSc main (4 Dec, `MatGetRowMaxAbs_MPISBAIJ`, mat ex75 `-prob 1`): blocking
+  sends up the ranks and receives from any source; the observed matching needs 120 or 200
+  bytes of buffering, another matching does not, and 10 of 10 untraced runs pass at 0 bytes
+  ([experiments/petsc-suite](../experiments/petsc-suite/README.md)). Not fixed: the class
+  would have to ask whether some other matching of the cycle's wildcard receives breaks it.
 - An observed `2-buffering` whose cycle runs through successful `MPI_Test`s of a polling
   progress loop is a false alarm: without buffering the test returns false and the thread
   serves other requests (StarPU-MPI, 2 Nov: 61 of the 79 traces with the class, one cycle
   checked record by record; the other 18 are `large_set`'s, a real bug; 60 of 60 untraced runs of those tests
-  pass at 0 eager bytes). Not changed; the class could demote a cycle
-  through a successful test of a loop to a warning. Again in MUMPS 5.9.2 (3 Dec): 21 of 54
+  pass at 0 eager bytes). Again in MUMPS 5.9.2 (3 Dec): 21 of 54
   traces, every wait node of every cycle a successful test of the buffer module's
   request-freeing (76 of 76); 60 of 60 untraced runs pass at 0 eager bytes
   ([experiments/mumps](../experiments/mumps/README.md)). And in SuperLU_DIST master (3 Dec): 96
   of 147 tests, every wait node of the 85 kept cycles a successful test after a tree's forward
   (599 of 599); 35 of 35 untraced runs pass at 0 eager bytes
-  ([experiments/superlu-suite](../experiments/superlu-suite/README.md)).
+  ([experiments/superlu-suite](../experiments/superlu-suite/README.md)). **Fixed 3 Dec 2026**
+  (5a3b040): the guaranteed edges leave out the match into a completion at a successful poll,
+  as they leave out a probe's report; such a cycle gives a note, not a deadlock claim
+  (docs/model.md section 4). Re-traced and re-analysed with main's analysis and the fixed one:
+  MUMPS 22 to 0 of 54 runs, SuperLU_DIST 96 to 0 of 96, StarPU 32 to 20 of 63 (the 9 of
+  `large_set` and 11 through a blocking `MPI_Wait` stay), LAMMPS's real RCB cycles 6 to 6; every
+  other finding equal; `report_diff.py` on 603 corpus, idiom and golden traces: 0 of 1 809
+  comparisons differ ([experiments/poll-recheck](../experiments/poll-recheck/README.md)). Of the
+  StarPU findings that stay, `early_request`'s were wrongly called false alarms on 2 Nov: a real
+  bug ([experiments/starpu](../experiments/starpu/README.md), correction of 4 Dec).
 - Found by writing the proofs of the thread theorems (6 Nov, [threads.md](threads.md) section
   21). (1) L1 of several threads accepted a steal that no execution has: the orientation of a
   judged pair (r, s) against a concurrent receive x that accepts s was left out whenever x's
@@ -637,8 +652,11 @@ matching's deadlock without buffering) rather than a prediction: with an MPI lac
 the other ranks `MPI_Send` their output to rank 0 there; the test passes on eager buffering and
 hangs without it. Untraced at the minimal eager limit: 39 of 40 plain runs hang (the 40th stopped by hand) and 40 of 40 patched runs pass, 20 per cell, as shipped and with the workers' sends; at the defaults 40 of 40 of either pass; a 2-line fix; report
 drafted, not sent, its reproduction block 3 of 3 hangs and 3 of 3 passes patched from a fresh
-clone. The other observed `2-buffering` reports are false alarms at a polling loop (tool limits,
-above). Forced replays inconclusive (StarPU's startup lock order). Evidence:
+clone. The other observed `2-buffering` reports were called false alarms at a polling loop
+(tool limits, above); corrected on 4 Dec: those of `early_request` are a real bug of StarPU-MPI
+(the communication thread's `MPI_Wait` on an envelope, table above), hanging untraced at eager
+limits of 16 and 24 bytes, which the check at 0 bytes missed. Forced replays inconclusive
+(StarPU's startup lock order). Evidence:
 [experiments/starpu](../experiments/starpu/README.md).
 
 **DOLFINx a7b1840 (main on 25 Oct)**, the lead of 29 Oct (below, "Not yet traced"), 1 Dec: its
@@ -739,6 +757,28 @@ communicator of its own; `eco` runs the evolutionary phase for `2048/size` secon
 (untraced at 4 ranks: 512 s, exit 0). 24 of 24 forced replays of `parhip` finish with the
 control's edge cut; kaffpaE's misapply their probe pins. No bug. Evidence:
 [experiments/parhip](../experiments/parhip/README.md).
+
+**SPARTA dc8edf9 (master, 23 Nov)**, the first of the LAMMPS family: 29 traced runs of its
+examples at 4 ranks; findings committed (d064ba7) before the code was read. In every run that
+reached its irregular communication (27), an observed `2-buffering` below 4 bytes through blocking
+sends of counts and receives from any source. Read after: `Irregular` sends each destination its
+count with a blocking `MPI_Send` before receiving (five routines), the code LAMMPS replaced with
+`MPI_Isend` in 2017, and `RCB::compute` has LAMMPS's RCB shape: **a real bug**, latent at default
+eager limits. Untraced at 0 eager bytes: 15 of 15 runs of five examples hang at start-up, every
+rank in `MPI_Send` at irregular.cpp:330 (gdb); with a 36-line fix 15 of 15 pass, output unchanged
+at the defaults. Report drafted, not sent. Evidence: [experiments/sparta](../experiments/sparta/README.md). SPPARKS fb933dd (8 inputs) and LIGGGHTS-PUBLIC 3d5c00f (22 tutorials, dumps left out)
+were scanned the same day, not blind for this shape (a `grep` had shown it in their
+`irregular.cpp`): no receive from any source in any trace, no finding; the same count exchange is
+there by reading, in code their examples do not reach (not confirmed).
+
+**PETSc 9a50b67 (main, 2 Dec)**: a sample of its own harness (AO, IS utilities, SF, sys and PC
+tests and 120 of the 832 Mat tests), 639 traced `mpiexec` calls, 291 on several ranks analysed;
+findings committed (90bdd03) before the code was read. Receive alternatives at the two-sided and
+message-length helpers, the memory-scalable AO and dense submatrices, probe alternatives at the
+`Ibarrier` consensus: a fresh tag per call, counted, stored by source. An observed `2-buffering`
+in two runs of mat ex75 at `MatGetRowMaxAbs_MPISBAIJ`, the known false alarm of a cycle through
+wildcard receives (above): 10 of 10 untraced runs pass at 0 eager bytes. No bug. Evidence:
+[experiments/petsc-suite](../experiments/petsc-suite/README.md).
 
 **hypre 5249ac9 (master, 30 Nov)**: the regression suite's job files of eight test directories at
 2 to 8 ranks, 862 runs, link-time optimised so that sites name hypre's code rather than its MPI

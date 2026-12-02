@@ -1,0 +1,147 @@
+--- a/src/irregular.cpp
++++ b/src/irregular.cpp
+@@ -170,8 +170,9 @@
+   // tell receivers I send to them
+ 
+   m = 0;
++  MPI_Request *creq = new MPI_Request[nsend];   // nonblocking: a destination may send to me too
+   for (i = 0; i < nsend; i++)
+-    MPI_Send(&m,0,MPI_INT,proc_send[i],0,world);
++    MPI_Isend(&m,0,MPI_INT,proc_send[i],0,world,&creq[i]);
+ 
+   // receive incoming messages
+   // proc_recv = procs I recv from
+@@ -180,6 +181,8 @@
+     MPI_Recv(&m,0,MPI_INT,MPI_ANY_SOURCE,0,world,status);
+     proc_recv[i] = status->MPI_SOURCE;
+   }
++  MPI_Waitall(nsend,creq,MPI_STATUSES_IGNORE);
++  delete [] creq;
+ 
+   // sort proc_recv by proc ID if requested
+   // useful for debugging to insure reproducible ordering of received datums
+@@ -326,8 +329,9 @@
+   // sendmax = largest # of datums I send in a single message
+ 
+   sendmax = 0;
++  MPI_Request *creq = new MPI_Request[nsend];   // nonblocking: a destination may send to me too
+   for (i = 0; i < nsend; i++) {
+-    MPI_Send(&num_send[i],1,MPI_INT,proc_send[i],0,world);
++    MPI_Isend(&num_send[i],1,MPI_INT,proc_send[i],0,world,&creq[i]);
+     sendmax = MAX(sendmax,num_send[i]);
+   }
+ 
+@@ -342,6 +346,8 @@
+     proc_recv[i] = status->MPI_SOURCE;
+     nrecvdatum += num_recv[i];
+   }
++  MPI_Waitall(nsend,creq,MPI_STATUSES_IGNORE);
++  delete [] creq;
+   nrecvdatum += num_self;
+ 
+   // sort proc_recv and num_recv by proc ID if requested
+@@ -498,8 +504,9 @@
+   // sendmax = largest # of datums I send in a single message
+ 
+   sendmax = 0;
++  MPI_Request *creq = new MPI_Request[nsend];   // nonblocking: a destination may send to me too
+   for (i = 0; i < nsend; i++) {
+-    MPI_Send(&num_send[i],1,MPI_INT,proc_send[i],0,world);
++    MPI_Isend(&num_send[i],1,MPI_INT,proc_send[i],0,world,&creq[i]);
+     sendmax = MAX(sendmax,num_send[i]);
+   }
+ 
+@@ -514,6 +521,8 @@
+     proc_recv[i] = status->MPI_SOURCE;
+     nrecvdatum += num_recv[i];
+   }
++  MPI_Waitall(nsend,creq,MPI_STATUSES_IGNORE);
++  delete [] creq;
+   nrecvdatum += num_self;
+ 
+   // sort proc_recv and num_recv by proc ID if requested
+@@ -660,8 +669,9 @@
+   // sendmaxbytes = largest # of bytes I send in a single message
+ 
+   sendmaxbytes = 0;
++  MPI_Request *creq = new MPI_Request[nsend];   // nonblocking: a destination may send to me too
+   for (i = 0; i < nsend; i++) {
+-    MPI_Send(&size_send[i],1,MPI_INT,proc_send[i],1,world);
++    MPI_Isend(&size_send[i],1,MPI_INT,proc_send[i],1,world,&creq[i]);
+     sendmaxbytes = MAX(sendmaxbytes,size_send[i]);
+   }
+ 
+@@ -676,6 +686,8 @@
+     size_recv[proc2recv[status->MPI_SOURCE]] = nbytes;
+     recvsize += nbytes;
+   }
++  MPI_Waitall(nsend,creq,MPI_STATUSES_IGNORE);
++  delete [] creq;
+   recvsize += size_self;
+ 
+   // return # of datums I will receive
+@@ -750,8 +762,9 @@
+   // sendmax = largest # of datums I send in a single message
+ 
+   sendmax = 0;
++  MPI_Request *creq = new MPI_Request[nsend];   // nonblocking: a destination may send to me too
+   for (i = 0; i < nsend; i++) {
+-    MPI_Send(&num_send[i],1,MPI_INT,proc_send[i],0,world);
++    MPI_Isend(&num_send[i],1,MPI_INT,proc_send[i],0,world,&creq[i]);
+     sendmax = MAX(sendmax,num_send[i]);
+   }
+ 
+@@ -766,6 +779,8 @@
+     num_recv[proc2recv[iproc]] = m;
+     nrecvdatum += m;
+   }
++  MPI_Waitall(nsend,creq,MPI_STATUSES_IGNORE);
++  delete [] creq;
+   nrecvdatum += num_self;
+ 
+   // barrier to insure all MPI_ANY_SOURCE messages are received
+--- a/src/rcb.cpp
++++ b/src/rcb.cpp
+@@ -124,6 +124,7 @@
+   double tolerance;
+   MPI_Comm comm,comm_half;
+   MPI_Request request,request2;
++  MPI_Request sendreq[2];
+   MPI_Status status;
+   Median med,medme;
+ 
+@@ -489,7 +490,9 @@
+ 
+     // alert partner how many dots I'll send, read how many I'll recv
+ 
+-    MPI_Send(&outgoing,1,MPI_INT,procpartner,0,world);
++    // nonblocking send: the partner sends its count to me at the same time
++
++    MPI_Isend(&outgoing,1,MPI_INT,procpartner,0,world,&sendreq[0]);
+     incoming = 0;
+     if (readnumber) {
+       MPI_Recv(&incoming,1,MPI_INT,procpartner,0,world,&status);
+@@ -498,6 +501,7 @@
+         incoming += incoming2;
+       }
+     }
++    MPI_Wait(&sendreq[0],MPI_STATUS_IGNORE);
+ 
+     // check if need to alloc more space
+ 
+@@ -551,11 +555,13 @@
+ 
+     // handshake before sending dots to insure recvs have been posted
+ 
++    int nsendreq = 0;
+     if (readnumber > 0) {
+-      MPI_Send(NULL,0,MPI_INT,procpartner,0,world);
+-      if (readnumber == 2) MPI_Send(NULL,0,MPI_INT,procpartner2,0,world);
++      MPI_Isend(NULL,0,MPI_INT,procpartner,0,world,&sendreq[nsendreq++]);
++      if (readnumber == 2) MPI_Isend(NULL,0,MPI_INT,procpartner2,0,world,&sendreq[nsendreq++]);
+     }
+     MPI_Recv(NULL,0,MPI_INT,procpartner,0,world,&status);
++    MPI_Waitall(nsendreq,sendreq,MPI_STATUSES_IGNORE);
+ 
+     // send dots to partner
+ 

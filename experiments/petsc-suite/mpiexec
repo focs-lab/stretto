@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# A traced mpiexec for PETSc's test harness (PETSCMPIEXEC): each call gets a trace directory of
+# its own under $TRACES (made unique, since the harness runs tests at once), with the call's
+# arguments in cmd and its working directory in cwd, and runs Open MPI's mpirun with the tracer.
+# A call whose trace passes KILLMB MB (default 3000) is killed, its trace deleted, and killed
+# written. TIMEOUT bounds each call (seconds, 300).
+set -u
+d=$(mktemp -d "$TRACES/call-XXXXXX")
+echo "$*" > "$d/cmd"; pwd > "$d/cwd"
+timeout "${TIMEOUT:-300}" /usr/bin/mpirun --bind-to none -x STRETTO_TRACE_DIR="$d" -x LD_PRELOAD="$TRACER" "$@" < /dev/null &
+pid=$!
+while kill -0 $pid 2>/dev/null; do
+  sleep 1
+  if [ "$(du -sm "$d" | cut -f1)" -gt "${KILLMB:-3000}" ]; then
+    kill $pid; sleep 2; kill -9 $pid 2>/dev/null; pkill -9 -f "STRETTO_TRACE_DIR=$d "
+    rm -f "$d"/rank-*.jsonl; echo "trace above ${KILLMB:-3000} MB" > "$d/killed"
+  fi
+done
+wait $pid; rc=$?
+echo $rc > "$d/rc"
+exit $rc
