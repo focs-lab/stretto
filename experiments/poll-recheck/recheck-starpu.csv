@@ -1,0 +1,64 @@
+work,run,base_2buffering,new_2buffering,others_equal,note,error,commit
+scan,coop_many-ms0-openmpi-np4-1,,,True,no,,poll-fix
+scan,coop_many-ms0-openmpi-np4-2,,,True,no,,poll-fix
+scan,coop_many-ms0-openmpi-np4-3,,,True,no,,poll-fix
+scan,coop_many-ms1-openmpi-np4-1,,,True,no,,poll-fix
+scan,coop_many-ms1-openmpi-np4-2,,,True,no,,poll-fix
+scan,coop_many-ms1-openmpi-np4-3,,,True,no,,poll-fix
+scan,coop_many-msser-openmpi-np4-1,,,True,no,,poll-fix
+scan,coop_many-msser-openmpi-np4-2,,,True,no,,poll-fix
+scan,coop_many-msser-openmpi-np4-3,,,True,no,,poll-fix
+scan,early_request-ms0-openmpi-np4-1,B < 32,B < 32,True,no,,poll-fix
+scan,early_request-ms0-openmpi-np4-2,B < 32,B < 32,True,no,,poll-fix
+scan,early_request-ms0-openmpi-np4-3,B < 32,B < 32,True,no,,poll-fix
+scan,early_request-ms1-openmpi-np4-1,B < 32,B < 32,True,no,,poll-fix
+scan,early_request-ms1-openmpi-np4-2,B < 32,B < 32,True,no,,poll-fix
+scan,early_request-ms1-openmpi-np4-3,B < 32,B < 32,True,no,,poll-fix
+scan,early_request-msser-openmpi-np4-1,B < 32,B < 32,True,no,,poll-fix
+scan,early_request-msser-openmpi-np4-2,B < 32,B < 32,True,no,,poll-fix
+scan,early_request-msser-openmpi-np4-3,B < 32,B < 32,True,no,,poll-fix
+scan,insert_task-ms0-openmpi-np4-1,B < 4,,True,yes,,poll-fix
+scan,insert_task-ms0-openmpi-np4-2,,,True,no,,poll-fix
+scan,insert_task-ms0-openmpi-np4-3,B < 4,,True,yes,,poll-fix
+scan,insert_task-ms1-openmpi-np4-1,,,True,no,,poll-fix
+scan,insert_task-ms1-openmpi-np4-2,B < 4,,True,yes,,poll-fix
+scan,insert_task-ms1-openmpi-np4-3,,,True,no,,poll-fix
+scan,insert_task-msser-openmpi-np4-1,B < 4,,True,yes,,poll-fix
+scan,insert_task-msser-openmpi-np4-2,B < 4,,True,yes,,poll-fix
+scan,insert_task-msser-openmpi-np4-3,,,True,no,,poll-fix
+scan,insert_task_seq-ms0-openmpi-np4-1,,,True,no,,poll-fix
+scan,insert_task_seq-ms0-openmpi-np4-2,B < 4,,True,yes,,poll-fix
+scan,insert_task_seq-ms0-openmpi-np4-3,B < 4,,True,yes,,poll-fix
+scan,insert_task_seq-ms1-openmpi-np4-1,B < 32,,True,yes,,poll-fix
+scan,insert_task_seq-ms1-openmpi-np4-2,,,True,no,,poll-fix
+scan,insert_task_seq-ms1-openmpi-np4-3,B < 4,,True,yes,,poll-fix
+scan,insert_task_seq-msser-openmpi-np4-1,,,True,no,,poll-fix
+scan,insert_task_seq-msser-openmpi-np4-2,B < 4,,True,yes,,poll-fix
+scan,insert_task_seq-msser-openmpi-np4-3,B < 4,,True,yes,,poll-fix
+scan,large_set-ms0-openmpi-np4-1,B < 23,B < 23,True,no,,poll-fix
+scan,large_set-ms0-openmpi-np4-2,B < 23,B < 23,True,no,,poll-fix
+scan,large_set-ms0-openmpi-np4-3,B < 23,B < 23,True,no,,poll-fix
+scan,large_set-ms1-openmpi-np4-1,B < 23,B < 23,True,no,,poll-fix
+scan,large_set-ms1-openmpi-np4-2,B < 23,B < 23,True,no,,poll-fix
+scan,large_set-ms1-openmpi-np4-3,B < 23,B < 23,True,no,,poll-fix
+scan,large_set-msser-openmpi-np4-1,B < 23,B < 23,True,no,,poll-fix
+scan,large_set-msser-openmpi-np4-2,B < 23,B < 23,True,no,,poll-fix
+scan,large_set-msser-openmpi-np4-3,B < 23,B < 23,True,no,,poll-fix
+scan,load_balancer-ms0-openmpi-np4-1,,,True,no,,poll-fix
+scan,load_balancer-ms0-openmpi-np4-2,B < 32,B < 32,True,no,,poll-fix
+scan,load_balancer-ms0-openmpi-np4-3,B < 32,B < 32,True,no,,poll-fix
+scan,load_balancer-ms1-openmpi-np4-1,,,True,no,,poll-fix
+scan,load_balancer-ms1-openmpi-np4-2,,,True,no,,poll-fix
+scan,load_balancer-ms1-openmpi-np4-3,,,True,no,,poll-fix
+scan,load_balancer-msser-openmpi-np4-1,,,True,no,,poll-fix
+scan,load_balancer-msser-openmpi-np4-2,B < 4,,True,yes,,poll-fix
+scan,load_balancer-msser-openmpi-np4-3,,,True,no,,poll-fix
+scan,mpi_scatter_gather-ms0-openmpi-np4-1,,,True,no,,poll-fix
+scan,mpi_scatter_gather-ms0-openmpi-np4-2,,,True,no,,poll-fix
+scan,mpi_scatter_gather-ms0-openmpi-np4-3,,,True,no,,poll-fix
+scan,mpi_scatter_gather-ms1-openmpi-np4-1,,,True,no,,poll-fix
+scan,mpi_scatter_gather-ms1-openmpi-np4-2,,,True,no,,poll-fix
+scan,mpi_scatter_gather-ms1-openmpi-np4-3,,,True,no,,poll-fix
+scan,mpi_scatter_gather-msser-openmpi-np4-1,,,True,no,,poll-fix
+scan,mpi_scatter_gather-msser-openmpi-np4-2,,,True,no,,poll-fix
+scan,mpi_scatter_gather-msser-openmpi-np4-3,,,True,no,,poll-fix

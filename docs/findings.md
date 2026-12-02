@@ -277,14 +277,22 @@ with the hunt notes, outside this repository.
   progress loop is a false alarm: without buffering the test returns false and the thread
   serves other requests (StarPU-MPI, 2 Nov: 61 of the 79 traces with the class, one cycle
   checked record by record; the other 18 are `large_set`'s, a real bug; 60 of 60 untraced runs of those tests
-  pass at 0 eager bytes). Not changed; the class could demote a cycle
-  through a successful test of a loop to a warning. Again in MUMPS 5.9.2 (3 Dec): 21 of 54
+  pass at 0 eager bytes). Again in MUMPS 5.9.2 (3 Dec): 21 of 54
   traces, every wait node of every cycle a successful test of the buffer module's
   request-freeing (76 of 76); 60 of 60 untraced runs pass at 0 eager bytes
   ([experiments/mumps](../experiments/mumps/README.md)). And in SuperLU_DIST master (3 Dec): 96
   of 147 tests, every wait node of the 85 kept cycles a successful test after a tree's forward
   (599 of 599); 35 of 35 untraced runs pass at 0 eager bytes
-  ([experiments/superlu-suite](../experiments/superlu-suite/README.md)).
+  ([experiments/superlu-suite](../experiments/superlu-suite/README.md)). **Fixed 3 Dec 2026**
+  (5a3b040): the guaranteed edges leave out the match into a completion at a successful poll,
+  as they leave out a probe's report; such a cycle gives a note, not a deadlock claim
+  (docs/model.md section 4). Re-traced and re-analysed with main's analysis and the fixed one:
+  MUMPS 22 to 0 of 54 runs, SuperLU_DIST 96 to 0 of 96, StarPU 32 to 20 of 63 (the 9 of
+  `large_set` and 11 through a blocking `MPI_Wait` stay), LAMMPS's real RCB cycles 6 to 6; every
+  other finding equal; `report_diff.py` on 603 corpus, idiom and golden traces: 0 of 1 809
+  comparisons differ ([experiments/poll-recheck](../experiments/poll-recheck/README.md)). Of the
+  StarPU findings that stay, `early_request`'s were wrongly called false alarms on 2 Nov: a real
+  bug ([experiments/starpu](../experiments/starpu/README.md), correction of 4 Dec).
 - Found by writing the proofs of the thread theorems (6 Nov, [threads.md](threads.md) section
   21). (1) L1 of several threads accepted a steal that no execution has: the orientation of a
   judged pair (r, s) against a concurrent receive x that accepts s was left out whenever x's
