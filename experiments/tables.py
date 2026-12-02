@@ -6034,7 +6034,8 @@ def atomics() -> str:
 SCANS = (("ga", "Global Arrays"), ("smilei", "Smilei"), ("athena", "Athena++"), ("madness", "MADNESS"), ("starpu", "StarPU-MPI"),
          ("dolfinx", "DOLFINx"), ("amrex", "AMReX"), ("zoltan", "Zoltan"), ("mumps", "MUMPS"), ("parhip", "KaHIP/ParHIP"),
          ("hypre-suite", "hypre"), ("superlu-suite", "SuperLU_DIST"), ("lammps-suite", "LAMMPS"),
-         ("sparta", "SPARTA, SPPARKS, LIGGGHTS"), ("petsc-suite", "PETSc"))
+         ("sparta", "SPARTA, SPPARKS, LIGGGHTS"), ("petsc-suite", "PETSc"), ("trilinos", "Tpetra, Zoltan2"),
+         ("parmetis", "ParMETIS"), ("gslib", "gslib"), ("p4est", "p4est"))
 # LAMMPS's shipped examples that balance by RCB (the others are the controls of experiments/lammps-suite/eager.sh)
 LAMMPS_RCB = ("balance-balance", "balance-balance.bond.fast", "balance-balance.neigh.rcb", "grid-grid.2d", "grid-grid.3d")
 # the fixes of the deterministic hangs the scans' observed findings located (each case's README)
@@ -6114,6 +6115,20 @@ def scans() -> str:
         num("nScanSpartaFixLines", sum(1 for line in fh if line.startswith("+") and not line.startswith("+++")))
     sp = rows(os.path.join(ROOT, "experiments", "sparta", "scan-openmpi-runs.csv"))
     num("nScanSpartaBuffering", sum(1 for r in sp if "2-buffering" in r["findings"])); num("nScanSpartaRuns", len(sp))
+    # the same eager series for SPPARKS and LIGGGHTS (their sorted dumps; unsorted: the controls) and Zoltan2
+    def eager_counts(key, path, unsorted=None):
+        er_ = rows(os.path.join(ROOT, "experiments", path))
+        def c(variant, eager, result=None):
+            return sum(1 for r in er_ if r["variant"] == variant and r["eager"] == eager and (result is None or r["result"] == result))
+        num(f"nScan{key}ZeroHang", c("plain", "0", "hang")); num(f"nScan{key}ZeroRuns", c("plain", "0"))
+        num(f"nScan{key}FixPass", c("fix", "0", "pass") + c("fix", "default", "pass"))
+        num(f"nScan{key}FixRuns", c("fix", "0") + c("fix", "default"))
+        if unsorted:
+            ur = rows(os.path.join(ROOT, "experiments", unsorted))
+            num(f"nScan{key}OtherPass", sum(1 for r in ur if r["result"] == "pass")); num(f"nScan{key}OtherRuns", len(ur))
+    eager_counts("Spparks", "sparta/eager-spparks-openmpi.csv", "sparta/eager-spparks-unsorted-openmpi.csv")
+    eager_counts("Liggghts", "sparta/eager-liggghts-openmpi.csv", "sparta/eager-liggghts-unsorted-openmpi.csv")
+    eager_counts("ZoltanTwo", "trilinos/eager-openmpi.csv")
     # StarPU-MPI's envelope wait: untraced, the data eager but not the envelope (experiments/starpu/eager.sh)
     er = rows(os.path.join(ROOT, "experiments", "starpu", "eager-confirm-openmpi.csv"))
     mid = [r for r in er if r["test"] == "early_request" and r["variant"] == "plain" and r["eager"] in ("16", "24")]

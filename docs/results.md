@@ -4217,9 +4217,13 @@ Uintah's nightly tests (12 concurrent collective pairs per trace before, 0 after
 | hypre | 862 | 862 | 861 |
 | SuperLU_DIST | 147 | 147 | 145 |
 | LAMMPS | 303 | 303 | 280 |
-| SPARTA, SPPARKS, LIGGGHTS | 59 | 59 | 51 |
+| SPARTA, SPPARKS, LIGGGHTS | 89 | 89 | 70 |
 | PETSc | 639 | 639 | 283 |
-| all | 6228 | 6225 | 5548 |
+| Tpetra, Zoltan2 | 292 | 292 | 243 |
+| ParMETIS | 14 | 14 | 14 |
+| gslib | 60 | 60 | 27 |
+| p4est | 210 | 210 | 207 |
+| all | 6834 | 6831 | 6058 |
 
 *with a trace*: the runs but the calls killed before their trace was complete (Athena++'s three over 1.5 GB);
 *analysed*: complete or degraded analyses.
