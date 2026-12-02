@@ -853,6 +853,15 @@ receive from any source or a probe, so there is no alternative matching and no f
 class: nothing to read, no bug shown. Evidence: [experiments/parmetis](../experiments/parmetis/README.md),
 [experiments/gslib](../experiments/gslib/README.md).
 
+**p4est 35d87aa (develop, 2 Dec)** with libsc c299758: its 72 ctest tests (2 ranks) and the 69
+that communicate again at 3 and 4 ranks (138 runs); findings committed (e17fa33) before the code
+was read. No receive from any source; probe alternatives in 36 runs at `p4est_lnodes_recv`, the
+node queries and replies of `p4est_nodes_new`, and libsc's `sc_notify_recursive` (and once its
+n-ary variant, report 7's NARY mode). Read after: each probe site counts its messages per source,
+receives from the probed source with the probed count and stores by source; `sc_notify` keeps a
+tag per level and merges sorted lists: harmless by design. No bug. Evidence:
+[experiments/p4est](../experiments/p4est/README.md).
+
 ## Labelled benchmarks: MBI's value checks without hand-written twins (2 Nov)
 
 The headline MBI score of one traced run (62 of 65, no false alarm) misses value-check programs:

@@ -43,3 +43,19 @@ source (`status.MPI_SOURCE`) with a count from the probe, and stored by that sou
 order gives the same result? Are two calls of the routine kept apart (tags, a count, a barrier)?
 P2, P4: which `sc_notify` variant is this (the default, used by p4est, or one of report 7's
 modes), and is it the same as in October?
+
+## Verdicts (after the pre-registration, e17fa33)
+
+Read on 4 Dec: `src/p4est_lnodes.c:2270-2320`, `src/p4est_nodes.c:868-905` and `:1150-1185`,
+`sc/src/sc_notify.c:937-1060` (`sc_notify_merge`), `:1355-1375` and `:2577-2700`
+(`sc_notify_recursive`), `sc/src/sc_mpi.h:110-120` (the tags).
+
+| # | Verdict | Why |
+|---|---|---|
+| P1 | harmless by design | `p4est_lnodes_recv` knows how many messages it gets and from whom (`num_recv_expect`, one per source), probes any source with its tag, receives from the probed source with the probed count into that source's buffer (`recv_buf[j]`) and processes it by source: any order gives the same result |
+| P3 | harmless by design | the node queries and replies of `p4est_nodes_new`: the same shape, with a count of expected messages and a per-peer flag (`peer->expect_query`, `expect_reply`) |
+| P2 | harmless by design | `sc_notify_recursive` takes a tag per level (`SC_TAG_NOTIFY_RECURSIVE + log2(length)`), probes for one of its two peers, then receives from the other by name, and merges both arrays with `sc_notify_merge`, a merge of sorted lists that gives the same output in either order |
+| P4 | not read again | `sc_notify`'s n-ary variant (`sc_notify_recursive_nary`), which only `sc_test_notify` reached here; it is the NARY mode of outbox report 7 (October), whose defect is between consecutive calls; the alternatives here are within one call |
+
+No bug found. p4est's own probe sites receive by the probed source and keep calls apart by tag
+and count.
