@@ -19,7 +19,8 @@ makes it p2p (two of MBI's LocalConcurrency programs declare nothing).
 It also says which programs name MPI_ANY_SOURCE, MPI_ANY_TAG or a probe, so that the claim "every
 wildcard and probe program of MBI is in the campaign" is checked, not argued.
 
-Writes programs.csv (the p2p scope: name, MBI's category by file prefix, the label of its first
+Writes campaign.csv (the campaign's 115 with MBI's category and label, for summary.py),
+programs.csv (the p2p scope: name, MBI's category by file prefix, the label of its first
 test, np, features) and census.csv (every scope x category x label with its count, and how many of
 those use a wildcard or probe) next to this file.
 
@@ -81,7 +82,7 @@ def main():
     if not names:
         print("select.py: no MBI programs under %s (third_party/fetch.sh corpora)" % a.gencodes, file=sys.stderr)
         return 1
-    prog, census = [], collections.Counter()
+    prog, camp, census = [], [], collections.Counter()
     wild = collections.Counter()
     for n in names:
         feats, label, np_, w = header(os.path.join(a.gencodes, n + ".c"))
@@ -89,6 +90,8 @@ def main():
         cat = n.split("_", 1)[0]
         census[(s, cat, label)] += 1
         wild[(s, cat, label)] += w
+        if s == "campaign":
+            camp.append({"name": n, "category": cat, "label": label, "expect": "OK" if label == "OK" else "ERROR", "np": np_})
         if s == "p2p":
             prog.append({"name": n, "category": cat, "label": label, "expect": "OK" if label == "OK" else "ERROR",
                          "np": np_, "p2p_basic": feats.get("P2P!basic", ""), "p2p_nonblocking": feats.get("P2P!nonblocking", ""),
@@ -98,6 +101,10 @@ def main():
         w = csv.DictWriter(fh, fieldnames=list(prog[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(prog)
+    with open(os.path.join(HERE, "campaign.csv"), "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(camp[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(camp)
     with open(os.path.join(HERE, "census.csv"), "w", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["scope", "category", "label", "programs", "wildcard_or_probe"])

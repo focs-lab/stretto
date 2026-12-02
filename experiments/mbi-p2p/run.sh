@@ -16,7 +16,7 @@
 #   STATE    the work directory (default ~/tools/state)
 #   MACHINE  the host's name in every row (required)
 #   PASSES   the passes to run (default "1 2 3 4 5 6 7 8 9 10")
-# usage: run.sh build | calibrate | pass TOOL K CPUS | all | collect
+# usage: run.sh build | calibrate | pass TOOL K CPUS [JOBS] | all | collect
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 STATE="${STATE:-$HOME/tools/state}"
@@ -38,7 +38,7 @@ mkdir -p "$STATE"
 # dock NAME IMAGE CPUS cmd...: one container, the campaign's options
 dock() {
     local name="$1" image="$2" cpus="$3"; shift 3
-    docker run --rm --name "tools-$name" --hostname "$MACHINE" --ulimit core=0 --network none \
+    docker run --rm --log-driver none --name "tools-$name" --hostname "$MACHINE" --ulimit core=0 --network none \
         --cpuset-cpus "$cpus" --memory 16g --memory-swap 16g --shm-size 4g \
         --user "$(id -u):$(id -g)" -e HOME=/tmp -e MACHINE="$MACHINE" -e STRETTO_COMMIT="$COMMIT" \
         -e PROTOCOL_STATE=/state -e OMP_NUM_THREADS=2 "${BIND[@]}" \
@@ -123,27 +123,9 @@ all)
         echo "must $k rc=$rc $(date -u +%FT%TZ)" >> "$STATE/done.txt"
     done ;;
 collect)
-    # the passes' rows into the block tables of this directory, in pass order (rows.py's union of
-    # their columns)
-    dock collect "$EXP" "${SLOTS%% *}" "python3 - <<'PY'
-import csv, glob, os, sys
-sys.path.insert(0, 'experiments/protocol')
-import rows
-os.makedirs('experiments/mbi-p2p/results/$SUITE', exist_ok=True)
-for b in ('stretto-traced', 'delays-D50', 'must-1.11.2'):
-    fs = sorted(glob.glob('/state/rows/%s-*.csv' % b), key=lambda f: int(f.rsplit('-', 1)[1][:-4]))
-    rs = [r for f in fs for r in rows.read(f)]
-    if not rs:
-        continue
-    fields = []
-    for r in rs:
-        fields += [c for c in r if c not in fields]
-    with open('experiments/mbi-p2p/results/$SUITE/openmpi-%s.csv' % b, 'w', newline='') as fh:
-        w = csv.DictWriter(fh, fieldnames=fields, restval='', lineterminator='\\n')
-        w.writeheader()
-        w.writerows(rs)
-    print(b, len(fs), 'passes', len(rs), 'rows')
-PY" ;;
+    # the passes' rows into the block tables of this directory (collect.py, which also joins the
+    # rows of several machines' state directories)
+    dock collect "$EXP" "${SLOTS%% *}" "python3 experiments/mbi-p2p/collect.py /state/rows" ;;
 *)
     sed -n '2,22p' "$0"; exit 2 ;;
 esac
