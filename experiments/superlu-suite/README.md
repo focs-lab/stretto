@@ -1,0 +1,56 @@
+# SuperLU_DIST master: the CTest suite
+
+A blind scan of 3 Dec 2026, a declared addition after the uniform campaign
+([docs/findings.md](../../docs/findings.md), "Blind scans of MPI codes without threads"): the
+shipped tests are traced and analysed first, the findings committed (the pre-registration), and
+only then is the communication code read at the reported sites. The reason to look here: the
+SuperLU_DIST 9.3.1 3D-solve bug ([experiments/superlu3d](../superlu3d)) was found by reading
+toward one driver; the suite has since gained a CI driver (`TEST/p?test_ci`) that runs the 2D and
+3D interfaces on many process grids and options, and the solves take messages with
+`MPI_Recv(MPI_ANY_SOURCE, MPI_ANY_TAG)`.
+
+SuperLU_DIST master cbe6fa1 (29 Nov 2026), CMake, MPI only (`enable_openmp=OFF`), single, double
+and complex precision, Ubuntu's reference BLAS, no ParMETIS, gcc 13, Open MPI 4.1.6 (`build.sh`,
+image of [experiments/container/Dockerfile.scan](../container/Dockerfile.scan)): 164 tests. Ran
+on apollo, CPUs 4-11,36-43, in place of a-p13, whose disk was full that day.
+
+What was read before the pre-registration: `CMakeLists.txt` (options), `TEST/CMakeLists.txt` and
+`EXAMPLE/CMakeLists.txt` (how the tests are defined), the test list, and what the analysis and
+`stretto sites` print.
+
+## Blind scan (pre-registration)
+
+**What ran.** `scan.sh` (`RUNS=1`), 3 Dec 00:47-02:11 +08: every test of `ctest --show-only` on 2
+ranks or more (147 of 164; 17 run on one rank), at its own process count (2 to 15) and with its
+own environment, traced once and analysed at L1 (`--no-order --no-sp`). Tables:
+[scan-openmpi-runs.csv](scan-openmpi-runs.csv), [scan-openmpi-sites.csv](scan-openmpi-sites.csv)
+(per run, site, class and tags), [cycles-openmpi.csv](cycles-openmpi.csv) (`../scan_cycles.py`,
+the 85 cycles whose traces were kept). The traces were analysed at 07216fc.
+
+**The runs.** 114 exit 0 and 33 exit 77, the CI driver's "skip" (options this build lacks, such
+as ParMETIS orderings); two analyses ran past their 30-minute limit (`ci_d_2d_ilu0_gmres`,
+`pdtest_5x3_3_2_8_20`, 15 ranks).
+
+**Findings, by site.**
+
+| # | Site | Class | Runs (of 147) | Per run |
+|---|---|---|---|---|
+| S1 | the L-solve's receive loop of the 2D solve, `SRC/*/p?gstrs.c` (`pdgstrs.c:2328`, `psgstrs.c:1884`, `pzgstrs.c:1807`), `MPI_Recv(ANY_SOURCE, ANY_TAG)` | `1f` and `1b`, the receive taking another message of the L-solve's tags 1 and 2 | 17 (grids with 3 or more process rows, or 2 x 3) | 936-78 339, S1 and S2 together |
+| S2 | the U-solve's receive loop (`pdgstrs.c:3021`, `psgstrs.c:2577`, `pzgstrs.c:2508`) | `1f`, `1b`, tags 3 and 4 | the same 17 | |
+| S3 | observed `2-buffering`: the observed run deadlocks below an eager limit of 12 to 496 bytes | 96 | 1 |
+
+No S1 finding gives the L-solve's receive a message of the U-solve's tags (3, 4), and no S2
+finding the reverse (the shape of the 3D-solve bug). Every S3 cycle that was kept (85) runs
+through receives of the solves (`p?gstrs.c`, `p?gstrs3d.c:6121`) and wait nodes at the
+communication trees (`comm_tree.c:161`, `:321`); all 599 of those wait nodes are successful
+`MPI_Test`s, record by record.
+
+**Questions for the reading.** S1, S2: does each loop take any message of its own phase in any
+order (dispatch on the tag, data placed by block number), and does anything keep a U-solve
+message out of the L-solve's loop here? S3: are the tests in `comm_tree.c` a polling loop, so that
+without buffering the test returns false and the rank goes on to its receives (the tool's known
+false alarm), and do untraced runs pass with the eager limit forced to 0?
+
+## Files
+
+`build.sh`, `scan.sh`, and the tables named above.

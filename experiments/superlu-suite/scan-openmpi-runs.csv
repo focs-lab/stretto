@@ -1,0 +1,148 @@
+run,np,rc,trace_mb,report_rc,status,summary,findings,alternatives,buffering,commit
+ci_d_2d_2x2_modes-1,4,0,6,1,degraded:order-not-judged,"trace: 4 ranks, 5691 sends, 5691 receives, 1910 wildcard receives, 0 probes, 4528 collective records, 10 communicators",2-buffering@observed=1,0,B < 80,07216fc
+ci_d_2d_2x3_modes-1,6,0,8,1,degraded:order-not-judged,"trace: 6 ranks, 9222 sends, 9222 receives, 2745 wildcard receives, 0 probes, 5868 collective records, 13 communicators",1b@L1=2641 1f@L1=1439 2-buffering@observed=1,4080,B < 248,07216fc
+ci_d_2d_3x1_modes-1,3,0,4,1,complete,"trace: 3 ranks, 4484 sends, 4484 receives, 1790 wildcard receives, 0 probes, 4251 collective records, 9 communicators",1f@L1=1658 2-buffering@observed=1,1658,B < 256,07216fc
+ci_d_2d_big-1,6,0,44,1,degraded:order-not-judged,"trace: 6 ranks, 49662 sends, 49662 receives, 12390 wildcard receives, 0 probes, 37677 collective records, 13 communicators",1b@L1=10973 1f@L1=6213 2-buffering@observed=1,17186,B < 256,07216fc
+ci_d_2d_colperm0-1,4,0,45,0,degraded:order-not-judged,"trace: 4 ranks, 53423 sends, 53423 receives, 22600 wildcard receives, 0 probes, 36740 collective records, 10 communicators",,0,,07216fc
+ci_d_2d_colperm1-1,4,0,7,1,degraded:order-not-judged,"trace: 4 ranks, 7546 sends, 7546 receives, 2790 wildcard receives, 0 probes, 5844 collective records, 10 communicators",2-buffering@observed=1,0,B < 80,07216fc
+ci_d_2d_colperm2-1,4,0,4,1,degraded:order-not-judged,"trace: 4 ranks, 4061 sends, 4061 receives, 1360 wildcard receives, 0 probes, 3464 collective records, 10 communicators",2-buffering@observed=1,0,B < 88,07216fc
+ci_d_2d_colperm3-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 24 collective records, 10 communicators",,0,,07216fc
+ci_d_2d_colperm4-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 24 collective records, 10 communicators",,0,,07216fc
+ci_d_2d_colperm5-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 24 collective records, 10 communicators",,0,,07216fc
+ci_d_2d_diaginv-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 24 collective records, 10 communicators",,0,,07216fc
+ci_d_2d_gmres-1,4,0,4,1,degraded:order-not-judged,"trace: 4 ranks, 3737 sends, 3737 receives, 2292 wildcard receives, 0 probes, 2354 collective records, 10 communicators",2-buffering@observed=1,0,B < 80,07216fc
+ci_d_2d_hwpm-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 24 collective records, 10 communicators",,0,,07216fc
+ci_d_2d_ilu0-1,4,0,49,1,degraded:order-not-judged,"trace: 4 ranks, 58080 sends, 58080 receives, 24200 wildcard receives, 0 probes, 42740 collective records, 10 communicators",2-buffering@observed=1,0,B < 24,07216fc
+ci_d_2d_ilu0_gmres-1,4,0,253,124,,,,0,,07216fc
+ci_d_2d_ilu0_mmd-1,4,0,34,1,degraded:order-not-judged,"trace: 4 ranks, 36548 sends, 36548 receives, 14770 wildcard receives, 0 probes, 38352 collective records, 10 communicators",2-buffering@observed=1,0,B < 24,07216fc
+ci_d_2d_ilu0_usersup-1,4,0,7,1,degraded:order-not-judged,"trace: 4 ranks, 5984 sends, 5984 receives, 2632 wildcard receives, 0 probes, 9800 collective records, 10 communicators",2-buffering@observed=1,0,B < 48,07216fc
+ci_d_2d_invalid_input-1,4,0,2,1,degraded:order-not-judged,"trace: 4 ranks, 2045 sends, 2045 receives, 764 wildcard receives, 0 probes, 2258 collective records, 10 communicators",2-buffering@observed=1,0,B < 80,07216fc
+ci_d_2d_mc64-1,4,0,5,1,degraded:order-not-judged,"trace: 4 ranks, 5230 sends, 5230 receives, 1740 wildcard receives, 0 probes, 4260 collective records, 10 communicators",2-buffering@observed=1,0,B < 152,07216fc
+ci_d_2d_norowperm-1,4,0,2,1,degraded:order-not-judged,"trace: 4 ranks, 1621 sends, 1621 receives, 382 wildcard receives, 0 probes, 2162 collective records, 10 communicators",2-buffering@observed=1,0,B < 80,07216fc
+ci_d_2d_parsymbfact-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 24 collective records, 10 communicators",,0,,07216fc
+ci_d_2d_parsymbfact_natural-1,6,77,1,0,complete,"trace: 6 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 36 collective records, 13 communicators",,0,,07216fc
+ci_d_2d_refine-1,4,0,33,1,degraded:order-not-judged,"trace: 4 ranks, 39030 sends, 39030 receives, 22860 wildcard receives, 0 probes, 20800 collective records, 10 communicators",2-buffering@observed=1,0,B < 48,07216fc
+ci_d_3d_1x1x2_modes_v0-1,2,0,1,0,complete,"trace: 2 ranks, 56 sends, 56 receives, 0 wildcard receives, 0 probes, 2455 collective records, 13 communicators",,0,,07216fc
+ci_d_3d_1x1x2_modes_v1-1,2,0,1,0,complete,"trace: 2 ranks, 56 sends, 56 receives, 0 wildcard receives, 0 probes, 2455 collective records, 13 communicators",,0,,07216fc
+ci_d_3d_1x1x4_modes_v0-1,4,0,1,0,complete,"trace: 4 ranks, 264 sends, 264 receives, 0 wildcard receives, 0 probes, 3063 collective records, 21 communicators",,0,,07216fc
+ci_d_3d_1x1x4_modes_v1-1,4,0,1,0,complete,"trace: 4 ranks, 264 sends, 264 receives, 0 wildcard receives, 0 probes, 3063 collective records, 21 communicators",,0,,07216fc
+ci_d_3d_1x2x2_modes_v0-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2276 sends, 2276 receives, 980 wildcard receives, 0 probes, 4002 collective records, 18 communicators",2-buffering@observed=1,0,B < 232,07216fc
+ci_d_3d_1x2x2_modes_v1-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2276 sends, 2276 receives, 980 wildcard receives, 0 probes, 4002 collective records, 18 communicators",2-buffering@observed=1,0,B < 224,07216fc
+ci_d_3d_2x1x2_modes_v0-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2306 sends, 2306 receives, 980 wildcard receives, 0 probes, 3866 collective records, 18 communicators",2-buffering@observed=1,0,B < 232,07216fc
+ci_d_3d_2x1x2_modes_v1-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2306 sends, 2306 receives, 980 wildcard receives, 0 probes, 3866 collective records, 18 communicators",2-buffering@observed=1,0,B < 232,07216fc
+ci_d_3d_2x2x1_modes_v0-1,4,0,6,1,degraded:order-not-judged,"trace: 4 ranks, 5906 sends, 5906 receives, 1910 wildcard receives, 0 probes, 4976 collective records, 17 communicators",2-buffering@observed=1,0,B < 80,07216fc
+ci_d_3d_2x2x1_modes_v1-1,4,0,6,1,degraded:order-not-judged,"trace: 4 ranks, 5906 sends, 5906 receives, 1910 wildcard receives, 0 probes, 4976 collective records, 17 communicators",2-buffering@observed=1,0,B < 80,07216fc
+ci_d_3d_big-1,4,0,11,1,degraded:order-not-judged,"trace: 4 ranks, 9238 sends, 9238 receives, 3815 wildcard receives, 0 probes, 16288 collective records, 18 communicators",2-buffering@observed=1,0,B < 248,07216fc
+ci_d_3d_colperm0-1,4,0,22,0,degraded:order-not-judged,"trace: 4 ranks, 21536 sends, 21536 receives, 11300 wildcard receives, 0 probes, 28024 collective records, 18 communicators",,0,,07216fc
+ci_d_3d_colperm2-1,4,0,2,1,degraded:order-not-judged,"trace: 4 ranks, 1641 sends, 1641 receives, 685 wildcard receives, 0 probes, 3042 collective records, 18 communicators",2-buffering@observed=1,0,B < 256,07216fc
+ci_d_3d_colperm3-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 18 communicators",,0,,07216fc
+ci_d_3d_colperm4-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 18 communicators",,0,,07216fc
+ci_d_3d_colperm5-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 17 communicators",,0,,07216fc
+ci_d_3d_colperm5_2x2x2-1,8,77,1,0,complete,"trace: 8 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 112 collective records, 26 communicators",,0,,07216fc
+ci_d_3d_diaginv-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 18 communicators",,0,,07216fc
+ci_d_3d_hwpm-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 17 communicators",,0,,07216fc
+ci_d_3d_ilu0-1,4,0,25,1,degraded:order-not-judged,"trace: 4 ranks, 24037 sends, 24037 receives, 12100 wildcard receives, 0 probes, 32512 collective records, 18 communicators",2-buffering@observed=1,0,B < 24,07216fc
+ci_d_3d_ilu0_metis-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 18 communicators",,0,,07216fc
+ci_d_3d_ilu0_usersup-1,4,0,6,1,degraded:order-not-judged,"trace: 4 ranks, 4799 sends, 4799 receives, 1870 wildcard receives, 0 probes, 10568 collective records, 18 communicators",2-buffering@observed=1,0,B < 48,07216fc
+ci_d_3d_ilu0_usersup_v1-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 1730 sends, 1730 receives, 748 wildcard receives, 0 probes, 5276 collective records, 18 communicators",2-buffering@observed=1,0,B < 48,07216fc
+ci_d_3d_ilu0_v1-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 18 communicators",,0,,07216fc
+ci_d_3d_invalid_input-1,4,0,2,1,degraded:order-not-judged,"trace: 4 ranks, 841 sends, 841 receives, 392 wildcard receives, 0 probes, 1944 collective records, 18 communicators",2-buffering@observed=1,0,B < 232,07216fc
+ci_d_3d_mc64-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2053 sends, 2053 receives, 860 wildcard receives, 0 probes, 3602 collective records, 18 communicators",2-buffering@observed=1,0,B < 256,07216fc
+ci_d_3d_parsymbfact_1x1x4_v0-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 21 communicators",,0,,07216fc
+ci_d_3d_parsymbfact_1x1x4_v1-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 21 communicators",,0,,07216fc
+ci_d_3d_parsymbfact_2x1x2_v0-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 18 communicators",,0,,07216fc
+ci_d_3d_parsymbfact_2x1x2_v1-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 18 communicators",,0,,07216fc
+ci_d_3d_parsymbfact_2x2x1_v0-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 17 communicators",,0,,07216fc
+ci_d_3d_parsymbfact_2x2x1_v1-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 17 communicators",,0,,07216fc
+ci_d_3d_parsymbfact_2x2x2_v0-1,8,77,1,0,complete,"trace: 8 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 112 collective records, 26 communicators",,0,,07216fc
+ci_d_3d_parsymbfact_2x2x2_v1-1,8,77,1,0,complete,"trace: 8 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 112 collective records, 26 communicators",,0,,07216fc
+ci_d_3d_parsymbfact_big-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 18 communicators",,0,,07216fc
+ci_d_3d_rankorder_xy-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2291 sends, 2291 receives, 980 wildcard receives, 0 probes, 3878 collective records, 18 communicators",2-buffering@observed=1,0,B < 232,07216fc
+ci_d_3d_refine-1,4,0,14,1,degraded:order-not-judged,"trace: 4 ranks, 13901 sends, 13901 receives, 7630 wildcard receives, 0 probes, 15530 collective records, 18 communicators",2-buffering@observed=1,0,B < 256,07216fc
+ci_d_3d_solveonly-1,4,0,8,1,complete,"trace: 4 ranks, 4862 sends, 4862 receives, 4840 wildcard receives, 0 probes, 16219 collective records, 18 communicators",2-buffering@observed=1,0,B < 40,07216fc
+ci_s_2d_2x2_modes-1,4,0,5,1,degraded:order-not-judged,"trace: 4 ranks, 5691 sends, 5691 receives, 1910 wildcard receives, 0 probes, 4528 collective records, 10 communicators",2-buffering@observed=1,0,B < 40,07216fc
+ci_s_2d_2x3_modes-1,6,0,8,1,degraded:order-not-judged,"trace: 6 ranks, 9222 sends, 9222 receives, 2745 wildcard receives, 0 probes, 5868 collective records, 13 communicators",1b@L1=2265 1f@L1=1307 2-buffering@observed=1,3572,B < 184,07216fc
+ci_s_2d_3x1_modes-1,3,0,4,1,complete,"trace: 3 ranks, 4484 sends, 4484 receives, 1790 wildcard receives, 0 probes, 4251 collective records, 9 communicators",1f@L1=1705 2-buffering@observed=1,1705,B < 124,07216fc
+ci_s_2d_big-1,4,0,11,1,degraded:order-not-judged,"trace: 4 ranks, 11410 sends, 11410 receives, 6096 wildcard receives, 0 probes, 10268 collective records, 10 communicators",2-buffering@observed=1,0,B < 16,07216fc
+ci_s_2d_hwpm-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 24 collective records, 10 communicators",,0,,07216fc
+ci_s_2d_ilu0-1,4,0,49,1,degraded:order-not-judged,"trace: 4 ranks, 58080 sends, 58080 receives, 24200 wildcard receives, 0 probes, 42740 collective records, 10 communicators",2-buffering@observed=1,0,B < 12,07216fc
+ci_s_2d_ilu0_mmd-1,4,0,34,1,degraded:order-not-judged,"trace: 4 ranks, 36548 sends, 36548 receives, 14770 wildcard receives, 0 probes, 38352 collective records, 10 communicators",2-buffering@observed=1,0,B < 12,07216fc
+ci_s_2d_ilu0_usersup-1,4,0,7,1,degraded:order-not-judged,"trace: 4 ranks, 5984 sends, 5984 receives, 2632 wildcard receives, 0 probes, 9800 collective records, 10 communicators",2-buffering@observed=1,0,B < 24,07216fc
+ci_s_2d_invalid_input-1,4,0,2,1,degraded:order-not-judged,"trace: 4 ranks, 2045 sends, 2045 receives, 764 wildcard receives, 0 probes, 2258 collective records, 10 communicators",2-buffering@observed=1,0,B < 40,07216fc
+ci_s_3d_1x1x2_modes_v0-1,2,0,1,0,complete,"trace: 2 ranks, 56 sends, 56 receives, 0 wildcard receives, 0 probes, 2455 collective records, 13 communicators",,0,,07216fc
+ci_s_3d_1x1x2_modes_v1-1,2,0,1,0,complete,"trace: 2 ranks, 56 sends, 56 receives, 0 wildcard receives, 0 probes, 2455 collective records, 13 communicators",,0,,07216fc
+ci_s_3d_1x1x4_modes_v0-1,4,0,1,0,complete,"trace: 4 ranks, 264 sends, 264 receives, 0 wildcard receives, 0 probes, 3063 collective records, 21 communicators",,0,,07216fc
+ci_s_3d_1x1x4_modes_v1-1,4,0,1,0,complete,"trace: 4 ranks, 264 sends, 264 receives, 0 wildcard receives, 0 probes, 3063 collective records, 21 communicators",,0,,07216fc
+ci_s_3d_1x2x2_modes_v0-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2276 sends, 2276 receives, 980 wildcard receives, 0 probes, 4002 collective records, 18 communicators",2-buffering@observed=1,0,B < 116,07216fc
+ci_s_3d_1x2x2_modes_v1-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2276 sends, 2276 receives, 980 wildcard receives, 0 probes, 4002 collective records, 18 communicators",2-buffering@observed=1,0,B < 116,07216fc
+ci_s_3d_2x1x2_modes_v0-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2306 sends, 2306 receives, 980 wildcard receives, 0 probes, 3866 collective records, 18 communicators",2-buffering@observed=1,0,B < 116,07216fc
+ci_s_3d_2x1x2_modes_v1-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2306 sends, 2306 receives, 980 wildcard receives, 0 probes, 3866 collective records, 18 communicators",2-buffering@observed=1,0,B < 116,07216fc
+ci_s_3d_2x2x1_modes_v0-1,4,0,6,1,degraded:order-not-judged,"trace: 4 ranks, 5906 sends, 5906 receives, 1910 wildcard receives, 0 probes, 4976 collective records, 17 communicators",2-buffering@observed=1,0,B < 40,07216fc
+ci_s_3d_2x2x1_modes_v1-1,4,0,6,1,degraded:order-not-judged,"trace: 4 ranks, 5906 sends, 5906 receives, 1910 wildcard receives, 0 probes, 4976 collective records, 17 communicators",2-buffering@observed=1,0,B < 40,07216fc
+ci_s_3d_ilu0-1,4,0,24,1,degraded:order-not-judged,"trace: 4 ranks, 24037 sends, 24037 receives, 12100 wildcard receives, 0 probes, 32512 collective records, 18 communicators",2-buffering@observed=1,0,B < 12,07216fc
+ci_s_3d_ilu0_metis-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 18 communicators",,0,,07216fc
+ci_s_3d_ilu0_usersup-1,4,0,6,1,degraded:order-not-judged,"trace: 4 ranks, 4799 sends, 4799 receives, 1870 wildcard receives, 0 probes, 10568 collective records, 18 communicators",2-buffering@observed=1,0,B < 24,07216fc
+ci_s_3d_ilu0_usersup_v1-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 1730 sends, 1730 receives, 748 wildcard receives, 0 probes, 5276 collective records, 18 communicators",2-buffering@observed=1,0,B < 24,07216fc
+ci_s_3d_ilu0_v1-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 18 communicators",,0,,07216fc
+ci_s_3d_invalid_input-1,4,0,2,1,degraded:order-not-judged,"trace: 4 ranks, 841 sends, 841 receives, 392 wildcard receives, 0 probes, 1944 collective records, 18 communicators",2-buffering@observed=1,0,B < 116,07216fc
+ci_s_3d_solveonly-1,4,0,8,1,complete,"trace: 4 ranks, 4862 sends, 4862 receives, 4840 wildcard receives, 0 probes, 16219 collective records, 18 communicators",2-buffering@observed=1,0,B < 20,07216fc
+ci_z_2d_2x2_modes-1,4,0,6,1,degraded:order-not-judged,"trace: 4 ranks, 5691 sends, 5691 receives, 1910 wildcard receives, 0 probes, 4528 collective records, 10 communicators",2-buffering@observed=1,0,B < 160,07216fc
+ci_z_2d_2x3_modes-1,6,0,8,1,degraded:order-not-judged,"trace: 6 ranks, 9222 sends, 9222 receives, 2745 wildcard receives, 0 probes, 5868 collective records, 13 communicators",1b@L1=2368 1f@L1=1299 2-buffering@observed=1,3667,B < 496,07216fc
+ci_z_2d_3x1_modes-1,3,0,5,1,complete,"trace: 3 ranks, 4484 sends, 4484 receives, 1790 wildcard receives, 0 probes, 4251 collective records, 9 communicators",1f@L1=1608 2-buffering@observed=1,1608,B < 496,07216fc
+ci_z_2d_cg20-1,6,0,4,1,degraded:order-not-judged,"trace: 6 ranks, 4520 sends, 4520 receives, 990 wildcard receives, 0 probes, 2748 collective records, 13 communicators",1b@L1=586 1f@L1=350 2-buffering@observed=1,936,B < 288,07216fc
+ci_z_2d_diaginv-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 24 collective records, 10 communicators",,0,,07216fc
+ci_z_2d_hwpm-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 24 collective records, 10 communicators",,0,,07216fc
+ci_z_2d_ilu0-1,4,0,50,1,degraded:order-not-judged,"trace: 4 ranks, 58080 sends, 58080 receives, 24200 wildcard receives, 0 probes, 42740 collective records, 10 communicators",2-buffering@observed=1,0,B < 48,07216fc
+ci_z_2d_ilu0_mmd-1,4,0,36,1,degraded:order-not-judged,"trace: 4 ranks, 36548 sends, 36548 receives, 14770 wildcard receives, 0 probes, 38352 collective records, 10 communicators",2-buffering@observed=1,0,B < 48,07216fc
+ci_z_2d_ilu0_usersup-1,4,0,7,1,degraded:order-not-judged,"trace: 4 ranks, 5984 sends, 5984 receives, 2632 wildcard receives, 0 probes, 9800 collective records, 10 communicators",2-buffering@observed=1,0,B < 96,07216fc
+ci_z_2d_invalid_input-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2045 sends, 2045 receives, 764 wildcard receives, 0 probes, 2258 collective records, 10 communicators",2-buffering@observed=1,0,B < 160,07216fc
+ci_z_2d_mc64-1,4,0,5,1,degraded:order-not-judged,"trace: 4 ranks, 5230 sends, 5230 receives, 1740 wildcard receives, 0 probes, 4260 collective records, 10 communicators",2-buffering@observed=1,0,B < 192,07216fc
+ci_z_2d_parsymbfact-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 24 collective records, 10 communicators",,0,,07216fc
+ci_z_3d_1x1x2_modes_v0-1,2,0,1,0,complete,"trace: 2 ranks, 56 sends, 56 receives, 0 wildcard receives, 0 probes, 2455 collective records, 13 communicators",,0,,07216fc
+ci_z_3d_1x1x2_modes_v1-1,2,0,1,0,complete,"trace: 2 ranks, 56 sends, 56 receives, 0 wildcard receives, 0 probes, 2455 collective records, 13 communicators",,0,,07216fc
+ci_z_3d_1x1x4_modes_v0-1,4,0,1,0,complete,"trace: 4 ranks, 264 sends, 264 receives, 0 wildcard receives, 0 probes, 3063 collective records, 21 communicators",,0,,07216fc
+ci_z_3d_1x1x4_modes_v1-1,4,0,1,0,complete,"trace: 4 ranks, 264 sends, 264 receives, 0 wildcard receives, 0 probes, 3063 collective records, 21 communicators",,0,,07216fc
+ci_z_3d_1x2x2_modes_v0-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2276 sends, 2276 receives, 980 wildcard receives, 0 probes, 4002 collective records, 18 communicators",2-buffering@observed=1,0,B < 416,07216fc
+ci_z_3d_1x2x2_modes_v1-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2276 sends, 2276 receives, 980 wildcard receives, 0 probes, 4002 collective records, 18 communicators",2-buffering@observed=1,0,B < 448,07216fc
+ci_z_3d_2x1x2_modes_v0-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2306 sends, 2306 receives, 980 wildcard receives, 0 probes, 3866 collective records, 18 communicators",2-buffering@observed=1,0,B < 464,07216fc
+ci_z_3d_2x1x2_modes_v1-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2306 sends, 2306 receives, 980 wildcard receives, 0 probes, 3866 collective records, 18 communicators",2-buffering@observed=1,0,B < 368,07216fc
+ci_z_3d_2x2x1_modes_v0-1,4,0,6,1,degraded:order-not-judged,"trace: 4 ranks, 5906 sends, 5906 receives, 1910 wildcard receives, 0 probes, 4976 collective records, 17 communicators",2-buffering@observed=1,0,B < 160,07216fc
+ci_z_3d_2x2x1_modes_v1-1,4,0,6,1,degraded:order-not-judged,"trace: 4 ranks, 5906 sends, 5906 receives, 1910 wildcard receives, 0 probes, 4976 collective records, 17 communicators",2-buffering@observed=1,0,B < 160,07216fc
+ci_z_3d_cg20-1,4,0,2,1,degraded:order-not-judged,"trace: 4 ranks, 913 sends, 913 receives, 370 wildcard receives, 0 probes, 2120 collective records, 18 communicators",2-buffering@observed=1,0,B < 288,07216fc
+ci_z_3d_diaginv-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 18 communicators",,0,,07216fc
+ci_z_3d_ilu0-1,4,0,25,1,degraded:order-not-judged,"trace: 4 ranks, 24037 sends, 24037 receives, 12100 wildcard receives, 0 probes, 32512 collective records, 18 communicators",2-buffering@observed=1,0,B < 48,07216fc
+ci_z_3d_ilu0_metis-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 18 communicators",,0,,07216fc
+ci_z_3d_ilu0_usersup-1,4,0,6,1,degraded:order-not-judged,"trace: 4 ranks, 4799 sends, 4799 receives, 1870 wildcard receives, 0 probes, 10568 collective records, 18 communicators",2-buffering@observed=1,0,B < 96,07216fc
+ci_z_3d_ilu0_usersup_v1-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 1730 sends, 1730 receives, 748 wildcard receives, 0 probes, 5276 collective records, 18 communicators",2-buffering@observed=1,0,B < 96,07216fc
+ci_z_3d_ilu0_v1-1,4,77,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 18 communicators",,0,,07216fc
+ci_z_3d_invalid_input-1,4,0,2,1,degraded:order-not-judged,"trace: 4 ranks, 841 sends, 841 receives, 392 wildcard receives, 0 probes, 1944 collective records, 18 communicators",2-buffering@observed=1,0,B < 464,07216fc
+ci_z_3d_mc64-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2053 sends, 2053 receives, 860 wildcard receives, 0 probes, 3602 collective records, 18 communicators",2-buffering@observed=1,0,B < 512,07216fc
+ci_z_3d_solveonly-1,4,0,8,1,complete,"trace: 4 ranks, 4862 sends, 4862 receives, 4840 wildcard receives, 0 probes, 16219 collective records, 18 communicators",2-buffering@observed=1,0,B < 80,07216fc
+pddrive-1,4,0,7,1,degraded:order-not-judged,"trace: 4 ranks, 6634 sends, 6634 receives, 1524 wildcard receives, 0 probes, 10212 collective records, 10 communicators",2-buffering@observed=1,0,B < 32,07216fc
+pddrive1-1,4,0,15,1,degraded:order-not-judged,"trace: 4 ranks, 17778 sends, 17778 receives, 12192 wildcard receives, 0 probes, 10508 collective records, 10 communicators",2-buffering@observed=1,0,B < 64,07216fc
+pddrive2-1,4,0,17,1,degraded:order-not-judged,"trace: 4 ranks, 16801 sends, 16801 receives, 6228 wildcard receives, 0 probes, 20740 collective records, 10 communicators",2-buffering@observed=1,0,B < 32,07216fc
+pddrive3-1,4,0,14,1,degraded:order-not-judged,"trace: 4 ranks, 16440 sends, 16440 receives, 6096 wildcard receives, 0 probes, 10396 collective records, 10 communicators",2-buffering@observed=1,0,B < 32,07216fc
+pdtest_1x2_1_2_8_20_SP-1,2,0,14,1,degraded:order-not-judged,"trace: 2 ranks, 11028 sends, 11028 receives, 5320 wildcard receives, 0 probes, 25976 collective records, 7 communicators",2-buffering@observed=1,0,B < 72,07216fc
+pdtest_1x2_3_2_8_20_SP-1,2,0,18,1,degraded:order-not-judged,"trace: 2 ranks, 17076 sends, 17076 receives, 10640 wildcard receives, 0 probes, 26536 collective records, 7 communicators",2-buffering@observed=1,0,B < 184,07216fc
+pdtest_1x3_1_2_8_20_SP-1,3,0,23,1,degraded:order-not-judged,"trace: 3 ranks, 20786 sends, 20786 receives, 9884 wildcard receives, 0 probes, 35268 collective records, 9 communicators",1f@L1=8307 2-buffering@observed=1,8307,B < 80,07216fc
+pdtest_1x3_3_2_8_20_SP-1,3,0,30,1,degraded:order-not-judged,"trace: 3 ranks, 32518 sends, 32518 receives, 19768 wildcard receives, 0 probes, 36108 collective records, 9 communicators",1f@L1=17932 2-buffering@observed=1,17932,B < 208,07216fc
+pdtest_2x1_1_2_8_20_SP-1,2,0,15,1,complete,"trace: 2 ranks, 13548 sends, 13548 receives, 5320 wildcard receives, 0 probes, 24808 collective records, 7 communicators",2-buffering@observed=1,0,B < 72,07216fc
+pdtest_2x1_3_2_8_20_SP-1,2,0,19,1,complete,"trace: 2 ranks, 19596 sends, 19596 receives, 10640 wildcard receives, 0 probes, 25368 collective records, 7 communicators",2-buffering@observed=1,0,B < 184,07216fc
+pdtest_2x2_1_2_8_20_SP-1,4,0,31,1,degraded:order-not-judged,"trace: 4 ranks, 34630 sends, 34630 receives, 10640 wildcard receives, 0 probes, 34832 collective records, 10 communicators",2-buffering@observed=1,0,B < 48,07216fc
+pdtest_2x2_3_2_8_20_SP-1,4,0,39,1,degraded:order-not-judged,"trace: 4 ranks, 47678 sends, 47678 receives, 21280 wildcard receives, 0 probes, 35952 collective records, 10 communicators",2-buffering@observed=1,0,B < 112,07216fc
+pdtest_2x3_1_2_8_20_SP-1,6,0,45,1,degraded:order-not-judged,"trace: 6 ranks, 56995 sends, 56995 receives, 15747 wildcard receives, 0 probes, 44892 collective records, 13 communicators",1b@L1=14080 1f@L1=7408 2-buffering@observed=1,21488,B < 80,07216fc
+pdtest_2x3_3_2_8_20_SP-1,6,0,60,1,degraded:order-not-judged,"trace: 6 ranks, 78800 sends, 78800 receives, 30408 wildcard receives, 0 probes, 46536 collective records, 13 communicators",1b@L1=27398 1f@L1=14382 2-buffering@observed=1,41780,B < 184,07216fc
+pdtest_5x1_1_2_8_20_SP-1,5,0,43,1,complete,"trace: 5 ranks, 50538 sends, 50538 receives, 14728 wildcard receives, 0 probes, 49180 collective records, 13 communicators",1f@L1=29386 2-buffering@observed=1,29386,B < 176,07216fc
+pdtest_5x1_3_2_8_20_SP-1,5,0,56,1,complete,"trace: 5 ranks, 70530 sends, 70530 receives, 29456 wildcard receives, 0 probes, 50580 collective records, 13 communicators",1f@L1=56368 2-buffering@observed=1,56368,B < 208,07216fc
+pdtest_5x2_1_2_8_20_SP-1,10,0,84,1,degraded:order-not-judged,"trace: 10 ranks, 114280 sends, 114280 receives, 20048 wildcard receives, 0 probes, 61400 collective records, 19 communicators",1b@L1=14558 1f@L1=19693 2-buffering@observed=1,34251,B < 176,07216fc
+pdtest_5x2_3_2_8_20_SP-1,10,0,108,1,degraded:order-not-judged,"trace: 10 ranks, 155810 sends, 155810 receives, 42244 wildcard receives, 0 probes, 64380 collective records, 19 communicators",1b@L1=33858 1f@L1=44481 2-buffering@observed=1,78339,B < 208,07216fc
+pdtest_5x3_1_2_8_20_SP-1,15,0,118,1,degraded:order-not-judged,"trace: 15 ranks, 165874 sends, 165874 receives, 24612 wildcard receives, 0 probes, 73620 collective records, 25 communicators",1b@L1=26644 1f@L1=23038 2-buffering@observed=1,49682,B < 176,07216fc
+pdtest_5x3_3_2_8_20_SP-1,15,0,150,124,,,,0,,07216fc
+psdrive1-1,4,0,16,1,degraded:order-not-judged,"trace: 4 ranks, 17778 sends, 17778 receives, 12192 wildcard receives, 0 probes, 10508 collective records, 10 communicators",2-buffering@observed=1,0,B < 32,07216fc
+psdrive2-1,4,0,16,1,degraded:order-not-judged,"trace: 4 ranks, 16801 sends, 16801 receives, 6228 wildcard receives, 0 probes, 20740 collective records, 10 communicators",2-buffering@observed=1,0,B < 16,07216fc
+psdrive3-1,4,0,14,1,degraded:order-not-judged,"trace: 4 ranks, 16440 sends, 16440 receives, 6096 wildcard receives, 0 probes, 10396 collective records, 10 communicators",2-buffering@observed=1,0,B < 16,07216fc
+pzdrive1-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 3101 sends, 3101 receives, 1846 wildcard receives, 0 probes, 1460 collective records, 10 communicators",2-buffering@observed=1,0,B < 176,07216fc
+pzdrive2-1,4,0,3,1,degraded:order-not-judged,"trace: 4 ranks, 2156 sends, 2156 receives, 834 wildcard receives, 0 probes, 2126 collective records, 10 communicators",2-buffering@observed=1,0,B < 80,07216fc
+pzdrive3-1,4,0,2,1,degraded:order-not-judged,"trace: 4 ranks, 1945 sends, 1945 receives, 710 wildcard receives, 0 probes, 1252 collective records, 10 communicators",2-buffering@observed=1,0,B < 80,07216fc
+singular_structural-2d-1,2,0,1,0,complete,"trace: 2 ranks, 14 sends, 14 receives, 0 wildcard receives, 0 probes, 65 collective records, 7 communicators",,0,,07216fc
+singular_zero-row-2d-1,2,0,1,0,complete,"trace: 2 ranks, 12 sends, 12 receives, 0 wildcard receives, 0 probes, 28 collective records, 7 communicators",,0,,07216fc
