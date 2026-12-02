@@ -1,0 +1,26 @@
+subject,label,config,control,version,traces,k,predicted_sites,reported_sites,reported_without_site,bug_site_reported,bug_site_rank,reported_sites_err,bug_site_reported_err,commit
+dlaf,DLA-Future copy,2x1-offset-1thread,True,fixed,40,20,1,1,1,False,,0,False,8639820
+dlaf,DLA-Future copy,2x1-offset-1thread,True,plain,40,20,1,1,1,False,,0,False,8639820
+dlaf,DLA-Future copy,2x1-offset-jitter,False,fixed,40,20,1,1,1,False,,0,False,8639820
+dlaf,DLA-Future copy,2x1-offset-jitter,False,plain,40,20,2,2,1,True,2,0,False,8639820
+dlaf,DLA-Future copy,2x2-offset-jitter,True,fixed,40,20,1,1,1,False,,0,False,8639820
+dlaf,DLA-Future copy,2x2-offset-jitter,True,plain,40,20,1,1,1,False,,0,False,8639820
+dlaf,DLA-Future copy,3x2-offset-jitter,False,fixed,40,20,1,1,1,False,,0,False,8639820
+dlaf,DLA-Future copy,3x2-offset-jitter,False,plain,40,20,2,2,1,True,2,0,False,8639820
+dlaf,DLA-Future copy,4x1-offset-jitter,False,fixed,40,20,1,1,1,False,,0,False,8639820
+dlaf,DLA-Future copy,4x1-offset-jitter,False,plain,40,20,2,2,1,True,2,0,False,8639820
+parsec,PaRSEC reshape,vp1-mt,True,fixed,40,20,0,0,0,False,,0,False,8639820
+parsec,PaRSEC reshape,vp1-mt,True,plain,40,20,0,0,0,False,,0,False,8639820
+parsec,PaRSEC reshape,vp2-mt,False,fixed,40,20,0,0,0,False,,0,False,8639820
+parsec,PaRSEC reshape,vp2-mt,False,plain,40,20,1,1,0,True,1,0,False,8639820
+parsec,PaRSEC reshape,vp2-mt-4ranks,False,fixed,40,20,0,0,0,False,,0,False,8639820
+parsec,PaRSEC reshape,vp2-mt-4ranks,False,plain,40,20,1,1,0,True,1,0,False,8639820
+parsec,PaRSEC reshape,vp2-serialized,True,fixed,40,20,0,0,0,False,,0,False,8639820
+parsec,PaRSEC reshape,vp2-serialized,True,plain,40,20,0,0,0,False,,0,False,8639820
+slate,SLATE CALU,mt9-2x2,True,plain,40,20,0,0,0,False,,0,False,8639820
+slate,SLATE CALU,partial-2x2,True,plain,40,20,0,0,0,False,,0,False,8639820
+slate,SLATE CALU,square-2x2,True,plain,40,20,0,0,0,False,,0,False,8639820
+slate,SLATE CALU,wide-2x2,False,fixed,40,20,0,0,0,False,,0,False,8639820
+slate,SLATE CALU,wide-2x2,False,plain,40,20,2,2,0,True,1,0,False,8639820
+slate,SLATE CALU,wide-4x1,False,fixed,40,20,0,0,0,False,,0,False,8639820
+slate,SLATE CALU,wide-4x1,False,plain,40,20,2,2,0,True,1,0,False,8639820

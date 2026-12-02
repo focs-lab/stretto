@@ -896,6 +896,23 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   on 1 280 bug traces and 200 532 on 1 120 fix traces, all confirmed with the same horizon, and
   none of 1 159 fast rejections accepted. SuperLU_DIST's `mhd3200b` traces do not finish in 2 h;
   there the 81 steals counted as the bug are confirmed alone (`--bug-only`).
+- **What a user sees without knowing the bug** (3 Dec, a declared addition after the campaign;
+  [protocol README](../experiments/protocol/README.md), "What a user sees, and a triage rule";
+  `experiments/results/triage/`). Every kept trace analysed again gives its row's report. The
+  reports do not tell a bug from its fix by site: a median of 3 sites with predicted findings per
+  trace on both versions, the bug's site in every bug trace and the bug's function in 840 of 1 120
+  fix traces. The 680 fix traces "with alternatives of the bug's class elsewhere" (tab:cost) have
+  them in the bug's own function, at the call the fix left in place (tags, order or barrier
+  changed); 600 also elsewhere. Nine of the eleven bugs are named by warnings; only Cabana's (1d at
+  L1+SP) and LAMMPS's (observed 2-buffering) by error classes; SuperLU_DIST's observed buffering
+  dependence sets exit status 1 on both versions. A triage rule declared before computing it (a
+  site with predicted findings in half of the traces, one replay each) finds the bug's site in 28
+  of 28 configurations but reports 83 sites on the 28 fixes; over error classes only it finds
+  Cabana alone. Telling them apart takes the replays: 7 094 of 7 099 earlier replays of non-bug
+  alternatives (HYPRE, deal.II, SuperLU_DIST, both versions) ran like their controls, but at the
+  bug's site the bug's alternatives can be few (40 of 19 393 on `mhd3200b`). Thread bugs separate
+  cleanly: receive alternatives only where the bug can strike. One table of all bugs, how found and
+  replay verdicts with reasons: `experiments/results/evidence/evidence.csv`.
 
 ## Not yet traced
 

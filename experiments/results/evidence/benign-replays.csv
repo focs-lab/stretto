@@ -1,0 +1,10 @@
+subject,version,file,kinds,replays,like_control,other,rows_commit,commit
+hypre,2.10.1,experiments/results/hypre/predict.csv,same,260,260,0,415a6ed,7786211
+hypre,2.11.0 (fix),experiments/results/hypre/predict-2.11.0.csv,same,260,260,0,415a6ed,7786211
+hypre3,3.2.0,experiments/results/hypre3/predict.csv,same+other,1120,1120,0,415a6ed,7786211
+hypre3,3.2.0 with the fix,experiments/results/hypre3/predict-fix.csv,same+other,1120,1120,0,415a6ed,7786211
+petsc,3.2.0 under PETSc ex2,experiments/results/petsc/predict.csv,cross-tag+same,480,480,0,77deb1b,7786211
+dealii,9.3.0-rc1,experiments/results/dealii/predict-9.3.0-rc1.csv,same,1919,1914,5,415a6ed-dirty,7786211
+dealii,9.3.0 (fix),experiments/results/dealii/predict-9.3.0.csv,same,1920,1920,0,415a6ed-dirty,7786211
+superlu3d,"9f7c819 with the barrier, MPICH",experiments/results/superlu3d/tags-9f7c819-barrier-mpich-blk8x10-2x3x1.csv,tag,10,10,0,2266720,7786211
+superlu3d,"9f7c819 with the barrier, Open MPI",experiments/results/superlu3d/tags-9f7c819-barrier-openmpi-blk8x10-2x3x1.csv,tag,10,10,0,2266720,7786211
