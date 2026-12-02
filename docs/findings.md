@@ -766,7 +766,10 @@ count with a blocking `MPI_Send` before receiving (five routines), the code LAMM
 `MPI_Isend` in 2017, and `RCB::compute` has LAMMPS's RCB shape: **a real bug**, latent at default
 eager limits. Untraced at 0 eager bytes: 15 of 15 runs of five examples hang at start-up, every
 rank in `MPI_Send` at irregular.cpp:330 (gdb); with a 36-line fix 15 of 15 pass, output unchanged
-at the defaults. Report drafted, not sent. Evidence: [experiments/sparta](../experiments/sparta/README.md).
+at the defaults. Report drafted, not sent. Evidence: [experiments/sparta](../experiments/sparta/README.md). SPPARKS fb933dd (8 inputs) and LIGGGHTS-PUBLIC 3d5c00f (22 tutorials, dumps left out)
+were scanned the same day, not blind for this shape (a `grep` had shown it in their
+`irregular.cpp`): no receive from any source in any trace, no finding; the same count exchange is
+there by reading, in code their examples do not reach (not confirmed).
 
 **PETSc 9a50b67 (main, 2 Dec)**: a sample of its own harness (AO, IS utilities, SF, sys and PC
 tests and 120 of the 832 Mat tests), 639 traced `mpiexec` calls, 291 on several ranks analysed;

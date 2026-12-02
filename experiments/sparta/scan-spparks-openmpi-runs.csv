@@ -1,0 +1,9 @@
+run,np,rc,trace_mb,report_rc,status,summary,findings,alternatives,buffering,commit
+erbium-erbium-np4-1,4,0,3,0,complete,"trace: 4 ranks, 4936 sends, 4936 receives, 0 wildcard receives, 0 probes, 1360 collective records, 5 communicators",,0,,5a3b040-dirty
+ising-ising-np4-1,4,0,4,0,complete,"trace: 4 ranks, 6666 sends, 6666 receives, 0 wildcard receives, 0 probes, 564 collective records, 5 communicators",,0,,5a3b040-dirty
+membrane-membrane-np4-1,4,0,11,0,complete,"trace: 4 ranks, 21342 sends, 21342 receives, 0 wildcard receives, 0 probes, 1560 collective records, 5 communicators",,0,,5a3b040-dirty
+potts-potts-np4-1,4,0,444,size,,,,0,,5a3b040-dirty
+potts_grad-potts_temp_grad-np4-1,4,1,1,0,complete,"trace: 4 ranks, 16 sends, 16 receives, 0 wildcard receives, 0 probes, 256 collective records, 5 communicators",,0,,5a3b040-dirty
+potts_grad-potts_temp_grad.periodic_x.off-np4-1,4,1,1,0,complete,"trace: 4 ranks, 16 sends, 16 receives, 0 wildcard receives, 0 probes, 360 collective records, 5 communicators",,0,,5a3b040-dirty
+thin_film_growth-thin_film.no.schwoebel-np4-1,4,1,1,0,complete,"trace: 4 ranks, 48 sends, 48 receives, 0 wildcard receives, 0 probes, 572 collective records, 5 communicators",,0,,5a3b040-dirty
+thin_film_growth-thin_film.yes.schwoebel-np4-1,4,1,1,0,complete,"trace: 4 ranks, 64 sends, 64 receives, 0 wildcard receives, 0 probes, 688 collective records, 5 communicators",,0,,5a3b040-dirty

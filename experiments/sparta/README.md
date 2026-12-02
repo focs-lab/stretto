@@ -74,6 +74,29 @@ identical to the plain build's.
 
 A report is drafted (outside this repository), not sent.
 
+## SPPARKS and LIGGGHTS: scans (not blind for the count exchange)
+
+**Not blind.** While SPARTA's verdict was being written (4 Dec, 04:2x +08), a `grep` for the same
+shape also printed the count exchanges of SPPARKS (`src/irregular.cpp:186` send, `:197` receive)
+and LIGGGHTS (`src/irregular.cpp:378`/`:389`, `:599`/`:610`): blocking `MPI_Send` of counts before
+`MPI_Recv(MPI_ANY_SOURCE)`, as in SPARTA. Both scans had started; their results below are
+reported as they came, without a separate pre-registration.
+
+**What ran** (`scan.sh`, 4 ranks, 1 run each, 180-second limit, analyses 600 s): SPPARKS's 8
+inputs that ship a log of a run on 4 processes; LIGGGHTS's 22 inputs of
+`examples/LIGGGHTS/Tutorials_public`, with their dump commands left out (`NODUMPS=1`: a first pass
+as shipped stopped 17 of 22 at `dump ... vtk`, which the build without VTK lacks). Tables:
+[scan-spparks-openmpi-runs.csv](scan-spparks-openmpi-runs.csv),
+[scan-liggghts-openmpi-runs.csv](scan-liggghts-openmpi-runs.csv) and their `-sites.csv`.
+
+**Results.** SPPARKS: 4 of 8 exit 0 (4 stop with errors of their own); no trace has a receive
+from any source, no finding. LIGGGHTS: 16 of 22 exit 0 (5 errors of their own, 1 stopped by the
+limit); no trace has a receive from any source either, so the count exchanges above are never
+reached by these inputs; the only observed findings are in the runs that stopped with an error
+or by the limit (`2-blocked`, `1c`, one `2-buffering` of a run that aborted). So no bug is shown
+in either; by reading, both carry SPARTA's (and pre-2017 LAMMPS's) unsafe count exchange, in
+code the shipped examples do not reach (named in report 20's notes, not confirmed).
+
 ## Files
 
 `build.sh` (the three codes, `VARIANT`/`PATCH` for patched copies), `scan.sh` (`CODE`,
