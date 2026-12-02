@@ -23,6 +23,7 @@ Updated with every finding.
 | **Quantum ESPRESSO develop `elph_prt`, tags independent of spin** | ionode's receives take the other spin's data (LSDA, npool >= 3); wrong printed table | new, Oct 2026 | E5h, `experiments/qeelph` | report drafted |
 | **Zoltan (Trilinos 6c620af) `Zoltan_Comm_Exchange_Sizes`, RCB/RIB binary exchanges: blocking sends before receives** | the observed run deadlocks without buffering (4-byte sizes, reductions up to 72 B); with Open MPI's eager limit forced to 0 payload bytes 30 of 30 runs of six suite inputs hang, 0 of 70 with the fix | new, Dec 2026, blind scan (observed `2-buffering` in 258 of 293 calls), latent at default eager limits | `experiments/zoltan` | report drafted |
 | **LAMMPS develop 298d749 `RCB::compute` (rcb.cpp:519-524, :577-580, and `compute_old`): each rank's blocking `MPI_Send` of its count to its partner before its receive** | the observed run deadlocks without buffering (4-byte counts); with Open MPI's eager limit forced to 0 payload bytes 25 of 25 runs of five shipped examples (`balance`, `grid`) hang, every rank in `MPI_Send` at :519; 0 of 25 with the fix, output unchanged | new, Dec 2026, blind scan (observed `2-buffering` in every traced RCB run), latent at default eager limits; same class as LAMMPS's own 2017 `Irregular` fix | `experiments/lammps-suite` | report drafted |
+| **StarPU e736b00 (and master 105c052) StarPU-MPI `_starpu_mpi_mpi_handle_request_termination` (starpu_mpi_mpi.c:952): the communication thread waits (`MPI_Wait`) for a send's envelope once its data completed** | when the MPI buffers the data but not the 32-byte envelope, the communication threads wait for each other's envelopes and every rank hangs; with Open MPI's eager limit at 16 or 24 payload bytes 20 of 20 runs of the shipped `early_request` hang (all four ranks in that `MPI_Wait`), 0 of 40 with the fix, 0 at 0 bytes and at the defaults | new, Dec 2026, observed `2-buffering` of the 2 Nov blind scan, wrongly called a false alarm then, kept by the poll fix of 3 Dec; latent at default eager limits | `experiments/starpu`, `experiments/poll-recheck` | report drafted |
 | PETSc 3.26, `-pc_hypre_parasails_nlevels` ignored without `_thresh` | option handling (not a race); found while reproducing HYPRE 3.2.0 | by reading | none needed (deterministic) | report drafted |
 
 The four drafted reports were reproduced on 29 Oct 2026 from their text alone, on the then
@@ -645,8 +646,11 @@ matching's deadlock without buffering) rather than a prediction: with an MPI lac
 the other ranks `MPI_Send` their output to rank 0 there; the test passes on eager buffering and
 hangs without it. Untraced at the minimal eager limit: 39 of 40 plain runs hang (the 40th stopped by hand) and 40 of 40 patched runs pass, 20 per cell, as shipped and with the workers' sends; at the defaults 40 of 40 of either pass; a 2-line fix; report
 drafted, not sent, its reproduction block 3 of 3 hangs and 3 of 3 passes patched from a fresh
-clone. The other observed `2-buffering` reports are false alarms at a polling loop (tool limits,
-above). Forced replays inconclusive (StarPU's startup lock order). Evidence:
+clone. The other observed `2-buffering` reports were called false alarms at a polling loop
+(tool limits, above); corrected on 4 Dec: those of `early_request` are a real bug of StarPU-MPI
+(the communication thread's `MPI_Wait` on an envelope, table above), hanging untraced at eager
+limits of 16 and 24 bytes, which the check at 0 bytes missed. Forced replays inconclusive
+(StarPU's startup lock order). Evidence:
 [experiments/starpu](../experiments/starpu/README.md).
 
 **DOLFINx a7b1840 (main on 25 Oct)**, the lead of 29 Oct (below, "Not yet traced"), 1 Dec: its
