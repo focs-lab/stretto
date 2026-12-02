@@ -4014,7 +4014,12 @@ Uintah's nightly tests (12 concurrent collective pairs per trace before, 0 after
 | DOLFINx | 120 | 120 | 104 |
 | AMReX | 954 | 954 | 936 |
 | Zoltan | 293 | 293 | 292 |
-| all | 4078 | 4075 | 3788 |
+| MUMPS | 54 | 54 | 54 |
+| KaHIP/ParHIP | 86 | 86 | 86 |
+| hypre | 862 | 862 | 861 |
+| SuperLU_DIST | 147 | 147 | 145 |
+| LAMMPS | 303 | 303 | 280 |
+| all | 5530 | 5527 | 5214 |
 
 *with a trace*: the runs but the calls killed before their trace was complete (Athena++'s three over 1.5 GB);
 *analysed*: complete or degraded analyses.

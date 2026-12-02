@@ -5787,7 +5787,10 @@ def atomics() -> str:
 
 
 SCANS = (("ga", "Global Arrays"), ("smilei", "Smilei"), ("athena", "Athena++"), ("madness", "MADNESS"), ("starpu", "StarPU-MPI"),
-         ("dolfinx", "DOLFINx"), ("amrex", "AMReX"), ("zoltan", "Zoltan"))
+         ("dolfinx", "DOLFINx"), ("amrex", "AMReX"), ("zoltan", "Zoltan"), ("mumps", "MUMPS"), ("parhip", "KaHIP/ParHIP"),
+         ("hypre-suite", "hypre"), ("superlu-suite", "SuperLU_DIST"), ("lammps-suite", "LAMMPS"))
+# LAMMPS's shipped examples that balance by RCB (the others are the controls of experiments/lammps-suite/eager.sh)
+LAMMPS_RCB = ("balance-balance", "balance-balance.bond.fast", "balance-balance.neigh.rcb", "grid-grid.2d", "grid-grid.3d")
 # the fixes of the deterministic hangs the scans' observed findings located (each case's README)
 SCAN_FIXES = (("ga", "nbtest-progress.patch"), ("smilei", "envelope-gil.patch"), ("starpu", "large-set-dump.patch"))
 
@@ -5806,6 +5809,7 @@ def scans() -> str:
         out.append(f"| {label} | {len(rs)} | {len(traced)} | {len(analysed)} |")
         tot["runs"] += len(rs); tot["traces"] += len(traced); tot["analysed"] += len(analysed)
     out.append(f"| all | {tot['runs']} | {tot['traces']} | {tot['analysed']} |")
+    num("nScanProjects", sum(1 for d, _ in SCANS if glob.glob(os.path.join(ROOT, "experiments", d, "scan-*-runs.csv"))))
     num("nScanRuns", tot["runs"])
     num("nScanTraces", tot["traces"])
     num("nScanAnalysed", tot["analysed"])
@@ -5835,6 +5839,23 @@ def scans() -> str:
     zs = rows(os.path.join(ROOT, "experiments", "zoltan", "scan-openmpi-runs.csv"))
     num("nScanZoltanBuffering", sum(1 for r in zs if "2-buffering" in (r.get("classes") or "")))
     num("nScanZoltanCalls", len(zs))
+    # LAMMPS's RCB sends that need buffering, the same way (experiments/lammps-suite/eager.sh)
+    lr = rows(os.path.join(ROOT, "experiments", "lammps-suite", "eager-openmpi.csv"))
+    def lc(variant, eager, rcb, result=None):
+        return sum(1 for r in lr if r["variant"] == variant and r["eager"] == eager and (r["case"] in LAMMPS_RCB) == rcb
+                   and (result is None or r["result"] == result))
+    num("nScanLammpsZeroHang", lc("plain", "0", True, "hang")); num("nScanLammpsZeroRuns", lc("plain", "0", True))
+    num("nScanLammpsOtherPass", lc("plain", "0", False, "pass")); num("nScanLammpsOtherRuns", lc("plain", "0", False))
+    num("nScanLammpsFixPass", lc("fix", "0", True, "pass")); num("nScanLammpsFixRuns", lc("fix", "0", True))
+    num("nScanLammpsRcbExamples", len({r["case"] for r in lr if r["case"] in LAMMPS_RCB}))
+    same = rows(os.path.join(ROOT, "experiments", "lammps-suite", "same-answers-openmpi.csv"))
+    num("nScanLammpsSame", sum(1 for r in same if r["identical"] == "yes")); num("nScanLammpsSameRuns", len(same))
+    with open(os.path.join(ROOT, "experiments", "lammps-suite", "fix-rcb.patch")) as fh:
+        num("nScanLammpsFixLines", sum(1 for line in fh if line.startswith("+") and not line.startswith("+++")))
+    ls_ = rows(os.path.join(ROOT, "experiments", "lammps-suite", "scan-openmpi-runs.csv"))
+    # the RCB cycle needs buffering below 4 bytes; the other runs with the class were cut by the time limit (README, L4)
+    num("nScanLammpsBuffering", sum(1 for r in ls_ if "2-buffering" in r["findings"] and r["buffering"] == "B < 4"))
+    num("nScanLammpsRuns", len(ls_))
     out += ["", "*with a trace*: the runs but the calls killed before their trace was complete (Athena++'s three over 1.5 GB);",
             "*analysed*: complete or degraded analyses.", "",
             f"Global Arrays' forced replays of the steals: {len(passed)} of {len(ga)} finished with every pin matched beside a "
