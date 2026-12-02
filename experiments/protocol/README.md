@@ -632,6 +632,68 @@ it on the bug and the fix, and the forced replays' verdicts with the reason of e
 not confirm. The new MPI bugs' entries say only "new, Oct 2026"; how they were first seen is not
 recorded in the repository.
 
+## Forced replays on the fixes (declared addition, 3 Dec 2026; stated before any replay ran)
+
+The campaign replays only the alternatives its classifiers name on the versions with the bug
+(Section 6), so it does not show that a forced replay tells a bug from its fix. This addition
+replays the fixed versions' own leads with the campaign's harness. Everything in this paragraph
+and in [`fixreplays.py`](fixreplays.py)'s docstring was committed before the first replay.
+
+- **Which alternatives.** For every main configuration of a fixed version (the eleven MPI bugs):
+  for each site the triage rule T reports on the fix (`results/triage/sites.csv`), the first
+  alternative with pins at that site, in run order and then in the report's order; and up to 10
+  distinct alternatives (by their pins) of the bug's class at the bug's function over the
+  configuration's 40 fix traces: the findings shuffled by `random.Random("20261203:<subject>:<config>")`,
+  their pins computed in that order until 10 distinct sets are found. (Amended the same day before
+  any replay: the first version drew from the distinct pin sets of every such finding, and computing
+  them did not end in 50 minutes on SuperLU_DIST's mhd3200b, about 88 000 findings.)
+  A site with no alternative that has pins is listed as "no pin" and not replayed. QE, NPB MG and
+  stempy have no finding on their fixes, so nothing there. The thread bugs' fixed and control cells
+  have no receive finding (SLATE, PaRSEC) and only completion orders without a pin (DLA-Future), so
+  nothing there either.
+- **How.** Each alternative once with its pins and once with its control's, under the tracer, on
+  the fixed program, with the configuration's calibrated T, judged by the fixed version's
+  committed judge, on a-p13 in `stretto-exp:24.04` with the campaign's subject builds (repo43),
+  one job at a time per container, each rank on a hardware thread of its own.
+- **Verdict.** *like-control*: every required pin matched, none misapplied, replay and control
+  both finished correctly. *changed*: pins matched, the control correct, the replay not (a hang
+  past T, an abort, a wrong result): on a fix, a lead that a replay would wrongly confirm.
+  *not-realised*: some required pin not matched, none misapplied, the control correct.
+  *inconclusive*: a pin misapplied, a run killed, or the control not correct.
+- **The versions with the bug** are not replayed again: the campaign's replay rows are their side
+  of the comparison (`results/<subject>/replay.csv`), except LAMMPS, whose finding has no pin.
+
+Two changes were made before any replay ran: the sample's pins are computed in the shuffled order
+(above), and a completion-order warning gets no pin (660bfdb; `replays.pins_of` would have lent it
+the pin of another finding without a receive). One harness failure: the first pass at 3 and 4
+ranks (134 alternatives, 3 Dec 04:30 to 04:40 UTC+8, CPUs 18-19,58-59) ran without `MACHINE`, so
+its rows' `host` is "unset". It was run again with it, and its rows are kept with `superseded` set
+(`results/fixreplays/replays-first.csv`; same verdicts, 133 like-control and 1 not-realised).
+
+```bash
+# focs: the alternatives, from the kept traces (as for triage.py)
+python3 experiments/protocol/fixreplays.py pick --traces TRACES --out experiments/results/fixreplays/alternatives.csv --jobs 16
+# a-p13, in a copy whose third_party/apps is repo43's (hard links) and whose tracer and replay library are built
+docker run --rm --log-driver none --hostname a-p13 --ipc host --cpuset-cpus 18-19,58-59 --memory 16g \
+  -e MACHINE=a-p13 -e STRETTO_COMMIT=<commit> -v $PWD:/w -w /w stretto-exp:24.04 \
+  python3 experiments/protocol/fixreplays.py replay --alts ALTS.csv --out replays-np3-4.csv --max-np 4
+# likewise on 0-3,40-43 and 4-7,44-47 with --min-np 5 and a split of the subjects (replays-np5-8-{a,b}.csv)
+python3 experiments/protocol/fixreplays.py summary experiments/results/fixreplays/replays-*.csv \
+  --alts experiments/results/fixreplays/alternatives.csv --out experiments/results/fixreplays/summary.csv
+```
+
+**Result** (3 Dec, a-p13, `results/fixreplays/summary.csv`). Eight of the eleven bugs' fixes have
+leads: 231 alternatives, 225 with pins (6 without: completion orders of deal.II and MFEM). All 225
+were replayed, each with its control. 224 ran like their control: every pin matched, and replay
+and control finished correctly. One was not realised: a SuperLU_DIST nos2 test flip under MPICH
+whose pins did not all match. None changed the outcome, and none was inconclusive. That covers
+the alternatives of the bug's class at the bug's own call on the fixes too: HYPRE 2.10.1's and
+3.2.0's ReceiveRequest probes, deal.II's RemotePointEvaluation probes and NBX flips, and
+SuperLU_DIST's forward-solve receives. On the versions with the bug the campaign confirmed 649 of
+732 replayed alternatives (`results/<subject>/replay.csv`, main configurations). The fixes of QE,
+NPB MG and stempy have no finding to replay, and neither do the thread bugs' fixed cells (no
+receive finding in SLATE's or PaRSEC's; DLA-Future's completion orders have no pin).
+
 ## Smoke test
 
 Every path ran with 2 runs (2 passes, a suite's first 4 programs) on a-p13 on 24 Nov 2026, into

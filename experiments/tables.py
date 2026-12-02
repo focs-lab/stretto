@@ -4462,6 +4462,46 @@ def _camp_triage(C) -> list:
     return out
 
 
+def _camp_fixreplays(C) -> list:
+    """The forced replays of the fixes' leads (experiments/protocol/fixreplays.py, a declared
+    addition of 3 Dec 2026) beside the campaign's replays of the bugs' alternatives."""
+    F = os.path.join(ROOT, "experiments", "results", "fixreplays")
+    sm = rows(os.path.join(F, "summary.csv"))
+    if not sm:
+        return []
+    key = {s: k for s, k, _ in C.BUGS}
+    out = ["### Forced replays on the fixes (declared addition, 3 Dec 2026)", "",
+           "Each fixed version's leads (`experiments/results/fixreplays/`): one alternative per site the triage rule T",
+           "reports, and up to 10 alternatives of the bug's class at the bug's function, replayed with their pins and",
+           "their control on the fixed program; beside them the campaign's replays of the bugs' alternatives.", "",
+           "| bug | fix: alternatives (no pin) | like the control | changed | not realised | inconclusive | bug: replayed | confirmed |",
+           "|---|---|---|---|---|---|---|---|"]
+    tot = collections.Counter()
+    for r in sm:
+        out.append(f"| {r['label']} | {r['fix_alternatives']} ({r['fix_no_pin']}) | {r['fix_like_control']} | "
+                   f"{r['fix_changed']} | {r['fix_not_realised']} | {r['fix_inconclusive']} | {r['bug_replayed']} | "
+                   f"{r['bug_confirmed']} |")
+        k = f"Camp{key[r['subject']]}FixReplay"
+        for col, name in (("fix_replayed", "Replayed"), ("fix_like_control", "LikeControl"), ("fix_changed", "Changed"),
+                          ("fix_not_realised", "NotRealised"), ("fix_inconclusive", "Inconclusive")):
+            num(k + name, int(r[col]))
+            tot[name] += int(r[col])
+        tot["NoPin"] += int(r["fix_no_pin"])
+        tot["BugReplayed"] += int(r["bug_replayed"])
+        tot["BugConfirmed"] += int(r["bug_confirmed"])
+        tot["Subjects"] += int(r["fix_replayed"]) > 0
+    # bugs, not subjects: PETSc's ex2 and hypre's ex5 are one bug, HYPRE 3.2.0's
+    tot["Bugs"] = len({"hypre3" if r["subject"] == "petsc" else r["subject"] for r in sm if int(r["fix_replayed"])})
+    tot["BugsNoLead"] = len({"hypre3" if r["subject"] == "petsc" else r["subject"] for r in sm}) - tot["Bugs"]
+    for name, v in tot.items():
+        num("FixReplay" + name, v)
+    out += ["", f"Over the fixes: {tot['LikeControl']} of {tot['Replayed']} replayed alternatives ran like their control, "
+            f"{tot['Changed']} changed the outcome, {tot['NotRealised']} were not realised, {tot['Inconclusive']} inconclusive "
+            f"({tot['NoPin']} leads without a pin); on the bugs' versions the campaign confirmed {tot['BugConfirmed']} of "
+            f"{tot['BugReplayed']}.", ""]
+    return out
+
+
 def _camp_threads(C) -> list:
     R = C.RESULTS
     out = ["### The thread bugs", "",
@@ -4715,6 +4755,7 @@ def campaign() -> str:
     out += _camp_applications(C, kept)
     out += [""] + _camp_raw(C)
     out += [""] + _camp_triage(C)
+    out += [""] + _camp_fixreplays(C)
     out += [""] + _camp_threads(C)
     out += [""] + _camp_suites(C)
     out += [""] + _camp_overhead(C)

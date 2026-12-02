@@ -3095,6 +3095,30 @@ Thread bugs (`threads-triage.csv`): T reports the bug's site in 7 of 7 cells whe
 Forced replays of alternatives that are not the bug, before the campaign (`benign-replays.csv`): 7094 of 7099 ran like their control.
 
 
+### Forced replays on the fixes (declared addition, 3 Dec 2026)
+
+Each fixed version's leads (`experiments/results/fixreplays/`): one alternative per site the triage rule T
+reports, and up to 10 alternatives of the bug's class at the bug's function, replayed with their pins and
+their control on the fixed program; beside them the campaign's replays of the bugs' alternatives.
+
+| bug | fix: alternatives (no pin) | like the control | changed | not realised | inconclusive | bug: replayed | confirmed |
+|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | 34 (0) | 34 | 0 | 0 | 0 | 54 | 54 |
+| HYPRE 3.2.0, hypre's `ex5` | 29 (0) | 29 | 0 | 0 | 0 | 38 | 38 |
+| SuperLU_DIST 9.3.1 | 82 (0) | 81 | 0 | 1 | 0 | 242 | 229 |
+| QE, `elph_prt` | 0 (0) | 0 | 0 | 0 | 0 | 14 | 3 |
+| HYPRE 2.10.1 | 31 (0) | 31 | 0 | 0 | 0 | 48 | 48 |
+| NPB MG 2.4.1 | 0 (0) | 0 | 0 | 0 | 0 | 80 | 64 |
+| deal.II 9.3.0-rc1 | 19 (2) | 19 | 0 | 0 | 0 | 40 | 40 |
+| deal.II, NBX | 22 (0) | 22 | 0 | 0 | 0 | 80 | 66 |
+| Cabana | 2 (0) | 2 | 0 | 0 | 0 | 56 | 50 |
+| stempy 3.3.5 | 0 (0) | 0 | 0 | 0 | 0 | 24 | 22 |
+| MFEM 3.3.2 | 4 (4) | 4 | 0 | 0 | 0 | 56 | 35 |
+| LAMMPS | 2 (0) | 2 | 0 | 0 | 0 | 0 | 0 |
+
+Over the fixes: 224 of 225 replayed alternatives ran like their control, 0 changed the outcome, 1 were not realised, 0 inconclusive (6 leads without a pin); on the bugs' versions the campaign confirmed 649 of 732.
+
+
 ### The thread bugs
 
 Each cell's runs as the committed scripts make them, one run per job (RULE.md amendment 20). Series: untraced
