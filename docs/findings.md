@@ -862,8 +862,16 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   cells and 1 of 30 replay rows differ after Holm's correction (43 cells where a tool failed in
   most runs not tested), no fixed version revealing anything. Stretto's traced runs and the
   random delays differ in no cell (Cabana at 4 ranks reported 32 of 40, and its rerun
-  1233414 32 and 35 of 40, against 40 of 40 on one machine, not significant after Holm: 8, 8 and 5
-  traced runs hung while traced and their reports miss the bug's receive). The nodes themselves reveal more: plain runs show the bug in 416
+  1233414 32 and 35 of 40, against 40 of 40 on one machine, not significant after Holm). The
+  rerun's kept traces (not committed: they carry the cluster's home path) explain it: across nodes
+  the bug itself happened in 20 and 15 of the 40 traced runs, as in the plain runs, a round-1
+  wildcard receive taking a second message of the same sender. Where it happened on one or two of
+  the four ranks, a rank left with a correct match still gives the predicted deadlock; in the 8
+  and 5 runs where it happened on three, every report shows the observed hang (three ranks
+  blocked in `MPI_Waitall`, the round's sends never received), but no alternative is left to
+  predict one, and Cabana's rule, fixed in advance, counts only a predicted deadlock. So Stretto
+  reported the bug or its hang in every bug run there; no traced run on one machine took two
+  messages of one sender on three ranks. The nodes themselves reveal more: plain runs show the bug in 416
   of 1 284 bug runs against 123 of 1 560, higher in 11 cells, among them SuperLU_DIST's new 3D-solve
   race in 14 to 38 of 40 (0 to 3 on one machine), stempy 31 and 35 of 40 (0), MFEM at 8 ranks
   and Cabana. NINJA's gains follow the plain rates on stempy and SuperLU_DIST; on Cabana at 3
