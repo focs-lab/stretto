@@ -890,6 +890,26 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   12 false reports (deadlocks on correct collective races; F1 0.61). CIVL 1.21 has no
   `MPI_Isend`, `MPI_Irecv` or `MPI_Wait` and judges 13 programs (F1 0.14 over all). CIVL needs
   Java 11 (under 17 it rejects every program); ISP's tarball is gone, built from a 0.3.1 mirror.
+- **The closest competitors measured** (E12c, 3 Dec, a declared addition;
+  `experiments/competitors`). Code is public for MOPPER, Hermes, SIMIAN, DAMPI and the ASE 2020
+  prototype; none found for the match-pair and match-set papers or MAAPED. On the 115 MBI programs
+  (MBI's scripts, 300 s): MOPPER 61 found, 10 false reports (F1 0.90; 4 TP and 4 FP from its SAT
+  encoding, the rest ISP's own interleaving); Hermes 54/6 as MBI builds it (55 crashes,
+  `ServerSocket.cpp:220`), 57/9 on Ubuntu 16.04; SIMIAN 59/9 (14 unsupported calls); DAMPI 52/5
+  (54 in another run; finds the 4 payload-checked races by rerunning, misses the 8 buffering
+  errors). Stretto 61/0 (F1 0.97). The ASE 2020 prototype does not build (Z3's 2012 API, two
+  missing classes) and reads no program. HYPRE 3.2.0 ex5: MOPPER and ISP deadlock in their own
+  interleavings on the fixed and race-free configurations too (no verdict); DAMPI cannot link it
+  (MPI-3 call, P^nMPI needs MPICH2 1.4). NPB MG: DAMPI records no nondeterminism and misses the bug.
+- **MBI's other point-to-point categories** (E12e, 3 Dec, a declared addition;
+  `experiments/mbi-p2p`). Every MBI program with a wildcard or probe is in the 115. The 220 other
+  point-to-point programs (207 erroneous), campaign settings, 10 passes: Stretto 76 per pass, 65
+  of the 81 the matching decides (it misses the 16 that deadlock only if a bcast, scatter or scan
+  synchronises, which its model does not assume), 4 false reports, all MBI mislabels
+  (`P2PCallMatching_*_ok` deadlock at zero buffering; MUST reports them too); MUST 189 to 191 (81
+  of 81); delays 145. The rest (invalid arguments, datatype mismatch, request lifecycle, local
+  concurrency, input-dependent calls) is outside matching. Stretto and delays on apollo (a-p13's
+  disk was full), MUST on a-p13.
 - **The fast check's acceptances, rechecked** (1 Dec; README, "The fast check's acceptances,
   confirmed by the generic check"). With the generic check judging every acceptance of the fast
   check, at any trace size, the campaign's traces give the same reports: 206 646 accepted items
