@@ -845,6 +845,14 @@ check (StarPU's `large_set`, Zoltan), while the day's other `2-buffering` findin
 SuperLU_DIST) were the known false alarm of successful tests. Evidence:
 [experiments/lammps-suite](../experiments/lammps-suite/README.md).
 
+**ParMETIS fc99804 and gslib 375eda2 (4 Dec)**, the two fastest builds of the day's candidates:
+ParMETIS's test programs on its shipped graphs (14 runs at 2 to 4 ranks: `ptest`, `mtest`,
+`parmetis` with five operation types, `pometis`) and gslib's 20 C tests at 2 to 4 ranks (60
+runs, 27 of which communicate). Every run exits 0 and every analysis finishes; no trace has a
+receive from any source or a probe, so there is no alternative matching and no finding of any
+class: nothing to read, no bug shown. Evidence: [experiments/parmetis](../experiments/parmetis/README.md),
+[experiments/gslib](../experiments/gslib/README.md).
+
 ## Labelled benchmarks: MBI's value checks without hand-written twins (2 Nov)
 
 The headline MBI score of one traced run (62 of 65, no false alarm) misses value-check programs:

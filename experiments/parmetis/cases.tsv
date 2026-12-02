@@ -1,0 +1,15 @@
+# name	ranks	working directory	command (blind scan of 4 Dec 2026; ParMETIS fc99804, programs/ and graphs/)
+ptest-rotor	2	/h/src/ParMETIS/graphs	/h/build/parmetis-plain/prefix/bin/pm_ptest rotor.graph rotor.graph.xyz
+ptest-rotor	3	/h/src/ParMETIS/graphs	/h/build/parmetis-plain/prefix/bin/pm_ptest rotor.graph rotor.graph.xyz
+ptest-rotor	4	/h/src/ParMETIS/graphs	/h/build/parmetis-plain/prefix/bin/pm_ptest rotor.graph rotor.graph.xyz
+mtest-bricks	2	/h/src/ParMETIS/graphs	/h/build/parmetis-plain/prefix/bin/pm_mtest bricks.hex3d
+mtest-bricks	4	/h/src/ParMETIS/graphs	/h/build/parmetis-plain/prefix/bin/pm_mtest bricks.hex3d
+parmetis-op1	4	/h/src/ParMETIS/graphs	/h/build/parmetis-plain/prefix/bin/pm_parmetis rotor.graph 1 8 1 1 0 1
+parmetis-op2	4	/h/src/ParMETIS/graphs	/h/build/parmetis-plain/prefix/bin/pm_parmetis rotor.graph 2 8 1 1 0 1
+parmetis-op3	4	/h/src/ParMETIS/graphs	/h/build/parmetis-plain/prefix/bin/pm_parmetis rotor.graph 3 8 1 1 0 1
+parmetis-op4	4	/h/src/ParMETIS/graphs	/h/build/parmetis-plain/prefix/bin/pm_parmetis rotor.graph 4 8 1 1 0 1
+parmetis-op5	4	/h/src/ParMETIS/graphs	/h/build/parmetis-plain/prefix/bin/pm_parmetis rotor.graph 5 8 1 1 0 1
+pometis-op1-m1	4	/h/src/ParMETIS/graphs	/h/build/parmetis-plain/prefix/bin/pm_pometis rotor.graph 1 1 0 1 2 1 1 1.05
+pometis-op1-m2	4	/h/src/ParMETIS/graphs	/h/build/parmetis-plain/prefix/bin/pm_pometis rotor.graph 1 1 0 2 2 1 1 1.05
+pometis-op2-m1	4	/h/src/ParMETIS/graphs	/h/build/parmetis-plain/prefix/bin/pm_pometis rotor.graph 2 1 0 1 2 1 1 1.05
+pometis-op2-m2	4	/h/src/ParMETIS/graphs	/h/build/parmetis-plain/prefix/bin/pm_pometis rotor.graph 2 1 0 2 2 1 1 1.05
