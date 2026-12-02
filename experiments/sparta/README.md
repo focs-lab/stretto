@@ -47,7 +47,34 @@ unless MPI buffers 4 bytes? Does an untraced run hang with Open MPI's eager limi
 payload bytes, and does a nonblocking send remove that without changing the output? P2: are
 the counts stored with their status's source?
 
+## SPARTA: verdicts (after the pre-registration, d064ba7)
+
+Read from 04:20 +08 on 4 Dec: `src/irregular.cpp:160-215, 320-385, 495-555, 655-680, 745-775`, and,
+by a `grep` for the same shape, `src/rcb.cpp:485-560`.
+
+| # | Verdict | Why |
+|---|---|---|
+| P1 | **a real bug, latent at the default eager limits**: SPARTA deadlocks when the MPI library does not buffer a 4-byte message | `Irregular::create_procs` (`:174`, 0 bytes), `create_data_uniform` (`:330`, and `:502` in `create_data_uniform_grouped`), `create_data_variable` (`:664`) and `augment_data_uniform` (`:754`) send each destination its count with a blocking `MPI_Send` and only then receive the counts with `MPI_Recv(MPI_ANY_SOURCE)`; two ranks that send to each other wait in their sends unless the library buffers the message. This is the code LAMMPS fixed in its `Irregular` on 17 Mar 2017 (411c069b, "Prevent possible deadlock", `MPI_Isend`), never ported to SPARTA. `Grid::acquire_ghosts` reaches it at the start of every run with more than one rank (the stacks below). `RCB::compute` has LAMMPS's RCB shape too (`rcb.cpp:492-497`, `:555-558`), fixed in the same patch; that path is not shown separately, since the irregular deadlock comes first |
+| P2 | harmless by design | the counts are stored with their status's source (`proc_recv[i] = status->MPI_SOURCE`, `size_recv[proc2recv[...]]`), and the data exchange that follows (`exchange_uniform`, `exchange_variable`) posts all its receives before its sends, after the barrier that ends each `create_*` |
+
+The fix ([fix-irregular-rcb.patch](fix-irregular-rcb.patch), 36 changed lines): the counts and
+the handshakes go out with `MPI_Isend` and are waited for after the receives.
+
+**Confirmation** (`eager.sh`, untraced, [eager-openmpi.csv](eager-openmpi.csv), 4 Dec): five of the
+examples (`ablation.3d`, `circle.adjust`, `circle`, `collide.group`, `emit.face`, 4 ranks),
+Open MPI's eager limit forced to 0 payload bytes and at the defaults, plain and fixed builds,
+3 runs per cell, 90-second limit (a run takes 1 to 25 s), after a pilot of one run per cell
+(the same verdicts). Plain at the forced limit: 15 of 15 runs hang; at the defaults 15 of 15
+pass. Fixed: 30 of 30 pass, at the forced limit and at the defaults. Stacks of hanging runs (`backtrace.sh`, [backtrace-openmpi.txt](backtrace-openmpi.txt)):
+all four ranks of `ablation.3d` and of `circle.adjust` wait in `MPI_Send` at `irregular.cpp:330`,
+from `Grid::acquire_ghosts`. Whether the fix changes the results
+(`../lammps-suite/same_answers.sh`, [same-answers-openmpi.csv](same-answers-openmpi.csv), the
+CPU column left out): in all 15 pairs of runs at the defaults the fixed build's output is
+identical to the plain build's.
+
+A report is drafted (outside this repository), not sent.
+
 ## Files
 
-`build.sh` (the three codes, `VARIANT`/`PATCH` for patched copies), `scan.sh` (`CODE`), and the
-tables named above.
+`build.sh` (the three codes, `VARIANT`/`PATCH` for patched copies), `scan.sh` (`CODE`,
+`NODUMPS`), `eager.sh`, `backtrace.sh`, `fix-irregular-rcb.patch`, and the tables named above.

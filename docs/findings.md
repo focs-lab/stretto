@@ -24,6 +24,7 @@ Updated with every finding.
 | **Zoltan (Trilinos 6c620af) `Zoltan_Comm_Exchange_Sizes`, RCB/RIB binary exchanges: blocking sends before receives** | the observed run deadlocks without buffering (4-byte sizes, reductions up to 72 B); with Open MPI's eager limit forced to 0 payload bytes 30 of 30 runs of six suite inputs hang, 0 of 70 with the fix | new, Dec 2026, blind scan (observed `2-buffering` in 258 of 293 calls), latent at default eager limits | `experiments/zoltan` | report drafted |
 | **LAMMPS develop 298d749 `RCB::compute` (rcb.cpp:519-524, :577-580, and `compute_old`): each rank's blocking `MPI_Send` of its count to its partner before its receive** | the observed run deadlocks without buffering (4-byte counts); with Open MPI's eager limit forced to 0 payload bytes 25 of 25 runs of five shipped examples (`balance`, `grid`) hang, every rank in `MPI_Send` at :519; 0 of 25 with the fix, output unchanged | new, Dec 2026, blind scan (observed `2-buffering` in every traced RCB run), latent at default eager limits; same class as LAMMPS's own 2017 `Irregular` fix | `experiments/lammps-suite` | report drafted |
 | **StarPU e736b00 (and master 105c052) StarPU-MPI `_starpu_mpi_mpi_handle_request_termination` (starpu_mpi_mpi.c:952): the communication thread waits (`MPI_Wait`) for a send's envelope once its data completed** | when the MPI buffers the data but not the 32-byte envelope, the communication threads wait for each other's envelopes and every rank hangs; with Open MPI's eager limit at 16 or 24 payload bytes 20 of 20 runs of the shipped `early_request` hang (all four ranks in that `MPI_Wait`), 0 of 40 with the fix, 0 at 0 bytes and at the defaults | new, Dec 2026, observed `2-buffering` of the 2 Nov blind scan, wrongly called a false alarm then, kept by the poll fix of 3 Dec; latent at default eager limits | `experiments/starpu`, `experiments/poll-recheck` | report drafted |
+| **SPARTA dc8edf9 (master) `Irregular::create_procs`, `create_data_uniform(_grouped)`, `create_data_variable`, `augment_data_uniform` (irregular.cpp:174, 330, 502, 664, 754), and `RCB::compute` (rcb.cpp:492-497, 555-558): blocking `MPI_Send` of counts before the receives** | the observed run deadlocks without buffering (4-byte counts), at start-up (`Grid::acquire_ghosts`); with Open MPI's eager limit forced to 0 payload bytes 15 of 15 runs of five shipped examples hang, every rank in `MPI_Send` at irregular.cpp:330; 0 of 15 with the fix, output unchanged | new, Dec 2026, blind scan (observed `2-buffering` in 27 of 29 runs); the code LAMMPS fixed in 2017, never ported; latent at default eager limits | `experiments/sparta` | report drafted |
 | PETSc 3.26, `-pc_hypre_parasails_nlevels` ignored without `_thresh` | option handling (not a race); found while reproducing HYPRE 3.2.0 | by reading | none needed (deterministic) | report drafted |
 
 The four drafted reports were reproduced on 29 Oct 2026 from their text alone, on the then
@@ -756,6 +757,16 @@ communicator of its own; `eco` runs the evolutionary phase for `2048/size` secon
 (untraced at 4 ranks: 512 s, exit 0). 24 of 24 forced replays of `parhip` finish with the
 control's edge cut; kaffpaE's misapply their probe pins. No bug. Evidence:
 [experiments/parhip](../experiments/parhip/README.md).
+
+**SPARTA dc8edf9 (master, 23 Nov)**, the first of the LAMMPS family: 29 traced runs of its
+examples at 4 ranks; findings committed (d064ba7) before the code was read. In every run that
+reached its irregular communication (27), an observed `2-buffering` below 4 bytes through blocking
+sends of counts and receives from any source. Read after: `Irregular` sends each destination its
+count with a blocking `MPI_Send` before receiving (five routines), the code LAMMPS replaced with
+`MPI_Isend` in 2017, and `RCB::compute` has LAMMPS's RCB shape: **a real bug**, latent at default
+eager limits. Untraced at 0 eager bytes: 15 of 15 runs of five examples hang at start-up, every
+rank in `MPI_Send` at irregular.cpp:330 (gdb); with a 36-line fix 15 of 15 pass, output unchanged
+at the defaults. Report drafted, not sent. Evidence: [experiments/sparta](../experiments/sparta/README.md).
 
 **PETSc 9a50b67 (main, 2 Dec)**: a sample of its own harness (AO, IS utilities, SF, sys and PC
 tests and 120 of the 832 Mat tests), 639 traced `mpiexec` calls, 291 on several ranks analysed;

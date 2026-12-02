@@ -11,7 +11,8 @@
 #     /h/repo/experiments/sparta/scan.sh /h/scan-sparta
 # Settings: CODE, NP (4), RUNS (1), CASES (a regular expression on <dir>-<name>, all), PAR (traced
 # runs, each with its analysis, at once, 4), TIMEOUT (seconds per run, 300), KILLMB (6000), MAXMB
-# (400), KEEPMB (40), ATIMEOUT (1800), VARIANT (plain), AARGS ("--no-order --no-sp").
+# (400), KEEPMB (40), ATIMEOUT (1800), VARIANT (plain), AARGS ("--no-order --no-sp"), NODUMPS
+# (1: the inputs' dump commands are left out).
 # Each run leaves WORK/<dir>-<name>-np<N>-<i>/ with cmd, np, rc, out.log, log, the trace,
 # trace.mb, report.json, report.rc, report.err, sites.txt.
 set -u
@@ -40,6 +41,9 @@ one() {   # one traced run and its analysis: trace directory, example directory,
   [ -e "$d/report.rc" ] && return 0
   rm -rf "$d"; mkdir -p "$d/x"; echo "$np" > "$d/np"; echo "$CODE -in in.$n ($ex)" > "$d/cmd"
   cp -r "$S/$ex" "$d/x/$ex"
+  # NODUMPS=1: the input's dump commands are left out (LIGGGHTS's examples dump through VTK,
+  # which the build leaves out)
+  [ "${NODUMPS:-0}" = 1 ] && sed -i -E '/^[[:space:]]*(dump|undump|dump_modify)[[:space:]]/d' "$d/x/$ex/in.$n"
   (cd "$d/x/$ex" && timeout "$TIMEOUT" /usr/bin/mpirun --bind-to none -n "$np" -x OMP_NUM_THREADS \
      -x STRETTO_TRACE_DIR="$d" -x LD_PRELOAD="$TRACER" "$B/exe" -in "in.$n" -log "$d/log" \
      < /dev/null > "$d/out.log" 2>&1) &

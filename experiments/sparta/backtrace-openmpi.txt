@@ -1,0 +1,50 @@
+# ablation/in.ablation.3d, 4 ranks
+== rank.0
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  SPARTA_NS::Irregular::create_data_uniform () at /h/build/sparta-plain/src/irregular.cpp:330
+#8  SPARTA_NS::Irregular::create_data_variable () at /h/build/sparta-plain/src/irregular.cpp:590
+#9  SPARTA_NS::Grid::acquire_ghosts_near () at /h/build/sparta-plain/src/grid.cpp:784
+#10 SPARTA_NS::Grid::acquire_ghosts () at /h/build/sparta-plain/src/grid.cpp:495
+== rank.1
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  SPARTA_NS::Irregular::create_data_uniform () at /h/build/sparta-plain/src/irregular.cpp:330
+#8  SPARTA_NS::Irregular::create_data_variable () at /h/build/sparta-plain/src/irregular.cpp:590
+#9  SPARTA_NS::Grid::acquire_ghosts_near () at /h/build/sparta-plain/src/grid.cpp:784
+#10 SPARTA_NS::Grid::acquire_ghosts () at /h/build/sparta-plain/src/grid.cpp:495
+== rank.2
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  SPARTA_NS::Irregular::create_data_uniform () at /h/build/sparta-plain/src/irregular.cpp:330
+#8  SPARTA_NS::Irregular::create_data_variable () at /h/build/sparta-plain/src/irregular.cpp:590
+#9  SPARTA_NS::Grid::acquire_ghosts_near () at /h/build/sparta-plain/src/grid.cpp:784
+#10 SPARTA_NS::Grid::acquire_ghosts () at /h/build/sparta-plain/src/grid.cpp:495
+== rank.3
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  SPARTA_NS::Irregular::create_data_uniform () at /h/build/sparta-plain/src/irregular.cpp:330
+#8  SPARTA_NS::Irregular::create_data_variable () at /h/build/sparta-plain/src/irregular.cpp:590
+#9  SPARTA_NS::Grid::acquire_ghosts_near () at /h/build/sparta-plain/src/grid.cpp:784
+#10 SPARTA_NS::Grid::acquire_ghosts () at /h/build/sparta-plain/src/grid.cpp:495
+== rank.0
+# adjust_temp/in.circle.adjust, 4 ranks
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  SPARTA_NS::Irregular::create_data_uniform () at /h/build/sparta-plain/src/irregular.cpp:330
+#8  SPARTA_NS::Irregular::create_data_variable () at /h/build/sparta-plain/src/irregular.cpp:590
+#9  SPARTA_NS::Grid::acquire_ghosts_near () at /h/build/sparta-plain/src/grid.cpp:784
+#10 SPARTA_NS::Grid::acquire_ghosts () at /h/build/sparta-plain/src/grid.cpp:495
+== rank.1
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  SPARTA_NS::Irregular::create_data_uniform () at /h/build/sparta-plain/src/irregular.cpp:330
+#8  SPARTA_NS::Irregular::create_data_variable () at /h/build/sparta-plain/src/irregular.cpp:590
+#9  SPARTA_NS::Grid::acquire_ghosts_near () at /h/build/sparta-plain/src/grid.cpp:784
+#10 SPARTA_NS::Grid::acquire_ghosts () at /h/build/sparta-plain/src/grid.cpp:495
+== rank.2
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  SPARTA_NS::Irregular::create_data_uniform () at /h/build/sparta-plain/src/irregular.cpp:330
+#8  SPARTA_NS::Irregular::create_data_variable () at /h/build/sparta-plain/src/irregular.cpp:590
+#9  SPARTA_NS::Grid::acquire_ghosts_near () at /h/build/sparta-plain/src/grid.cpp:784
+#10 SPARTA_NS::Grid::acquire_ghosts () at /h/build/sparta-plain/src/grid.cpp:495
+== rank.3
+#7  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#8  SPARTA_NS::Irregular::create_data_uniform () at /h/build/sparta-plain/src/irregular.cpp:330
+#9  SPARTA_NS::Irregular::create_data_variable () at /h/build/sparta-plain/src/irregular.cpp:590
+#10 SPARTA_NS::Grid::acquire_ghosts_near () at /h/build/sparta-plain/src/grid.cpp:784
+#11 SPARTA_NS::Grid::acquire_ghosts () at /h/build/sparta-plain/src/grid.cpp:495

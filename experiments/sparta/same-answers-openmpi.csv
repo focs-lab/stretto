@@ -1,0 +1,16 @@
+case,run,plain_lines,identical,commit
+ablation-ablation.3d,1,12,yes,5a3b040-dirty
+ablation-ablation.3d,2,12,yes,5a3b040-dirty
+ablation-ablation.3d,3,12,yes,5a3b040-dirty
+adjust_temp-circle.adjust,1,10,yes,5a3b040-dirty
+adjust_temp-circle.adjust,2,10,yes,5a3b040-dirty
+adjust_temp-circle.adjust,3,10,yes,5a3b040-dirty
+circle-circle,1,12,yes,5a3b040-dirty
+circle-circle,2,12,yes,5a3b040-dirty
+circle-circle,3,12,yes,5a3b040-dirty
+collide-collide.group,1,12,yes,5a3b040-dirty
+collide-collide.group,2,12,yes,5a3b040-dirty
+collide-collide.group,3,12,yes,5a3b040-dirty
+emit-emit.face,1,5,yes,5a3b040-dirty
+emit-emit.face,2,5,yes,5a3b040-dirty
+emit-emit.face,3,5,yes,5a3b040-dirty

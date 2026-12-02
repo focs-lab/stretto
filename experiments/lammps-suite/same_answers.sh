@@ -8,7 +8,9 @@ set -u
 W=${1:?usage: same_answers.sh EAGERWORK OUT.csv}; OUT=${2:?}
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
 COMMIT=$(python3 "$REPO/experiments/provenance.py" 2>/dev/null || cat "$REPO/COMMIT")
-thermo() { awk '/^ *Step /{on=1} on{print} /^Loop time/{on=0}' "$1" | grep -v '^Loop time'; }
+# the thermodynamic blocks, a column headed CPU (elapsed time, SPARTA's default output) left out
+thermo() { awk '/^ *Step /{on=1; cpu=0; for (k = 1; k <= NF; k++) if ($k == "CPU") cpu = k}
+                on && !/^Loop time/ {if (cpu) $cpu = ""; print} /^Loop time/{on=0}' "$1"; }
 echo "case,run,plain_lines,identical,commit" > "$OUT"
 for p in "$W"/plain-*-edefault-*.log; do
   f=${p/\/plain-/\/fix-}
