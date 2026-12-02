@@ -1,0 +1,29 @@
+--- a/core/src/directory/Zoltan2_Directory_Comm.cpp
++++ b/core/src/directory/Zoltan2_Directory_Comm.cpp
+@@ -1596,10 +1596,13 @@
+ 
+   /* If sizes vary, then I need to communicate messaaage lengths */
+   int self_index_to = -1;  /* location of self in procs_to */
++  /* nonblocking: a rank I send to may be sending to me too */
++  Teuchos::Array<Teuchos::RCP<Teuchos::CommRequest<int> > > send_requests;
+   for (int i = 0; i < nsends + self_msg; i++) {
+     if (procs_to[i] != my_proc) {
+ #ifdef HAVE_MPI // Teuchos::send not implemented for Serial - Serial is just for debugging
+-      Teuchos::send(*comm_, 1, &sizes_to[i], procs_to[i]);
++      send_requests.push_back(Teuchos::isend<int, int>(*comm_,
++        sizes_to.persistingView(i, 1).getConst(), procs_to[i]));
+ #endif
+     }
+     else {
+@@ -1620,6 +1623,11 @@
+     }
+     *total_recv_size += sizes_from[i];
+   }
++#ifdef HAVE_MPI
++  if (send_requests.size() > 0) {
++    Teuchos::waitAll(*comm_, send_requests());
++  }
++#endif
+   return 0;
+ }
+ 

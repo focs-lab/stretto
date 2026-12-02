@@ -1,0 +1,15 @@
+run,np,rc,trace_mb,report_rc,status,summary,findings,alternatives,buffering,commit
+mtest-bricks-np2-1,2,0,1,0,complete,"trace: 2 ranks, 801 sends, 801 receives, 0 wildcard receives, 0 probes, 1454 collective records, 8 communicators",,0,,6dc71fc-dirty
+mtest-bricks-np4-1,4,0,2,0,complete,"trace: 4 ranks, 2446 sends, 2446 receives, 0 wildcard receives, 0 probes, 2764 collective records, 12 communicators",,0,,6dc71fc-dirty
+parmetis-op1-np4-1,4,0,3,0,complete,"trace: 4 ranks, 4710 sends, 4710 receives, 0 wildcard receives, 0 probes, 1644 collective records, 11 communicators",,0,,6dc71fc-dirty
+parmetis-op2-np4-1,4,0,1,0,complete,"trace: 4 ranks, 1875 sends, 1875 receives, 0 wildcard receives, 0 probes, 468 collective records, 7 communicators",,0,,6dc71fc-dirty
+parmetis-op3-np4-1,4,0,2,0,complete,"trace: 4 ranks, 2882 sends, 2882 receives, 0 wildcard receives, 0 probes, 1206 collective records, 11 communicators",,0,,6dc71fc-dirty
+parmetis-op4-np4-1,4,0,4,0,complete,"trace: 4 ranks, 6870 sends, 6870 receives, 0 wildcard receives, 0 probes, 1555 collective records, 20 communicators",,0,,6dc71fc-dirty
+parmetis-op5-np4-1,4,0,1,0,complete,"trace: 4 ranks, 12 sends, 12 receives, 0 wildcard receives, 0 probes, 56 collective records, 7 communicators",,0,,6dc71fc-dirty
+pometis-op1-m1-np4-1,4,0,4,0,complete,"trace: 4 ranks, 6873 sends, 6873 receives, 0 wildcard receives, 0 probes, 1555 collective records, 20 communicators",,0,,6dc71fc-dirty
+pometis-op1-m2-np4-1,4,0,4,0,complete,"trace: 4 ranks, 6873 sends, 6873 receives, 0 wildcard receives, 0 probes, 1555 collective records, 20 communicators",,0,,6dc71fc-dirty
+pometis-op2-m1-np4-1,4,0,3,0,complete,"trace: 4 ranks, 5024 sends, 5024 receives, 0 wildcard receives, 0 probes, 1495 collective records, 20 communicators",,0,,6dc71fc-dirty
+pometis-op2-m2-np4-1,4,0,4,0,complete,"trace: 4 ranks, 6642 sends, 6642 receives, 0 wildcard receives, 0 probes, 1507 collective records, 20 communicators",,0,,6dc71fc-dirty
+ptest-rotor-np2-1,2,0,38,0,complete,"trace: 2 ranks, 36086 sends, 36086 receives, 0 wildcard receives, 0 probes, 65089 collective records, 242 communicators",,0,,6dc71fc-dirty
+ptest-rotor-np3-1,3,0,78,0,complete,"trace: 3 ranks, 107561 sends, 107561 receives, 0 wildcard receives, 0 probes, 98403 collective records, 296 communicators",,0,,6dc71fc-dirty
+ptest-rotor-np4-1,4,0,176,0,complete,"trace: 4 ranks, 278157 sends, 278157 receives, 0 wildcard receives, 0 probes, 181942 collective records, 451 communicators",,0,,6dc71fc-dirty

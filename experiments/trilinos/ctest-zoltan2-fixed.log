@@ -1,0 +1,293 @@
+Internal ctest changing into directory: /h/build/trilinos-plain
+Test project /h/build/trilinos-plain
+        Start 297: Zoltan2_TimerManager_MPI_4
+  1/142 Test #297: Zoltan2_TimerManager_MPI_4 ..................................   Passed   14.05 sec
+        Start 336: Zoltan2_fix4785_MPI_4
+  2/142 Test #336: Zoltan2_fix4785_MPI_4 .......................................   Passed    2.01 sec
+        Start 390: Zoltan2_Coloring1_complete_D1-2GL_MPI_4
+  3/142 Test #390: Zoltan2_Coloring1_complete_D1-2GL_MPI_4 .....................   Passed    1.01 sec
+        Start 402: Zoltan2_Coloring1_complete_PD2_MPI_4
+  4/142 Test #402: Zoltan2_Coloring1_complete_PD2_MPI_4 ........................   Passed    1.01 sec
+        Start 393: Zoltan2_Coloring1_simple_D2_serial_threshold_25_MPI_4
+  5/142 Test #393: Zoltan2_Coloring1_simple_D2_serial_threshold_25_MPI_4 .......   Passed    1.01 sec
+        Start 407: Zoltan2_teuchosCommTest_MPI_4
+  6/142 Test #407: Zoltan2_teuchosCommTest_MPI_4 ...............................   Passed    1.01 sec
+        Start 403: Zoltan2_rcbPerformanceZ1_MPI_4
+  7/142 Test #403: Zoltan2_rcbPerformanceZ1_MPI_4 ..............................   Passed    1.01 sec
+        Start 392: Zoltan2_Coloring1_simple_D2_recolor_degrees_MPI_4
+  8/142 Test #392: Zoltan2_Coloring1_simple_D2_recolor_degrees_MPI_4 ...........   Passed    1.01 sec
+        Start 406: Zoltan2_ddirectoryTest_MPI_4
+  9/142 Test #406: Zoltan2_ddirectoryTest_MPI_4 ................................   Passed    1.01 sec
+        Start 404: Zoltan2_testfail1_MPI_4
+ 10/142 Test #404: Zoltan2_testfail1_MPI_4 .....................................   Passed    1.01 sec
+        Start 405: Zoltan2_testfail2_MPI_4
+ 11/142 Test #405: Zoltan2_testfail2_MPI_4 .....................................   Passed    1.01 sec
+        Start 389: Zoltan2_Coloring1_noedges_D1-2GL_MPI_4
+ 12/142 Test #389: Zoltan2_Coloring1_noedges_D1-2GL_MPI_4 ......................   Passed    1.01 sec
+        Start 401: Zoltan2_Coloring1_noedges_PD2_MPI_4
+ 13/142 Test #401: Zoltan2_Coloring1_noedges_PD2_MPI_4 .........................   Passed    1.01 sec
+        Start 339: Zoltan2_mjTest_geomgen_MPI_3
+        Start 302: Zoltan2_AllParameters_MPI_1
+ 14/142 Test #339: Zoltan2_mjTest_geomgen_MPI_3 ................................   Passed    1.01 sec
+        Start 343: Zoltan2_sarmaTest_MPI_1
+        Start 428: Zoltan2_glaze2RCB_MPI_2
+ 15/142 Test #302: Zoltan2_AllParameters_MPI_1 .................................   Passed    1.01 sec
+        Start 303: Zoltan2_InputTraitsGood_MPI_1
+ 16/142 Test #343: Zoltan2_sarmaTest_MPI_1 .....................................   Passed    1.01 sec
+        Start 301: Zoltan2_Parameters_MPI_1
+ 17/142 Test #428: Zoltan2_glaze2RCB_MPI_2 .....................................   Passed    1.01 sec
+        Start 427: Zoltan2_glazeRCB_MPI_2
+ 18/142 Test #303: Zoltan2_InputTraitsGood_MPI_1 ...............................   Passed    1.01 sec
+        Start 426: Zoltan2_coffeyMJ_MPI_1
+ 19/142 Test #301: Zoltan2_Parameters_MPI_1 ....................................   Passed    1.01 sec
+        Start 304: Zoltan2_InputTraitsBad_MPI_1
+ 20/142 Test #427: Zoltan2_glazeRCB_MPI_2 ......................................   Passed    1.01 sec
+        Start 429: Zoltan2_rectilinearRCB_left_MPI_2
+ 21/142 Test #426: Zoltan2_coffeyMJ_MPI_1 ......................................   Passed    1.01 sec
+        Start 344: Zoltan2_TaskMappingTest3_MPI_1
+ 22/142 Test #304: Zoltan2_InputTraitsBad_MPI_1 ................................   Passed    1.01 sec
+        Start 408: Zoltan2_absDefineTest_MPI_1
+ 23/142 Test #429: Zoltan2_rectilinearRCB_left_MPI_2 ...........................   Passed    1.01 sec
+        Start 430: Zoltan2_rectilinearRCB_right_MPI_2
+ 24/142 Test #344: Zoltan2_TaskMappingTest3_MPI_1 ..............................   Passed    1.01 sec
+ 25/142 Test #408: Zoltan2_absDefineTest_MPI_1 .................................   Passed    1.01 sec
+ 26/142 Test #430: Zoltan2_rectilinearRCB_right_MPI_2 ..........................   Passed    1.01 sec
+        Start 398: Zoltan2_Coloring1_simple_PD2_recolor_degrees_MPI_4
+ 27/142 Test #398: Zoltan2_Coloring1_simple_PD2_recolor_degrees_MPI_4 ..........   Passed    1.01 sec
+        Start 399: Zoltan2_Coloring1_simple_PD2_serial_threshold_25_MPI_4
+ 28/142 Test #399: Zoltan2_Coloring1_simple_PD2_serial_threshold_25_MPI_4 ......   Passed    1.01 sec
+        Start 394: Zoltan2_Coloring1_commanchedual_D2_MPI_4
+ 29/142 Test #394: Zoltan2_Coloring1_commanchedual_D2_MPI_4 ....................   Passed    1.01 sec
+        Start 378: Zoltan2_Coloring1_commanchedual_MPI_4
+ 30/142 Test #378: Zoltan2_Coloring1_commanchedual_MPI_4 .......................   Passed    1.01 sec
+        Start 310: Zoltan2_TpetraRowMatrixInput_MPI_4
+ 31/142 Test #310: Zoltan2_TpetraRowMatrixInput_MPI_4 ..........................   Passed    1.01 sec
+        Start 325: Zoltan2_PartitioningSolution_MPI_4
+ 32/142 Test #325: Zoltan2_PartitioningSolution_MPI_4 ..........................   Passed    1.01 sec
+        Start 329: Zoltan2_TPLTraits_MPI_4
+ 33/142 Test #329: Zoltan2_TPLTraits_MPI_4 .....................................   Passed    1.01 sec
+        Start 360: Zoltan2_Partitioning1_Quotient_MPI_4
+ 34/142 Test #360: Zoltan2_Partitioning1_Quotient_MPI_4 ........................   Passed    1.01 sec
+        Start 367: Zoltan2_Ordering1_MPI_4
+ 35/142 Test #367: Zoltan2_Ordering1_MPI_4 .....................................   Passed    1.01 sec
+        Start 421: Zoltan2_zoltanWithGraphAdapterEwgt_MPI_4
+ 36/142 Test #421: Zoltan2_zoltanWithGraphAdapterEwgt_MPI_4 ....................   Passed    1.01 sec
+        Start 391: Zoltan2_Coloring1_simple_D2_MPI_4
+ 37/142 Test #391: Zoltan2_Coloring1_simple_D2_MPI_4 ...........................   Passed    1.01 sec
+        Start 395: Zoltan2_Coloring1_noedges_D2_MPI_4
+ 38/142 Test #395: Zoltan2_Coloring1_noedges_D2_MPI_4 ..........................   Passed    1.01 sec
+        Start 431: Zoltan2_kuberry_MPI_4
+ 39/142 Test #431: Zoltan2_kuberry_MPI_4 .......................................   Passed    1.01 sec
+        Start 414: Zoltan2_geometricVwgt2Test_MPI_4
+ 40/142 Test #414: Zoltan2_geometricVwgt2Test_MPI_4 ............................   Passed    1.01 sec
+        Start 418: Zoltan2_mjTestPremigrate_MPI_4
+ 41/142 Test #418: Zoltan2_mjTestPremigrate_MPI_4 ..............................   Passed    1.01 sec
+        Start 347: Zoltan2_blockTest_MPI_4
+ 42/142 Test #347: Zoltan2_blockTest_MPI_4 .....................................   Passed    1.01 sec
+        Start 369: Zoltan2_OrderingAMD_MPI_4
+ 43/142 Test #369: Zoltan2_OrderingAMD_MPI_4 ...................................   Passed    1.01 sec
+        Start 327: Zoltan2_StridedData_MPI_4
+ 44/142 Test #327: Zoltan2_StridedData_MPI_4 ...................................   Passed    1.01 sec
+        Start 350: Zoltan2_Partitioning1_VWeights_MPI_4
+ 45/142 Test #350: Zoltan2_Partitioning1_VWeights_MPI_4 ........................   Passed    1.01 sec
+        Start 368: Zoltan2_Ordering1_Ashear_MPI_4
+ 46/142 Test #368: Zoltan2_Ordering1_Ashear_MPI_4 ..............................   Passed    1.01 sec
+        Start 380: Zoltan2_Coloring1_simple_D1_recolor_degrees_MPI_4
+ 47/142 Test #380: Zoltan2_Coloring1_simple_D1_recolor_degrees_MPI_4 ...........   Passed    1.01 sec
+        Start 355: Zoltan2_Partitioning1_ParMETIS_OneProc_MPI_4
+ 48/142 Test #355: Zoltan2_Partitioning1_ParMETIS_OneProc_MPI_4 ................   Passed    1.01 sec
+        Start 370: Zoltan2_Bug9500_MPI_4
+ 49/142 Test #370: Zoltan2_Bug9500_MPI_4 .......................................   Passed    1.01 sec
+        Start 335: Zoltan2_mj_backwardcompat_MPI_4
+ 50/142 Test #335: Zoltan2_mj_backwardcompat_MPI_4 .............................   Passed    1.01 sec
+        Start 354: Zoltan2_Partitioning1_ParMETIS_MPI_4
+ 51/142 Test #354: Zoltan2_Partitioning1_ParMETIS_MPI_4 ........................   Passed    1.01 sec
+        Start 361: Zoltan2_Partitioning1_Quotient_OneProc_MPI_4
+ 52/142 Test #361: Zoltan2_Partitioning1_Quotient_OneProc_MPI_4 ................   Passed    1.01 sec
+        Start 416: Zoltan2_rcbDriverTest_MPI_4
+ 53/142 Test #416: Zoltan2_rcbDriverTest_MPI_4 .................................   Passed    1.01 sec
+        Start 434: Zoltan2_directoryTest_findUniqueGids.cpp_MPI_4
+ 54/142 Test #434: Zoltan2_directoryTest_findUniqueGids.cpp_MPI_4 ..............   Passed    1.01 sec
+        Start 326: Zoltan2_Mapping_MPI_4
+ 55/142 Test #326: Zoltan2_Mapping_MPI_4 .......................................   Passed    1.01 sec
+        Start 312: Zoltan2_TpetraRowGraphInputKokkos_MPI_4
+ 56/142 Test #312: Zoltan2_TpetraRowGraphInputKokkos_MPI_4 .....................   Passed    1.01 sec
+        Start 323: Zoltan2_MatrixAdapter_MPI_4
+ 57/142 Test #323: Zoltan2_MatrixAdapter_MPI_4 .................................   Passed    1.01 sec
+        Start 373: Zoltan2_TpetraCrsColorer_simple_MPI_4
+ 58/142 Test #373: Zoltan2_TpetraCrsColorer_simple_MPI_4 .......................   Passed    1.01 sec
+        Start 417: Zoltan2_mjDriverTest_MPI_3
+ 59/142 Test #417: Zoltan2_mjDriverTest_MPI_3 ..................................   Passed    1.01 sec
+        Start 422: Zoltan2_chacoGraphMetricsTest_MPI_4
+ 60/142 Test #422: Zoltan2_chacoGraphMetricsTest_MPI_4 .........................   Passed    1.01 sec
+        Start 340: Zoltan2_mjTest_geomgen_noholes_MPI_3
+ 61/142 Test #340: Zoltan2_mjTest_geomgen_noholes_MPI_3 ........................   Passed    1.01 sec
+        Start 299: Zoltan2_Environment_MPI_4
+ 62/142 Test #299: Zoltan2_Environment_MPI_4 ...................................   Passed    1.01 sec
+        Start 308: Zoltan2_BasicVectorInput_MPI_4
+ 63/142 Test #308: Zoltan2_BasicVectorInput_MPI_4 ..............................   Passed    1.01 sec
+        Start 314: Zoltan2_XpetraCrsMatrixInput_MPI_4
+ 64/142 Test #314: Zoltan2_XpetraCrsMatrixInput_MPI_4 ..........................   Passed    1.01 sec
+        Start 356: Zoltan2_Partitioning1_ParMETIS_VWeights_MPI_4
+ 65/142 Test #356: Zoltan2_Partitioning1_ParMETIS_VWeights_MPI_4 ...............   Passed    1.01 sec
+        Start 384: Zoltan2_Coloring1_complete_D1_MPI_4
+ 66/142 Test #384: Zoltan2_Coloring1_complete_D1_MPI_4 .........................   Passed    1.01 sec
+        Start 433: Zoltan2_directoryTest_KokkosSimple_MPI_4
+ 67/142 Test #433: Zoltan2_directoryTest_KokkosSimple_MPI_4 ....................   Passed    1.01 sec
+        Start 307: Zoltan2_BasicKokkosIdentifierInput_MPI_4
+ 68/142 Test #307: Zoltan2_BasicKokkosIdentifierInput_MPI_4 ....................   Passed    1.01 sec
+        Start 432: Zoltan2_directoryTest_Kokkos_MPI_4
+ 69/142 Test #432: Zoltan2_directoryTest_Kokkos_MPI_4 ..........................   Passed    1.01 sec
+        Start 320: Zoltan2_GraphModel_MPI_4
+ 70/142 Test #320: Zoltan2_GraphModel_MPI_4 ....................................   Passed    1.01 sec
+        Start 419: Zoltan2_zoltanWithGraphAdapter_MPI_4
+ 71/142 Test #419: Zoltan2_zoltanWithGraphAdapter_MPI_4 ........................   Passed    1.01 sec
+        Start 357: Zoltan2_Partitioning1_ParMETIS_OneProc_VWeights_MPI_4
+ 72/142 Test #357: Zoltan2_Partitioning1_ParMETIS_OneProc_VWeights_MPI_4 .......   Passed    1.01 sec
+        Start 375: Zoltan2_TpetraCrsColorer_west0067_MPI_4
+ 73/142 Test #375: Zoltan2_TpetraCrsColorer_west0067_MPI_4 .....................   Passed    1.01 sec
+        Start 383: Zoltan2_Coloring1_noedges_D1_MPI_4
+ 74/142 Test #383: Zoltan2_Coloring1_noedges_D1_MPI_4 ..........................   Passed    1.01 sec
+        Start 382: Zoltan2_Coloring1_commanchedual_D1_MPI_4
+ 75/142 Test #382: Zoltan2_Coloring1_commanchedual_D1_MPI_4 ....................   Passed    1.01 sec
+        Start 420: Zoltan2_zoltanWithGraphAdapterVwgt_MPI_4
+ 76/142 Test #420: Zoltan2_zoltanWithGraphAdapterVwgt_MPI_4 ....................   Passed    1.01 sec
+        Start 324: Zoltan2_BasicVectorAdapter_MPI_4
+ 77/142 Test #324: Zoltan2_BasicVectorAdapter_MPI_4 ............................   Passed    1.01 sec
+        Start 333: Zoltan2_fix2010_MPI_4
+ 78/142 Test #333: Zoltan2_fix2010_MPI_4 .......................................   Passed    1.01 sec
+        Start 374: Zoltan2_TpetraCrsColorer_simple_nodistrib_MPI_4
+ 79/142 Test #374: Zoltan2_TpetraCrsColorer_simple_nodistrib_MPI_4 .............   Passed    1.01 sec
+        Start 411: Zoltan2_geometricTest_MPI_4
+ 80/142 Test #411: Zoltan2_geometricTest_MPI_4 .................................   Passed    1.01 sec
+        Start 424: Zoltan2_chacoGraphMetricsTestNoGraph_MPI_4
+ 81/142 Test #424: Zoltan2_chacoGraphMetricsTestNoGraph_MPI_4 ..................   Passed    1.01 sec
+        Start 317: Zoltan2_XpetraMultiVectorInput_noweights_MPI_4
+ 82/142 Test #317: Zoltan2_XpetraMultiVectorInput_noweights_MPI_4 ..............   Passed    1.01 sec
+        Start 330: Zoltan2_AlltoAll_MPI_4
+ 83/142 Test #330: Zoltan2_AlltoAll_MPI_4 ......................................   Passed    1.01 sec
+        Start 348: Zoltan2_Partitioning1_MPI_4
+ 84/142 Test #348: Zoltan2_Partitioning1_MPI_4 .................................   Passed    1.01 sec
+        Start 349: Zoltan2_Partitioning1_OneProc_MPI_4
+ 85/142 Test #349: Zoltan2_Partitioning1_OneProc_MPI_4 .........................   Passed    1.01 sec
+        Start 365: Zoltan2_Partitioning1_Quotient_OneProc_Threshold2_MPI_4
+ 86/142 Test #365: Zoltan2_Partitioning1_Quotient_OneProc_Threshold2_MPI_4 .....   Passed    1.01 sec
+        Start 372: Zoltan2_TpetraCrsColorer_simple_nodistrib_sym_MPI_4
+ 87/142 Test #372: Zoltan2_TpetraCrsColorer_simple_nodistrib_sym_MPI_4 .........   Passed    1.01 sec
+        Start 412: Zoltan2_test578_MPI_4
+ 88/142 Test #412: Zoltan2_test578_MPI_4 .......................................   Passed    1.01 sec
+        Start 423: Zoltan2_chacoGraphMetricsTestNoDistribute_MPI_4
+ 89/142 Test #423: Zoltan2_chacoGraphMetricsTestNoDistribute_MPI_4 .............   Passed    1.01 sec
+        Start 306: Zoltan2_BasicIdentifierInput_MPI_4
+ 90/142 Test #306: Zoltan2_BasicIdentifierInput_MPI_4 ..........................   Passed    1.01 sec
+        Start 319: Zoltan2_XpetraMultiVectorInput_twoweights_MPI_4
+ 91/142 Test #319: Zoltan2_XpetraMultiVectorInput_twoweights_MPI_4 .............   Passed    1.01 sec
+        Start 328: Zoltan2_Metric_MPI_4
+ 92/142 Test #328: Zoltan2_Metric_MPI_4 ........................................   Passed    1.01 sec
+        Start 341: Zoltan2_mjTest_geomgen_nomjparts_MPI_3
+ 93/142 Test #341: Zoltan2_mjTest_geomgen_nomjparts_MPI_3 ......................   Passed    1.01 sec
+        Start 351: Zoltan2_Partitioning1_OneProc_VWeights_MPI_4
+ 94/142 Test #351: Zoltan2_Partitioning1_OneProc_VWeights_MPI_4 ................   Passed    1.01 sec
+        Start 387: Zoltan2_Coloring1_simple_D1-2GL_serial_threshold_25_MPI_4
+ 95/142 Test #387: Zoltan2_Coloring1_simple_D1-2GL_serial_threshold_25_MPI_4 ...   Passed    1.01 sec
+        Start 296: Zoltan2_Machine_MPI_4
+ 96/142 Test #296: Zoltan2_Machine_MPI_4 .......................................   Passed    1.01 sec
+        Start 305: Zoltan2_BasicCoordinateInput_MPI_4
+ 97/142 Test #305: Zoltan2_BasicCoordinateInput_MPI_4 ..........................   Passed    1.01 sec
+        Start 316: Zoltan2_XpetraVectorInput_MPI_4
+ 98/142 Test #316: Zoltan2_XpetraVectorInput_MPI_4 .............................   Passed    1.01 sec
+        Start 318: Zoltan2_XpetraMultiVectorInput_oneweight_MPI_4
+ 99/142 Test #318: Zoltan2_XpetraMultiVectorInput_oneweight_MPI_4 ..............   Passed    1.01 sec
+        Start 362: Zoltan2_Partitioning1_Quotient_Threshold1_MPI_4
+100/142 Test #362: Zoltan2_Partitioning1_Quotient_Threshold1_MPI_4 .............   Passed    1.01 sec
+        Start 385: Zoltan2_Coloring1_simple_D1-2GL_MPI_4
+101/142 Test #385: Zoltan2_Coloring1_simple_D1-2GL_MPI_4 .......................   Passed    1.01 sec
+        Start 409: Zoltan2_tpetraOneToOneMapTest_MPI_4
+102/142 Test #409: Zoltan2_tpetraOneToOneMapTest_MPI_4 .........................   Passed    1.01 sec
+        Start 337: Zoltan2_mjTest_MPI_4
+103/142 Test #337: Zoltan2_mjTest_MPI_4 ........................................   Passed    1.01 sec
+        Start 366: Zoltan2_PartitioningTree_MPI_4
+104/142 Test #366: Zoltan2_PartitioningTree_MPI_4 ..............................   Passed    1.01 sec
+        Start 437: Zoltan2_rcb_C_MPI_4
+105/142 Test #437: Zoltan2_rcb_C_MPI_4 .........................................   Passed    1.01 sec
+        Start 321: Zoltan2_IdentifierModel_MPI_4
+106/142 Test #321: Zoltan2_IdentifierModel_MPI_4 ...............................   Passed    1.01 sec
+        Start 331: Zoltan2_componentMetrics_MPI_4
+107/142 Test #331: Zoltan2_componentMetrics_MPI_4 ..............................   Passed    1.01 sec
+        Start 298: Zoltan2_DebugManager_MPI_4
+108/142 Test #298: Zoltan2_DebugManager_MPI_4 ..................................   Passed    1.01 sec
+        Start 352: Zoltan2_Partitioning1_EWeights_MPI_4
+109/142 Test #352: Zoltan2_Partitioning1_EWeights_MPI_4 ........................   Passed    1.01 sec
+        Start 342: Zoltan2_mjTest_geomgen_nomjparts_odd_MPI_3
+110/142 Test #342: Zoltan2_mjTest_geomgen_nomjparts_odd_MPI_3 ..................   Passed    1.01 sec
+        Start 334: Zoltan2_mj_int_coordinates_MPI_4
+111/142 Test #334: Zoltan2_mj_int_coordinates_MPI_4 ............................   Passed    1.01 sec
+        Start 397: Zoltan2_Coloring1_simple_PD2_MPI_4
+112/142 Test #397: Zoltan2_Coloring1_simple_PD2_MPI_4 ..........................   Passed    1.01 sec
+        Start 377: Zoltan2_Coloring1_simple_MPI_4
+113/142 Test #377: Zoltan2_Coloring1_simple_MPI_4 ..............................   Passed    1.01 sec
+        Start 435: Zoltan2_block_MPI_4
+114/142 Test #435: Zoltan2_block_MPI_4 .........................................   Passed    1.01 sec
+        Start 436: Zoltan2_kokkosBlock_MPI_4
+115/142 Test #436: Zoltan2_kokkosBlock_MPI_4 ...................................   Passed    1.01 sec
+        Start 359: Zoltan2_Partitioning1_ParMETIS_OneProc_EWeights_MPI_4
+116/142 Test #359: Zoltan2_Partitioning1_ParMETIS_OneProc_EWeights_MPI_4 .......   Passed    1.01 sec
+        Start 371: Zoltan2_TpetraCrsColorer_simple_sym_MPI_4
+117/142 Test #371: Zoltan2_TpetraCrsColorer_simple_sym_MPI_4 ...................   Passed    1.01 sec
+        Start 415: Zoltan2_multijaggedVwgt2Test_MPI_4
+118/142 Test #415: Zoltan2_multijaggedVwgt2Test_MPI_4 ..........................   Passed    1.01 sec
+        Start 425: Zoltan2_chacoGraphMetricsTestNoGraphNoDistribute_MPI_4
+119/142 Test #425: Zoltan2_chacoGraphMetricsTestNoGraphNoDistribute_MPI_4 ......   Passed    1.01 sec
+        Start 300: Zoltan2_MetricOutputManager_MPI_4
+120/142 Test #300: Zoltan2_MetricOutputManager_MPI_4 ...........................   Passed    1.01 sec
+        Start 345: Zoltan2_TaskMappingTest_MPI_4
+121/142 Test #345: Zoltan2_TaskMappingTest_MPI_4 ...............................   Passed    1.01 sec
+        Start 376: Zoltan2_TpetraCrsColorer_west0067_nodistrib_MPI_4
+122/142 Test #376: Zoltan2_TpetraCrsColorer_west0067_nodistrib_MPI_4 ...........   Passed    1.01 sec
+        Start 379: Zoltan2_Coloring1_simple_D1_MPI_4
+123/142 Test #379: Zoltan2_Coloring1_simple_D1_MPI_4 ...........................   Passed    1.01 sec
+        Start 381: Zoltan2_Coloring1_simple_D1_serial_threshold_25_MPI_4
+124/142 Test #381: Zoltan2_Coloring1_simple_D1_serial_threshold_25_MPI_4 .......   Passed    1.01 sec
+        Start 311: Zoltan2_TpetraRowGraphInput_MPI_4
+125/142 Test #311: Zoltan2_TpetraRowGraphInput_MPI_4 ...........................   Passed    1.01 sec
+        Start 364: Zoltan2_Partitioning1_Quotient_OneProc_Threshold1_MPI_4
+126/142 Test #364: Zoltan2_Partitioning1_Quotient_OneProc_Threshold1_MPI_4 .....   Passed    1.01 sec
+        Start 358: Zoltan2_Partitioning1_ParMETIS_EWeights_MPI_4
+127/142 Test #358: Zoltan2_Partitioning1_ParMETIS_EWeights_MPI_4 ...............   Passed    1.01 sec
+        Start 386: Zoltan2_Coloring1_simple_D1-2GL_recolor_degrees_MPI_4
+128/142 Test #386: Zoltan2_Coloring1_simple_D1-2GL_recolor_degrees_MPI_4 .......   Passed    1.01 sec
+        Start 313: Zoltan2_XpetraTraits_MPI_4
+129/142 Test #313: Zoltan2_XpetraTraits_MPI_4 ..................................   Passed    1.01 sec
+        Start 315: Zoltan2_XpetraCrsGraphInput_MPI_4
+130/142 Test #315: Zoltan2_XpetraCrsGraphInput_MPI_4 ...........................   Passed    1.01 sec
+        Start 322: Zoltan2_CoordinateModel_MPI_4
+131/142 Test #322: Zoltan2_CoordinateModel_MPI_4 ...............................   Passed    1.01 sec
+        Start 396: Zoltan2_Coloring1_complete_D2_MPI_4
+132/142 Test #396: Zoltan2_Coloring1_complete_D2_MPI_4 .........................   Passed    1.01 sec
+        Start 332: Zoltan2_findUniqueGids_MPI_4
+133/142 Test #332: Zoltan2_findUniqueGids_MPI_4 ................................   Passed    1.01 sec
+        Start 363: Zoltan2_Partitioning1_Quotient_Threshold2_MPI_4
+134/142 Test #363: Zoltan2_Partitioning1_Quotient_Threshold2_MPI_4 .............   Passed    1.01 sec
+        Start 388: Zoltan2_Coloring1_commanchedual_D1-2GL_MPI_4
+135/142 Test #388: Zoltan2_Coloring1_commanchedual_D1-2GL_MPI_4 ................   Passed    1.01 sec
+        Start 410: Zoltan2_tpetraVecWithCopiesTest_MPI_4
+136/142 Test #410: Zoltan2_tpetraVecWithCopiesTest_MPI_4 .......................   Passed    1.01 sec
+        Start 338: Zoltan2_mjTest_simple_rectilinear_boxes_MPI_4
+137/142 Test #338: Zoltan2_mjTest_simple_rectilinear_boxes_MPI_4 ...............   Passed    1.01 sec
+        Start 353: Zoltan2_Partitioning1_OneProc_EWeights_MPI_4
+138/142 Test #353: Zoltan2_Partitioning1_OneProc_EWeights_MPI_4 ................   Passed    1.01 sec
+        Start 413: Zoltan2_geometricVwgtTest_MPI_4
+139/142 Test #413: Zoltan2_geometricVwgtTest_MPI_4 .............................   Passed    1.01 sec
+        Start 400: Zoltan2_Coloring1_commanchedual_PD2_MPI_4
+140/142 Test #400: Zoltan2_Coloring1_commanchedual_PD2_MPI_4 ...................   Passed    1.01 sec
+        Start 309: Zoltan2_TpetraCrsMatrixInput_MPI_4
+141/142 Test #309: Zoltan2_TpetraCrsMatrixInput_MPI_4 ..........................   Passed    1.01 sec
+        Start 346: Zoltan2_TaskMappingProblemTest_MPI_4
+142/142 Test #346: Zoltan2_TaskMappingProblemTest_MPI_4 ........................   Passed    1.01 sec
+
+100% tests passed, 0 tests failed out of 142
+
+Subproject Time Summary:
+Zoltan2    = 591.72 sec*proc (142 tests)
+
+Total Test time (real) = 149.28 sec

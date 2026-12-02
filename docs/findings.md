@@ -25,6 +25,9 @@ Updated with every finding.
 | **LAMMPS develop 298d749 `RCB::compute` (rcb.cpp:519-524, :577-580, and `compute_old`): each rank's blocking `MPI_Send` of its count to its partner before its receive** | the observed run deadlocks without buffering (4-byte counts); with Open MPI's eager limit forced to 0 payload bytes 25 of 25 runs of five shipped examples (`balance`, `grid`) hang, every rank in `MPI_Send` at :519; 0 of 25 with the fix, output unchanged | new, Dec 2026, blind scan (observed `2-buffering` in every traced RCB run), latent at default eager limits; same class as LAMMPS's own 2017 `Irregular` fix | `experiments/lammps-suite` | report drafted |
 | **StarPU e736b00 (and master 105c052) StarPU-MPI `_starpu_mpi_mpi_handle_request_termination` (starpu_mpi_mpi.c:952): the communication thread waits (`MPI_Wait`) for a send's envelope once its data completed** | when the MPI buffers the data but not the 32-byte envelope, the communication threads wait for each other's envelopes and every rank hangs; with Open MPI's eager limit at 16 or 24 payload bytes 20 of 20 runs of the shipped `early_request` hang (all four ranks in that `MPI_Wait`), 0 of 40 with the fix, 0 at 0 bytes and at the defaults | new, Dec 2026, observed `2-buffering` of the 2 Nov blind scan, wrongly called a false alarm then, kept by the poll fix of 3 Dec; latent at default eager limits | `experiments/starpu`, `experiments/poll-recheck` | report drafted |
 | **SPARTA dc8edf9 (master) `Irregular::create_procs`, `create_data_uniform(_grouped)`, `create_data_variable`, `augment_data_uniform` (irregular.cpp:174, 330, 502, 664, 754), and `RCB::compute` (rcb.cpp:492-497, 555-558): blocking `MPI_Send` of counts before the receives** | the observed run deadlocks without buffering (4-byte counts), at start-up (`Grid::acquire_ghosts`); with Open MPI's eager limit forced to 0 payload bytes 15 of 15 runs of five shipped examples hang, every rank in `MPI_Send` at irregular.cpp:330; 0 of 15 with the fix, output unchanged | new, Dec 2026, blind scan (observed `2-buffering` in 27 of 29 runs); the code LAMMPS fixed in 2017, never ported; latent at default eager limits | `experiments/sparta` | report drafted |
+| **SPPARKS fb933dd (master) `Irregular::create_data` (irregular.cpp:186/197), used by `dump_modify ... sort`: blocking `MPI_Send` of counts before `MPI_Recv(ANY_SOURCE)`** | the observed run deadlocks without buffering (4-byte counts) at the first sorted dump; with Open MPI's eager limit forced to 0 payload bytes 15 of 15 runs of three shipped examples with a sorted dump hang, every rank in `MPI_Send` at irregular.cpp:186; 9 of 9 pass without the sort; 0 of 15 hang with the fix, output unchanged | new, Dec 2026, targeted after SPARTA (not blind: same code by `grep`); latent at default eager limits | `experiments/sparta` | report drafted |
+| **LIGGGHTS-PUBLIC 3d5c00f (master) `Irregular::create_data` (irregular.cpp:599/610), used by `dump_modify ... sort`, and `create_atom` (:378/389): the same** | as SPPARKS: 15 of 15 runs of three tutorials with a sorted dump hang at 0 eager bytes (`SortBuffer::sort`), 9 of 9 pass without the sort, 0 of 15 with the fix, output unchanged | new, Dec 2026, targeted after SPARTA (not blind); `create_atom` not reached by any traced run | `experiments/sparta` | report drafted |
+| **Zoltan2 (Trilinos develop 6459926) `Zoltan2_Directory_Comm::exchange_sizes` (Zoltan2_Directory_Comm.cpp:1602): blocking `Teuchos::send` of sizes before the receives, Zoltan's `Comm_Exchange_Sizes` ported** | the observed run deadlocks without buffering (4-byte sizes) when a `Zoltan2_Directory` with variable-size data is updated (graph and part-weight metrics, task mapping); with Open MPI's eager limit forced to 0 payload bytes 12 of 12 runs of four tests hang, every rank in `MPI_Send` at :1602, and three more after Zoltan's own exchange is fixed; 0 of 24 with both fixes, Zoltan2's ctest 142 of 142 | new, Dec 2026, blind scan (observed `2-buffering` in 7 of 243 launches); latent at default eager limits | `experiments/trilinos` | report drafted |
 | PETSc 3.26, `-pc_hypre_parasails_nlevels` ignored without `_thresh` | option handling (not a race); found while reproducing HYPRE 3.2.0 | by reading | none needed (deterministic) | report drafted |
 
 The four drafted reports were reproduced on 29 Oct 2026 from their text alone, on the then
@@ -278,8 +281,19 @@ with the hunt notes, outside this repository.
   first again in PETSc main (4 Dec, `MatGetRowMaxAbs_MPISBAIJ`, mat ex75 `-prob 1`): blocking
   sends up the ranks and receives from any source; the observed matching needs 120 or 200
   bytes of buffering, another matching does not, and 10 of 10 untraced runs pass at 0 bytes
-  ([experiments/petsc-suite](../experiments/petsc-suite/README.md)). Not fixed: the class
-  would have to ask whether some other matching of the cycle's wildcard receives breaks it.
+  ([experiments/petsc-suite](../experiments/petsc-suite/README.md)). **Fixed 4 Dec 2026**
+  (`report.deadlock_thresholds`, docs/model.md section 4): when the cycle at B=0 runs through a
+  wildcard receive, each threshold below the bound keeps the claim only if no one-step
+  alternative at a wildcard receive on its cycle is feasible there; freed thresholds become a
+  note. Re-traced, the two ex75 runs that took rank 0's message first (`-bs 2`, `-bs 3`) now
+  have the note and no finding (report_diff: 6 of 36 comparisons differ, exactly those two
+  runs); GA's archived traces of its three tests with O2 (18): only MPICH's `mtest` differs (the
+  claim below 9 608 bytes becomes a note), and the two Open MPI traces keep theirs, a cycle
+  through four wildcard receives of the progress threads that no one-step alternative breaks at
+  B=0 (a false alarm the fix leaves: a pair of changes would be needed); 610 other traces (the regression set and the
+  targeted SPPARKS runs): 0 of 1830 differ, head-to-head exchanges keep the claim. MADNESS's
+  traces were deleted and are not re-checked. Limits: one changed receive, the cycle the
+  checker returns.
 - An observed `2-buffering` whose cycle runs through successful `MPI_Test`s of a polling
   progress loop is a false alarm: without buffering the test returns false and the thread
   serves other requests (StarPU-MPI, 2 Nov: 61 of the 79 traces with the class, one cycle
@@ -768,8 +782,18 @@ eager limits. Untraced at 0 eager bytes: 15 of 15 runs of five examples hang at 
 rank in `MPI_Send` at irregular.cpp:330 (gdb); with a 36-line fix 15 of 15 pass, output unchanged
 at the defaults. Report drafted, not sent. Evidence: [experiments/sparta](../experiments/sparta/README.md). SPPARKS fb933dd (8 inputs) and LIGGGHTS-PUBLIC 3d5c00f (22 tutorials, dumps left out)
 were scanned the same day, not blind for this shape (a `grep` had shown it in their
-`irregular.cpp`): no receive from any source in any trace, no finding; the same count exchange is
-there by reading, in code their examples do not reach (not confirmed).
+`irregular.cpp`): no receive from any source in any trace, no finding. **Targeted after SPARTA**
+(4 Dec, not blind): with a sorted dump added to the shipped inputs (`dump_modify ... sort id`,
+which sends the dump's lines through `Irregular::create_data`), both reach the count exchange
+and show the observed `2-buffering` below 4 bytes (SPPARKS 3 of 3 analysed runs that exit 0,
+`irregular.cpp:186`/`:197`; LIGGGHTS 6 of 7, receive at `:610`): **real bugs**, the same as
+SPARTA's, latent at default eager limits and reached through a documented option. Untraced at 0
+eager bytes: SPPARKS 15 of 15 runs of three examples hang, every rank in `MPI_Send` at
+irregular.cpp:186 from `Dump::sort()`, 9 of 9 pass without the sort, fix 30 of 30 pass with
+output unchanged; LIGGGHTS 15 of 15 runs of three tutorials hang (ranks in `MPI_Send` at
+:599 and the receive at :610 from `SortBuffer::sort()`), 9 of 9 pass without the sort, fix 30 of
+30 pass with output unchanged. Reports drafted (21, 22), not sent. Evidence:
+[experiments/sparta](../experiments/sparta/README.md).
 
 **PETSc 9a50b67 (main, 2 Dec)**: a sample of its own harness (AO, IS utilities, SF, sys and PC
 tests and 120 of the 832 Mat tests), 639 traced `mpiexec` calls, 291 on several ranks analysed;
@@ -777,7 +801,7 @@ findings committed (90bdd03) before the code was read. Receive alternatives at t
 message-length helpers, the memory-scalable AO and dense submatrices, probe alternatives at the
 `Ibarrier` consensus: a fresh tag per call, counted, stored by source. An observed `2-buffering`
 in two runs of mat ex75 at `MatGetRowMaxAbs_MPISBAIJ`, the known false alarm of a cycle through
-wildcard receives (above): 10 of 10 untraced runs pass at 0 eager bytes. No bug. Evidence:
+wildcard receives (above, fixed 4 Dec: a note since): 10 of 10 untraced runs pass at 0 eager bytes. No bug. Evidence:
 [experiments/petsc-suite](../experiments/petsc-suite/README.md).
 
 **hypre 5249ac9 (master, 30 Nov)**: the regression suite's job files of eight test directories at
@@ -821,6 +845,36 @@ is identical. Report drafted, not sent. The third bug of this class found by the
 check (StarPU's `large_set`, Zoltan), while the day's other `2-buffering` findings (MUMPS,
 SuperLU_DIST) were the known false alarm of successful tests. Evidence:
 [experiments/lammps-suite](../experiments/lammps-suite/README.md).
+
+**ParMETIS fc99804 and gslib 375eda2 (4 Dec)**, the two fastest builds of the day's candidates:
+ParMETIS's test programs on its shipped graphs (14 runs at 2 to 4 ranks: `ptest`, `mtest`,
+`parmetis` with five operation types, `pometis`) and gslib's 20 C tests at 2 to 4 ranks (60
+runs, 27 of which communicate). Every run exits 0 and every analysis finishes; no trace has a
+receive from any source or a probe, so there is no alternative matching and no finding of any
+class: nothing to read, no bug shown. Evidence: [experiments/parmetis](../experiments/parmetis/README.md),
+[experiments/gslib](../experiments/gslib/README.md).
+
+**Trilinos 6459926 (develop, 2 Dec), Tpetra and Zoltan2**: all 142 Zoltan2 tests and 150 of
+Tpetra's 295 under ctest, 292 traced launches, 243 analysed; findings committed (e17fa33) before
+the code was read. Receive alternatives at `Teuchos::ireceive` from any source (145 launches):
+Tpetra's `DistributorPlan::computeReceives` and Zoltan2's port of `Comm_Invert_Map`, which count
+their messages with collectives first and take each sender from the status: harmless. An
+observed `2-buffering` below 4 bytes in 7 Zoltan2 launches through blocking `Teuchos::send`s of
+sizes: Zoltan2's `Zoltan2_Directory_Comm::exchange_sizes`, Zoltan's `Comm_Exchange_Sizes` (report
+17) ported with the same order, **a real bug**, latent at default eager limits. Untraced at 0
+eager bytes all eight launches with the class hang (4 in Zoltan2's exchange, 4 first in Zoltan's;
+3 of these in Zoltan2's once Zoltan's is fixed); with both fixes 48 of 48 runs pass and Zoltan2's
+ctest passes. Report drafted (23), not sent. Evidence:
+[experiments/trilinos](../experiments/trilinos/README.md).
+
+**p4est 35d87aa (develop, 2 Dec)** with libsc c299758: its 72 ctest tests (2 ranks) and the 69
+that communicate again at 3 and 4 ranks (138 runs); findings committed (e17fa33) before the code
+was read. No receive from any source; probe alternatives in 36 runs at `p4est_lnodes_recv`, the
+node queries and replies of `p4est_nodes_new`, and libsc's `sc_notify_recursive` (and once its
+n-ary variant, report 7's NARY mode). Read after: each probe site counts its messages per source,
+receives from the probed source with the probed count and stores by source; `sc_notify` keeps a
+tag per level and merges sorted lists: harmless by design. No bug. Evidence:
+[experiments/p4est](../experiments/p4est/README.md).
 
 ## Labelled benchmarks: MBI's value checks without hand-written twins (2 Nov)
 

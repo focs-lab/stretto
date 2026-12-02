@@ -1,0 +1,9 @@
+run,np,rc,trace_mb,report_rc,status,summary,findings,alternatives,buffering,commit
+erbium-erbium-np4-1,4,0,3,1,complete,"trace: 4 ranks, 4960 sends, 4960 receives, 8 wildcard receives, 0 probes, 1424 collective records, 5 communicators",2-buffering@observed=1,0,B < 4,6dc71fc-dirty
+ising-ising-np4-1,4,0,4,1,complete,"trace: 4 ranks, 6798 sends, 6798 receives, 44 wildcard receives, 0 probes, 844 collective records, 5 communicators",2-buffering@observed=1,0,B < 4,6dc71fc-dirty
+membrane-membrane-np4-1,4,0,12,1,complete,"trace: 4 ranks, 22554 sends, 22554 receives, 404 wildcard receives, 0 probes, 4000 collective records, 5 communicators",2-buffering@observed=1,0,B < 4,6dc71fc-dirty
+potts-potts-np4-1,4,0,444,size,,,,0,,6dc71fc-dirty
+potts_grad-potts_temp_grad-np4-1,4,1,1,0,complete,"trace: 4 ranks, 16 sends, 16 receives, 0 wildcard receives, 0 probes, 264 collective records, 5 communicators",,0,,6dc71fc-dirty
+potts_grad-potts_temp_grad.periodic_x.off-np4-1,4,1,1,0,complete,"trace: 4 ranks, 16 sends, 16 receives, 0 wildcard receives, 0 probes, 368 collective records, 5 communicators",,0,,6dc71fc-dirty
+thin_film_growth-thin_film.no.schwoebel-np4-1,4,1,1,0,complete,"trace: 4 ranks, 48 sends, 48 receives, 0 wildcard receives, 0 probes, 572 collective records, 5 communicators",,0,,6dc71fc-dirty
+thin_film_growth-thin_film.yes.schwoebel-np4-1,4,1,1,0,complete,"trace: 4 ranks, 64 sends, 64 receives, 0 wildcard receives, 0 probes, 688 collective records, 5 communicators",,0,,6dc71fc-dirty

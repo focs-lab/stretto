@@ -1,0 +1,23 @@
+run,np,rc,trace_mb,report_rc,status,summary,findings,alternatives,buffering,commit
+chute_wear-chute_wear-np4-1,4,0,1004,size,,,,0,,6dc71fc-dirty
+cohesion-cohesion-np4-1,4,0,112,1,complete,"trace: 4 ranks, 111157 sends, 111157 receives, 351 wildcard receives, 0 probes, 206980 collective records, 6 communicators",1f@L1=106 2-buffering@observed=1,106,B < 4,6dc71fc-dirty
+cohesion-noCohesion-np4-1,4,0,117,1,complete,"trace: 4 ranks, 121026 sends, 121026 receives, 364 wildcard receives, 0 probes, 208308 collective records, 6 communicators",1f@L1=132 2-buffering@observed=1,132,B < 4,6dc71fc-dirty
+contactModels-newModels-np4-1,4,0,182,1,complete,"trace: 4 ranks, 233811 sends, 233811 receives, 443 wildcard receives, 0 probes, 207976 collective records, 6 communicators",1f@L1=229 2-buffering@observed=1,229,B < 4,6dc71fc-dirty
+contactModels-oldModels-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 156 collective records, 6 communicators",,0,,6dc71fc-dirty
+conveyor-conveyor-np4-1,4,0,650,size,,,,0,,6dc71fc-dirty
+heatTransfer_1-heatGran-np4-1,4,0,341,124,,,,0,,6dc71fc-dirty
+heatTransfer_2-heatGran-np4-1,4,0,402,size,,,,0,,6dc71fc-dirty
+hydrogel_multicontact-hydrogel_default-np4-1,4,0,1454,size,,,,0,,6dc71fc-dirty
+hydrogel_multicontact-hydrogel_multicontact-np4-1,4,15,1,1,complete,"trace: 4 ranks, 83 sends, 84 receives, 0 wildcard receives, 0 probes, 1112 collective records, 6 communicators",1c@observed=3 2-blocked@observed=4 2-buffering@observed=1,0,B < 216544,6dc71fc-dirty
+hysteresis-hysteresis-np4-1,4,0,112,1,complete,"trace: 4 ranks, 111605 sends, 111605 receives, 351 wildcard receives, 0 probes, 207148 collective records, 6 communicators",1f@L1=106 2-buffering@observed=1,106,B < 4,6dc71fc-dirty
+hysteresis-noHysteresis-np4-1,4,0,118,1,complete,"trace: 4 ranks, 121787 sends, 121787 receives, 351 wildcard receives, 0 probes, 208124 collective records, 6 communicators",1f@L1=106 2-buffering@observed=1,106,B < 4,6dc71fc-dirty
+insert_stream-insert_stream-np4-1,4,0,495,size,,,,0,,6dc71fc-dirty
+insert_stream-insert_stream_reset_timestep-np4-1,4,1,1,1,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 107 collective records, 5 communicators",2-blocked@observed=3 abort@observed=1,0,,6dc71fc-dirty
+meshGran-meshGran-np4-1,4,0,141,1,complete,"trace: 4 ranks, 168414 sends, 168414 receives, 1028 wildcard receives, 0 probes, 206148 collective records, 6 communicators",1f@L1=725 2-buffering@observed=1,725,B < 4,6dc71fc-dirty
+mesh_tet-mesh_tet-np4-1,4,0,12,0,complete,"trace: 4 ranks, 8103 sends, 8103 receives, 3 wildcard receives, 0 probes, 30600 collective records, 6 communicators",,0,,6dc71fc-dirty
+movingMeshGran-movingMeshGran-np4-1,4,0,294,124,,,,0,,6dc71fc-dirty
+multisphere_stone_restitution-multisphere-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 92 collective records, 5 communicators",,0,,6dc71fc-dirty
+packing-packing-np4-1,4,0,392,124,,,,0,,6dc71fc-dirty
+sph_1-sph_1-np4-1,4,124,443,size,,,,0,,6dc71fc-dirty
+sph_2-sph_2-np4-1,4,0,1667,size,,,,0,,6dc71fc-dirty
+superquadric-particle_particle-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 68 collective records, 5 communicators",,0,,6dc71fc-dirty

@@ -11,7 +11,7 @@
 #     --user "$(id -u):$(id -g)" -e HOME=/tmp -v ~/bscan:/h -w /h bscan-exp:24.04 \
 #     /h/repo/experiments/sparta/eager.sh /h/eager-sparta /h/eager-sparta.csv
 # Settings: CODE, CASES ("dir:input:np ..."), VARIANTS ("plain fix"), EAGER ("default 0"), RUNS (5),
-# TIMEOUT (120).
+# TIMEOUT (120), EDIT (a sed -E script applied to each input, as scan.sh).
 set -u
 W=${1:?usage: eager.sh WORK OUT.csv}; OUT=${2:?}
 CODE=${CODE:-sparta}
@@ -21,6 +21,8 @@ REPO=$(cd "$(dirname "$0")/../.." && pwd)
 COMMIT=$(python3 "$REPO/experiments/provenance.py")
 case $CODE in sparta) S=/h/src/sparta/examples;; spparks) S=/h/src/spparks/examples;;
               liggghts) S=/h/src/LIGGGHTS-PUBLIC/examples/LIGGGHTS/Tutorials_public;; esac
+# LIGGGHTS writes to the screen even with -screen none (a segmentation fault in fprintf): /dev/null
+SCREEN=none; [ "$CODE" = liggghts ] && SCREEN=/dev/null
 export OMPI_MCA_rmaps_base_oversubscribe=1 OMPI_MCA_btl_vader_single_copy_mechanism=none OMP_NUM_THREADS=1
 mkdir -p "$W"
 [ -f "$OUT" ] || echo "case,np,variant,eager,run,result,rc,seconds,commit" > "$OUT"
@@ -33,10 +35,11 @@ for i in $(seq 1 "$RUNS"); do
         [ "$e" != default ] && mca=(--mca btl self,tcp --mca btl_tcp_if_include lo
                                     --mca btl_tcp_eager_limit $((e + 56)) --mca btl_self_eager_limit $((e + 56)))
         r=$(mktemp -d); cp -r "$S/$ex" "$r/$ex"
+        [ -n "${EDIT:-}" ] && sed -i -E -e "$EDIT" "$r/$ex/in.$n"   # as scan.sh
         log=$W/$v-$ex-$n-e$e-$i.log
         t0=$(date +%s.%N)
         (cd "$r/$ex" && timeout -k 10 "$TIMEOUT" /usr/bin/mpirun --bind-to none -np "$np" "${mca[@]}" \
-           -x OMP_NUM_THREADS "/h/build/$CODE-$v/exe" -in "in.$n" -log "$log" -screen none) \
+           -x OMP_NUM_THREADS "/h/build/$CODE-$v/exe" -in "in.$n" -log "$log" -screen "$SCREEN") \
            > /dev/null 2>&1 < /dev/null; rc=$?
         s=$(echo "$(date +%s.%N) - $t0" | bc)
         res=fail; [ $rc = 0 ] && res=pass

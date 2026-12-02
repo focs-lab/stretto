@@ -1,0 +1,22 @@
+--- a/src/irregular.cpp
++++ b/src/irregular.cpp
+@@ -182,8 +182,9 @@
+   // sendmax_proc = largest # of datums I send in a single message
+ 
+   sendmax_proc = 0;
++  MPI_Request *creq = new MPI_Request[nsend_proc];   // nonblocking: a destination may send to me too
+   for (i = 0; i < nsend_proc; i++) {
+-    MPI_Send(&num_send[i],1,MPI_INT,proc_send[i],0,world);
++    MPI_Isend(&num_send[i],1,MPI_INT,proc_send[i],0,world,&creq[i]);
+     sendmax_proc = MAX(sendmax_proc,num_send[i]);
+   }
+ 
+@@ -198,6 +199,8 @@
+     proc_recv[i] = status->MPI_SOURCE;
+     nrecvdatum += num_recv[i];
+   }
++  MPI_Waitall(nsend_proc,creq,MPI_STATUSES_IGNORE);
++  delete [] creq;
+   nrecvdatum += num_self;
+ 
+   // sort proc_recv and num_recv by proc ID if requested
