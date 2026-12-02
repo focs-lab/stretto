@@ -63,7 +63,21 @@ and `src/mat/impls/sbaij/mpi/mpisbaij.c:2985-3055`.
 
 No bug found. The scan was a sample: five groups and 120 of the 832 Mat tests.
 
+## Re-check after the wildcard-cycle fix (4 Dec)
+
+T6 is the case that led to the fix of the observed `2-buffering` class for cycles through
+wildcard receives (cd2fbbf, docs/model.md section 4). The 24 ex75 tests were traced again
+(`SEARCH="mat_tests-ex75*"`, `SAMPLE="mat_tests-ex75* 0"`, `KEEPMB=400`, same build of 9a50b67);
+in two of the 12 runs on 3 ranks (`-bs 2 -prob 1`, `-bs 3 -prob 1`) rank 2 again took rank 0's
+message first. `experiments/report_diff.py` (analysis of main, 6dc71fc, against cd2fbbf,
+`STRETTO_COMMIT=compare`, `--no-sp`, [report-diff-ex75.txt](report-diff-ex75.txt)): those two
+runs differ in all three modes and no other does. Before, `2-buffering` below 80 or 120 bytes;
+after, no finding and the note "the observed matching is realisable only from B=80; at B in
+0,4,12,16 an alternative at a wildcard receive on the cycle is realisable (recv(2, 37) ... <-
+send(1, 69) ...), so the run need not deadlock there", which is what the untraced runs at 0 eager
+bytes showed (10 of 10 pass).
+
 ## Files
 
 `build.sh`, `mpiexec`, `scan.sh` (`ANALYSE_ONLY=1` analyses the traced calls), `searches.txt`,
-`eager.sh`, and the tables named above.
+`eager.sh`, `report-diff-ex75.txt`, and the tables named above.

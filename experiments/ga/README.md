@@ -180,6 +180,20 @@ the class with a wildcard receive on the cycle. Two analysis costs found on the 
 (5fec36b: one-type signatures flattened at once, 280 s to 16 s on `testc`; 6a36b6f: the
 double-wait check grouped by request).
 
+## O2 after the wildcard-cycle fix (4 Dec)
+
+The fix of the observed `2-buffering` class for cycles through wildcard receives (cd2fbbf,
+docs/model.md section 4) was checked on the archived traces of the three tests with O2 (`testc`
+and `ga-mpi` with Open MPI at one rank per node, `mtest` with MPICH at two; 18 traces):
+`experiments/report_diff.py`, analysis of main (6dc71fc) against cd2fbbf, `--modes json
+--no-sp`, `STRETTO_COMMIT=compare` ([report-diff-wildcard.txt](report-diff-wildcard.txt)). Only
+`mtest` (MPICH) differs: its claim below 9 608 bytes becomes a note (an alternative at a progress
+thread's wildcard receive on the cycle is feasible at B in 0, 32, 2400, 2600). The two Open MPI
+traces keep the claim below 400 bytes: their cycle runs through four wildcard receives of the
+progress threads of ranks 2 and 3, and no alternative that changes one of them is feasible at
+B=0; breaking it needs two changes together, which the one-step check does not try. O2 stays a
+false alarm there.
+
 ## Files
 
 `Dockerfile`, `build.sh` (GA with `--with-mpi-pt`, both MPIs, `VARIANT`/`PATCH` for patched

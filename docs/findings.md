@@ -278,8 +278,19 @@ with the hunt notes, outside this repository.
   first again in PETSc main (4 Dec, `MatGetRowMaxAbs_MPISBAIJ`, mat ex75 `-prob 1`): blocking
   sends up the ranks and receives from any source; the observed matching needs 120 or 200
   bytes of buffering, another matching does not, and 10 of 10 untraced runs pass at 0 bytes
-  ([experiments/petsc-suite](../experiments/petsc-suite/README.md)). Not fixed: the class
-  would have to ask whether some other matching of the cycle's wildcard receives breaks it.
+  ([experiments/petsc-suite](../experiments/petsc-suite/README.md)). **Fixed 4 Dec 2026**
+  (`report.deadlock_thresholds`, docs/model.md section 4): when the cycle at B=0 runs through a
+  wildcard receive, each threshold below the bound keeps the claim only if no one-step
+  alternative at a wildcard receive on its cycle is feasible there; freed thresholds become a
+  note. Re-traced, the two ex75 runs that took rank 0's message first (`-bs 2`, `-bs 3`) now
+  have the note and no finding (report_diff: 6 of 36 comparisons differ, exactly those two
+  runs); GA's archived traces of its three tests with O2 (18): only MPICH's `mtest` differs (the
+  claim below 9 608 bytes becomes a note), and the two Open MPI traces keep theirs, a cycle
+  through four wildcard receives of the progress threads that no one-step alternative breaks at
+  B=0 (a false alarm the fix leaves: a pair of changes would be needed); 610 other traces (the regression set and the
+  targeted SPPARKS runs): 0 of 1830 differ, head-to-head exchanges keep the claim. MADNESS's
+  traces were deleted and are not re-checked. Limits: one changed receive, the cycle the
+  checker returns.
 - An observed `2-buffering` whose cycle runs through successful `MPI_Test`s of a polling
   progress loop is a false alarm: without buffering the test returns false and the thread
   serves other requests (StarPU-MPI, 2 Nov: 61 of the 79 traces with the class, one cycle
@@ -777,7 +788,7 @@ findings committed (90bdd03) before the code was read. Receive alternatives at t
 message-length helpers, the memory-scalable AO and dense submatrices, probe alternatives at the
 `Ibarrier` consensus: a fresh tag per call, counted, stored by source. An observed `2-buffering`
 in two runs of mat ex75 at `MatGetRowMaxAbs_MPISBAIJ`, the known false alarm of a cycle through
-wildcard receives (above): 10 of 10 untraced runs pass at 0 eager bytes. No bug. Evidence:
+wildcard receives (above, fixed 4 Dec: a note since): 10 of 10 untraced runs pass at 0 eager bytes. No bug. Evidence:
 [experiments/petsc-suite](../experiments/petsc-suite/README.md).
 
 **hypre 5249ac9 (master, 30 Nov)**: the regression suite's job files of eight test directories at
