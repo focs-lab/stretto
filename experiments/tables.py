@@ -2513,7 +2513,8 @@ def write_paper_numbers():
         body.pop()
     open(os.path.join(gen, "rq2.tex"), "w").write("% Written by experiments/tables.py. Do not edit.\n" + "\n".join(body) + "\n")
     write_campaign_tex(gen)
-    print("wrote", os.path.join(gen, "numbers.tex"), "rq2.tex", "campcost.tex and camprq2.tex")
+    write_evidence_tex(gen)
+    print("wrote", os.path.join(gen, "numbers.tex"), "rq2.tex", "campcost.tex, camprq2.tex and evidence.tex")
 
 
 # fallbacks, printed as provisional, for numbers whose source is missing or predates its macro
@@ -5004,6 +5005,34 @@ def verifiers() -> str:
     out += ["", "Median seconds per program, timeouts left out (twelve batches at once, one physical core each; no timed leg): "
             + ", ".join(f"{k} {v:.1f}" for k, v in t_med.items()) + "."]
     return "\n".join(out) + "\n"
+
+
+EVIDENCE_ORIGIN = {"from the project's history": "history", "by reading first": "reading",
+                   "by Stretto's observed class, no report": "\\tool, observed", "suite label": "labels"}
+
+
+def write_evidence_tex(gen: str) -> None:
+    """experiments/generated/evidence.tex: per bug, where it came from, the finding that names it
+    (class at level, and how many such findings over its traced runs) and its forced replays,
+    confirmed / not confirmed / inconclusive (experiments/evidence.py: results/evidence/evidence.csv)."""
+    path = os.path.join(RES, "evidence", "evidence.csv")
+    if not os.path.exists(path):
+        return
+    body = []
+    for r in rows(path):
+        origin = EVIDENCE_ORIGIN.get(r["found"], "scouting current code" if r["found"].startswith("new") else r["found"])
+        if r["bug"].startswith("MBI"):
+            naming = "every error class"
+        else:
+            naming = "; ".join("\\cls{%s} at %s" % tuple(f.split(" ")[0].split("@")) for f in r["naming_findings"].split("; ") if "@" in f)
+            naming = naming.replace("at L1+SP", "at \\LoneSP").replace("at L1", "at \\Lone").replace("at observed", "observed")
+        rep = "--" if r["replayed"] in ("", "-") else f"{r['confirmed']} / {r['not_confirmed']} / {r['inconclusive']}"
+        label = r["bug"].replace("_", "\\_").replace("&", "\\&")
+        body.append(f"{label} & {origin} & {naming} & {rep} \\\\")
+    open(os.path.join(gen, "evidence.tex"), "w").write(
+        "% Written by experiments/tables.py from experiments/results/evidence/evidence.csv. Do not edit.\n"
+        "% columns: bug, origin, the finding that names it, forced replays confirmed / not confirmed / inconclusive\n"
+        + "\n".join(body) + "\n")
 
 
 def write_campaign_tex(gen: str) -> None:
