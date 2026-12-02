@@ -4352,6 +4352,115 @@ def _camp_raw(C) -> list:
     return out
 
 
+def _camp_triage(C) -> list:
+    """What a user sees in the campaign's reports and the triage rule T of
+    experiments/protocol/triage.py (a declared addition of 3 Dec 2026, after the campaign), from
+    experiments/results/triage/ and experiments/results/evidence/; the main configurations only."""
+    T = os.path.join(ROOT, "experiments", "results", "triage")
+    if not os.path.exists(os.path.join(T, "traces.csv")):
+        return ["### What a user sees, and a triage rule", "", "_no results_", ""]
+    tr = [r for r in rows(os.path.join(T, "traces.csv")) if r["table"] == "main"]
+    tri = [r for r in rows(os.path.join(T, "triage.csv")) if r["table"] == "main"]
+    fx = rows(os.path.join(T, "fixclass.csv"))
+    yes = lambda r, k: r[k] == "True"   # noqa: E731
+    out = ["### What a user sees, and a triage rule (declared addition, 3 Dec 2026)", "",
+           "Every finding of each traced run's report on the main configurations, the versions with the bug and the fix,",
+           "grouped by the call site whose outcome it changes (`experiments/protocol/triage.py`; a Fortran program's sites",
+           "are the MPI binding's, told apart by tag). *sites*: distinct sites of predicted findings per trace, median",
+           "(range); *bug's site*: traces whose report has a finding at the bug's site; T: sites with a predicted finding",
+           "in at least half of the configuration's traces; T-err: the same over the tool's error classes only.", "",
+           "| bug | configuration | version | traces | findings | sites | bug's site | T: sites | T: bug's site | T-err: sites | T-err: bug's site | replays' s |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for t in tri:
+        mine = [r for r in tr if (r["subject"], r["config"], r["version"]) == (t["subject"], t["config"], t["version"])]
+        fs = [int(r["findings"]) for r in mine if r["findings"]]
+        ss = [int(r["predicted_sites"]) for r in mine]
+        rng = lambda xs: f"{_median_text(xs)} ({min(xs)}-{max(xs)})" if xs and min(xs) != max(xs) else _median_text(xs)  # noqa: E731
+        out.append(f"| {t['label']} | {t['config']} | {t['version']} | {t['traces']} | {rng(fs)} | {rng(ss)} | "
+                   f"{sum(yes(r, 'bug_site_reported') for r in mine)} | {t['reported_sites']} | "
+                   f"{t['bug_site_rank'] or 'no'} | {t['reported_sites_err']} | {t['bug_site_rank_err'] or 'no'} | "
+                   f"{t['replay_s_total'] or '-'} |")
+    bug = [r for r in tr if r["version"] == "bug"]
+    fix = [r for r in tr if r["version"] == "fix"]
+    tb = [t for t in tri if t["version"] == "bug"]
+    tf = [t for t in tri if t["version"] == "fix"]
+    num("TriageTraces", len(tr))
+    num("TriageSame", sum(yes(r, "same") for r in tr))
+    num("TriageBugTraces", len(bug))
+    num("TriageFixTraces", len(fix))
+    num("TriageBugSitesMedian", _median_text([int(r["predicted_sites"]) for r in bug]))
+    num("TriageBugSitesMax", max(int(r["predicted_sites"]) for r in bug))
+    num("TriageFixSitesMedian", _median_text([int(r["predicted_sites"]) for r in fix]))
+    num("TriageFixSitesMax", max(int(r["predicted_sites"]) for r in fix))
+    num("TriageFixWithFinding", sum(1 for r in fix if int(r["findings"] or 0)))
+    num("TriageBugSiteSeen", sum(yes(r, "bug_site_reported") for r in bug))
+    num("TriageFixBugSiteSeen", sum(yes(r, "bug_site_reported") for r in fix))
+    num("TriageConfigs", len(tb))
+    num("TriageBugSiteReported", sum(yes(t, "bug_site_reported") for t in tb))
+    num("TriageBugSiteFirst", sum(t["bug_site_rank"] == "1" for t in tb))
+    num("TriageBugReportedMedian", _median_text([int(t["reported_sites"]) for t in tb]))
+    num("TriageBugReportedMax", max(int(t["reported_sites"]) for t in tb))
+    num("TriageFixReportedMedian", _median_text([int(t["reported_sites"]) for t in tf]))
+    num("TriageFixReportedMax", max(int(t["reported_sites"]) for t in tf))
+    num("TriageFixReportedTotal", sum(int(t["reported_sites"]) for t in tf))
+    num("TriageFixConfigsClean", sum(1 for t in tf if t["reported_sites"] == "0"))
+    num("TriageFixBugSiteReported", sum(yes(t, "bug_site_reported") for t in tf))
+    num("TriageBugErrorTraces", sum(1 for r in bug if int(r["error_class"])))
+    num("TriageFixErrorTraces", sum(1 for r in fix if int(r["error_class"])))
+    num("TriageBugErrorSubjects", len({r["subject"] for r in bug if int(r["error_class"])}))
+    num("TriageFixErrorSubjects", len({r["subject"] for r in fix if int(r["error_class"])}))
+    num("TriageFixConfigs", len(tf))
+    num("TriageErrBugSiteReported", sum(yes(t, "bug_site_reported_err") for t in tb))
+    num("TriageErrFixReportedTotal", sum(int(t["reported_sites_err"]) for t in tf))
+    num("TriageErrFixConfigsClean", sum(1 for t in tf if t["reported_sites_err"] == "0"))
+    secs = [float(t["replay_s_total"]) for t in tb if t["replay_s_total"]]
+    num("TriageBugReplayMinutes", f"{sum(secs) / 60:.0f}")
+    out += ["", f"Bug's version: {sum(yes(t, 'bug_site_reported') for t in tb)} of {len(tb)} configurations have the bug's site "
+            f"among T's sites ({sum(t['bug_site_rank'] == '1' for t in tb)} first), T reports "
+            f"{_median_text([int(t['reported_sites']) for t in tb])} sites per configuration (at most "
+            f"{max(int(t['reported_sites']) for t in tb)}); fix: {sum(int(t['reported_sites']) for t in tf)} sites over "
+            f"{len(tf)} configurations, {sum(1 for t in tf if t['reported_sites'] == '0')} with none. T-err: bug's site in "
+            f"{sum(yes(t, 'bug_site_reported_err') for t in tb)} of {len(tb)}, "
+            f"{sum(int(t['reported_sites_err']) for t in tf)} sites on the fixes. Every trace analysed again gives its "
+            f"campaign row's findings and classifier count in {sum(yes(r, 'same') for r in tr)} of {len(tr)}.", ""]
+    # the caption of tab:cost: fixes with findings of the bug's class
+    out += ["Fixes with findings of the bug's class (`fixclass.csv`, every configuration): traces with one at the bug's",
+            "function (the function, by name, of a site the classifier names on the bug's version), with one elsewhere too,",
+            "and with them only elsewhere; the median of such findings and of their sites per trace.", "",
+            "| bug | configuration | traces | with the class | at the bug's function | also elsewhere | only elsewhere | median per trace | sites |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    for r in fx:
+        out.append(f"| {r['label']} | {r['config']} | {r['traces']} | {r['with_bug_class']} | {r['at_bug_function']} | "
+                   f"{r['also_elsewhere']} | {r['elsewhere_only']} | {r['bug_class_median']} | {r['bug_class_sites_median']} |")
+    num("TriageFixClass", sum(int(r["with_bug_class"]) for r in fx))
+    num("TriageFixClassTraces", sum(int(r["traces"]) for r in fx))
+    num("TriageFixClassAtBugFunction", sum(int(r["at_bug_function"]) for r in fx))
+    num("TriageFixClassElsewhereOnly", sum(int(r["elsewhere_only"]) for r in fx))
+    num("TriageFixClassAlsoElsewhere", sum(int(r["also_elsewhere"]) for r in fx))
+    num("TriageFixClassSubjects", len({r["subject"] for r in fx if int(r["with_bug_class"])}))
+    # the thread bugs
+    th = rows(os.path.join(T, "threads-triage.csv"))
+    if th:
+        tb = [t for t in th if t["version"] == "plain" and t["control"] == "False"]
+        tf = [t for t in th if not (t["version"] == "plain" and t["control"] == "False")]
+        num("TriageThreadConfigs", len(tb))
+        num("TriageThreadBugSiteReported", sum(yes(t, "bug_site_reported") for t in tb))
+        num("TriageThreadFixReportedTotal", sum(int(t["reported_sites"]) for t in tf))
+        num("TriageThreadFixReportedNoSite", sum(int(t["reported_without_site"]) for t in tf))
+        num("TriageThreadFixConfigs", len(tf))
+        out += ["", f"Thread bugs (`threads-triage.csv`): T reports the bug's site in {sum(yes(t, 'bug_site_reported') for t in tb)} "
+                f"of {len(tb)} cells where the bug can strike; over the {len(tf)} fixed and control cells it reports "
+                f"{sum(int(t['reported_sites']) for t in tf)} groups, {sum(int(t['reported_without_site']) for t in tf)} of them "
+                "findings without a site (DLA-Future's completion orders).", ""]
+    ev = rows(os.path.join(ROOT, "experiments", "results", "evidence", "benign-replays.csv"))
+    if ev:
+        num("BenignReplays", sum(int(r["replays"]) for r in ev))
+        num("BenignLikeControl", sum(int(r["like_control"]) for r in ev))
+        out += [f"Forced replays of alternatives that are not the bug, before the campaign (`benign-replays.csv`): "
+                f"{sum(int(r['like_control']) for r in ev)} of {sum(int(r['replays']) for r in ev)} ran like their control.", ""]
+    return out
+
+
 def _camp_threads(C) -> list:
     R = C.RESULTS
     out = ["### The thread bugs", "",
@@ -4604,6 +4713,7 @@ def campaign() -> str:
            "with status 0; two NPB MG runs whose glibc message is malloc's own, during the run, are not among them.", ""]
     out += _camp_applications(C, kept)
     out += [""] + _camp_raw(C)
+    out += [""] + _camp_triage(C)
     out += [""] + _camp_threads(C)
     out += [""] + _camp_suites(C)
     out += [""] + _camp_overhead(C)

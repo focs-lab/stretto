@@ -1,0 +1,35 @@
+subject,label,config,table,traces,with_bug_class,bug_class_median,bug_class_sites_median,at_bug_function,elsewhere_only,also_elsewhere,named,commit
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",np4,main,40,40,34.0,5.0,40,0,40,0,8639820
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",np8,main,40,40,93.5,5.0,40,0,40,0,8639820
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",np4,main,40,40,29.0,4.0,40,0,40,0,8639820
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",np8,main,40,40,78.0,4.0,40,0,40,0,8639820
+superlu3d,SuperLU_DIST 9.3.1,blk12x6-mpich,main,40,40,147.0,2.0,40,0,40,0,8639820
+superlu3d,SuperLU_DIST 9.3.1,blk12x6-openmpi,main,40,40,146.0,2.0,40,0,40,0,8639820
+superlu3d,SuperLU_DIST 9.3.1,blk8x10-mpich,main,40,40,90.0,2.0,40,0,40,0,8639820
+superlu3d,SuperLU_DIST 9.3.1,blk8x10-openmpi,main,40,40,92.0,2.0,40,0,40,0,8639820
+superlu3d,SuperLU_DIST 9.3.1,g20-mpich,supplementary,40,40,106.5,2.0,40,0,40,0,8639820
+superlu3d,SuperLU_DIST 9.3.1,g20-openmpi,supplementary,40,40,106.0,2.0,40,0,40,0,8639820
+superlu3d,SuperLU_DIST 9.3.1,mhd3200b-mpich,main,40,40,2190.5,2.0,40,0,40,0,8639820
+superlu3d,SuperLU_DIST 9.3.1,mhd3200b-openmpi,main,40,40,2206.5,2.0,40,0,40,0,8639820
+superlu3d,SuperLU_DIST 9.3.1,nos2-mpich,main,40,0,0,0,0,0,0,0,8639820
+superlu3d,SuperLU_DIST 9.3.1,nos2-openmpi,main,40,0,0,0,0,0,0,0,8639820
+qeelph,"QE, `elph_prt`",np3,main,40,0,0,0,0,0,0,0,8639820
+hypre,HYPRE 2.10.1,np4,main,40,40,39.0,4.0,40,0,40,0,8639820
+hypre,HYPRE 2.10.1,np8,main,40,40,142.0,5.0,40,0,40,0,8639820
+npbmg,NPB MG 2.4.1,np16,main,40,0,0,0,0,0,0,0,8639820
+npbmg,NPB MG 2.4.1,np32,main,40,0,0,0,0,0,0,0,8639820
+dealii,deal.II 9.3.0-rc1,np4,main,40,40,420.0,9.0,40,0,40,0,8639820
+dealii8929,"deal.II, NBX",np4,main,40,40,72.0,1.0,40,0,0,0,8639820
+dealii8929,"deal.II, NBX",np8,main,40,40,672.0,1.0,40,0,0,0,8639820
+cabana,Cabana,np3,main,40,0,0,0,0,0,0,0,8639820
+cabana,Cabana,np3-repeat2,supplementary,40,0,0,0,0,0,0,0,8639820
+cabana,Cabana,np4,main,40,0,0,0,0,0,0,0,8639820
+cabana,Cabana,np4-repeat2,supplementary,40,0,0,0,0,0,0,0,8639820
+stempy,stempy 3.3.5,np4,main,40,0,0,0,0,0,0,0,8639820
+stempy,stempy 3.3.5,np8,main,40,0,0,0,0,0,0,0,8639820
+mfem332,MFEM 3.3.2,np4,main,40,0,0,0,0,0,0,0,8639820
+mfem332,MFEM 3.3.2,np8,main,40,0,0,0,0,0,0,0,8639820
+lammps,LAMMPS,np4,main,40,0,0,0,0,0,0,0,8639820
+lammps,LAMMPS,np4-eager0,supplementary,40,0,0,0,0,0,0,0,8639820
+lammps,LAMMPS,np8,main,40,0,0,0,0,0,0,0,8639820
+lammps,LAMMPS,np8-eager0,supplementary,40,0,0,0,0,0,0,0,8639820
