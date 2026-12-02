@@ -299,9 +299,9 @@ def replay_one(alt, outputs):
 
 def replay(a):
     import rows
-    done = {(r["subject"], r["config"], r["run"]) for r in read_csv(a.out)}
+    done = {(r["subject"], r["config"], r["run"]) for r in read_csv(a.out) if not r.get("superseded")}
     alts = [x for x in read_csv(a.alts) if x["pins"] and re.search(a.subjects, x["subject"])
-            and re.search(a.configs, x["config"]) and int(x["np"]) <= a.max_np
+            and re.search(a.configs, x["config"]) and a.min_np <= int(x["np"]) <= a.max_np
             and (x["subject"], x["config"], x["index"]) not in done]
     print("%d alternatives to replay" % len(alts), flush=True)
     fields = None
@@ -323,7 +323,7 @@ def summary(a):
     import provenance
     commit = a.commit or provenance.code_commit()
     alts = read_csv(a.alts)
-    rows_ = read_csv(a.rows)
+    rows_ = [r for path in a.rows for r in read_csv(path)]
     label = {s: lab for s, _, lab in C.BUGS}
     tables = C.plan_tables()
     kept = C.kept_outputs()
@@ -375,9 +375,10 @@ def main(argv=None):
     r.add_argument("--subjects", default=".")
     r.add_argument("--configs", default=".")
     r.add_argument("--max-np", type=int, default=1 << 20)
+    r.add_argument("--min-np", type=int, default=0)
     r.add_argument("--outputs", default="")
     s = sub.add_parser("summary")
-    s.add_argument("rows")
+    s.add_argument("rows", nargs="+")
     s.add_argument("--alts", required=True)
     s.add_argument("--out", required=True)
     s.add_argument("--commit", default="")
