@@ -5927,7 +5927,8 @@ def atomics() -> str:
 
 SCANS = (("ga", "Global Arrays"), ("smilei", "Smilei"), ("athena", "Athena++"), ("madness", "MADNESS"), ("starpu", "StarPU-MPI"),
          ("dolfinx", "DOLFINx"), ("amrex", "AMReX"), ("zoltan", "Zoltan"), ("mumps", "MUMPS"), ("parhip", "KaHIP/ParHIP"),
-         ("hypre-suite", "hypre"), ("superlu-suite", "SuperLU_DIST"), ("lammps-suite", "LAMMPS"))
+         ("hypre-suite", "hypre"), ("superlu-suite", "SuperLU_DIST"), ("lammps-suite", "LAMMPS"),
+         ("sparta", "SPARTA, SPPARKS, LIGGGHTS"), ("petsc-suite", "PETSc"))
 # LAMMPS's shipped examples that balance by RCB (the others are the controls of experiments/lammps-suite/eager.sh)
 LAMMPS_RCB = ("balance-balance", "balance-balance.bond.fast", "balance-balance.neigh.rcb", "grid-grid.2d", "grid-grid.3d")
 # the fixes of the deterministic hangs the scans' observed findings located (each case's README)
@@ -5948,7 +5949,7 @@ def scans() -> str:
         out.append(f"| {label} | {len(rs)} | {len(traced)} | {len(analysed)} |")
         tot["runs"] += len(rs); tot["traces"] += len(traced); tot["analysed"] += len(analysed)
     out.append(f"| all | {tot['runs']} | {tot['traces']} | {tot['analysed']} |")
-    num("nScanProjects", sum(1 for d, _ in SCANS if glob.glob(os.path.join(ROOT, "experiments", d, "scan-*-runs.csv"))))
+    num("nScanProjects", sum(len(lab.split(", ")) for d, lab in SCANS if glob.glob(os.path.join(ROOT, "experiments", d, "scan-*-runs.csv"))))
     num("nScanRuns", tot["runs"])
     num("nScanTraces", tot["traces"])
     num("nScanAnalysed", tot["analysed"])
@@ -5995,6 +5996,26 @@ def scans() -> str:
     # the RCB cycle needs buffering below 4 bytes; the other runs with the class were cut by the time limit (README, L4)
     num("nScanLammpsBuffering", sum(1 for r in ls_ if "2-buffering" in r["findings"] and r["buffering"] == "B < 4"))
     num("nScanLammpsRuns", len(ls_))
+    # SPARTA's irregular count exchanges (experiments/sparta/eager.sh): every example traced is a case
+    sr = rows(os.path.join(ROOT, "experiments", "sparta", "eager-openmpi.csv"))
+    def sc(variant, eager, result=None):
+        return sum(1 for r in sr if r["variant"] == variant and r["eager"] == eager and (result is None or r["result"] == result))
+    num("nScanSpartaZeroHang", sc("plain", "0", "hang")); num("nScanSpartaZeroRuns", sc("plain", "0"))
+    num("nScanSpartaFixPass", sc("fix", "0", "pass")); num("nScanSpartaFixRuns", sc("fix", "0"))
+    same = rows(os.path.join(ROOT, "experiments", "sparta", "same-answers-openmpi.csv"))
+    num("nScanSpartaSame", sum(1 for r in same if r["identical"] == "yes")); num("nScanSpartaSameRuns", len(same))
+    with open(os.path.join(ROOT, "experiments", "sparta", "fix-irregular-rcb.patch")) as fh:
+        num("nScanSpartaFixLines", sum(1 for line in fh if line.startswith("+") and not line.startswith("+++")))
+    sp = rows(os.path.join(ROOT, "experiments", "sparta", "scan-openmpi-runs.csv"))
+    num("nScanSpartaBuffering", sum(1 for r in sp if "2-buffering" in r["findings"])); num("nScanSpartaRuns", len(sp))
+    # StarPU-MPI's envelope wait: untraced, the data eager but not the envelope (experiments/starpu/eager.sh)
+    er = rows(os.path.join(ROOT, "experiments", "starpu", "eager-confirm-openmpi.csv"))
+    mid = [r for r in er if r["test"] == "early_request" and r["variant"] == "plain" and r["eager"] in ("16", "24")]
+    num("nScanStarpuEnvHang", sum(1 for r in mid if r["result"] == "hang")); num("nScanStarpuEnvRuns", len(mid))
+    fx = [r for r in er if r["variant"] == "fix"]
+    num("nScanStarpuEnvFixPass", sum(1 for r in fx if r["result"] == "pass")); num("nScanStarpuEnvFixRuns", len(fx))
+    with open(os.path.join(ROOT, "experiments", "starpu", "fix-envelope-wait.patch")) as fh:
+        num("nScanStarpuEnvFixLines", sum(1 for line in fh if line.startswith("+") and not line.startswith("+++")))
     out += ["", "*with a trace*: the runs but the calls killed before their trace was complete (Athena++'s three over 1.5 GB);",
             "*analysed*: complete or degraded analyses.", "",
             f"Global Arrays' forced replays of the steals: {len(passed)} of {len(ga)} finished with every pin matched beside a "
