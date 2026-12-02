@@ -1,0 +1,44 @@
+# balance, 2 ranks
+== rank.0
+#7  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#8  LAMMPS_NS::RCB::compute () at /h/src/lammps/src/rcb.cpp:519
+#9  LAMMPS_NS::Balance::bisection () at /h/src/lammps/src/balance.cpp:652
+#10 LAMMPS_NS::FixBalance::rebalance () at /h/src/lammps/src/fix_balance.cpp:302
+#11 LAMMPS_NS::FixBalance::setup_pre_exchange () at /h/src/lammps/src/fix_balance.cpp:218
+#19 main () at /h/src/lammps/src/main.cpp:85
+== rank.1
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  LAMMPS_NS::RCB::compute () at /h/src/lammps/src/rcb.cpp:519
+#8  LAMMPS_NS::Balance::bisection () at /h/src/lammps/src/balance.cpp:652
+#9  LAMMPS_NS::FixBalance::rebalance () at /h/src/lammps/src/fix_balance.cpp:302
+#10 LAMMPS_NS::FixBalance::setup_pre_exchange () at /h/src/lammps/src/fix_balance.cpp:218
+#18 main () at /h/src/lammps/src/main.cpp:85
+# grid.2d, 4 ranks
+== rank.0
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  LAMMPS_NS::RCB::compute () at /h/src/lammps/src/rcb.cpp:519
+#8  LAMMPS_NS::Balance::bisection () at /h/src/lammps/src/balance.cpp:652
+#9  LAMMPS_NS::FixBalance::rebalance () at /h/src/lammps/src/fix_balance.cpp:302
+#10 LAMMPS_NS::FixBalance::setup_pre_exchange () at /h/src/lammps/src/fix_balance.cpp:218
+#18 main () at /h/src/lammps/src/main.cpp:85
+== rank.1
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  LAMMPS_NS::RCB::compute () at /h/src/lammps/src/rcb.cpp:519
+#8  LAMMPS_NS::Balance::bisection () at /h/src/lammps/src/balance.cpp:652
+#9  LAMMPS_NS::FixBalance::rebalance () at /h/src/lammps/src/fix_balance.cpp:302
+#10 LAMMPS_NS::FixBalance::setup_pre_exchange () at /h/src/lammps/src/fix_balance.cpp:218
+#18 main () at /h/src/lammps/src/main.cpp:85
+== rank.2
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  LAMMPS_NS::RCB::compute () at /h/src/lammps/src/rcb.cpp:519
+#8  LAMMPS_NS::Balance::bisection () at /h/src/lammps/src/balance.cpp:652
+#9  LAMMPS_NS::FixBalance::rebalance () at /h/src/lammps/src/fix_balance.cpp:302
+#10 LAMMPS_NS::FixBalance::setup_pre_exchange () at /h/src/lammps/src/fix_balance.cpp:218
+#18 main () at /h/src/lammps/src/main.cpp:85
+== rank.3
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  LAMMPS_NS::RCB::compute () at /h/src/lammps/src/rcb.cpp:519
+#8  LAMMPS_NS::Balance::bisection () at /h/src/lammps/src/balance.cpp:652
+#9  LAMMPS_NS::FixBalance::rebalance () at /h/src/lammps/src/fix_balance.cpp:302
+#10 LAMMPS_NS::FixBalance::setup_pre_exchange () at /h/src/lammps/src/fix_balance.cpp:218
+#18 main () at /h/src/lammps/src/main.cpp:85

@@ -1,0 +1,37 @@
+run,np,rc,trace_mb,report_rc,status,summary,findings,alternatives,buffering,commit
+pddrive1_ABglobal-big-1x3-1,3,0,7,0,degraded:order-not-judged,"trace: 3 ranks, 7892 sends, 7892 receives, 5212 wildcard receives, 0 probes, 10599 collective records, 9 communicators",1f@L1=5084,5084,,07216fc
+pddrive1_ABglobal-big-2x2-1,4,0,10,0,degraded:order-not-judged,"trace: 4 ranks, 12102 sends, 12102 receives, 6096 wildcard receives, 0 probes, 10180 collective records, 10 communicators",,0,,07216fc
+pddrive1_ABglobal-big-2x3-1,6,0,13,0,degraded:order-not-judged,"trace: 6 ranks, 16074 sends, 16074 receives, 8260 wildcard receives, 0 probes, 13113 collective records, 13 communicators",1b@L1=10315 1f@L1=4823,15138,,07216fc
+pddrive1_ABglobal-big-3x1-1,3,0,8,0,complete,"trace: 3 ranks, 10214 sends, 10214 receives, 5212 wildcard receives, 0 probes, 9667 collective records, 9 communicators",1f@L1=5084,5084,,07216fc
+pddrive1_ABglobal-g20-1x3-1,3,0,1,0,degraded:order-not-judged,"trace: 3 ranks, 752 sends, 752 receives, 508 wildcard receives, 0 probes, 991 collective records, 9 communicators",1f@L1=425,425,,07216fc
+pddrive1_ABglobal-g20-2x2-1,4,0,1,0,degraded:order-not-judged,"trace: 4 ranks, 1080 sends, 1080 receives, 568 wildcard receives, 0 probes, 1012 collective records, 10 communicators",,0,,07216fc
+pddrive1_ABglobal-g20-2x3-1,6,0,2,0,degraded:order-not-judged,"trace: 6 ranks, 1538 sends, 1538 receives, 792 wildcard receives, 0 probes, 1433 collective records, 13 communicators",1b@L1=601 1f@L1=322,923,,07216fc
+pddrive1_ABglobal-g20-3x1-1,3,0,1,0,complete,"trace: 3 ranks, 904 sends, 904 receives, 508 wildcard receives, 0 probes, 939 collective records, 9 communicators",1f@L1=421,421,,07216fc
+pddrive2_ABglobal-big-1x3-1,3,0,11,0,degraded:order-not-judged,"trace: 3 ranks, 9664 sends, 9664 receives, 5212 wildcard receives, 0 probes, 21069 collective records, 9 communicators",1f@L1=4967,4967,,07216fc
+pddrive2_ABglobal-big-2x2-1,4,0,15,0,degraded:order-not-judged,"trace: 4 ranks, 17108 sends, 17108 receives, 6096 wildcard receives, 0 probes, 20204 collective records, 10 communicators",,0,,07216fc
+pddrive2_ABglobal-big-2x3-1,6,0,20,0,degraded:order-not-judged,"trace: 6 ranks, 22756 sends, 22756 receives, 8260 wildcard receives, 0 probes, 25896 collective records, 13 communicators",1b@L1=10692 1f@L1=4961,15653,,07216fc
+pddrive2_ABglobal-big-3x1-1,3,0,13,0,complete,"trace: 3 ranks, 14308 sends, 14308 receives, 5212 wildcard receives, 0 probes, 19205 collective records, 9 communicators",1f@L1=5100,5100,,07216fc
+pddrive2_ABglobal-g20-1x3-1,3,0,1,0,degraded:order-not-judged,"trace: 3 ranks, 926 sends, 926 receives, 508 wildcard receives, 0 probes, 1853 collective records, 9 communicators",1f@L1=419,419,,07216fc
+pddrive2_ABglobal-g20-2x2-1,4,0,2,0,degraded:order-not-judged,"trace: 4 ranks, 1512 sends, 1512 receives, 568 wildcard receives, 0 probes, 1868 collective records, 10 communicators",,0,,07216fc
+pddrive2_ABglobal-g20-2x3-1,6,0,2,0,degraded:order-not-judged,"trace: 6 ranks, 2200 sends, 2200 receives, 792 wildcard receives, 0 probes, 2536 collective records, 13 communicators",1b@L1=614 1f@L1=342,956,,07216fc
+pddrive2_ABglobal-g20-3x1-1,3,0,2,0,complete,"trace: 3 ranks, 1230 sends, 1230 receives, 508 wildcard receives, 0 probes, 1749 collective records, 9 communicators",1f@L1=459,459,,07216fc
+pddrive3_ABglobal-big-1x3-1,3,0,8,0,degraded:order-not-judged,"trace: 3 ranks, 9664 sends, 9664 receives, 5212 wildcard receives, 0 probes, 10626 collective records, 9 communicators",1f@L1=5089,5089,,07216fc
+pddrive3_ABglobal-big-2x2-1,4,0,12,0,degraded:order-not-judged,"trace: 4 ranks, 17108 sends, 17108 receives, 6096 wildcard receives, 0 probes, 10216 collective records, 10 communicators",,0,,07216fc
+pddrive3_ABglobal-big-2x3-1,6,0,17,0,degraded:order-not-judged,"trace: 6 ranks, 22756 sends, 22756 receives, 8260 wildcard receives, 0 probes, 13167 collective records, 13 communicators",1b@L1=10569 1f@L1=4947,15516,,07216fc
+pddrive3_ABglobal-big-3x1-1,3,0,11,0,complete,"trace: 3 ranks, 14308 sends, 14308 receives, 5212 wildcard receives, 0 probes, 9694 collective records, 9 communicators",1f@L1=5127,5127,,07216fc
+pddrive3_ABglobal-g20-1x3-1,3,0,1,0,degraded:order-not-judged,"trace: 3 ranks, 926 sends, 926 receives, 508 wildcard receives, 0 probes, 1018 collective records, 9 communicators",1f@L1=434,434,,07216fc
+pddrive3_ABglobal-g20-2x2-1,4,0,2,0,degraded:order-not-judged,"trace: 4 ranks, 1512 sends, 1512 receives, 568 wildcard receives, 0 probes, 1048 collective records, 10 communicators",,0,,07216fc
+pddrive3_ABglobal-g20-2x3-1,6,0,2,0,degraded:order-not-judged,"trace: 6 ranks, 2200 sends, 2200 receives, 792 wildcard receives, 0 probes, 1487 collective records, 13 communicators",1b@L1=615 1f@L1=327,942,,07216fc
+pddrive3_ABglobal-g20-3x1-1,3,0,1,0,complete,"trace: 3 ranks, 1230 sends, 1230 receives, 508 wildcard receives, 0 probes, 966 collective records, 9 communicators",1f@L1=440,440,,07216fc
+pddrive_ABglobal-big-1x3-1,3,0,6,0,degraded:order-not-judged,"trace: 3 ranks, 4832 sends, 4832 receives, 2606 wildcard receives, 0 probes, 10557 collective records, 9 communicators",1f@L1=2431,2431,,07216fc
+pddrive_ABglobal-big-2x2-1,4,0,8,0,degraded:order-not-judged,"trace: 4 ranks, 8554 sends, 8554 receives, 3048 wildcard receives, 0 probes, 10132 collective records, 10 communicators",,0,,07216fc
+pddrive_ABglobal-big-2x3-1,6,0,10,0,degraded:order-not-judged,"trace: 6 ranks, 11378 sends, 11378 receives, 4130 wildcard receives, 0 probes, 12993 collective records, 13 communicators",1b@L1=5293 1f@L1=2457,7750,,07216fc
+pddrive_ABglobal-big-3x1-1,3,0,7,0,complete,"trace: 3 ranks, 7154 sends, 7154 receives, 2606 wildcard receives, 0 probes, 9625 collective records, 9 communicators",1f@L1=2565,2565,,07216fc
+pddrive_ABglobal-g20-1x3-1,3,0,1,0,degraded:order-not-judged,"trace: 3 ranks, 463 sends, 463 receives, 254 wildcard receives, 0 probes, 949 collective records, 9 communicators",1f@L1=216,216,,07216fc
+pddrive_ABglobal-g20-2x2-1,4,0,1,0,degraded:order-not-judged,"trace: 4 ranks, 756 sends, 756 receives, 284 wildcard receives, 0 probes, 964 collective records, 10 communicators",,0,,07216fc
+pddrive_ABglobal-g20-2x3-1,6,0,2,0,degraded:order-not-judged,"trace: 6 ranks, 1100 sends, 1100 receives, 396 wildcard receives, 0 probes, 1313 collective records, 13 communicators",1b@L1=291 1f@L1=168,459,,07216fc
+pddrive_ABglobal-g20-3x1-1,3,0,1,0,complete,"trace: 3 ranks, 615 sends, 615 receives, 254 wildcard receives, 0 probes, 897 collective records, 9 communicators",1f@L1=215,215,,07216fc
+pzdrive1_ABglobal-cg20-2x3-1,6,0,2,0,degraded:order-not-judged,"trace: 6 ranks, 1538 sends, 1538 receives, 792 wildcard receives, 0 probes, 1433 collective records, 13 communicators",1b@L1=594 1f@L1=328,922,,07216fc
+pzdrive1_ABglobal-cg20-3x1-1,3,0,1,0,complete,"trace: 3 ranks, 1066 sends, 1066 receives, 635 wildcard receives, 0 probes, 957 collective records, 9 communicators",1f@L1=557,557,,07216fc
+pzdrive_ABglobal-cg20-2x3-1,6,0,2,0,degraded:order-not-judged,"trace: 6 ranks, 1100 sends, 1100 receives, 396 wildcard receives, 0 probes, 1313 collective records, 13 communicators",1b@L1=287 1f@L1=161,448,,07216fc
+pzdrive_ABglobal-cg20-3x1-1,3,0,1,0,complete,"trace: 3 ranks, 615 sends, 615 receives, 254 wildcard receives, 0 probes, 897 collective records, 9 communicators",1f@L1=220,220,,07216fc

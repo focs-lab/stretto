@@ -1,0 +1,304 @@
+run,np,rc,trace_mb,report_rc,status,summary,findings,alternatives,buffering,commit
+DIFFUSE-msd.2d-np4-1,4,124,195,1,complete,"trace: 4 ranks, 329934 sends, 329934 receives, 0 wildcard receives, 0 probes, 42792 collective records, 6 communicators",1c@observed=4 2-blocked@observed=4 2-buffering@observed=1,0,B < 3648,07216fc
+DIFFUSE-vacf.2d-np4-1,4,124,173,1,complete,"trace: 4 ranks, 284766 sends, 284766 receives, 0 wildcard receives, 0 probes, 56078 collective records, 6 communicators",1c@observed=2 2-blocked@observed=4 2-buffering@observed=1,0,B < 1464,07216fc
+KAPPA-ehex-np8-1,8,124,55,1,complete,"trace: 8 ranks, 89822 sends, 89822 receives, 0 wildcard receives, 0 probes, 22168 collective records, 10 communicators",1c@observed=8 2-blocked@observed=8 2-buffering@observed=1,0,B < 14256,07216fc
+KAPPA-heat-np8-1,8,124,62,1,complete,"trace: 8 ranks, 96464 sends, 96464 receives, 0 wildcard receives, 0 probes, 32254 collective records, 10 communicators",2-blocked@observed=8,0,,07216fc
+KAPPA-heatflux-np8-1,8,124,55,1,complete,"trace: 8 ranks, 91756 sends, 91756 receives, 0 wildcard receives, 0 probes, 14616 collective records, 10 communicators",1c@observed=8 2-blocked@observed=8 2-buffering@observed=1,0,B < 3816,07216fc
+KAPPA-langevin-np8-1,8,124,53,1,complete,"trace: 8 ranks, 86599 sends, 86599 receives, 0 wildcard receives, 0 probes, 21312 collective records, 10 communicators",1c@observed=3 2-blocked@observed=8,0,,07216fc
+KAPPA-mp-np8-1,8,124,84,1,complete,"trace: 8 ranks, 139760 sends, 139760 receives, 0 wildcard receives, 0 probes, 25992 collective records, 10 communicators",1c@observed=8 2-blocked@observed=8 2-buffering@observed=1,0,B < 14904,07216fc
+LEPTON-efield-lepton-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 388 collective records, 6 communicators",,0,,07216fc
+UNITS-ar.lj-np4-1,4,0,3,0,complete,"trace: 4 ranks, 3424 sends, 3424 receives, 0 wildcard receives, 0 probes, 852 collective records, 6 communicators",,0,,07216fc
+UNITS-ar.metal-np4-1,4,0,3,0,complete,"trace: 4 ranks, 3424 sends, 3424 receives, 0 wildcard receives, 0 probes, 1292 collective records, 6 communicators",,0,,07216fc
+UNITS-ar.real-np4-1,4,0,3,0,complete,"trace: 4 ranks, 3424 sends, 3424 receives, 0 wildcard receives, 0 probes, 1292 collective records, 6 communicators",,0,,07216fc
+airebo-airebo-0-0-np4-1,4,0,3,0,complete,"trace: 4 ranks, 3552 sends, 3552 receives, 0 wildcard receives, 0 probes, 1348 collective records, 7 communicators",,0,,07216fc
+airebo-airebo-bc-np4-1,4,0,3,0,complete,"trace: 4 ranks, 3520 sends, 3520 receives, 0 wildcard receives, 0 probes, 1352 collective records, 7 communicators",,0,,07216fc
+airebo-airebo-m-np4-1,4,0,3,0,complete,"trace: 4 ranks, 3520 sends, 3520 receives, 0 wildcard receives, 0 probes, 1364 collective records, 7 communicators",,0,,07216fc
+airebo-airebo-np4-1,4,0,3,0,complete,"trace: 4 ranks, 3520 sends, 3520 receives, 0 wildcard receives, 0 probes, 1348 collective records, 7 communicators",,0,,07216fc
+airebo-rebo2-np4-1,4,0,3,0,complete,"trace: 4 ranks, 3552 sends, 3552 receives, 0 wildcard receives, 0 probes, 1348 collective records, 7 communicators",,0,,07216fc
+amoeba-ubiquitin-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 64 collective records, 5 communicators",,0,,07216fc
+amoeba-water_box.amoeba-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 5 communicators",,0,,07216fc
+amoeba-water_box.hippo-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 56 collective records, 5 communicators",,0,,07216fc
+amoeba-water_box_equal_alpha.amoeba-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 168 collective records, 5 communicators",,0,,07216fc
+amoeba-water_dimer.amoeba-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 60 collective records, 5 communicators",,0,,07216fc
+amoeba-water_dimer.hippo-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 60 collective records, 5 communicators",,0,,07216fc
+amoeba-water_hexamer.amoeba-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 60 collective records, 5 communicators",,0,,07216fc
+amoeba-water_hexamer.hippo-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 60 collective records, 5 communicators",,0,,07216fc
+atm-atm-np4-1,4,0,1,0,complete,"trace: 4 ranks, 864 sends, 864 receives, 0 wildcard receives, 0 probes, 884 collective records, 6 communicators",,0,,07216fc
+balance-balance-np2-1,2,0,37,1,complete,"trace: 2 ranks, 47986 sends, 47986 receives, 424 wildcard receives, 0 probes, 39456 collective records, 607 communicators",2-buffering@observed=1,0,B < 4,07216fc
+balance-balance.bond.fast-np2-1,2,0,39,1,complete,"trace: 2 ranks, 49312 sends, 49312 receives, 420 wildcard receives, 0 probes, 44130 collective records, 607 communicators",2-buffering@observed=1,0,B < 4,07216fc
+balance-balance.bond.slow-np2-1,2,0,130,1,complete,"trace: 2 ranks, 172416 sends, 172416 receives, 1396 wildcard receives, 0 probes, 130322 collective records, 2407 communicators",2-buffering@observed=1,0,B < 4,07216fc
+balance-balance.clock.dynamic-np2-1,2,0,12,0,complete,"trace: 2 ranks, 17696 sends, 17696 receives, 0 wildcard receives, 0 probes, 4634 collective records, 4 communicators",,0,,07216fc
+balance-balance.clock.static-np2-1,2,0,5,0,complete,"trace: 2 ranks, 6656 sends, 6656 receives, 2 wildcard receives, 0 probes, 1438 collective records, 4 communicators",,0,,07216fc
+balance-balance.group.dynamic-np2-1,2,0,2,0,complete,"trace: 2 ranks, 2220 sends, 2220 receives, 0 wildcard receives, 0 probes, 1016 collective records, 4 communicators",,0,,07216fc
+balance-balance.group.static-np2-1,2,0,2,0,complete,"trace: 2 ranks, 2228 sends, 2228 receives, 0 wildcard receives, 0 probes, 758 collective records, 4 communicators",,0,,07216fc
+balance-balance.kspace-np2-1,2,0,14,0,complete,"trace: 2 ranks, 22420 sends, 22420 receives, 0 wildcard receives, 0 probes, 4318 collective records, 193 communicators",,0,,07216fc
+balance-balance.neigh.dynamic-np2-1,2,0,11,0,complete,"trace: 2 ranks, 17696 sends, 17696 receives, 0 wildcard receives, 0 probes, 4318 collective records, 4 communicators",,0,,07216fc
+balance-balance.neigh.rcb-np2-1,2,0,4,1,complete,"trace: 2 ranks, 4580 sends, 4580 receives, 40 wildcard receives, 0 probes, 2222 collective records, 34 communicators",2-buffering@observed=1,0,B < 4,07216fc
+balance-balance.neigh.static-np2-1,2,0,7,0,complete,"trace: 2 ranks, 11100 sends, 11100 receives, 4 wildcard receives, 0 probes, 2076 collective records, 4 communicators",,0,,07216fc
+balance-balance.var.dynamic-np2-1,2,0,12,0,complete,"trace: 2 ranks, 17708 sends, 17708 receives, 2 wildcard receives, 0 probes, 4858 collective records, 4 communicators",,0,,07216fc
+body-body-np4-1,4,0,199,0,complete,"trace: 4 ranks, 335744 sends, 335744 receives, 0 wildcard receives, 0 probes, 42648 collective records, 6 communicators",,0,,07216fc
+body-cubes-np4-1,4,0,298,0,complete,"trace: 4 ranks, 489648 sends, 489648 receives, 0 wildcard receives, 0 probes, 81152 collective records, 7 communicators",,0,,07216fc
+body-heap3d-np4-1,4,0,47,0,complete,"trace: 4 ranks, 48781 sends, 48781 receives, 0 wildcard receives, 0 probes, 84076 collective records, 6 communicators",,0,,07216fc
+body-heap3d_granular-np4-1,4,0,47,0,complete,"trace: 4 ranks, 48469 sends, 48469 receives, 0 wildcard receives, 0 probes, 84220 collective records, 6 communicators",,0,,07216fc
+body-pour3d-np4-1,4,0,111,0,complete,"trace: 4 ranks, 185265 sends, 185265 receives, 0 wildcard receives, 0 probes, 27252 collective records, 6 communicators",,0,,07216fc
+body-squares-np4-1,4,137,1,killed,,,,0,,07216fc
+body-tetra-np4-1,4,0,304,0,complete,"trace: 4 ranks, 498608 sends, 498608 receives, 0 wildcard receives, 0 probes, 81684 collective records, 6 communicators",,0,,07216fc
+body-wall2d-np4-1,4,143,1,killed,,,,0,,07216fc
+charmmfsw-charmmfsw-np4-1,4,0,8,0,degraded:order-not-judged,"trace: 4 ranks, 12148 sends, 12148 receives, 0 wildcard receives, 0 probes, 3716 collective records, 14 communicators",,0,,07216fc
+cmap-cmap-np4-1,4,0,1015,size,,,,0,,07216fc
+colloid-colloid-np4-1,4,0,1214,size,,,,0,,07216fc
+comb-comb.Cu-np4-1,4,0,1,0,complete,"trace: 4 ranks, 752 sends, 752 receives, 0 wildcard receives, 0 probes, 932 collective records, 6 communicators",,0,,07216fc
+comb-comb.Cu2O.elastic-np4-1,4,0,25,0,complete,"trace: 4 ranks, 36656 sends, 36656 receives, 0 wildcard receives, 0 probes, 14656 collective records, 6 communicators",,0,,07216fc
+comb-comb.HfO2-np4-1,4,0,5,0,complete,"trace: 4 ranks, 5968 sends, 5968 receives, 0 wildcard receives, 0 probes, 3952 collective records, 6 communicators",,0,,07216fc
+comb-comb.Si-np4-1,4,0,1,0,complete,"trace: 4 ranks, 752 sends, 752 receives, 0 wildcard receives, 0 probes, 932 collective records, 6 communicators",,0,,07216fc
+comb-comb.Si.elastic-np4-1,4,0,4,0,complete,"trace: 4 ranks, 5152 sends, 5152 receives, 0 wildcard receives, 0 probes, 3624 collective records, 6 communicators",,0,,07216fc
+comb-comb3-np4-1,4,0,34,0,complete,"trace: 4 ranks, 53149 sends, 53149 receives, 0 wildcard receives, 0 probes, 13400 collective records, 6 communicators",,0,,07216fc
+controller-controller.temp-np4-1,4,0,58,0,complete,"trace: 4 ranks, 100928 sends, 100928 receives, 0 wildcard receives, 0 probes, 2176 collective records, 6 communicators",,0,,07216fc
+controller-controller.wall-np2-1,2,0,43,0,complete,"trace: 2 ranks, 69840 sends, 69840 receives, 0 wildcard receives, 0 probes, 13598 collective records, 4 communicators",,0,,07216fc
+coreshell-coreshell-np4-1,4,0,63,0,complete,"trace: 4 ranks, 99616 sends, 99616 receives, 0 wildcard receives, 0 probes, 23600 collective records, 7 communicators",,0,,07216fc
+coreshell-coreshell.dsf-np4-1,4,0,60,0,complete,"trace: 4 ranks, 99568 sends, 99568 receives, 0 wildcard receives, 0 probes, 11356 collective records, 7 communicators",,0,,07216fc
+coreshell-coreshell.thermostats-np4-1,4,0,91,0,complete,"trace: 4 ranks, 133104 sends, 133104 receives, 0 wildcard receives, 0 probes, 60788 collective records, 7 communicators",,0,,07216fc
+coreshell-coreshell.wolf-np4-1,4,0,59,0,complete,"trace: 4 ranks, 99568 sends, 99568 receives, 0 wildcard receives, 0 probes, 11356 collective records, 7 communicators",,0,,07216fc
+crack-crack-np4-1,4,0,52,0,complete,"trace: 4 ranks, 83440 sends, 83440 receives, 0 wildcard receives, 0 probes, 20264 collective records, 6 communicators",,0,,07216fc
+deposit-deposit.atom-np4-1,4,0,139,0,complete,"trace: 4 ranks, 230408 sends, 230408 receives, 0 wildcard receives, 0 probes, 44024 collective records, 6 communicators",,0,,07216fc
+deposit-deposit.molecule-np4-1,4,0,136,0,complete,"trace: 4 ranks, 222790 sends, 222790 receives, 0 wildcard receives, 0 probes, 45200 collective records, 6 communicators",,0,,07216fc
+deposit-deposit.molecule.rigid-nve-small-np4-1,4,0,308,0,complete,"trace: 4 ranks, 523996 sends, 523996 receives, 0 wildcard receives, 0 probes, 46056 collective records, 6 communicators",,0,,07216fc
+deposit-deposit.molecule.rigid-nvt-small-np4-1,4,0,318,0,complete,"trace: 4 ranks, 523996 sends, 523996 receives, 0 wildcard receives, 0 probes, 86060 collective records, 6 communicators",,0,,07216fc
+deposit-deposit.molecule.rigid-small-np4-1,4,0,308,0,complete,"trace: 4 ranks, 523953 sends, 523953 receives, 0 wildcard receives, 0 probes, 46052 collective records, 6 communicators",,0,,07216fc
+deposit-deposit.molecule.shake-np4-1,4,0,191,0,complete,"trace: 4 ranks, 319770 sends, 319770 receives, 0 wildcard receives, 0 probes, 46608 collective records, 6 communicators",,0,,07216fc
+dipole-charge_dipole-np4-1,4,0,81,0,degraded:order-not-judged,"trace: 4 ranks, 137488 sends, 137488 receives, 0 wildcard receives, 0 probes, 3448 collective records, 13 communicators",,0,,07216fc
+dipole-dipole-np4-1,4,0,203,0,complete,"trace: 4 ranks, 341984 sends, 341984 receives, 0 wildcard receives, 0 probes, 41156 collective records, 6 communicators",,0,,07216fc
+dreiding-dreiding-np4-1,4,0,12,0,degraded:order-not-judged,"trace: 4 ranks, 19326 sends, 19326 receives, 0 wildcard receives, 0 probes, 2312 collective records, 14 communicators",,0,,07216fc
+eim-eim-np4-1,4,0,32,0,complete,"trace: 4 ranks, 50976 sends, 50976 receives, 0 wildcard receives, 0 probes, 13040 collective records, 6 communicators",,0,,07216fc
+ellipse-ellipse.gayberne-np4-1,4,0,91,0,complete,"trace: 4 ranks, 140646 sends, 140646 receives, 0 wildcard receives, 0 probes, 50780 collective records, 6 communicators",,0,,07216fc
+ellipse-ellipse.resquared-np4-1,4,0,92,0,complete,"trace: 4 ranks, 142854 sends, 142854 receives, 0 wildcard receives, 0 probes, 50796 collective records, 6 communicators",,0,,07216fc
+fire-abcfire-np4-1,4,0,60,0,complete,"trace: 4 ranks, 86880 sends, 86880 receives, 0 wildcard receives, 0 probes, 46028 collective records, 6 communicators",,0,,07216fc
+fire-abcfire_mod-np4-1,4,0,270,0,complete,"trace: 4 ranks, 356352 sends, 356352 receives, 0 wildcard receives, 0 probes, 279348 collective records, 6 communicators",,0,,07216fc
+fire-cg-np4-1,4,0,53,0,complete,"trace: 4 ranks, 82112 sends, 82112 receives, 0 wildcard receives, 0 probes, 28828 collective records, 6 communicators",,0,,07216fc
+fire-fire-np4-1,4,0,55,0,complete,"trace: 4 ranks, 80096 sends, 80096 receives, 0 wildcard receives, 0 probes, 40000 collective records, 6 communicators",,0,,07216fc
+fire-fire_mod-np4-1,4,0,53,0,complete,"trace: 4 ranks, 78144 sends, 78144 receives, 0 wildcard receives, 0 probes, 38168 collective records, 6 communicators",,0,,07216fc
+fire-meam.abcfire-np4-1,4,0,32,0,complete,"trace: 4 ranks, 45920 sends, 45920 receives, 0 wildcard receives, 0 probes, 22864 collective records, 6 communicators",,0,,07216fc
+fire-meam.fire-np4-1,4,0,45,0,complete,"trace: 4 ranks, 65248 sends, 65248 receives, 0 wildcard receives, 0 probes, 30884 collective records, 6 communicators",,0,,07216fc
+fire-neb.sivac.abcfire-np4-1,4,1,2,0,complete,"trace: 4 ranks, 1552 sends, 1552 receives, 8 wildcard receives, 0 probes, 2088 collective records, 7 communicators",1f@L1=4,4,,07216fc
+fire-neb.sivac.fire-np4-1,4,1,2,0,complete,"trace: 4 ranks, 1552 sends, 1552 receives, 8 wildcard receives, 0 probes, 2080 collective records, 7 communicators",1f@L1=4,4,,07216fc
+fire-neb.sivac.fire_mod-np4-1,4,1,2,0,complete,"trace: 4 ranks, 1552 sends, 1552 receives, 8 wildcard receives, 0 probes, 2080 collective records, 7 communicators",1f@L1=4,4,,07216fc
+fire-neb.sivac.qm-np4-1,4,1,2,0,complete,"trace: 4 ranks, 1552 sends, 1552 receives, 8 wildcard receives, 0 probes, 2080 collective records, 7 communicators",1f@L1=4,4,,07216fc
+flow-flow.couette-np4-1,4,0,158,0,complete,"trace: 4 ranks, 270968 sends, 270968 receives, 0 wildcard receives, 0 probes, 29980 collective records, 6 communicators",,0,,07216fc
+flow-flow.pois-np4-1,4,0,163,0,complete,"trace: 4 ranks, 258104 sends, 258104 receives, 0 wildcard receives, 0 probes, 74804 collective records, 6 communicators",,0,,07216fc
+friction-friction-np4-1,4,0,302,0,complete,"trace: 4 ranks, 503000 sends, 503000 receives, 0 wildcard receives, 0 probes, 73368 collective records, 6 communicators",,0,,07216fc
+granregion-granregion.box-np4-1,4,0,154,0,complete,"trace: 4 ranks, 234298 sends, 234298 receives, 0 wildcard receives, 0 probes, 111916 collective records, 6 communicators",,0,,07216fc
+granregion-granregion.funnel-np4-1,4,0,1184,size,,,,0,,07216fc
+granregion-granregion.mixer-np4-1,4,143,1,killed,,,,0,,07216fc
+gransurf-line.gran.data-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 272 collective records, 6 communicators",,0,,07216fc
+gransurf-line.gran.global-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 412 collective records, 6 communicators",,0,,07216fc
+gransurf-line.gran.surf-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 364 collective records, 6 communicators",,0,,07216fc
+gransurf-screwfeeder.local-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 108 collective records, 6 communicators",,0,,07216fc
+gransurf-tri.gran.data-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 272 collective records, 6 communicators",,0,,07216fc
+gransurf-tri.gran.global-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 332 collective records, 6 communicators",,0,,07216fc
+gransurf-tri.gran.global.stl-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 164 collective records, 6 communicators",,0,,07216fc
+gransurf-tri.gran.surf-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 284 collective records, 6 communicators",,0,,07216fc
+gransurf-tri.gran.surf.stl-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 124 collective records, 6 communicators",,0,,07216fc
+gransurf-tribox.gran.data-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 272 collective records, 6 communicators",,0,,07216fc
+gransurf-tribox.gran.global-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 652 collective records, 6 communicators",,0,,07216fc
+gransurf-tribox.gran.global.stl-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 164 collective records, 6 communicators",,0,,07216fc
+gransurf-tribox.gran.surf-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 604 collective records, 6 communicators",,0,,07216fc
+gransurf-tribox.gran.surf.stl-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 124 collective records, 6 communicators",,0,,07216fc
+granular-chute-np4-1,4,0,565,size,,,,0,,07216fc
+granular-pour.drum-np4-1,4,0,172,0,complete,"trace: 4 ranks, 304548 sends, 304548 receives, 0 wildcard receives, 0 probes, 33484 collective records, 6 communicators",,0,,07216fc
+granular-pour.flatwall-np4-1,4,0,135,0,complete,"trace: 4 ranks, 237942 sends, 237942 receives, 0 wildcard receives, 0 probes, 21680 collective records, 6 communicators",,0,,07216fc
+granular-pour.heat-np4-1,4,143,1,killed,,,,0,,07216fc
+grid-grid.2d-np4-1,4,0,13,1,degraded:order-not-judged,"trace: 4 ranks, 21171 sends, 21171 receives, 224 wildcard receives, 0 probes, 2318 collective records, 48 communicators",1f@L1=194 2-buffering@observed=1,194,B < 4,07216fc
+grid-grid.3d-np4-1,4,0,14,1,degraded:order-not-judged,"trace: 4 ranks, 23341 sends, 23341 receives, 270 wildcard receives, 0 probes, 3194 collective records, 48 communicators",1f@L1=256 2-buffering@observed=1,256,B < 4,07216fc
+grid-sph-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 32 collective records, 5 communicators",,0,,07216fc
+hyper-hyper.global-np4-1,4,1,41,0,complete,"trace: 4 ranks, 67008 sends, 67008 receives, 0 wildcard receives, 0 probes, 11920 collective records, 6 communicators",,0,,07216fc
+hyper-hyper.local-np4-1,4,1,42,0,complete,"trace: 4 ranks, 67008 sends, 67008 receives, 0 wildcard receives, 0 probes, 14268 collective records, 7 communicators",,0,,07216fc
+indent-indent-np4-1,4,0,898,size,,,,0,,07216fc
+indent-indent.min-np4-1,4,0,33,0,complete,"trace: 4 ranks, 41544 sends, 41544 receives, 0 wildcard receives, 0 probes, 37392 collective records, 6 communicators",,0,,07216fc
+mc-gcmc.co2-np4-1,4,143,1,killed,,,,0,,07216fc
+mc-gcmc.h2o-np4-1,4,143,1,killed,,,,0,,07216fc
+mc-gcmc.lj-np4-1,4,143,1,killed,,,,0,,07216fc
+mc-gcmc.molindex-np4-1,4,137,1,killed,,,,0,,07216fc
+mc-gcmc.region-np4-1,4,143,1,killed,,,,0,,07216fc
+mc-gcmc.restart-np4-1,4,143,1,killed,,,,0,,07216fc
+mc-gemc.lj-np5-1,5,1,1,0,complete,"trace: 5 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 230 collective records, 6 communicators",,0,,07216fc
+mc-hmc.flexible.melt-np4-1,4,0,1080,size,,,,0,,07216fc
+mc-hmc.rigid-np4-1,4,0,1190,size,,,,0,,07216fc
+mc-mixed-np4-1,4,0,1178,size,,,,0,,07216fc
+mc-pure-np4-1,4,0,1178,size,,,,0,,07216fc
+mc-sgcmc.eam-np4-1,4,0,104,0,complete,"trace: 4 ranks, 133632 sends, 133632 receives, 0 wildcard receives, 0 probes, 114096 collective records, 6 communicators",,0,,07216fc
+mc-widom.lj-np4-1,4,0,987,size,,,,0,,07216fc
+meam-meam-np4-1,4,0,5,0,complete,"trace: 4 ranks, 6816 sends, 6816 receives, 0 wildcard receives, 0 probes, 1044 collective records, 6 communicators",,0,,07216fc
+meam-meam.shear-np4-1,4,0,63,0,complete,"trace: 4 ranks, 106496 sends, 106496 receives, 0 wildcard receives, 0 probes, 12980 collective records, 6 communicators",,0,,07216fc
+melt-melt-np4-1,4,0,5,0,complete,"trace: 4 ranks, 8448 sends, 8448 receives, 0 wildcard receives, 0 probes, 656 collective records, 6 communicators",,0,,07216fc
+mesh-marble_race-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 148 collective records, 6 communicators",,0,,07216fc
+mesh-mesh_box-np4-1,4,0,57,0,complete,"trace: 4 ranks, 91856 sends, 91856 receives, 0 wildcard receives, 0 probes, 23280 collective records, 6 communicators",,0,,07216fc
+micelle-micelle-np4-1,4,0,41,0,complete,"trace: 4 ranks, 69856 sends, 69856 receives, 0 wildcard receives, 0 probes, 8728 collective records, 7 communicators",,0,,07216fc
+micelle-micelle-rigid-np4-1,4,0,47,0,complete,"trace: 4 ranks, 77488 sends, 77488 receives, 0 wildcard receives, 0 probes, 11424 collective records, 7 communicators",,0,,07216fc
+min-min-np4-1,4,0,37,0,complete,"trace: 4 ranks, 59584 sends, 59584 receives, 0 wildcard receives, 0 probes, 15984 collective records, 6 communicators",,0,,07216fc
+min-min.box-np4-1,4,0,378,0,complete,"trace: 4 ranks, 482400 sends, 482400 receives, 0 wildcard receives, 0 probes, 423840 collective records, 6 communicators",,0,,07216fc
+mliap-mliap.ace.compute-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 272 collective records, 6 communicators",,0,,07216fc
+mliap-mliap.nn.Cu-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 268 collective records, 6 communicators",,0,,07216fc
+mliap-mliap.nn.Ta06A-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 364 collective records, 6 communicators",,0,,07216fc
+mliap-mliap.pytorch.Ta06A-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 364 collective records, 6 communicators",,0,,07216fc
+mliap-mliap.pytorch.ace-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 268 collective records, 6 communicators",,0,,07216fc
+mliap-mliap.pytorch.ace.NN-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 268 collective records, 6 communicators",,0,,07216fc
+mliap-mliap.quadratic.compute-np4-1,4,1,1,0,complete,"trace: 4 ranks, 4 sends, 4 receives, 2 wildcard receives, 0 probes, 720 collective records, 6 communicators",,0,,07216fc
+mliap-mliap.snap.Ta06A-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 364 collective records, 6 communicators",,0,,07216fc
+mliap-mliap.snap.WBe.PRB2019-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 384 collective records, 6 communicators",,0,,07216fc
+mliap-mliap.snap.chem-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 372 collective records, 6 communicators",,0,,07216fc
+mliap-mliap.snap.compute-np4-1,4,1,1,0,complete,"trace: 4 ranks, 4 sends, 4 receives, 2 wildcard receives, 0 probes, 728 collective records, 6 communicators",,0,,07216fc
+mliap-mliap.snap.quadratic-np4-1,4,1,1,0,complete,"trace: 4 ranks, 20 sends, 20 receives, 10 wildcard receives, 0 probes, 380 collective records, 6 communicators",1f@L1=8,8,,07216fc
+mliap-mliap.so3.Ni_Mo-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 248 collective records, 6 communicators",,0,,07216fc
+mliap-mliap.so3.nn.Si-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 264 collective records, 6 communicators",,0,,07216fc
+mliap-mliap.unified.lj.Ar-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 40 collective records, 5 communicators",,0,,07216fc
+multi-colloid-np4-1,4,0,50,0,complete,"trace: 4 ranks, 71456 sends, 71456 receives, 0 wildcard receives, 0 probes, 41364 collective records, 6 communicators",,0,,07216fc
+multi-granular-np4-1,4,0,49,0,complete,"trace: 4 ranks, 68752 sends, 68752 receives, 0 wildcard receives, 0 probes, 41272 collective records, 6 communicators",,0,,07216fc
+multi-powerlaw-np4-1,4,0,22,0,complete,"trace: 4 ranks, 36616 sends, 36616 receives, 0 wildcard receives, 0 probes, 5156 collective records, 6 communicators",,0,,07216fc
+nb3b-nb3b-np4-1,4,0,9,0,complete,"trace: 4 ranks, 13824 sends, 13824 receives, 0 wildcard receives, 0 probes, 2936 collective records, 7 communicators",,0,,07216fc
+nb3b-nb3b.screened-np4-1,4,0,24,0,complete,"trace: 4 ranks, 35264 sends, 35264 receives, 0 wildcard receives, 0 probes, 17164 collective records, 6 communicators",,0,,07216fc
+neb-neb.hop1-np4-1,4,1,2,0,complete,"trace: 4 ranks, 1008 sends, 1008 receives, 0 wildcard receives, 0 probes, 1708 collective records, 7 communicators",,0,,07216fc
+neb-neb.hop1.end-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 688 collective records, 7 communicators",,0,,07216fc
+neb-neb.hop2-np4-1,4,1,2,0,complete,"trace: 4 ranks, 1344 sends, 1344 receives, 0 wildcard receives, 0 probes, 1976 collective records, 7 communicators",,0,,07216fc
+neb-neb.sivac-np4-1,4,1,2,0,complete,"trace: 4 ranks, 1552 sends, 1552 receives, 8 wildcard receives, 0 probes, 2080 collective records, 7 communicators",1f@L1=4,4,,07216fc
+nemd-nemd-np4-1,4,0,22,0,complete,"trace: 4 ranks, 35456 sends, 35456 receives, 0 wildcard receives, 0 probes, 9444 collective records, 6 communicators",,0,,07216fc
+numdiff-numdiff-np4-1,4,0,57,0,complete,"trace: 4 ranks, 32076 sends, 32076 receives, 0 wildcard receives, 0 probes, 162748 collective records, 6 communicators",,0,,07216fc
+obstacle-obstacle-np4-1,4,0,290,0,complete,"trace: 4 ranks, 439184 sends, 439184 receives, 0 wildcard receives, 0 probes, 182448 collective records, 6 communicators",,0,,07216fc
+peptide-peptide-np4-1,4,0,25,0,degraded:order-not-judged,"trace: 4 ranks, 40676 sends, 40676 receives, 0 wildcard receives, 0 probes, 4792 collective records, 14 communicators",,0,,07216fc
+peri-peri-pmb-np4-1,4,0,12,0,complete,"trace: 4 ranks, 17528 sends, 17528 receives, 0 wildcard receives, 0 probes, 5072 collective records, 6 communicators",,0,,07216fc
+peri-peri.eps-np4-1,4,0,16,0,complete,"trace: 4 ranks, 25632 sends, 25632 receives, 0 wildcard receives, 0 probes, 5044 collective records, 6 communicators",,0,,07216fc
+peri-peri.lps-np4-1,4,0,16,0,complete,"trace: 4 ranks, 25552 sends, 25552 receives, 0 wildcard receives, 0 probes, 5036 collective records, 6 communicators",,0,,07216fc
+peri-peri.pmb-np4-1,4,0,12,0,complete,"trace: 4 ranks, 17528 sends, 17528 receives, 0 wildcard receives, 0 probes, 5072 collective records, 6 communicators",,0,,07216fc
+peri-peri.ves-np4-1,4,0,16,0,complete,"trace: 4 ranks, 25552 sends, 25552 receives, 0 wildcard receives, 0 probes, 5036 collective records, 6 communicators",,0,,07216fc
+pour-pour-np4-1,4,0,539,size,,,,0,,07216fc
+pour-pour.2d-np4-1,4,0,137,0,complete,"trace: 4 ranks, 201336 sends, 201336 receives, 0 wildcard receives, 0 probes, 109764 collective records, 6 communicators",,0,,07216fc
+pour-pour.2d.molecule-np4-1,4,0,399,0,complete,"trace: 4 ranks, 661584 sends, 661584 receives, 0 wildcard receives, 0 probes, 109044 collective records, 6 communicators",,0,,07216fc
+prd-prd-np4-1,4,0,90,0,complete,"trace: 4 ranks, 132288 sends, 132288 receives, 0 wildcard receives, 0 probes, 60836 collective records, 10 communicators",,0,,07216fc
+python-fix_python_invoke-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 236 collective records, 6 communicators",,0,,07216fc
+python-fix_python_invoke_neighlist-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 244 collective records, 6 communicators",,0,,07216fc
+python-fix_python_move_nve_melt-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 236 collective records, 6 communicators",,0,,07216fc
+python-fix_python_move_nve_melt_group-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 264 collective records, 6 communicators",,0,,07216fc
+python-fix_python_move_nve_melt_opt-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 236 collective records, 6 communicators",,0,,07216fc
+python-pair_python_coulomb-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 720 collective records, 7 communicators",,0,,07216fc
+python-pair_python_harmonic-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 200 collective records, 6 communicators",,0,,07216fc
+python-pair_python_hybrid-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 208 collective records, 6 communicators",,0,,07216fc
+python-pair_python_long-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 720 collective records, 7 communicators",,0,,07216fc
+python-pair_python_melt-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 188 collective records, 6 communicators",,0,,07216fc
+python-pair_python_spce-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 720 collective records, 7 communicators",,0,,07216fc
+python-pair_python_table-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 188 collective records, 6 communicators",,0,,07216fc
+python-python-np4-1,4,1,1,0,complete,"trace: 4 ranks, 416 sends, 416 receives, 0 wildcard receives, 0 probes, 584 collective records, 6 communicators",,0,,07216fc
+python-python.wrap-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 308 collective records, 6 communicators",,0,,07216fc
+qeq-qeq.buck-np4-1,4,0,196,0,degraded:order-not-judged,"trace: 4 ranks, 301350 sends, 301350 receives, 0 wildcard receives, 0 probes, 92540 collective records, 60 communicators",,0,,07216fc
+qeq-qeq.reaxff-np4-1,4,0,8,0,complete,"trace: 4 ranks, 11648 sends, 11648 receives, 0 wildcard receives, 0 probes, 4232 collective records, 6 communicators",,0,,07216fc
+qeq-qeq.xlmd-np4-1,4,0,39,0,complete,"trace: 4 ranks, 61968 sends, 61968 receives, 0 wildcard receives, 0 probes, 15032 collective records, 6 communicators",,0,,07216fc
+rdf-adf-spce-np4-1,4,0,119,0,degraded:order-not-judged,"trace: 4 ranks, 196928 sends, 196928 receives, 0 wildcard receives, 0 probes, 17008 collective records, 21 communicators",,0,,07216fc
+rdf-adf-spce.hbond-np4-1,4,0,119,0,degraded:order-not-judged,"trace: 4 ranks, 196928 sends, 196928 receives, 0 wildcard receives, 0 probes, 16332 collective records, 21 communicators",,0,,07216fc
+reaxff-reaxff.rdx-np4-1,4,0,74,0,complete,"trace: 4 ranks, 122328 sends, 122328 receives, 0 wildcard receives, 0 probes, 18040 collective records, 6 communicators",,0,,07216fc
+reaxff-reaxff.rdx-shielded-np4-1,4,0,74,0,complete,"trace: 4 ranks, 122440 sends, 122440 receives, 0 wildcard receives, 0 probes, 18068 collective records, 6 communicators",,0,,07216fc
+reaxff-reaxff.tatb-np4-1,4,0,28,0,complete,"trace: 4 ranks, 45626 sends, 45626 receives, 0 wildcard receives, 0 probes, 7020 collective records, 6 communicators",,0,,07216fc
+reaxff-reaxff.tatb-shielded-np4-1,4,0,27,0,complete,"trace: 4 ranks, 44786 sends, 44786 receives, 0 wildcard receives, 0 probes, 6688 collective records, 6 communicators",,0,,07216fc
+replicate-replicate.bond.x-np4-1,4,1,1,0,complete,"trace: 4 ranks, 63 sends, 63 receives, 0 wildcard receives, 0 probes, 928 collective records, 8 communicators",,0,,07216fc
+replicate-replicate.bond.x.noloop-np4-1,4,1,1,0,complete,"trace: 4 ranks, 63 sends, 63 receives, 0 wildcard receives, 0 probes, 936 collective records, 8 communicators",,0,,07216fc
+replicate-replicate.bond.x.y-np4-1,4,1,1,0,complete,"trace: 4 ranks, 66 sends, 66 receives, 0 wildcard receives, 0 probes, 928 collective records, 8 communicators",,0,,07216fc
+replicate-replicate.bond.xy-np4-1,4,1,1,0,complete,"trace: 4 ranks, 66 sends, 66 receives, 0 wildcard receives, 0 probes, 928 collective records, 8 communicators",,0,,07216fc
+replicate-replicate.cnt-np4-1,4,0,3,0,complete,"trace: 4 ranks, 3312 sends, 3312 receives, 0 wildcard receives, 0 probes, 2924 collective records, 8 communicators",,0,,07216fc
+rerun-first-np4-1,4,0,20,0,complete,"trace: 4 ranks, 33730 sends, 33730 receives, 0 wildcard receives, 0 probes, 956 collective records, 6 communicators",,0,,07216fc
+rerun-rdf.first-np4-1,4,0,20,0,complete,"trace: 4 ranks, 33730 sends, 33730 receives, 0 wildcard receives, 0 probes, 1032 collective records, 6 communicators",,0,,07216fc
+rerun-rdf.rerun-np4-1,4,1,1,1,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 323 collective records, 7 communicators",2-blocked@observed=3 abort@observed=1,0,,07216fc
+rerun-read_dump-np4-1,4,1,1,1,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 276 collective records, 7 communicators",2-blocked@observed=3 2-collective@observed=1 abort@observed=1,0,,07216fc
+rerun-rerun-np4-1,4,1,1,1,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 287 collective records, 7 communicators",2-blocked@observed=3 abort@observed=1,0,,07216fc
+rigid-rigid-np4-1,4,0,170,0,complete,"trace: 4 ranks, 271670 sends, 271670 receives, 0 wildcard receives, 0 probes, 84912 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.atomfile-np4-1,4,0,170,0,complete,"trace: 4 ranks, 271670 sends, 271670 receives, 0 wildcard receives, 0 probes, 84956 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.atomvar-np4-1,4,0,170,0,complete,"trace: 4 ranks, 271670 sends, 271670 receives, 0 wildcard receives, 0 probes, 84944 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.cubes-np4-1,4,0,187,0,complete,"trace: 4 ranks, 321824 sends, 321824 receives, 0 wildcard receives, 0 probes, 17120 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.cubes.gravity-np4-1,4,0,187,0,complete,"trace: 4 ranks, 322256 sends, 322256 receives, 0 wildcard receives, 0 probes, 17176 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.cubes.langevin-np4-1,4,0,187,0,complete,"trace: 4 ranks, 321584 sends, 321584 receives, 0 wildcard receives, 0 probes, 17120 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.cubes.multirun-np4-1,4,0,141,0,complete,"trace: 4 ranks, 241824 sends, 241824 receives, 0 wildcard receives, 0 probes, 13544 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.cubes.nph-np4-1,4,0,208,0,complete,"trace: 4 ranks, 323568 sends, 323568 receives, 0 wildcard receives, 0 probes, 97236 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.cubes.npt-np4-1,4,0,208,0,complete,"trace: 4 ranks, 323424 sends, 323424 receives, 0 wildcard receives, 0 probes, 97232 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.cubes.nve-np4-1,4,0,187,0,complete,"trace: 4 ranks, 321824 sends, 321824 receives, 0 wildcard receives, 0 probes, 17124 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.cubes.nvt-np4-1,4,0,191,0,complete,"trace: 4 ranks, 321824 sends, 321824 receives, 0 wildcard receives, 0 probes, 33128 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.cubes.partial-np4-1,4,0,94,0,complete,"trace: 4 ranks, 161344 sends, 161344 receives, 0 wildcard receives, 0 probes, 9048 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.cubes.tri-np4-1,4,0,187,0,complete,"trace: 4 ranks, 321824 sends, 321824 receives, 0 wildcard receives, 0 probes, 17140 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.dipoles-np4-1,4,0,95,0,complete,"trace: 4 ranks, 163992 sends, 163992 receives, 12 wildcard receives, 0 probes, 9216 collective records, 6 communicators",1f@L1=12,12,,07216fc
+rigid-rigid.early-np4-1,4,0,170,0,complete,"trace: 4 ranks, 271670 sends, 271670 receives, 0 wildcard receives, 0 probes, 84928 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.ellipsoids-np4-1,4,0,92,0,complete,"trace: 4 ranks, 158186 sends, 158186 receives, 0 wildcard receives, 0 probes, 8920 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.gravity-np4-1,4,0,130,0,complete,"trace: 4 ranks, 62337 sends, 62337 receives, 0 wildcard receives, 0 probes, 402988 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.infile-np4-1,4,0,170,0,complete,"trace: 4 ranks, 271670 sends, 271670 receives, 0 wildcard receives, 0 probes, 84936 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.molecule-np4-1,4,0,171,0,complete,"trace: 4 ranks, 271674 sends, 271674 receives, 0 wildcard receives, 0 probes, 85884 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.nve-np4-1,4,0,176,0,complete,"trace: 4 ranks, 281664 sends, 281664 receives, 0 wildcard receives, 0 probes, 84912 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.nve.early-np4-1,4,0,176,0,complete,"trace: 4 ranks, 281664 sends, 281664 receives, 0 wildcard receives, 0 probes, 84928 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.property-np4-1,4,0,170,0,complete,"trace: 4 ranks, 271670 sends, 271670 receives, 0 wildcard receives, 0 probes, 84980 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.small-np4-1,4,0,359,0,complete,"trace: 4 ranks, 621896 sends, 621896 receives, 0 wildcard receives, 0 probes, 45896 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.small.infile-np4-1,4,0,359,0,complete,"trace: 4 ranks, 621896 sends, 621896 receives, 0 wildcard receives, 0 probes, 45920 collective records, 6 communicators",,0,,07216fc
+rigid-rigid.spheres-np4-1,4,0,96,0,complete,"trace: 4 ranks, 165816 sends, 165816 receives, 12 wildcard receives, 0 probes, 9152 collective records, 6 communicators",1f@L1=12,12,,07216fc
+rigid-rigid.tnr-np4-1,4,0,266,0,complete,"trace: 4 ranks, 412018 sends, 412018 receives, 0 wildcard receives, 0 probes, 145988 collective records, 7 communicators",,0,,07216fc
+shear-shear-np4-1,4,0,63,0,complete,"trace: 4 ranks, 106656 sends, 106656 receives, 0 wildcard receives, 0 probes, 12940 collective records, 6 communicators",,0,,07216fc
+shear-shear.void-np4-1,4,0,63,0,complete,"trace: 4 ranks, 106336 sends, 106336 receives, 0 wildcard receives, 0 probes, 13080 collective records, 6 communicators",,0,,07216fc
+snap-C_SNAP-np4-1,4,0,18,0,complete,"trace: 4 ranks, 24096 sends, 24096 receives, 0 wildcard receives, 0 probes, 15704 collective records, 6 communicators",,0,,07216fc
+snap-gaussian.grid-np4-1,4,0,1,0,complete,"trace: 4 ranks, 216 sends, 216 receives, 0 wildcard receives, 0 probes, 792 collective records, 6 communicators",,0,,07216fc
+snap-snap.InP.JCPA2020-np4-1,4,0,4,0,complete,"trace: 4 ranks, 3264 sends, 3264 receives, 0 wildcard receives, 0 probes, 5440 collective records, 6 communicators",,0,,07216fc
+snap-snap.Mo_Chen-np4-1,4,0,3,0,complete,"trace: 4 ranks, 3264 sends, 3264 receives, 0 wildcard receives, 0 probes, 1664 collective records, 6 communicators",,0,,07216fc
+snap-snap.Ta06A-np4-1,4,0,3,0,complete,"trace: 4 ranks, 3264 sends, 3264 receives, 0 wildcard receives, 0 probes, 1824 collective records, 6 communicators",,0,,07216fc
+snap-snap.W.2940-np4-1,4,0,3,0,complete,"trace: 4 ranks, 3264 sends, 3264 receives, 0 wildcard receives, 0 probes, 2000 collective records, 6 communicators",,0,,07216fc
+snap-snap.WBe.PRB2019-np4-1,4,0,3,0,complete,"trace: 4 ranks, 3264 sends, 3264 receives, 0 wildcard receives, 0 probes, 2500 collective records, 6 communicators",,0,,07216fc
+snap-snap.compute-np4-1,4,0,1,0,complete,"trace: 4 ranks, 444 sends, 444 receives, 2 wildcard receives, 0 probes, 1392 collective records, 6 communicators",,0,,07216fc
+snap-snap.compute.quadratic-np4-1,4,0,1,0,complete,"trace: 4 ranks, 444 sends, 444 receives, 2 wildcard receives, 0 probes, 2172 collective records, 6 communicators",,0,,07216fc
+snap-snap.grid-np4-1,4,0,1,0,complete,"trace: 4 ranks, 216 sends, 216 receives, 0 wildcard receives, 0 probes, 960 collective records, 6 communicators",,0,,07216fc
+snap-snap.grid.triclinic-np4-1,4,0,1,0,complete,"trace: 4 ranks, 140 sends, 140 receives, 0 wildcard receives, 0 probes, 1124 collective records, 6 communicators",,0,,07216fc
+snap-snap.hybrid.WSNAP.HePair-np4-1,4,0,3,0,complete,"trace: 4 ranks, 3296 sends, 3296 receives, 0 wildcard receives, 0 probes, 2088 collective records, 6 communicators",,0,,07216fc
+snap-snap.scale.Ni_Zuo_JCPA2020-np4-1,4,0,4,0,complete,"trace: 4 ranks, 3264 sends, 3264 receives, 0 wildcard receives, 0 probes, 7800 collective records, 6 communicators",,0,,07216fc
+srd-srd.mixture-np4-1,4,0,174,0,complete,"trace: 4 ranks, 288304 sends, 288304 receives, 0 wildcard receives, 0 probes, 46604 collective records, 6 communicators",,0,,07216fc
+srd-srd.pure-np4-1,4,0,129,0,complete,"trace: 4 ranks, 240016 sends, 240016 receives, 0 wildcard receives, 0 probes, 21984 collective records, 6 communicators",,0,,07216fc
+steinhardt-bcc-np4-1,4,0,1,0,complete,"trace: 4 ranks, 112 sends, 112 receives, 0 wildcard receives, 0 probes, 1124 collective records, 6 communicators",,0,,07216fc
+steinhardt-fcc-np4-1,4,0,1,0,complete,"trace: 4 ranks, 112 sends, 112 receives, 0 wildcard receives, 0 probes, 1084 collective records, 6 communicators",,0,,07216fc
+steinhardt-icos-np4-1,4,0,4,0,complete,"trace: 4 ranks, 5384 sends, 5384 receives, 0 wildcard receives, 0 probes, 3868 collective records, 6 communicators",,0,,07216fc
+streitz-ctip-np4-1,4,0,908,size,,,,0,,07216fc
+streitz-streitz.ewald-np4-1,4,0,99,0,complete,"trace: 4 ranks, 158820 sends, 158820 receives, 0 wildcard receives, 0 probes, 33744 collective records, 6 communicators",,0,,07216fc
+streitz-streitz.wolf-np4-1,4,0,99,0,complete,"trace: 4 ranks, 159220 sends, 159220 receives, 0 wildcard receives, 0 probes, 32180 collective records, 6 communicators",,0,,07216fc
+stress_vcm-stress_vcm-np4-1,4,0,56,0,complete,"trace: 4 ranks, 89088 sends, 89088 receives, 0 wildcard receives, 0 probes, 20176 collective records, 6 communicators",,0,,07216fc
+tad-tad-np3-1,3,1,9,0,complete,"trace: 3 ranks, 13056 sends, 13056 receives, 0 wildcard receives, 0 probes, 3846 collective records, 5 communicators",,0,,07216fc
+template-hybrid-np4-1,4,0,272,0,degraded:order-not-judged,"trace: 4 ranks, 465812 sends, 465812 receives, 0 wildcard receives, 0 probes, 16276 collective records, 13 communicators",,0,,07216fc
+template-mol-data-mix-np4-1,4,0,42,0,complete,"trace: 4 ranks, 65168 sends, 65168 receives, 0 wildcard receives, 0 probes, 19200 collective records, 7 communicators",,0,,07216fc
+template-mol-restart-mix-np4-1,4,0,102,0,complete,"trace: 4 ranks, 157502 sends, 157502 receives, 12 wildcard receives, 0 probes, 49408 collective records, 7 communicators",1f@L1=12,12,,07216fc
+template-molecular-mix-np4-1,4,0,60,0,complete,"trace: 4 ranks, 92248 sends, 92248 receives, 12 wildcard receives, 0 probes, 30124 collective records, 6 communicators",1f@L1=12,12,,07216fc
+template-template-mix-np4-1,4,0,60,0,complete,"trace: 4 ranks, 92248 sends, 92248 receives, 12 wildcard receives, 0 probes, 30132 collective records, 6 communicators",1f@L1=12,12,,07216fc
+template-tmpl-data-mix-np4-1,4,0,42,0,complete,"trace: 4 ranks, 65168 sends, 65168 receives, 0 wildcard receives, 0 probes, 18632 collective records, 6 communicators",,0,,07216fc
+template-tmpl-restart-mix-np4-1,4,0,102,0,complete,"trace: 4 ranks, 157502 sends, 157502 receives, 12 wildcard receives, 0 probes, 49320 collective records, 7 communicators",1f@L1=12,12,,07216fc
+tersoff-hBN_shift-np4-1,4,0,20,0,complete,"trace: 4 ranks, 32064 sends, 32064 receives, 0 wildcard receives, 0 probes, 4852 collective records, 6 communicators",,0,,07216fc
+tersoff-tersoff-np4-1,4,0,12,0,complete,"trace: 4 ranks, 17046 sends, 17046 receives, 0 wildcard receives, 0 probes, 9428 collective records, 10 communicators",,0,,07216fc
+threebody-mos2-bulk-np4-1,4,0,2,0,complete,"trace: 4 ranks, 1392 sends, 1392 receives, 0 wildcard receives, 0 probes, 696 collective records, 6 communicators",,0,,07216fc
+threebody-mos2.rebomos-np4-1,4,0,96,0,complete,"trace: 4 ranks, 160064 sends, 160064 receives, 0 wildcard receives, 0 probes, 20932 collective records, 6 communicators",,0,,07216fc
+threebody-mos2.sw.mod-np4-1,4,0,96,0,complete,"trace: 4 ranks, 160064 sends, 160064 receives, 0 wildcard receives, 0 probes, 20820 collective records, 6 communicators",,0,,07216fc
+threebody-threebody-np4-1,4,0,12,0,complete,"trace: 4 ranks, 16726 sends, 16726 receives, 0 wildcard receives, 0 probes, 9796 collective records, 10 communicators",,0,,07216fc
+triclinic-bcc.orthog-np4-1,4,0,1,0,complete,"trace: 4 ranks, 140 sends, 140 receives, 0 wildcard receives, 0 probes, 492 collective records, 6 communicators",,0,,07216fc
+triclinic-bcc.primitive-np4-1,4,0,1,0,complete,"trace: 4 ranks, 147 sends, 147 receives, 0 wildcard receives, 0 probes, 500 collective records, 6 communicators",,0,,07216fc
+triclinic-data.general-np4-1,4,0,1,0,complete,"trace: 4 ranks, 138 sends, 138 receives, 0 wildcard receives, 0 probes, 572 collective records, 6 communicators",,0,,07216fc
+triclinic-fcc.orthog-np4-1,4,0,1,0,complete,"trace: 4 ranks, 154 sends, 154 receives, 0 wildcard receives, 0 probes, 492 collective records, 6 communicators",,0,,07216fc
+triclinic-fcc.primitive-np4-1,4,0,1,0,complete,"trace: 4 ranks, 147 sends, 147 receives, 0 wildcard receives, 0 probes, 500 collective records, 6 communicators",,0,,07216fc
+triclinic-hex.orthog-np4-1,4,0,1,0,complete,"trace: 4 ranks, 156 sends, 156 receives, 0 wildcard receives, 0 probes, 508 collective records, 6 communicators",,0,,07216fc
+triclinic-hex.primitive-np4-1,4,0,1,0,complete,"trace: 4 ranks, 147 sends, 147 receives, 0 wildcard receives, 0 probes, 516 collective records, 6 communicators",,0,,07216fc
+triclinic-sq2.orthog-np4-1,4,0,1,0,complete,"trace: 4 ranks, 140 sends, 140 receives, 0 wildcard receives, 0 probes, 508 collective records, 6 communicators",,0,,07216fc
+triclinic-sq2.primitive-np4-1,4,0,1,0,complete,"trace: 4 ranks, 147 sends, 147 receives, 0 wildcard receives, 0 probes, 516 collective records, 6 communicators",,0,,07216fc
+ttm-ttm-np4-1,4,0,38,0,complete,"trace: 4 ranks, 64096 sends, 64096 receives, 0 wildcard receives, 0 probes, 5612 collective records, 6 communicators",,0,,07216fc
+ttm-ttm.cascade-np4-1,4,0,67,0,complete,"trace: 4 ranks, 112160 sends, 112160 receives, 0 wildcard receives, 0 probes, 10064 collective records, 6 communicators",,0,,07216fc
+ttm-ttm.grid-np4-1,4,0,55,0,complete,"trace: 4 ranks, 96128 sends, 96128 receives, 0 wildcard receives, 0 probes, 1860 collective records, 6 communicators",,0,,07216fc
+ttm-ttm.mod-np4-1,4,0,21,0,complete,"trace: 4 ranks, 32064 sends, 32064 receives, 0 wildcard receives, 0 probes, 9548 collective records, 6 communicators",,0,,07216fc
+ttm-ttm.thermal-np4-1,4,0,38,0,complete,"trace: 4 ranks, 64096 sends, 64096 receives, 0 wildcard receives, 0 probes, 5628 collective records, 6 communicators",,0,,07216fc
+vashishta-vashishta.inp-np4-1,4,0,28,0,complete,"trace: 4 ranks, 14426 sends, 14426 receives, 3 wildcard receives, 0 probes, 82064 collective records, 6 communicators",1f@L1=3,3,,07216fc
+vashishta-vashishta.sio2-np4-1,4,0,4,0,complete,"trace: 4 ranks, 5288 sends, 5288 receives, 0 wildcard receives, 0 probes, 1024 collective records, 7 communicators",,0,,07216fc
+vashishta-vashishta.table.inp-np4-1,4,0,28,0,complete,"trace: 4 ranks, 14426 sends, 14426 receives, 3 wildcard receives, 0 probes, 82064 collective records, 6 communicators",1f@L1=3,3,,07216fc
+vashishta-vashishta.table.sio2-np4-1,4,0,4,0,complete,"trace: 4 ranks, 5288 sends, 5288 receives, 0 wildcard receives, 0 probes, 1040 collective records, 7 communicators",,0,,07216fc
+voronoi-voronoi-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 464 collective records, 6 communicators",,0,,07216fc
+voronoi-voronoi.2d-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 316 collective records, 6 communicators",,0,,07216fc
+voronoi-voronoi.data-np4-1,4,1,1,0,complete,"trace: 4 ranks, 0 sends, 0 receives, 0 wildcard receives, 0 probes, 320 collective records, 6 communicators",,0,,07216fc
+wall-wall.block-np4-1,4,0,19,0,complete,"trace: 4 ranks, 2752 sends, 2752 receives, 8 wildcard receives, 0 probes, 70096 collective records, 6 communicators",1f@L1=4,4,,07216fc
+wall-wall.ccl-np4-1,4,0,148,0,complete,"trace: 4 ranks, 242872 sends, 242872 receives, 0 wildcard receives, 0 probes, 40812 collective records, 6 communicators",,0,,07216fc
+wall-wall.diffusive-np4-1,4,0,148,0,complete,"trace: 4 ranks, 243128 sends, 243128 receives, 0 wildcard receives, 0 probes, 40804 collective records, 6 communicators",,0,,07216fc
+wall-wall.flow-np4-1,4,0,11,0,complete,"trace: 4 ranks, 17240 sends, 17240 receives, 0 wildcard receives, 0 probes, 1188 collective records, 6 communicators",,0,,07216fc
+wall-wall.harmonic.2d-np4-1,4,0,273,0,complete,"trace: 4 ranks, 426720 sends, 426720 receives, 0 wildcard receives, 0 probes, 161244 collective records, 6 communicators",,0,,07216fc
+wall-wall.harmonic.outside.2d-np4-1,4,0,473,size,,,,0,,07216fc
+wall-wall.lepton-np4-1,4,1,2,0,complete,"trace: 4 ranks, 378 sends, 378 receives, 0 wildcard receives, 0 probes, 3008 collective records, 8 communicators",,0,,07216fc
+wall-wall.maxwell-np4-1,4,0,148,0,complete,"trace: 4 ranks, 243224 sends, 243224 receives, 0 wildcard receives, 0 probes, 40812 collective records, 6 communicators",,0,,07216fc
+wall-wall.specular-np4-1,4,0,148,0,complete,"trace: 4 ranks, 242808 sends, 242808 receives, 0 wildcard receives, 0 probes, 40796 collective records, 6 communicators",,0,,07216fc
+wall-wall.sphere-np4-1,4,0,19,0,complete,"trace: 4 ranks, 2786 sends, 2786 receives, 9 wildcard receives, 0 probes, 70992 collective records, 6 communicators",1f@L1=6,6,,07216fc
+wall-wall.table-np4-1,4,0,7,0,complete,"trace: 4 ranks, 3993 sends, 3993 receives, 0 wildcard receives, 0 probes, 19664 collective records, 20 communicators",,0,,07216fc

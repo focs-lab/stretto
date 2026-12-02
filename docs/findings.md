@@ -22,6 +22,7 @@ Updated with every finding.
 | **SuperLU_DIST 9.3.1, 3D solve, barrier commented out (79644321)** | L-solve takes a U-solve message on reducible matrices; hang or wrong x | new, Oct 2026 | E5h, `experiments/superlu3d` | report drafted |
 | **Quantum ESPRESSO develop `elph_prt`, tags independent of spin** | ionode's receives take the other spin's data (LSDA, npool >= 3); wrong printed table | new, Oct 2026 | E5h, `experiments/qeelph` | report drafted |
 | **Zoltan (Trilinos 6c620af) `Zoltan_Comm_Exchange_Sizes`, RCB/RIB binary exchanges: blocking sends before receives** | the observed run deadlocks without buffering (4-byte sizes, reductions up to 72 B); with Open MPI's eager limit forced to 0 payload bytes 30 of 30 runs of six suite inputs hang, 0 of 70 with the fix | new, Dec 2026, blind scan (observed `2-buffering` in 258 of 293 calls), latent at default eager limits | `experiments/zoltan` | report drafted |
+| **LAMMPS develop 298d749 `RCB::compute` (rcb.cpp:519-524, :577-580, and `compute_old`): each rank's blocking `MPI_Send` of its count to its partner before its receive** | the observed run deadlocks without buffering (4-byte counts); with Open MPI's eager limit forced to 0 payload bytes 25 of 25 runs of five shipped examples (`balance`, `grid`) hang, every rank in `MPI_Send` at :519; 0 of 25 with the fix, output unchanged | new, Dec 2026, blind scan (observed `2-buffering` in every traced RCB run), latent at default eager limits; same class as LAMMPS's own 2017 `Irregular` fix | `experiments/lammps-suite` | report drafted |
 | PETSc 3.26, `-pc_hypre_parasails_nlevels` ignored without `_thresh` | option handling (not a race); found while reproducing HYPRE 3.2.0 | by reading | none needed (deterministic) | report drafted |
 
 The four drafted reports were reproduced on 29 Oct 2026 from their text alone, on the then
@@ -63,6 +64,10 @@ and compact result tables: [experiments/latent](../experiments/latent/README.md)
 | DOLFINx a7b1840 NBX and PCX consensus (`compute_graph_edges_nbx`, `_pcx`, MPI.cpp:103-290): wildcard listeners and receives of in-edges | the result is the set of senders, whatever their order (documented as unordered); a listener whose cancel fails is recorded as an in-edge of its call (MPI.cpp:271-287) | hunt of 1 Dec: 104 analysed traces of the unit tests and three demos, 12 306 alternatives, all within one exchange; 30 of 30 forced replays pass like their controls; read after the pre-registration |
 | AMReX 1dfb2b7 particle handshake (`doHandShakeReduceScatter`, AMReX_ParticleCommunication.cpp:378), `SpMatrix` wildcard probes (`prepare_comm_mv`, `startComm_tr`, AMReX_SpMatrix.H:2263, :1517), `VisMF::Read`'s scheduler (AMReX_VisMF.cpp:2046-2053) | counts and requests taken from any source are stored by source; every call takes a fresh tag (`ParallelDescriptor::SeqNum`) | blind scan of 1 Dec, 159 tests, 2 and 4 ranks of 2 threads, 954 runs: 75 804 probe and 17 586 receive alternatives, all within one exchange; 33 of 33 forced replays finish like their controls; read after the pre-registration |
 | Zoltan (Trilinos 6c620af) `Zoltan_Comm_Invert_Map` (comm_invert_map.c:142), wildcard `Irecv` of message lengths | lengths are stored with their status's source; the receives are posted before the sends, and collectives open every call | blind scan of 1 Dec, 289 calls, 233 823 alternatives, all within one exchange in the 125 traces kept; read after the pre-registration |
+| MUMPS 5.9.2 solve dispatcher, `Iprobe(ANY_SOURCE, ANY_TAG)` then receive by status (dsol_bwd_aux.F:1043, dsol_fwd_aux.F:1095); `GatherSol` and `ScatterRhsI` receives from any source (dsol_c.F:1474, :2210, :2239) | each message is dispatched on its tag and names its node and rows; `TERMBWD` is counted per sender and FIFO keeps a sender's nodes ahead of it; the scatter answers the status's source | blind scan of 3 Dec, 54 runs, MPICH: 2 014 alternatives and flips, 166 across tags, all of one phase; 20 of 40 forced replays finish with the control's solution, 19 misapply their probe pins (inconclusive); read after the pre-registration |
+| KaHIP 2b60f22 ParHIP ghost-node exchange (`receive_messages_of_neighbors`, parallel_graph_access.h:1037), contraction and projection exchanges (parallel_contraction.cpp:121, parallel_projection.cpp:128, :168), evolutionary exchanger (exchanger.cpp:252, :292) | a tag per round or per exchange; messages applied by global id or stored by source; the exchanger has a communicator of its own (`MPI_Comm_dup`, kaHIP_interface_mpi.cpp:67) | blind scan of 3 Dec, 86 runs: 548 670 alternatives, all between the same two collectives; 24 of 24 forced replays of `parhip` keep the control's edge cut; read after the pre-registration |
+| hypre 5249ac9 `hypre_DataExchangeList` contact probe (exchange_data.c:324, :413) and `hypre_LocateAssumedPartition` (par_csr_assumed_part.c:259) | contacts received and answered by source; a call ends with the root's termination sweep; consecutive calls take different `rnum`s (tags 1000k), or contact only the root, which leaves first | blind scan of 3 Dec, 862 runs of the regression suite: 772 690 findings, all within one call in the 811 kept traces (`dex_calls.py`); read after the pre-registration |
+| SuperLU_DIST cbe6fa1 2D solve, `MPI_Recv(ANY_SOURCE, ANY_TAG)` loops of the L- and U-solve (pdgstrs.c:2328, :3021 and the s, z copies) | counted, dispatched on the tag, placed by the block number each message carries; an `MPI_Barrier` between the phases (:2533) | blind scan of 3 Dec, 147 tests: 371 945 alternatives in 17 runs, none across phases; 30 of 30 forced replays finish like their controls; read after the pre-registration |
 | SLATE 878439b `ttmqr` (internal_ttmqr.cc:155-189): a freed tile `Isend`, then an `Irecv` into the same tile | the two are not ordered (the program cannot know when a freed send ends), but the peer sends the tile back only after receiving it, so the first transfer ends before the second starts at every eager threshold | `geqrf` tester traced with buffer ranges (`STRETTO_BUFS=1`, 2x2, 4 threads): 84 such pairs, all harmless (docs/model.md section 7) |
 
 The 26 Oct screen of 70 codes, and the 29 Oct screen of ~85 more (deal.II master, PETSc main,
@@ -273,7 +278,13 @@ with the hunt notes, outside this repository.
   serves other requests (StarPU-MPI, 2 Nov: 61 of the 79 traces with the class, one cycle
   checked record by record; the other 18 are `large_set`'s, a real bug; 60 of 60 untraced runs of those tests
   pass at 0 eager bytes). Not changed; the class could demote a cycle
-  through a successful test of a loop to a warning.
+  through a successful test of a loop to a warning. Again in MUMPS 5.9.2 (3 Dec): 21 of 54
+  traces, every wait node of every cycle a successful test of the buffer module's
+  request-freeing (76 of 76); 60 of 60 untraced runs pass at 0 eager bytes
+  ([experiments/mumps](../experiments/mumps/README.md)). And in SuperLU_DIST master (3 Dec): 96
+  of 147 tests, every wait node of the 85 kept cycles a successful test after a tree's forward
+  (599 of 599); 35 of 35 untraced runs pass at 0 eager bytes
+  ([experiments/superlu-suite](../experiments/superlu-suite/README.md)).
 - Found by writing the proofs of the thread theorems (6 Nov, [threads.md](threads.md) section
   21). (1) L1 of several threads accepted a steal that no execution has: the orientation of a
   judged pair (r, s) against a concurrent receive x that accepts s was left out whenever x's
@@ -696,6 +707,80 @@ modelled fragment (above). Trilinos's Tpetra distributor and Zoltan2 directory: 
 (wildcard receives in `Tpetra_Details_DistributorPlan.cpp`, `Zoltan2_Directory_Comm.cpp`), not
 built (Kokkos and the Tpetra stack exceed the hunt's disk); Zoltan, of the same project, was
 scanned instead (above).
+
+## Blind scans of MPI codes without threads (3 Dec)
+
+Declared additions after the uniform campaign, on apollo (a-p13's disk was full that day). The
+three new bugs found before (HYPRE, SuperLU_DIST, QE) are in MPI codes without threads that
+take messages with wildcards or probes, so these scans aim there; each follows the protocol
+above (trace and analyse the shipped tests, commit the findings, then read).
+
+**MUMPS 5.9.2 (Nov 2026)**, MPICH: its example drivers and `?simpletest` on two generated grids
+(a declared deviation: the shipped inputs have 5 unknowns), 54 runs at 2 to 4 ranks; findings
+committed (678a080) before `src/` was read. Probe alternatives and flag flips at the solve's
+`Iprobe(ANY_SOURCE, ANY_TAG)` dispatcher, receive alternatives of the gather and scatter of the
+solution, and in 21 runs an observed `2-buffering` below 4 bytes. Read after: the dispatcher
+receives what it probed by status and dispatches on the tag, termination counts `TERMBWD` per
+sender (FIFO keeps each sender's nodes ahead of it), the gather unpacks row indices: harmless.
+The `2-buffering` is the known false alarm of a cycle through successful `MPI_Test`s (defects,
+above): every one of the 76 wait nodes is the buffer module's request-freeing test; 60 of 60
+untraced runs pass at 0 eager bytes. 20 of 40 forced replays finished with the control's
+solution; 19 misapplied their probe pins in replay and control alike (MUMPS's polling loops
+change the probe ordinal). No bug. Evidence: [experiments/mumps](../experiments/mumps/README.md).
+
+**KaHIP 2b60f22 (master, 24 Nov)**: ParHIP with its six presets, kaffpaE and dspac on the shipped
+graphs (the README's commands at 2 to 8 ranks), 86 runs, Open MPI; findings committed (9935fbe)
+before the code was read. 548 670 probe alternatives at the ghost-node exchange and the
+contraction and projection exchanges, all between the same two collectives; alternatives and
+flips at the evolutionary exchanger; every run of the `eco` presets stopped at the 300-second
+limit with each rank polling the exchanger (observed `2-blocked`). Read after: each round or
+exchange has its own tag and stores by source or by global id; the exchanger runs on a
+communicator of its own; `eco` runs the evolutionary phase for `2048/size` seconds by design
+(untraced at 4 ranks: 512 s, exit 0). 24 of 24 forced replays of `parhip` finish with the
+control's edge cut; kaffpaE's misapply their probe pins. No bug. Evidence:
+[experiments/parhip](../experiments/parhip/README.md).
+
+**hypre 5249ac9 (master, 30 Nov)**: the regression suite's job files of eight test directories at
+2 to 8 ranks, 862 runs, link-time optimised so that sites name hypre's code rather than its MPI
+wrappers; findings committed (a3c10c1) before the code was read. 771 879 probe alternatives and
+flips at `hypre_DataExchangeList`'s contact probe (exchange_data.c:324, :413), always of the
+probe's own tag, and 811 receive alternatives at the assumed partition (par_csr_assumed_part.c:259).
+Read after: contacts are received and answered by source; a call ends on a rank with its parent's
+termination sweep, so a later call can only steal if it reuses the `rnum` before a deeper rank has
+left, which the callers' alternation (1/2, 3/4, 4/5) or their contacting only the root rules out.
+Measured: all 351 433 findings of the 811 kept traces pair messages of one call, in 545 traces
+that call one `rnum` up to 22 times. 8 of 48 forced replays applied their pins and finished like
+their controls, 40 misapplied them (polling). No bug. Evidence:
+[experiments/hypre-suite](../experiments/hypre-suite/README.md).
+
+**SuperLU_DIST cbe6fa1 (master, 29 Nov)**, MPI only: its CTest suite (the new CI driver and the
+examples), 147 tests at 2 to 15 ranks; findings committed (4c079fa) before the code was read.
+Receive alternatives at the 2D solve's `MPI_Recv(ANY_SOURCE, ANY_TAG)` loops in the 17 runs with
+three or more process rows, each within its own phase's tags (no L-to-U crossing, the 3D bug's
+shape: the 2D solve has a barrier between the phases, pdgstrs.c:2533); and an observed
+`2-buffering` in 96 runs, the known false alarm once more: the communication trees call
+`MPI_Test` once after each `MPI_Isend` and ignore the flag (comm_tree.c:161, :321; all 599 wait
+nodes of the kept cycles); 35 of 35 untraced runs pass at 0 eager bytes. 30 of 30 forced replays
+finish like their controls. Added the same day: the ABglobal example drivers, whose phases share
+tags (36 runs, 97 960 alternatives): every alternative pairs sends of the receive's own phase, on
+the shipped matrices (a crossing needs an elimination forest). No bug. Evidence:
+[experiments/superlu-suite](../experiments/superlu-suite/README.md).
+
+**LAMMPS 298d749 (develop, 30 Nov)**, MPI only: every shipped example with a parallel log, 303
+runs at 2 to 8 ranks; findings committed (e9aeff2) before the code was read. Receive alternatives
+at `Irregular`'s count receives (harmless: stored by source), and in every traced run of RCB
+balancing (`examples/balance`, `examples/grid`; 6 runs) an observed `2-buffering` below 4 bytes
+whose cycle is two blocking sends and two receives, no test in it. Read after: `RCB::compute`
+sends its count to its partner with a blocking `MPI_Send` before receiving the partner's
+(rcb.cpp:519-524), and the 0-byte handshake (:577-580) and `compute_old` repeat it: **a real
+bug**, unsafe in the standard's terms, latent at default eager limits, the class LAMMPS fixed in
+`Irregular` in 2017. Untraced at a forced eager limit of 0 payload bytes: 25 of 25 runs of the
+five examples hang, every rank in `MPI_Send` at :519 (gdb); with a 22-line fix (`MPI_Isend`,
+waited after the receives) 25 of 25 pass, and the thermodynamic output of 35 runs at the defaults
+is identical. Report drafted, not sent. The third bug of this class found by the scans' observed
+check (StarPU's `large_set`, Zoltan), while the day's other `2-buffering` findings (MUMPS,
+SuperLU_DIST) were the known false alarm of successful tests. Evidence:
+[experiments/lammps-suite](../experiments/lammps-suite/README.md).
 
 ## Labelled benchmarks: MBI's value checks without hand-written twins (2 Nov)
 
