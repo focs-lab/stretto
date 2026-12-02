@@ -1,0 +1,9 @@
+# name	ranks	working directory	command: the launches with the observed 2-buffering (T3, T4 of README)
+driver-zoltanGraphAdapter	4	/h/build/trilinos-plain/packages/zoltan2/test/core/driver	/h/build/trilinos-plain/packages/zoltan2/test/core/driver/Zoltan2_test_driver.exe ./driverinputs/zoltanGraphAdapter.xml
+driver-zoltanGraphAdapterEwgt	4	/h/build/trilinos-plain/packages/zoltan2/test/core/driver	/h/build/trilinos-plain/packages/zoltan2/test/core/driver/Zoltan2_test_driver.exe ./driverinputs/zoltanGraphAdapterEwgt.xml
+driver-zoltanGraphAdapterVwgt	4	/h/build/trilinos-plain/packages/zoltan2/test/core/driver	/h/build/trilinos-plain/packages/zoltan2/test/core/driver/Zoltan2_test_driver.exe ./driverinputs/zoltanGraphAdapterVwgt.xml
+driver-chacoGraphMetricsTest	4	/h/build/trilinos-plain/packages/zoltan2/test/core/driver	/h/build/trilinos-plain/packages/zoltan2/test/core/driver/Zoltan2_test_driver.exe ./driverinputs/chacoGraphMetricsTest.xml
+TaskMappingTest	4	/h/build/trilinos-plain/packages/zoltan2/test/core/partition	/h/build/trilinos-plain/packages/zoltan2/test/core/partition/Zoltan2_TaskMappingTest.exe nx 8 ny 8 nz 8
+TaskMappingProblemTest	4	/h/build/trilinos-plain/packages/zoltan2/test/core/partition	/h/build/trilinos-plain/packages/zoltan2/test/core/partition/Zoltan2_TaskMappingProblemTest.exe nx 8 ny 8 nz 8
+Metric	4	/h/build/trilinos-plain/packages/zoltan2/test/core/unit	/h/build/trilinos-plain/packages/zoltan2/test/core/unit/Zoltan2_Metric.exe
+PartitioningTree-simple	4	/h/build/trilinos-plain/packages/zoltan2/test/core/partition	/h/build/trilinos-plain/packages/zoltan2/test/core/partition/Zoltan2_PartitioningTree.exe --inputFile=simple
