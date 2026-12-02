@@ -273,7 +273,12 @@ with the hunt notes, outside this repository.
   wildcard receives (GA's shape; 40 of 40 untraced runs pass at 0 eager bytes), and a
   `2-thread-wait` under MPICH that is two distinct send requests completed at creation, which
   MPICH gives one builtin handle (`0x6c000001`): the tracer names requests by handle value. Not
-  fixed (a fix would treat MPICH's builtin request handles as completed at their call).
+  fixed (a fix would treat MPICH's builtin request handles as completed at their call). The
+  first again in PETSc main (4 Dec, `MatGetRowMaxAbs_MPISBAIJ`, mat ex75 `-prob 1`): blocking
+  sends up the ranks and receives from any source; the observed matching needs 120 or 200
+  bytes of buffering, another matching does not, and 10 of 10 untraced runs pass at 0 bytes
+  ([experiments/petsc-suite](../experiments/petsc-suite/README.md)). Not fixed: the class
+  would have to ask whether some other matching of the cycle's wildcard receives breaks it.
 - An observed `2-buffering` whose cycle runs through successful `MPI_Test`s of a polling
   progress loop is a false alarm: without buffering the test returns false and the thread
   serves other requests (StarPU-MPI, 2 Nov: 61 of the 79 traces with the class, one cycle
@@ -751,6 +756,15 @@ communicator of its own; `eco` runs the evolutionary phase for `2048/size` secon
 (untraced at 4 ranks: 512 s, exit 0). 24 of 24 forced replays of `parhip` finish with the
 control's edge cut; kaffpaE's misapply their probe pins. No bug. Evidence:
 [experiments/parhip](../experiments/parhip/README.md).
+
+**PETSc 9a50b67 (main, 2 Dec)**: a sample of its own harness (AO, IS utilities, SF, sys and PC
+tests and 120 of the 832 Mat tests), 639 traced `mpiexec` calls, 291 on several ranks analysed;
+findings committed (90bdd03) before the code was read. Receive alternatives at the two-sided and
+message-length helpers, the memory-scalable AO and dense submatrices, probe alternatives at the
+`Ibarrier` consensus: a fresh tag per call, counted, stored by source. An observed `2-buffering`
+in two runs of mat ex75 at `MatGetRowMaxAbs_MPISBAIJ`, the known false alarm of a cycle through
+wildcard receives (above): 10 of 10 untraced runs pass at 0 eager bytes. No bug. Evidence:
+[experiments/petsc-suite](../experiments/petsc-suite/README.md).
 
 **hypre 5249ac9 (master, 30 Nov)**: the regression suite's job files of eight test directories at
 2 to 8 ranks, 862 runs, link-time optimised so that sites name hypre's code rather than its MPI

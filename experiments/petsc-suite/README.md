@@ -49,6 +49,21 @@ receives take any source, it could take rank 1's message first and release the c
 deadlock then only the observed matching's, not the program's? T1-T5: are the messages taken
 from any source stored by source, with a tag of their own per call?
 
+## Verdicts (after the pre-registration, 90bdd03)
+
+Read from 04:50 +08 on 4 Dec: `src/sys/utils/mpits.c:70-170`, `src/sys/utils/mpimesg.c:95-115`,
+`src/vec/is/ao/impls/memscalable/aomemscalable.c:150-160`, `src/mat/impls/dense/mpi/mmdense.c:150-160`
+and `src/mat/impls/sbaij/mpi/mpisbaij.c:2985-3055`.
+
+| # | Verdict | Why |
+|---|---|---|
+| T1-T4 | harmless by design | each call takes a fresh tag on PETSc's inner communicator (`PetscCommDuplicate`, `mpits.c:82`, `:144`), counts its messages (an `MPI_Allreduce` of the flags, `:155`) or ends with the `Ibarrier` consensus, posts its wildcard receives before its sends and stores what each brings by its status's source (`franks[i] = statuses[i].MPI_SOURCE`, `:167`) or by the index the message carries |
+| T5 | harmless by design | `MatGetRowMaxAbs_MPISBAIJ` takes one message from each lower rank, from any source with any tag, and folds it into the row maxima with `max`, in any order |
+| T6 | **false alarm, the tool's known one for cycles through wildcard receives** (docs/findings.md, defects: MADNESS's and GA's shape) | rank r sends to every higher rank with a blocking `MPIU_Send` (`mpisbaij.c:3037`) and then receives from every lower rank from any source (`:3046`); the sends go up the ranks only, so the highest rank only receives and the chain always moves. Without buffering, rank 2's first receive takes rank 1's message (rank 0 is still waiting for rank 1), which the observed matching did not; the observed matching is not realisable below 120 or 200 bytes, but the program does not deadlock. Untraced at 0 eager bytes (`eager.sh`, [eager-openmpi.csv](eager-openmpi.csv)): 10 of 10 runs pass, and 10 of 10 at the defaults |
+
+No bug found. The scan was a sample: five groups and 120 of the 832 Mat tests.
+
 ## Files
 
-`build.sh`, `mpiexec`, `scan.sh`, `searches.txt`, and the tables named above.
+`build.sh`, `mpiexec`, `scan.sh` (`ANALYSE_ONLY=1` analyses the traced calls), `searches.txt`,
+`eager.sh`, and the tables named above.
