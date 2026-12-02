@@ -134,6 +134,52 @@ def classify(r: Recv, s: Send, s_obs: Optional[Send]) -> Tuple[str, str]:
     return "1f", "same shape as the observed message"
 
 
+def rematch_breaks(t: Trace, alts, cycle, B: Optional[int]) -> Optional["Alternative"]:
+    """An alternative that breaks the observed run's cycle at threshold B, or None: one at a
+    wildcard receive matched on the cycle, feasible at B (theorem T1: an execution at B realises
+    it, so the run need not deadlock there)."""
+    by_idx = {(r.rank, r.idx): r for r in t.recvs.values()}
+    on = set()
+    for n in cycle:
+        r = by_idx.get((n[0], n[1]))
+        if r is not None and n[2] in ("m", "c") and (r.src == ANY or r.tag == ANY):
+            on.add(r.key)
+    for a in alts:
+        if a.recv in on and check(t, a.M, a.changed, B, "L1").feasible:
+            return a
+    return None
+
+
+def deadlock_thresholds(t: Trace, alts, cycle0, bound: Optional[int]):
+    """(dead, freed) for an observed run whose matching is not realisable below bound. The
+    2-buffering finding's cycle is one of the observed matching; where it runs through the match
+    of a wildcard receive, another message may match that receive and release the chain (PETSc's
+    MatGetRowMaxAbs_MPISBAIJ: sends up the ranks, receives from any source). When the cycle at
+    B=0 has such a receive, each breakpoint below the bound is judged: a deadlock claim at B
+    needs a cycle over guaranteed edges there that no alternative at its wildcard receives
+    breaks. dead is the thresholds that keep the claim (None: no wildcard receive on the cycle at
+    B=0, the claim stands as before, for every B below the bound); freed maps the others to the
+    alternative that breaks their cycle. A feasible alternative shows only that the run need not
+    deadlock at B (it may still deadlock later, which family 1 judges); dropping the claim is
+    sound, and may lose a deadlock that another cycle at the same threshold would show."""
+    by_idx = {(r.rank, r.idx): r for r in t.recvs.values()}
+    if not any(n[2] in ("m", "c") and (n[0], n[1]) in by_idx
+               and (by_idx[(n[0], n[1])].src == ANY or by_idx[(n[0], n[1])].tag == ANY) for n in (cycle0 or [])):
+        return None, {}
+    dead, freed = [], {}
+    for B in breakpoints(t):
+        if bound is not None and B >= bound:
+            break
+        v = observed_feasible_at(t, B)
+        if v.feasible:
+            continue
+        a = rematch_breaks(t, alts, v.cycle, B) if v.cycle else None
+        if a is None:
+            dead.append(B)
+        else:
+            freed[B] = a.describe(t)
+    return dead, freed
+
 def analyze(t: Trace, with_sp: bool = True, max_states: int = 300_000, sp_max_events: int = 2000,
             generic: bool = False, full_profile: bool = False, twin=None, changes: int = 1,
             twin_label: str = "twin", reads=None, cross_check: bool = False, order: bool = True,
@@ -415,10 +461,28 @@ def analyze(t: Trace, with_sp: bool = True, max_states: int = 300_000, sp_max_ev
         v = pr.obs0
         cyc = " -> ".join(f"r{n[0]}#{n[1]}{n[2]}" for n in (v.cycle or []))
         bound = minB_obs if minB_obs is not None else "the largest message"
-        rep.findings.append(Finding("2", "2-buffering", "observed",
-                                    f"observed run deadlocks on any implementation with eager threshold < {bound} bytes",
-                                    [f"cycle at B=0: {cyc}" if cyc else f"infeasible at B=0: {v.reason}"],
-                                    B=f"B < {bound}"))
+        dead, freed = deadlock_thresholds(t, alts, v.cycle, minB_obs)
+        if freed:
+            # a cycle runs through a wildcard receive that another message can match there
+            # (docs/model.md section 4): the observed matching is not realisable at those
+            # thresholds, but the program need not deadlock at them
+            rep.notes.append(f"the observed matching is realisable only from B={bound}; at B in "
+                             + ",".join(_fmt_B(B) for B in sorted(freed)) + " an alternative at a wildcard receive "
+                             "on the cycle is realisable (" + "; ".join(sorted(set(freed.values()))[:2]) + "), so the run "
+                             "need not deadlock there")
+        if dead is None or (dead and not freed):
+            rep.findings.append(Finding("2", "2-buffering", "observed",
+                                        f"observed run deadlocks on any implementation with eager threshold < {bound} bytes",
+                                        [f"cycle at B=0: {cyc}" if cyc else f"infeasible at B=0: {v.reason}"],
+                                        B=f"B < {bound}"))
+        elif dead:
+            Bs = ",".join(_fmt_B(B) for B in dead)
+            rep.findings.append(Finding("2", "2-buffering", "observed",
+                                        f"observed run deadlocks on any implementation with eager threshold in {Bs} "
+                                        f"(of those below {bound} bytes)",
+                                        [f"cycle at B={_fmt_B(dead[0])}: " + " -> ".join(
+                                            f"r{n[0]}#{n[1]}{n[2]}" for n in (observed_feasible_at(t, dead[0]).cycle or []))],
+                                        B=f"B in {Bs}"))
 
     # ---- family 1: alternatives at wildcard receives
     sp_targets: List[Tuple[Key, Key, Finding]] = []

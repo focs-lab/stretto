@@ -194,6 +194,36 @@ class C_PollCompletions(unittest.TestCase):
         self.assertEqual([f.B for f in analyze(t, with_sp=False).by_class("2-buffering")], ["B < 4"])
 
 
+class C_WildcardCycles(unittest.TestCase):
+    """An observed 2-buffering cycle through a wildcard receive that another message can match
+    at B=0 is no deadlock claim (PETSc's MatGetRowMaxAbs_MPISBAIJ, 4 Dec 2026); one in which the
+    wildcard receives are never posted stays (SPARTA's and SPPARKS's Irregular, LAMMPS before 2017)."""
+
+    def test_sends_up_the_ranks_need_not_deadlock(self):
+        """Rank 0 sends to 1 then to 2, rank 1 sends to 2 then receives from any source, rank 2
+        receives twice from any source and took rank 0's message first. Below 4 bytes that
+        matching is not realisable, but rank 2 taking rank 1's message first is."""
+        t = mk({0: [send(1, 0), send(2, 0)],
+                1: [send(2, 1), recv(T.ANY, T.ANY, 0, 0)],
+                2: [recv(T.ANY, T.ANY, 0, 0), recv(T.ANY, T.ANY, 1, 1)]})
+        self.assertFalse(observed_feasible_at(t, 0).feasible)
+        for generic in (False, True):
+            rep = analyze(t, with_sp=False, generic=generic)
+            self.assertEqual(rep.by_class("2-buffering"), [])
+            self.assertTrue(any("need not deadlock" in n for n in rep.notes), rep.notes)
+
+    def test_head_to_head_with_wildcard_receives_stays(self):
+        t = mk({0: [send(1, 0), recv(T.ANY, 0, 1, 0)], 1: [send(0, 0), recv(T.ANY, 0, 0, 0)]})
+        for generic in (False, True):
+            self.assertEqual([f.B for f in analyze(t, with_sp=False, generic=generic).by_class("2-buffering")],
+                             ["B < 4"])
+
+    def test_ring_with_wildcard_receives_stays(self):
+        t = mk({0: [send(1, 0), recv(T.ANY, 0, 2, 0)], 1: [send(2, 0), recv(T.ANY, 0, 0, 0)],
+                2: [send(0, 0), recv(T.ANY, 0, 1, 0)]})
+        self.assertEqual([f.B for f in analyze(t, with_sp=False).by_class("2-buffering")], ["B < 4"])
+
+
 class C3_CollectiveShapes(unittest.TestCase):
     def test_bcast_root_does_not_wait(self):
         # rank 0: Send(->1, 1000B); Bcast(root=1).  rank 1: Bcast(root=1); Recv(0).
@@ -1479,7 +1509,8 @@ class C_MatchNodes(unittest.TestCase):
         """At B = 0 sC completes only once matched, and it is matched while r1 is still
         pending (sB needs x, which needs sC complete), so r1 would take it: the recorded run
         is realisable only for B >= 4000. Before the fix the order edge ended at the Waitall
-        and B = 0 was accepted."""
+        and B = 0 was accepted. Since 4 Dec 2026 that is a note, not a 2-buffering claim: below
+        4000 r1 takes sC, which the alternative at r1 shows feasible, and nothing deadlocks."""
         t = self.rendezvous_order_trace()
         self.assertFalse(observed_feasible_at(t, 0).feasible)
         self.assertFalse(observed_feasible_at(t, 3999).feasible)
@@ -1488,7 +1519,9 @@ class C_MatchNodes(unittest.TestCase):
         ob = fast.Observed(t, 0)
         self.assertFalse(ob.observed_verdict().feasible)
         rep = analyze(t, with_sp=False)
-        self.assertEqual([f.B for f in rep.by_class("2-buffering")], ["B < 4000"])
+        self.assertEqual(rep.by_class("2-buffering"), [])
+        self.assertTrue(any("realisable only from B=4000" in n and "need not deadlock" in n for n in rep.notes),
+                        rep.notes)
 
     def test_both_in_the_fast_equals_generic_set(self):
         for t in (self.stale_order_trace(), self.rendezvous_order_trace()):
