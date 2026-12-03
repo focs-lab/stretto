@@ -1,0 +1,11 @@
+Options:
+	-r <int>: process rows       (default    1)
+	-c <int>: process columns    (default    1)
+	-p <int>: row permutation    (default    1)
+	-q <int>: col permutation    (default    2)
+	-s <int>: parallel symbolic? (default    0)
+	-l <int>: lookahead level    (default   10)
+	-i <int>: iter. refinement   (default    0)
+	-g <int>: gpu-resident solve?   (default    0)
+	-G <int>: solve with GMRES (LU-preconditioned)? (0 direct, 1 GMRES) (default    0)
+	-b <int>: use batch mode?    (default    0)
