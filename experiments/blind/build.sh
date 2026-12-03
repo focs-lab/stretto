@@ -15,13 +15,14 @@
 #   superlu  SuperLU_DIST 9f7c819, Open MPI, the campaign's CMake options (experiments/superlu3d)
 #            but every precision and the tests: EXAMPLE and TEST drivers, CTest registrations
 #   tools    the tracer and the replay library for both MPI libraries
+#   qe       third_party/blind/qe-pseudo: links to QE's pseudo/ and the campaign's Ni file
 set -euo pipefail
 JOBS=${JOBS:-16}
 R=$(pwd)
 A=$R/third_party/apps
 B=$R/third_party/blind
 mkdir -p "$B"
-steps=${*:-tools hypre3 hypre npbmg superlu}
+steps=${*:-tools hypre3 hypre npbmg superlu qe}
 
 tools() {
   make -s -C "$R/tracer" > /dev/null && MPI=mpich make -s -C "$R/tracer" > /dev/null
@@ -99,6 +100,14 @@ superlu() {
   make -C "$b" -j "$JOBS" > "$b.build.log" 2>&1
   (cd "$b" && "$(dirname "$cmake")/ctest" -N) > "$b.tests.txt"
   tail -n 1 "$b.tests.txt"
+}
+
+qe() {   # the pseudopotentials the QE runs find: QE's own pseudo/ and the campaign's Ni file
+  local d=$B/qe-pseudo q=$A/qeelph/q-e-615e40cfa30dc8ac1e95161b32d29f326c71ae65
+  rm -rf "$d"; mkdir -p "$d"
+  for f in "$q"/pseudo/*; do ln -s "$f" "$d/"; done
+  ln -sf "$A/qeelph/Ni.pbe-nd-rrkjus.UPF" "$d/"
+  ls "$d" | wc -l
 }
 
 for s in $steps; do echo "== $s"; "$s"; done
