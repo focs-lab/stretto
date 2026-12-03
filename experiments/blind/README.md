@@ -148,6 +148,26 @@ campaign's builds (`third_party/apps`, hard links of a-p13's `protocol/repo43`).
 - **NPB MG's class D** (README line 51) is left out: its documented size needs more than the
   container's 24 GB.
 
+## Supplementary probes (declared 3 Dec, while the main runs were under way, before the probes ran)
+
+Not part of the blind verdicts. A miss of the sample can have two causes: the space holds no
+configuration that triggers the bug, or it holds some and the 40 draws missed them. To tell the
+two apart for each bug, a few points of the frozen space, chosen *with* knowledge of the bug, are
+run with 3 traced runs each (T then reports a site found in at least 2 of the 3), T and the
+replay rule applied unchanged ([plans/probe-&lt;subject&gt;.csv](plans/), `space.py probes`):
+
+- HYPRE 3.2.0, PETSc `ex2` with ParaSails at the driver's default size: `nlevels` 2 alone (one
+  change; PETSc 3.26 ignores it without `thresh`), and `nlevels` 2 with `thresh` 0.01 (two
+  changes), at 4 processes, the latter also at 8;
+- HYPRE 2.10.1: `ij -solver 8` (a selection, no change) at 4 and at 8 processes;
+- QE: the `ph_base` Ni input with `electron_phonon='prt'` (one change) at 4 processes with
+  `-nk 4` and at 8 with `-nk 8`;
+- SuperLU_DIST: no run. The bug needs a reducible matrix; [components.py](components.py) counts
+  the connected components of the symmetrised pattern of the README's matrices (and `g4.rua`):
+  `g20.rua`, `big.rua`, `cg20.cua` and `g4.rua` have one each, so no configuration of the space
+  has the overlap the bug needs;
+- NPB MG: none needed, every configuration of its space runs twice.
+
 ## Result
 
 (after the runs)

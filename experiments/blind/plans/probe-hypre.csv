@@ -1,0 +1,3 @@
+subject,config,stratum,driver,mpi,np,exe,args,setup,runs,choice,cite
+hypre,p01,probe,ij,mpich,4,third_party/blind/hypre-2.10.1/test/ij,"[""-solver"", ""8""]",{},3,-solver=8 (no change),"README, Supplementary probes"
+hypre,p02,probe,ij,mpich,8,third_party/blind/hypre-2.10.1/test/ij,"[""-solver"", ""8""]",{},3,-solver=8 at 8 processes,"README, Supplementary probes"

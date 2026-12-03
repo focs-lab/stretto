@@ -6,6 +6,7 @@ traced run), their user guides, and the documented process-count rules.
 
   space.py plan --out DIR          write DIR/plan-<subject>.csv for every subject, and
                                    DIR/space.csv (the size of each subject's space)
+  space.py probes --out DIR        write DIR/probe-<subject>.csv, the supplementary probes
 
 Run from the repository root inside stretto-exp:24.04 after build.sh (the drivers' trees under
 third_party/blind and the campaign's under third_party/apps must exist: the job files, the test
@@ -589,14 +590,52 @@ def plan(a):
     return 0
 
 
+def probes(a):
+    """The supplementary probes (README, "Supplementary probes"): points inside the frozen spaces
+    chosen with knowledge of the bugs, 3 traced runs each; not part of the blind verdicts."""
+    ex2 = os.path.join(PETSC, "src", "ksp", "ksp", "tutorials", "ex2")
+    env = {"env": {"LD_LIBRARY_PATH": "/w/%s/arch-ompi-opt/lib" % PETSC}}
+    ps = ["-pc_type", "hypre", "-pc_hypre_type", "parasails"]
+    ni = QE_UNITS[2]
+    P = {
+        "hypre3": [("p01", "petsc-ex2", "openmpi", 4, ex2, ps + ["-pc_hypre_parasails_nlevels", "2"], env,
+                    "-pc_hypre_type=parasails; -pc_hypre_parasails_nlevels=2 (one change)"),
+                   ("p02", "petsc-ex2", "openmpi", 4, ex2, ps + ["-pc_hypre_parasails_nlevels", "2",
+                                                                 "-pc_hypre_parasails_thresh", "0.01"], env,
+                    "-pc_hypre_type=parasails; -pc_hypre_parasails_nlevels=2; -pc_hypre_parasails_thresh=0.01 (two changes)"),
+                   ("p03", "petsc-ex2", "openmpi", 8, ex2, ps + ["-pc_hypre_parasails_nlevels", "2",
+                                                                 "-pc_hypre_parasails_thresh", "0.01"], env,
+                    "the same at 8 processes")],
+        "hypre": [("p01", "ij", "mpich", 4, os.path.join(H2, "test", "ij"), ["-solver", "8"], {}, "-solver=8 (no change)"),
+                  ("p02", "ij", "mpich", 8, os.path.join(H2, "test", "ij"), ["-solver", "8"], {}, "-solver=8 at 8 processes")],
+        "qeelph": [("p01", "ph.x", "mpich", 4, os.path.join(QE_BIN, "ph.x"), ["-nk", "4", "-i", ni[2]],
+                    qe_setup(ni, 4, ["-nk", "4"], {"electron_phonon": "'prt'"}),
+                    "input=ph_base/ni.phX.in; layout=-nk 4; electron_phonon='prt' (one change)"),
+                   ("p02", "ph.x", "mpich", 8, os.path.join(QE_BIN, "ph.x"), ["-nk", "8", "-i", ni[2]],
+                    qe_setup(ni, 8, ["-nk", "8"], {"electron_phonon": "'prt'"}),
+                    "input=ph_base/ni.phX.in; layout=-nk 8; electron_phonon='prt' (one change)")],
+    }
+    for subj, rows in P.items():
+        with open(os.path.join(a.out, "probe-%s.csv" % subj), "w", newline="") as fh:
+            w = csv.DictWriter(fh, FIELDS, lineterminator="\n")
+            w.writeheader()
+            for c, drv, mpi, np, exe, args, setup, choice in rows:
+                w.writerow({"subject": subj, "config": c, "stratum": "probe", "driver": drv, "mpi": mpi, "np": np,
+                            "exe": exe, "args": json.dumps(args), "setup": json.dumps(setup, sort_keys=True), "runs": 3,
+                            "choice": choice, "cite": "README, Supplementary probes"})
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     q = sub.add_parser("plan")
     q.add_argument("--out", default=os.path.join(HERE, "plans"))
+    q = sub.add_parser("probes")
+    q.add_argument("--out", default=os.path.join(HERE, "plans"))
     a = p.parse_args()
     os.chdir(ROOT)
-    return plan(a)
+    return {"plan": plan, "probes": probes}[a.cmd](a)
 
 
 if __name__ == "__main__":
