@@ -876,6 +876,42 @@ receives from the probed source with the probed count and stores by source; `sc_
 tag per level and merges sorted lists: harmless by design. No bug. Evidence:
 [experiments/p4est](../experiments/p4est/README.md).
 
+## Blind user: the real bugs' codes without knowing the bugs (3 Dec)
+
+A declared addition after the campaign ([experiments/blind](../experiments/blind/README.md)):
+would Stretto find the races if run blind? A rule committed before any run (340b82f) derives each
+bug's configuration space from public material only (shipped tests, the drivers' `-help`, the
+user guides' tables of suggested values, process counts 2, 4, 8), draws 40 traced runs per bug
+by a fixed seed, applies T unchanged and replays one alternative per reported site against a
+control. Six bugs: HYPRE 3.2.0, SuperLU_DIST 9.3.1, QE `elph_prt`, NPB MG 2.4.1, HYPRE 2.10.1,
+Cabana (the other five not run).
+
+- **None found blind.** 230 traced runs of 215 configurations; in none does the report contain
+  the bug's alternative. T reports the bug's site in 7 configurations (HYPRE 3.2.0 1, HYPRE
+  2.10.1 2, SuperLU_DIST 4), with alternatives inside one exchange or one solve. By the rule's
+  letter two bugs count as found (HYPRE 2.10.1, SuperLU_DIST: the bug-site replay's output
+  differed from its control's), but neither difference holds in 3 rechecks: one does not recur,
+  the other recurs between two controls as well.
+- **False leads.** 308 reported sites that are not the bug's; 19 of their replays were judged
+  "changed" by the output comparison, none holding (clock-seeded LOBPCG, line order, printed
+  statistics). A printed-output oracle against one control is not a replay verdict.
+- **Where the triggers are.** Outside the documented space for four: HYPRE 2.10.1 needs `ij -pout
+  0` (not in `-help`; ParaSails' logging adds the closing `Allreduce`), SuperLU_DIST a reducible
+  matrix (every shipped matrix is irreducible), QE a DeltaVscf file and an undocumented k point,
+  NPB MG 16 or more processes (the 2-, 4- and 8-process space, run in full twice, predicts
+  nothing). Inside it for two, missed for different reasons: HYPRE 3.2.0 needs two options of
+  PETSc's ParaSails together (1 in 900 draws, PETSc ignoring `nlevels` alone); Cabana's drawn
+  4-process test holds the bug's test case, but its L1+SP analysis ran to the 1 800 s limit.
+- **Probes** (points of the space chosen knowing the bug, not blind): HYPRE 3.2.0 through PETSc
+  with `nlevels` 2 and `thresh` 0.01 predicts the bug in 6 of 6 traces, and at 8 processes T's one
+  replay at `ReceiveRequest` hangs (4 of 4 runs, no control hangs); `nlevels` alone predicts
+  nothing. HYPRE 2.10.1 `ij -solver 8` without `-pout 0`: 0 of 6. Cabana's drawn test at L1
+  alone: T reports two sites in `createWithoutTopology`, whose replays finish (no deadlock); the
+  4-hour L1+SP probe was stopped unfinished.
+
+So the campaign's 28 of 28 rests on the configuration, which the bug's knowledge supplied; the
+analysis was not the limit wherever the configuration was right.
+
 ## Labelled benchmarks: MBI's value checks without hand-written twins (2 Nov)
 
 The headline MBI score of one traced run (62 of 65, no false alarm) misses value-check programs:

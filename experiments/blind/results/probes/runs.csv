@@ -1,0 +1,29 @@
+subject,config,run,stratum,driver,np,choice,result,seconds,prep_seconds,trace_mb,status,analyse_seconds,records,findings,sites,bug_site_reported,reached,named,host,commit
+cabana,p01,1,probe,Cabana_Core_Test_CommunicationPlan_MPI_SERIAL,4,t16 analysed at L1 alone (BLIND_SP=0),FINISHED,1.0,0.0,0,complete,0.5,1114,1f/L1=97,2,True,True,0,a-p13,77b4e58
+hypre,p01,1,probe,ij,4,-solver=8 (no change),FINISHED,5.0,0.0,0,complete,0.3,1842,probe-alt/L1=24;probe-flip/L1=14;probe-unflip/L1=17;test-flip/L1=6,5,True,True,0,a-p13,77b4e58
+hypre,p01,2,probe,ij,4,-solver=8 (no change),FINISHED,5.0,0.0,0,complete,0.3,1840,probe-alt/L1=24;probe-flip/L1=15;probe-unflip/L1=17;test-flip/L1=6,5,True,True,0,a-p13,77b4e58
+hypre,p01,3,probe,ij,4,-solver=8 (no change),FINISHED,5.0,0.0,0,complete,0.3,1838,probe-alt/L1=24;probe-flip/L1=15;probe-unflip/L1=17;test-flip/L1=6,5,True,True,0,a-p13,77b4e58
+hypre,p02,1,probe,ij,8,-solver=8 at 8 processes,FINISHED,5.0,0.0,0,complete,0.5,4210,1f/L1=1;probe-alt/L1=108;probe-flip/L1=35;probe-unflip/L1=39;test-flip/L1=14,7,True,True,0,a-p13,77b4e58
+hypre,p02,2,probe,ij,8,-solver=8 at 8 processes,FINISHED,5.0,0.0,0,complete,0.5,4202,1f/L1=1;probe-alt/L1=108;probe-flip/L1=34;probe-unflip/L1=39;test-flip/L1=14,7,True,True,0,a-p13,77b4e58
+hypre,p02,3,probe,ij,8,-solver=8 at 8 processes,FINISHED,5.0,0.0,0,complete,0.5,4228,1f/L1=1;probe-alt/L1=108;probe-flip/L1=35;probe-unflip/L1=39;test-flip/L1=14,7,True,True,0,a-p13,77b4e58
+hypre3,p01,1,probe,petsc-ex2,4,-pc_hypre_type=parasails; -pc_hypre_parasails_nlevels=2 (one change),FINISHED,1.0,0.0,0,complete,0.8,1688,1f/L1=6;probe-alt/L1=22;probe-flip/L1=13;probe-unflip/L1=12;test-flip/L1=5,7,True,True,0,a-p13,77b4e58
+hypre3,p01,2,probe,petsc-ex2,4,-pc_hypre_type=parasails; -pc_hypre_parasails_nlevels=2 (one change),FINISHED,1.0,0.0,0,complete,0.8,1644,1f/L1=6;probe-alt/L1=22;probe-flip/L1=14;probe-unflip/L1=12;test-flip/L1=4,7,True,True,0,a-p13,77b4e58
+hypre3,p01,3,probe,petsc-ex2,4,-pc_hypre_type=parasails; -pc_hypre_parasails_nlevels=2 (one change),FINISHED,1.0,0.0,0,complete,0.8,1554,1f/L1=6;probe-alt/L1=22;probe-flip/L1=13;probe-unflip/L1=12;test-flip/L1=4,7,True,True,0,a-p13,77b4e58
+hypre3,p02,1,probe,petsc-ex2,4,-pc_hypre_type=parasails; -pc_hypre_parasails_nlevels=2; -pc_hypre_parasails_thresh=0.01 (two changes),FINISHED,1.0,0.0,0,complete,0.8,1824,1f/L1=6;probe-alt/L1=40;probe-flip/L1=14;probe-unflip/L1=12;test-flip/L1=4,7,True,True,2,a-p13,77b4e58
+hypre3,p02,2,probe,petsc-ex2,4,-pc_hypre_type=parasails; -pc_hypre_parasails_nlevels=2; -pc_hypre_parasails_thresh=0.01 (two changes),FINISHED,1.0,0.0,0,complete,0.8,1714,1f/L1=6;probe-alt/L1=40;probe-flip/L1=14;probe-unflip/L1=12;test-flip/L1=4,7,True,True,2,a-p13,77b4e58
+hypre3,p02,3,probe,petsc-ex2,4,-pc_hypre_type=parasails; -pc_hypre_parasails_nlevels=2; -pc_hypre_parasails_thresh=0.01 (two changes),FINISHED,1.0,0.0,0,complete,0.8,1646,1f/L1=6;probe-alt/L1=40;probe-flip/L1=13;probe-unflip/L1=12;test-flip/L1=4,7,True,True,2,a-p13,77b4e58
+hypre3,p03,1,probe,petsc-ex2,8,the same at 8 processes,FINISHED,1.0,0.0,0,complete,1.2,6454,1f/L1=18;probe-alt/L1=300;probe-flip/L1=34;probe-unflip/L1=28;test-flip/L1=13,7,True,True,22,a-p13,77b4e58
+hypre3,p03,2,probe,petsc-ex2,8,the same at 8 processes,FINISHED,1.0,0.0,0,complete,1.1,4694,1f/L1=18;probe-alt/L1=300;probe-flip/L1=32;probe-unflip/L1=28;test-flip/L1=12,7,True,True,22,a-p13,77b4e58
+hypre3,p03,3,probe,petsc-ex2,8,the same at 8 processes,FINISHED,1.0,0.0,0,complete,1.2,5522,1f/L1=18;probe-alt/L1=300;probe-flip/L1=34;probe-unflip/L1=28;test-flip/L1=13,7,True,True,22,a-p13,77b4e58
+qeelph,p01,1,probe,ph.x,4,input=ph_base/ni.phX.in; layout=-nk 4; electron_phonon='prt' (one change),APP-ERROR:1,5.0,5.9,5,complete,0.7,21328,abort/observed=4,0,False,False,0,a-p13,77b4e58
+qeelph,p01,2,probe,ph.x,4,input=ph_base/ni.phX.in; layout=-nk 4; electron_phonon='prt' (one change),APP-ERROR:1,5.0,5.8,5,complete,0.8,21328,abort/observed=4,0,False,False,0,a-p13,77b4e58
+qeelph,p01,3,probe,ph.x,4,input=ph_base/ni.phX.in; layout=-nk 4; electron_phonon='prt' (one change),APP-ERROR:1,5.0,5.8,5,complete,0.8,21328,abort/observed=4,0,False,False,0,a-p13,77b4e58
+qeelph,p02,1,probe,ph.x,8,input=ph_base/ni.phX.in; layout=-nk 8; electron_phonon='prt' (one change),APP-ERROR:1,6.0,5.8,9,complete,1.5,41688,abort/observed=8,0,False,False,0,a-p13,77b4e58
+qeelph,p02,2,probe,ph.x,8,input=ph_base/ni.phX.in; layout=-nk 8; electron_phonon='prt' (one change),APP-ERROR:1,6.0,5.7,9,complete,1.5,41688,abort/observed=8,0,False,False,0,a-p13,77b4e58
+qeelph,p02,3,probe,ph.x,8,input=ph_base/ni.phX.in; layout=-nk 8; electron_phonon='prt' (one change),APP-ERROR:1,6.0,5.7,9,complete,1.5,41688,abort/observed=8,0,False,False,0,a-p13,77b4e58
+qeelph,p03,1,probe,ph.x,4,as p01 with fildvscf='dvscf' (outside the space),APP-ERROR:1,11.0,5.9,9,complete,1.6,38511,abort/observed=4,0,False,False,0,a-p13,77b4e58
+qeelph,p03,2,probe,ph.x,4,as p01 with fildvscf='dvscf' (outside the space),APP-ERROR:1,11.0,5.8,9,complete,1.6,38511,abort/observed=4,0,False,False,0,a-p13,77b4e58
+qeelph,p03,3,probe,ph.x,4,as p01 with fildvscf='dvscf' (outside the space),APP-ERROR:1,11.0,5.8,9,complete,1.6,38511,abort/observed=4,0,False,False,0,a-p13,77b4e58
+qeelph,p04,1,probe,ph.x,8,as p02 with fildvscf='dvscf' (outside the space),APP-ERROR:1,11.0,5.7,17,complete,2.9,70015,abort/observed=8,0,False,False,0,a-p13,77b4e58
+qeelph,p04,2,probe,ph.x,8,as p02 with fildvscf='dvscf' (outside the space),APP-ERROR:1,11.0,5.7,17,complete,3.0,70015,abort/observed=8,0,False,False,0,a-p13,77b4e58
+qeelph,p04,3,probe,ph.x,8,as p02 with fildvscf='dvscf' (outside the space),APP-ERROR:1,10.0,5.7,17,complete,3.0,70015,abort/observed=8,0,False,False,0,a-p13,77b4e58

@@ -1,0 +1,177 @@
+
+Usage: /w/third_party/blind/hypre-2.10.1/test/ij [<options>]
+
+  -fromfile <filename>       : matrix read from multiple files (IJ format)
+  -fromparcsrfile <filename> : matrix read from multiple files (ParCSR format)
+  -fromonecsrfile <filename> : matrix read from a single file (CSR format)
+
+  -laplacian [<options>] : build 5pt 2D laplacian problem (default) 
+  -9pt [<opts>]          : build 9pt 2D laplacian problem
+  -27pt [<opts>]         : build 27pt 3D laplacian problem
+  -difconv [<opts>]      : build convection-diffusion problem
+    -n <nx> <ny> <nz>    : total problem size 
+    -P <Px> <Py> <Pz>    : processor topology
+    -c <cx> <cy> <cz>    : diffusion coefficients
+    -a <ax> <ay> <az>    : convection coefficients
+
+  -exact_size            : inserts immediately into ParCSR structure
+  -storage_low           : allocates not enough storage for aux struct
+  -concrete_parcsr       : use parcsr matrix type as concrete type
+
+  -rhsfromfile           : rhs read from multiple files (IJ format)
+  -rhsfromonefile        : rhs read from a single file (CSR format)
+  -rhsrand               : rhs is random vector
+  -rhsisone              : rhs is vector with unit components (default)
+  -xisone                : solution of all ones
+  -rhszero               : rhs is zero vector
+
+  -dt <val>              : specify finite backward Euler time step
+                         :    -rhsfromfile, -rhsfromonefile, -rhsrand,
+                         :    -rhsrand, or -xisone will be ignored
+  -srcfromfile           : backward Euler source read from multiple files (IJ format)
+  -srcfromonefile        : backward Euler source read from a single file (IJ format)
+  -srcrand               : backward Euler source is random vector with components in range 0 - 1
+  -srcisone              : backward Euler source is vector with unit components (default)
+  -srczero               : backward Euler source is zero-vector
+
+  -solver <ID>           : solver ID
+       0=AMG               1=AMG-PCG        
+       2=DS-PCG            3=AMG-GMRES      
+       4=DS-GMRES          5=AMG-CGNR       
+       6=DS-CGNR           7=PILUT-GMRES    
+       8=ParaSails-PCG     9=AMG-BiCGSTAB   
+       10=DS-BiCGSTAB     11=PILUT-BiCGSTAB 
+       12=Schwarz-PCG     13=GSMG           
+       14=GSMG-PCG        15=GSMG-GMRES
+       18=ParaSails-GMRES
+       20=Hybrid solver/ DiagScale, AMG 
+       43=Euclid-PCG      44=Euclid-GMRES   
+       45=Euclid-BICGSTAB
+
+  -cljp                 : CLJP coarsening 
+  -cgc                  : CGC coarsening 
+  -cgce                 : CGC-E coarsening 
+  -ruge                 : Ruge coarsening (local)
+  -ruge3                : third pass on boundary
+  -ruge3c               : third pass on boundary, keep c-points
+  -ruge2b               : 2nd pass is global
+  -rugerlx              : relaxes special points
+  -falgout              : local ruge followed by LJP
+  -nohybrid             : no switch in coarsening
+  -gm                   : use global measures
+
+  -rlx  <val>            : relaxation type
+       0=Weighted Jacobi  
+       1=Gauss-Seidel (very slow!)  
+       3=Hybrid Jacobi/Gauss-Seidel  
+  -ns <val>              : Use <val> sweeps on each level
+                           (default C/F down, F/C up, F/C fine
+
+  -mu   <val>            : set AMG cycles (1=V, 2=W, etc.)
+  -th   <val>            : set AMG threshold Theta = val 
+  -tr   <val>            : set AMG interpolation truncation factor = val 
+  -Pmx  <val>            : set maximal no. of elmts per row for AMG interpolation 
+  -jtr  <val>            : set truncation threshold for Jacobi interpolation = val 
+  -mxrs <val>            : set AMG maximum row sum threshold for dependency weakening 
+  -nf <val>              : set number of functions for systems AMG
+  -numsamp <val>         : set number of sample vectors for GSMG
+  -interptype <val>      : set to 1 to get LS interpolation (for GSMG only)
+                         : set to 2 to get interpolation for hyperbolic equations
+                         : set to 3 to get direct interpolation (with weight separation)
+                         : set to 4 to get multipass interpolation
+                         : set to 5 to get multipass interpolation with weight separation
+                         : set to 6 to get extended interpolation
+                         : set to 7 to get FF interpolation
+                         : set to 8 to get standard interpolation
+                         : set to 9 to get standard interpolation with weight separation
+                         : set to 10 for nodal standard interpolation (for systems only) 
+                         : set to 11 for diagonal nodal standard interpolation (for systems only) 
+  -postinterptype <val>  : invokes <val> no. of Jacobi interpolation steps after main interpolation
+  -cgcitr <val>          : set maximal number of coarsening iterations for CGC
+  -solver_type <val>     : sets solver within Hybrid solver
+                         : 1  PCG  (default)
+                         : 2  GMRES
+                         : 3  BiCGSTAB
+  -w   <val>             : set Jacobi relax weight = val
+  -k   <val>             : dimension Krylov space for GMRES
+  -mxl  <val>            : maximum number of levels (AMG, ParaSAILS)
+  -tol  <val>            : set solver convergence tolerance = val
+
+  -sai_th   <val>        : set ParaSAILS threshold = val 
+  -sai_filt <val>        : set ParaSAILS filter = val 
+
+  -drop_tol  <val>       : set threshold for dropping in PILUT
+  -nonzeros_to_keep <val>: number of nonzeros in each row to keep
+
+  -iout <val>            : set output flag
+       0=no output    1=matrix stats
+       2=cycle stats  3=matrix & cycle stats
+
+  -dbg <val>             : set debug flag
+       0=no debugging
+       1=internal timing
+       2=interpolation truncation
+       3=more detailed timing in coarsening routine
+
+  -print                 : print out the system
+
+LOBPCG options:
+
+  -lobpcg                 : run LOBPCG instead of PCG
+
+  -gen                    : solve generalized EVP with B = Laplacian
+
+  -con                    : solve constrained EVP using 'vectors.*.*'
+                            as constraints (see -vout 1 below)
+
+  -solver none            : no HYPRE preconditioner is used
+
+  -itr <val>              : maximal number of LOBPCG iterations
+                            (default 100);
+
+  -vrand <val>            : compute <val> eigenpairs using random
+                            initial vectors (default 1)
+
+  -seed <val>             : use <val> as the seed for the random
+                            number generator(default seed is based
+                            on the time of the run)
+
+  -vfromfile              : read initial vectors from files
+                            vectors.i.j where i is vector number
+                            and j is processor number
+
+  -orthchk                : check eigenvectors for orthonormality
+
+  -verb <val>             : verbosity level
+  -verb 0                 : no print
+  -verb 1                 : print initial eigenvalues and residuals,
+                            the iteration number, the number of
+                            non-convergent eigenpairs and final
+                            eigenvalues and residuals (default)
+  -verb 2                 : print eigenvalues and residuals on each
+                            iteration
+
+  -pcgitr <val>           : maximal number of inner PCG iterations
+                            for preconditioning (default 1);
+                            if <val> = 0 then the preconditioner
+                            is applied directly
+
+  -pcgtol <val>           : residual tolerance for inner iterations
+                            (default 0.01)
+
+  -vout <val>             : file output level
+  -vout 0                 : no files created (default)
+  -vout 1                 : write eigenvalues to values.txt, residuals
+                            to residuals.txt and eigenvectors to 
+                            vectors.i.j where i is vector number
+                            and j is processor number
+  -vout 2                 : in addition to the above, write the
+                            eigenvalues history (the matrix whose
+                            i-th column contains eigenvalues at
+                            (i+1)-th iteration) to val_hist.txt and
+                            residuals history to res_hist.txt
+
+NOTE: in this test driver LOBPCG only works with solvers 1, 2, 8, 12, 14 and 43
+
+default solver is 1
+

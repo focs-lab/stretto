@@ -1,0 +1,1254 @@
+{
+  "backtraceGraph" : 
+  {
+    "commands" : 
+    [
+      "add_test",
+      "add_superlu_dist_tests",
+      "add_superlu_dist_example"
+    ],
+    "files" : 
+    [
+      "/w/third_party/blind/superlu_dist-9f7c819/TEST/CMakeLists.txt",
+      "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/CMakeLists.txt"
+    ],
+    "nodes" : 
+    [
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 1
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 3
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 4
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 6
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 7
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 9
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 10
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 12
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 13
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 15
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 16
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 18
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 19
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 21
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 22
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 24
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 25
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 27
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 28
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 30
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 31
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 33
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 34
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 36
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 37
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 39
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 40
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 42
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 43
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 45
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 46
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 48
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 49
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 80,
+        "parent" : 51
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 49,
+        "parent" : 52
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 2,
+        "file" : 1,
+        "line" : 41,
+        "parent" : 54
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 21,
+        "parent" : 55
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 2,
+        "file" : 1,
+        "line" : 47,
+        "parent" : 57
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 21,
+        "parent" : 58
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 2,
+        "file" : 1,
+        "line" : 53,
+        "parent" : 60
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 21,
+        "parent" : 61
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 2,
+        "file" : 1,
+        "line" : 59,
+        "parent" : 63
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 21,
+        "parent" : 64
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 2,
+        "file" : 1,
+        "line" : 143,
+        "parent" : 66
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 21,
+        "parent" : 67
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 2,
+        "file" : 1,
+        "line" : 149,
+        "parent" : 69
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 21,
+        "parent" : 70
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 2,
+        "file" : 1,
+        "line" : 155,
+        "parent" : 72
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 21,
+        "parent" : 73
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 2,
+        "file" : 1,
+        "line" : 216,
+        "parent" : 75
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 21,
+        "parent" : 76
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 2,
+        "file" : 1,
+        "line" : 222,
+        "parent" : 78
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 21,
+        "parent" : 79
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 2,
+        "file" : 1,
+        "line" : 228,
+        "parent" : 81
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 21,
+        "parent" : 82
+      }
+    ]
+  },
+  "kind" : "ctestInfo",
+  "tests" : 
+  [
+    {
+      "backtrace" : 2,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "1",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "1",
+        "-c",
+        "1",
+        "-s",
+        "1",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_1x1_1_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 5,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "1",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "1",
+        "-c",
+        "1",
+        "-s",
+        "3",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_1x1_3_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 8,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "2",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "1",
+        "-c",
+        "2",
+        "-s",
+        "1",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_1x2_1_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 11,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "2",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "1",
+        "-c",
+        "2",
+        "-s",
+        "3",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_1x2_3_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 14,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "3",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "1",
+        "-c",
+        "3",
+        "-s",
+        "1",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_1x3_1_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 17,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "3",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "1",
+        "-c",
+        "3",
+        "-s",
+        "3",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_1x3_3_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 20,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "2",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "2",
+        "-c",
+        "1",
+        "-s",
+        "1",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_2x1_1_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 23,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "2",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "2",
+        "-c",
+        "1",
+        "-s",
+        "3",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_2x1_3_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 26,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "4",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "2",
+        "-c",
+        "2",
+        "-s",
+        "1",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_2x2_1_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 29,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "4",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "2",
+        "-c",
+        "2",
+        "-s",
+        "3",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_2x2_3_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 32,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "6",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "2",
+        "-c",
+        "3",
+        "-s",
+        "1",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_2x3_1_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 35,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "6",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "2",
+        "-c",
+        "3",
+        "-s",
+        "3",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_2x3_3_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 38,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "5",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "5",
+        "-c",
+        "1",
+        "-s",
+        "1",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_5x1_1_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 41,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "5",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "5",
+        "-c",
+        "1",
+        "-s",
+        "3",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_5x1_3_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 44,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "10",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "5",
+        "-c",
+        "2",
+        "-s",
+        "1",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_5x2_1_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 47,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "10",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "5",
+        "-c",
+        "2",
+        "-s",
+        "3",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_5x2_3_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 50,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "15",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "5",
+        "-c",
+        "3",
+        "-s",
+        "1",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_5x3_1_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 53,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "15",
+        "/w/third_party/blind/superlu-build-openmpi/TEST/pdtest",
+        "-r",
+        "5",
+        "-c",
+        "3",
+        "-s",
+        "3",
+        "-b",
+        "2",
+        "-x",
+        "8",
+        "-m",
+        "20",
+        "-f",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/g20.rua"
+      ],
+      "name" : "pdtest_5x3_3_2_8_20_SP",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/TEST"
+        }
+      ]
+    },
+    {
+      "backtrace" : 56,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "4",
+        "/w/third_party/blind/superlu-build-openmpi/EXAMPLE/pddrive",
+        "-r",
+        "2",
+        "-c",
+        "2",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/big.rua"
+      ],
+      "name" : "pddrive",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/EXAMPLE"
+        }
+      ]
+    },
+    {
+      "backtrace" : 59,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "4",
+        "/w/third_party/blind/superlu-build-openmpi/EXAMPLE/pddrive1",
+        "-r",
+        "2",
+        "-c",
+        "2",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/big.rua"
+      ],
+      "name" : "pddrive1",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/EXAMPLE"
+        }
+      ]
+    },
+    {
+      "backtrace" : 62,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "4",
+        "/w/third_party/blind/superlu-build-openmpi/EXAMPLE/pddrive2",
+        "-r",
+        "2",
+        "-c",
+        "2",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/big.rua"
+      ],
+      "name" : "pddrive2",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/EXAMPLE"
+        }
+      ]
+    },
+    {
+      "backtrace" : 65,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "4",
+        "/w/third_party/blind/superlu-build-openmpi/EXAMPLE/pddrive3",
+        "-r",
+        "2",
+        "-c",
+        "2",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/big.rua"
+      ],
+      "name" : "pddrive3",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/EXAMPLE"
+        }
+      ]
+    },
+    {
+      "backtrace" : 68,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "4",
+        "/w/third_party/blind/superlu-build-openmpi/EXAMPLE/psdrive1",
+        "-r",
+        "2",
+        "-c",
+        "2",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/big.rua"
+      ],
+      "name" : "psdrive1",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/EXAMPLE"
+        }
+      ]
+    },
+    {
+      "backtrace" : 71,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "4",
+        "/w/third_party/blind/superlu-build-openmpi/EXAMPLE/psdrive2",
+        "-r",
+        "2",
+        "-c",
+        "2",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/big.rua"
+      ],
+      "name" : "psdrive2",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/EXAMPLE"
+        }
+      ]
+    },
+    {
+      "backtrace" : 74,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "4",
+        "/w/third_party/blind/superlu-build-openmpi/EXAMPLE/psdrive3",
+        "-r",
+        "2",
+        "-c",
+        "2",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/big.rua"
+      ],
+      "name" : "psdrive3",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/EXAMPLE"
+        }
+      ]
+    },
+    {
+      "backtrace" : 77,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "4",
+        "/w/third_party/blind/superlu-build-openmpi/EXAMPLE/pzdrive1",
+        "-r",
+        "2",
+        "-c",
+        "2",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/cg20.cua"
+      ],
+      "name" : "pzdrive1",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/EXAMPLE"
+        }
+      ]
+    },
+    {
+      "backtrace" : 80,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "4",
+        "/w/third_party/blind/superlu-build-openmpi/EXAMPLE/pzdrive2",
+        "-r",
+        "2",
+        "-c",
+        "2",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/cg20.cua"
+      ],
+      "name" : "pzdrive2",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/EXAMPLE"
+        }
+      ]
+    },
+    {
+      "backtrace" : 83,
+      "command" : 
+      [
+        "/usr/bin/mpirun.openmpi",
+        "-n",
+        "4",
+        "/w/third_party/blind/superlu-build-openmpi/EXAMPLE/pzdrive3",
+        "-r",
+        "2",
+        "-c",
+        "2",
+        "/w/third_party/blind/superlu_dist-9f7c819/EXAMPLE/cg20.cua"
+      ],
+      "name" : "pzdrive3",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/w/third_party/blind/superlu-build-openmpi/EXAMPLE"
+        }
+      ]
+    }
+  ],
+  "version" : 
+  {
+    "major" : 1,
+    "minor" : 0
+  }
+}
