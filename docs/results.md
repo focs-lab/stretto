@@ -4232,6 +4232,33 @@ Global Arrays' forced replays of the steals: 74 of 74 finished with every pin ma
 
 Zoltan's sends that need buffering, untraced: at a forced eager limit of 0 payload bytes 30 of 35 runs hang, at the default limit 35 of 35 pass; with the fix (`zoltan/fix-buffering.patch`, 19 lines added) 70 of 70 pass at both limits.
 
+## E16: the blind user (configurations from public material, the triage rule T, replays)
+
+Configurations drawn by a rule fixed before any run (experiments/blind/README.md); one traced run per
+configuration (two for NPB MG's 15); T and one replay with its control per reported site. *reached*:
+configurations whose run executes the bug's call site; *named*: the campaign's classifier finds the bug's
+alternative (diagnostic); *false leads*: reported sites other than the bug's, and how many a replay
+"confirms" (output differs from the control's).
+
+| bug | configurations | traced runs | reached | named | T: sites | T: bug's site | false leads (changed, holds) | replays | found blind: rule (recheck) | hours |
+|---|---|---|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0 ParaSails levels | 40 | 40 | 3 | 0 | 91 | 1 | 90 (3, 0) | 91 | no (no) | 0.1 |
+| SuperLU_DIST 9.3.1 3D solve | 40 | 40 | 5 | 0 | 93 | 4 | 89 (8, 0) | 93 | yes (no) | 2.9 |
+| QE elph_prt spins | 40 | 40 | 0 | 0 | 0 | 0 | 0 (0, 0) | 0 | no (no) | 0.3 |
+| NPB MG 2.4.1 | 15 | 30 | 15 | 0 | 0 | 0 | 0 (0, 0) | 0 | no (no) | 0.2 |
+| HYPRE 2.10.1 ParaSails | 40 | 40 | 3 | 0 | 89 | 2 | 87 (8, 0) | 89 | yes (no) | 0.5 |
+| Cabana (PR 835) | 40 | 40 | 3 | 0 | 42 | 0 | 42 (0, 0) | 0 | no (no) | 1.5 |
+
+Supplementary probes (configurations chosen with knowledge of the bugs, some outside the spaces;
+experiments/blind/README.md; not blind):
+
+| bug | configurations | traced runs | reached | named | T: bug's site | found: rule (recheck) |
+|---|---|---|---|---|---|---|
+| Cabana (PR 835) | 1 | 1 | 1 | 0 | 1 | yes (no) |
+| HYPRE 2.10.1 ParaSails | 2 | 6 | 2 | 0 | 2 | no (no) |
+| HYPRE 3.2.0 ParaSails levels | 3 | 9 | 3 | 2 | 3 | yes (yes) |
+| QE elph_prt spins | 4 | 12 | 0 | 0 | 0 | no (no) |
+
 ## Statistics
 
 Statistics of the evaluation, from the tables of the sections above. Their macros are named after the counts
