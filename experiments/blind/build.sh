@@ -16,6 +16,7 @@
 #            but every precision and the tests: EXAMPLE and TEST drivers, CTest registrations
 #   tools    the tracer and the replay library for both MPI libraries
 #   qe       third_party/blind/qe-pseudo: links to QE's pseudo/ and the campaign's Ni file
+#   cabana   Cabana fbbcc37f with all its MPI unit tests (the campaign's options)
 set -euo pipefail
 JOBS=${JOBS:-16}
 R=$(pwd)
@@ -108,6 +109,20 @@ qe() {   # the pseudopotentials the QE runs find: QE's own pseudo/ and the campa
   for f in "$q"/pseudo/*; do ln -s "$f" "$d/"; done
   ln -sf "$A/qeelph/Ni.pbe-nd-rrkjus.UPF" "$d/"
   ls "$d" | wc -l
+}
+
+cabana() {   # Cabana fbbcc37f (the campaign's version with the bug) with every MPI unit test: the
+  # campaign's CMake options (experiments/cabana/run.sh), all test targets instead of one
+  local s=$A/cabana/Cabana-fbbcc37f4f8d2326541eeb87f3c1879148552183 b=$B/cabana-build-fbbcc37f
+  local cmake=$A/cabana/cmake-3.28.3-linux-x86_64/bin/cmake
+  rm -rf "$b"
+  CC=/usr/bin/gcc CXX=/usr/bin/g++ "$cmake" -S "$s" -B "$b" -DCMAKE_BUILD_TYPE=Release \
+    -DCabana_ENABLE_TESTING=ON -DCabana_REQUIRE_MPI=ON -DCabana_ENABLE_EXAMPLES=OFF -DCabana_ENABLE_PERFORMANCE_TESTING=OFF \
+    -DMPI_C_COMPILER=/usr/bin/mpicc.openmpi -DMPI_CXX_COMPILER=/usr/bin/mpicxx.openmpi \
+    -DCMAKE_PREFIX_PATH="$A/cabana/kokkos;$A/cabana/gtest" > "$b.cmake.log" 2>&1
+  "$cmake" --build "$b" -j "$JOBS" > "$b.build.log" 2>&1
+  (cd "$b" && "$(dirname "$cmake")/ctest" --show-only=json-v1) > "$b.tests.json"
+  grep -c '"name"' "$b.tests.json"
 }
 
 for s in $steps; do echo "== $s"; "$s"; done

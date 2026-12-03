@@ -48,6 +48,7 @@ BUG_FN = {
     "hypre3": (re.compile(r"^ReceiveRequest$"), "ParaSails/ParaSails.c"),
     "hypre": (re.compile(r"^ReceiveRequest$"), "ParaSails/ParaSails.c"),
     "superlu3d": (re.compile(r"^[sdz]ForwardSolve3d_newsolve_reusepdgstrs"), "pdgstrs3d.c"),
+    "cabana": (re.compile(r"CommunicationPlan<.*>::createWithoutTopology"), ""),
 }
 FORTRAN_RECV = re.compile(r"libmpichfort\.so[^+]*\+0x[0-9a-f]+")
 
@@ -263,7 +264,7 @@ def at_bug_site(subject, key, fn, loc, nimage=0, prt=False):
     import triage
     if subject in BUG_FN:
         rx, f = BUG_FN[subject]
-        return bool(rx.search(triage.short(fn))) and (f in loc or not loc)
+        return bool(rx.search(triage.short(fn) if subject != "cabana" else fn)) and (f in loc or not loc)
     if subject == "npbmg":
         return bool(FORTRAN_RECV.search(key)) and "irecv" in fn.lower()
     if subject == "qeelph":
@@ -295,7 +296,8 @@ def analyse(a):
     subject = row["subject"]
     t = trace.load(a.trace)
     t0 = time.monotonic()
-    rep = analyze(t, with_sp=False)
+    import subjects as S
+    rep = analyze(t, with_sp=S.subjects()[subject]["sp"])     # the campaign's setting (Cabana: L1+SP)
     el = time.monotonic() - t0
     prt = "'prt'" in json.dumps(row["setup"].get("edit", {})) or "electron_phonon='prt'" in json.dumps(row["setup"])
     counts = collections.Counter("%s/%s" % (f.cls, f.level) for f in rep.findings)
@@ -460,7 +462,7 @@ def replay(a):
 def tables(a):
     os.makedirs(a.outdir, exist_ok=True)
     plans = {}
-    for f in glob.glob(os.path.join(ROOT, "experiments", "blind", "plans", "plan-*.csv")):
+    for f in glob.glob(os.path.join(ROOT, "experiments", "blind", "plans", "p*-*.csv")):
         for r in read_plan(f):
             plans[(r["subject"], r["config"])] = r
     runs, reps = [], []

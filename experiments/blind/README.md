@@ -148,6 +148,20 @@ campaign's builds (`third_party/apps`, hard links of a-p13's `protocol/repo43`).
 - **NPB MG's class D** (README line 51) is left out: its documented size needs more than the
   container's 24 GB.
 
+## Amendment: Cabana (declared 3 Dec, before any Cabana run)
+
+The sixth subject of the brief's list, added under the same rule because its shipped tests are
+cheap to run. Cabana fbbcc37f (the campaign's version with the bug), built with the campaign's
+options and every unit test (`build.sh cabana`): CTest registers 132 tests, 56 of them MPI tests
+at 2 or 4 processes (28 GoogleTest binaries, each at 1, 2, 4 and 40; the 1- and 40-process ones
+are out by rule 1; `inputs/cabana-ctest.json`). Cabana's drivers are its unit tests, whose
+options are GoogleTest's, not the library's, so there is no option stratum, and the shipped tests
+take the whole budget: 40 of the 56 drawn by the same seeded rule
+([plans/plan-cabana.csv](plans/plan-cabana.csv)). Each runs a whole binary, every test case in
+it. Analysis as the campaign's for Cabana: L1 with the single-path explorer (`subjects.py`,
+`sp=True`; `blind.py` now takes the setting from there, which leaves the five subjects above at
+L1). The bug's site: `Cabana::CommunicationPlan<...>::createWithoutTopology`, the campaign's.
+
 ## Supplementary probes (declared 3 Dec, while the main runs were under way, before the probes ran)
 
 Not part of the blind verdicts. A miss of the sample can have two causes: the space holds no

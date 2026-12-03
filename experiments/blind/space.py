@@ -138,6 +138,30 @@ def superlu_tests():
     return rows
 
 
+def cabana_tests():
+    """The MPI unit tests CTest registers in Cabana's build (inputs/cabana-ctest.json): each runs a
+    whole GoogleTest binary at its registered process count."""
+    with open(os.path.join(ROOT, INPUTS, "cabana-ctest.json")) as fh:
+        tests = json.load(fh)["tests"]
+    rows = []
+    for t in tests:
+        c = t["command"]
+        if "-n" not in c:
+            continue
+        np = int(c[c.index("-n") + 1])
+        if not 2 <= np <= MAX_TEST_NP:
+            continue
+        exe = rel(c[c.index("-n") + 2].replace("/w/", ROOT + "/"))
+        env = {}
+        for p in t.get("properties", []):
+            if p["name"] == "ENVIRONMENT":
+                env.update(dict(x.split("=", 1) for x in p["value"]))
+        rows.append(dict(stratum="tests", driver=os.path.basename(exe), mpi="openmpi", np=np, exe=exe,
+                         args=c[c.index("-n") + 3:], setup={"env": env} if env else {}, choice=t["name"],
+                         cite="%s (test %s)" % (os.path.join(INPUTS, "cabana-ctest.json"), t["name"])))
+    return rows
+
+
 QE_UNITS = [  # (test directory, untraced pw.x inputs, traced ph.x input): the ph.x runs of the
     # test-suite's jobconfig whose pseudopotentials are all present (README, "Deviations")
     ("ph_2d", ["scf.in"], "ph.in"),
@@ -538,6 +562,7 @@ def subjects():
         "superlu3d": dict(tests=superlu_tests, drivers=superlu_drivers),
         "qeelph": dict(tests=qe_tests, drivers=lambda: [qe_driver()]),
         "npbmg": dict(tests=lambda: [], drivers=lambda: [], enumerate=npb_space),
+        "cabana": dict(tests=cabana_tests, drivers=lambda: [], tests_only=True),
     }
 
 
@@ -550,7 +575,19 @@ def plan(a):
     for name, s in subjects().items():
         rng = random.Random("%s:%s" % (SEED, name))
         rows = []
-        if "enumerate" in s:
+        if a.subjects and not re.search(a.subjects, name):
+            continue
+        if s.get("tests_only"):
+            # no driver with documented options: the shipped tests take the whole budget
+            # (amendment of 3 Dec for Cabana, README), all of them if they fit
+            tests = s["tests"]()
+            runs = max(1, BUDGET // len(tests)) if len(tests) <= BUDGET else 1
+            picked = tests if len(tests) <= BUDGET else rng.sample(tests, BUDGET)
+            for i, r in enumerate(picked, 1):
+                rows.append(dict(r, config="t%02d" % i, runs=runs))
+            sizes.append(dict(subject=name, tests=len(tests), options=0, drawn_tests=len(picked), drawn_options=0,
+                              traced_runs=runs * len(picked)))
+        elif "enumerate" in s:
             allc = s["enumerate"]()
             runs = BUDGET // len(allc)
             for i, r in enumerate(allc, 1):
@@ -583,10 +620,15 @@ def plan(a):
                 w.writerow({**{k: r.get(k, "") for k in FIELDS}, "subject": name, "args": json.dumps(r["args"]),
                             "setup": json.dumps(r["setup"], sort_keys=True)})
         print(name, sizes[-1], flush=True)
-    with open(os.path.join(a.out, "space.csv"), "w", newline="") as fh:
+    path = os.path.join(a.out, "space.csv")
+    old = []
+    if a.subjects and os.path.exists(path):
+        with open(path, newline="") as fh:
+            old = [r for r in csv.DictReader(fh) if r["subject"] not in {x["subject"] for x in sizes}]
+    with open(path, "w", newline="") as fh:
         w = csv.DictWriter(fh, list(sizes[0]), lineterminator="\n")
         w.writeheader()
-        w.writerows(sizes)
+        w.writerows(old + sizes)
     return 0
 
 
@@ -631,6 +673,7 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     q = sub.add_parser("plan")
     q.add_argument("--out", default=os.path.join(HERE, "plans"))
+    q.add_argument("--subjects", help="a regular expression: only these subjects (the others' plans stay)")
     q = sub.add_parser("probes")
     q.add_argument("--out", default=os.path.join(HERE, "plans"))
     a = p.parse_args()
