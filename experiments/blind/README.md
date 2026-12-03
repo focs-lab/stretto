@@ -185,6 +185,11 @@ replay rule applied unchanged ([plans/probe-&lt;subject&gt;.csv](plans/), `space
   `g20.rua`, `big.rua`, `cg20.cua` and `g4.rua` have one each, so no configuration of the space
   has the overlap the bug needs;
 - NPB MG: none needed, every configuration of its space runs twice.
+- Cabana (added 3 Dec after its pass, before these ran): the pass drew both registrations of the
+  binary that holds the bug's test case (t39 at 2 processes, t16 at 4), and t16's analysis ran to
+  the 1 800 s limit. Two settings outside the rule, one traced run each of t16: the analysis at
+  L1 alone (no single-path explorer, `BLIND_SP=0`), and the campaign's L1+SP with a 4-hour limit
+  (`BLIND_ATIMEOUT=14400`); T and the replay rule unchanged.
 
 ## Rechecks of the confirmations (declared 3 Dec, after the first "changed" verdicts, before any recheck)
 
@@ -199,6 +204,28 @@ rechecks are reported beside them: a "changed" verdict *holds* when its replay d
 control in at least 2 of the 3 new pairs and no control differs from the second control (written
 down when the HYPRE rechecks had run and the others had not). From now on a replay that differs records the first lines that
 differ (`differing`), which the earlier ones did not keep.
+
+## Deviations during the runs
+
+- **A full disk.** At 07:39 UTC (a-p13's clock) a write to a-p13's shared filesystem failed with
+  "No space left on device" (123 GB were free before and after; this track held under 2 GB). The
+  HYPRE 2.10.1 replay pass stopped while copying a test directory, and the SuperLU_DIST pass that
+  followed it in the same container ended at once with an empty log. Both were started again (the
+  harness resumes; no row was lost or written twice). The 9 HYPRE 2.10.1 replays judged
+  "changed" just before (configurations o02, o12, o15, consecutive in the pass) do not come back
+  in their rechecks (below); the earlier replays did not keep their whole output, so the cause of
+  their difference is not known.
+- **Parallel workers.** The first SuperLU_DIST and Cabana passes ran one configuration at a time,
+  and several analyses ran to the 1 800 s limit; both were stopped and run again as parallel
+  workers over disjoint sets of configurations, each in an output directory of its own (`cabana`,
+  `cabana-w2` to `-w4`, `superlu3d`, `superlu3d-w2` to `-w5`); the runs interrupted by the stop
+  (SuperLU_DIST t11 and o04, Cabana t13) were traced again from the start.
+- **SuperLU_DIST's bug site in other precisions.** Rule 10 names the double-precision function,
+  `[sdz]ForwardSolve3d_newsolve_reusepdgstrs`; in single and complex precision the function is
+  `..._reusepsgstrs` and `..._reusepzgstrs`. The matching was corrected while the runs were under
+  way, and the three complex 3D configurations analysed before (o13, o14, o16) were traced again
+  ([results/](results/) holds only the corrected rows; the first ones are in
+  `superseded.jsonl` of their directories on a-p13, not committed).
 
 ## Result
 

@@ -665,13 +665,19 @@ def probes(a):
                     qe_setup(ni, 8, ["-nk", "8"], {"electron_phonon": "'prt'", "fildvscf": "'dvscf'"}),
                     "as p02 with fildvscf='dvscf' (outside the space)")],
     }
+    # Cabana (added 3 Dec after its pass): the drawn test whose binary holds the bug's test case,
+    # t16 (CommunicationPlan at 4 processes), whose analysis ran to the rule's 1 800 s limit
+    cab = [r for r in csv.DictReader(open(os.path.join(ROOT, HERE, "plans", "plan-cabana.csv"))) if r["config"] == "t16"][0]
+    P["cabana"] = [(c, cab["driver"], "openmpi", int(cab["np"]), cab["exe"], json.loads(cab["args"]),
+                    json.loads(cab["setup"]), what) for c, what in
+                   (("p01", "t16 analysed at L1 alone (BLIND_SP=0)"), ("p02", "t16 with 4 hours of analysis (BLIND_ATIMEOUT=14400)"))]
     for subj, rows in P.items():
         with open(os.path.join(a.out, "probe-%s.csv" % subj), "w", newline="") as fh:
             w = csv.DictWriter(fh, FIELDS, lineterminator="\n")
             w.writeheader()
             for c, drv, mpi, np, exe, args, setup, choice in rows:
                 w.writerow({"subject": subj, "config": c, "stratum": "probe", "driver": drv, "mpi": mpi, "np": np,
-                            "exe": exe, "args": json.dumps(args), "setup": json.dumps(setup, sort_keys=True), "runs": 3,
+                            "exe": exe, "args": json.dumps(args), "setup": json.dumps(setup, sort_keys=True), "runs": 1 if subj == "cabana" else 3,
                             "choice": choice, "cite": "README, Supplementary probes"})
     return 0
 

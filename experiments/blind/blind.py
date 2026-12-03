@@ -42,7 +42,10 @@ csv.field_size_limit(1 << 30)
 
 TIMEOUT = {"qeelph": 1200}
 DEFAULT_TIMEOUT = 600
-KILLMB, MAXMB, ATIMEOUT = 1500, 400, 1800
+KILLMB, MAXMB = 1500, 400
+# the analysis budget (rule 6); BLIND_ATIMEOUT and BLIND_SP (0 or 1) change it and the explorer
+# setting for the supplementary Cabana probes only (README), never for the pre-registered runs
+ATIMEOUT = int(os.environ.get("BLIND_ATIMEOUT", "1800"))
 PREDICTED = ("L1", "L1+SP", "L1+L", "L2")
 
 # The bug's site (README, rule 10): a function name (addr2line) and a file, or for the Fortran
@@ -50,7 +53,9 @@ PREDICTED = ("L1", "L1+SP", "L1+L", "L2")
 BUG_FN = {
     "hypre3": (re.compile(r"^ReceiveRequest$"), "ParaSails/ParaSails.c"),
     "hypre": (re.compile(r"^ReceiveRequest$"), "ParaSails/ParaSails.c"),
-    "superlu3d": (re.compile(r"^[sdz]ForwardSolve3d_newsolve_reusepdgstrs"), "pdgstrs3d.c"),
+    # every precision: [sdz]ForwardSolve3d_newsolve_reusep[sdz]gstrs in SRC/<precision>/p[sdz]gstrs3d.c
+    # (the pre-registration's rule 10 wrote the double name for all three; corrected 3 Dec, README)
+    "superlu3d": (re.compile(r"^[sdz]ForwardSolve3d_newsolve_reusep[sdz]gstrs"), "gstrs3d.c"),
     "cabana": (re.compile(r"CommunicationPlan<.*>::createWithoutTopology"), ""),
 }
 FORTRAN_RECV = re.compile(r"libmpichfort\.so[^+]*\+0x[0-9a-f]+")
@@ -300,7 +305,8 @@ def analyse(a):
     t = trace.load(a.trace)
     t0 = time.monotonic()
     import subjects as S
-    rep = analyze(t, with_sp=S.subjects()[subject]["sp"])     # the campaign's setting (Cabana: L1+SP)
+    sp = S.subjects()[subject]["sp"] if "BLIND_SP" not in os.environ else os.environ["BLIND_SP"] == "1"
+    rep = analyze(t, with_sp=sp)     # the campaign's setting (Cabana: L1+SP)
     el = time.monotonic() - t0
     prt = "'prt'" in json.dumps(row["setup"].get("edit", {})) or "electron_phonon='prt'" in json.dumps(row["setup"])
     counts = collections.Counter("%s/%s" % (f.cls, f.level) for f in rep.findings)

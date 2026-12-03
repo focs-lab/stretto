@@ -1,0 +1,3 @@
+subject,config,stratum,driver,mpi,np,exe,args,setup,runs,choice,cite
+cabana,p01,probe,Cabana_Core_Test_CommunicationPlan_MPI_SERIAL,openmpi,4,third_party/blind/cabana-build-fbbcc37f/core/unit_test/Cabana_Core_Test_CommunicationPlan_MPI_SERIAL,[],"{""env"": {""OMP_NUM_THREADS"": ""1""}}",1,t16 analysed at L1 alone (BLIND_SP=0),"README, Supplementary probes"
+cabana,p02,probe,Cabana_Core_Test_CommunicationPlan_MPI_SERIAL,openmpi,4,third_party/blind/cabana-build-fbbcc37f/core/unit_test/Cabana_Core_Test_CommunicationPlan_MPI_SERIAL,[],"{""env"": {""OMP_NUM_THREADS"": ""1""}}",1,t16 with 4 hours of analysis (BLIND_ATIMEOUT=14400),"README, Supplementary probes"
