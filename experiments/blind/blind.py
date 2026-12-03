@@ -12,6 +12,9 @@ their analysis, the triage rule T, the forced replays of T's sites, and the tabl
   blind.py replay --plan PLAN.csv --out DIR [--configs RE]
       T per configuration over DIR/runs.jsonl, and one replay with its control for every reported
       site (README, rule 8); DIR/replays.jsonl (resumes)
+  blind.py recheck --plan PLAN.csv --out DIR [--repeats 3]
+      every "changed" replay again, and its control against a second control (a diagnostic);
+      DIR/rechecks.jsonl
   blind.py tables --dirs DIR... --outdir experiments/blind/results --commit C
       runs.csv, sites.csv, replays.csv, summary.csv
 
@@ -369,6 +372,16 @@ DROP = re.compile(r"(?i)time|wall|second|\bsecs?\b|cpu|date|mflop|mop/s|elapsed|
 NUM = re.compile(r"^[-+]?(\d+\.?\d*|\.\d+)([eEdD][-+]?\d+)?$")
 
 
+def differing(x, y, n=12):
+    """The first n normalised lines of two outputs that same_output tells apart (for the record)."""
+    a = [ln for ln in x.splitlines() if not DROP.search(ln)]
+    b = [ln for ln in y.splitlines() if not DROP.search(ln)]
+    out = [[u, v] for u, v in zip(a, b) if not same_output(u, v)][:n]
+    if len(a) != len(b):
+        out.append(["%d lines" % len(a), "%d lines" % len(b)])
+    return out
+
+
 def same_output(x, y):
     a = [ln.split() for ln in x.splitlines() if not DROP.search(ln)]
     b = [ln.split() for ln in y.splitlines() if not DROP.search(ln)]
@@ -444,6 +457,8 @@ def replay(a):
                     os.environ.update(env0)
                 rp, ct = out["replay"], out["control"]
                 rp["same_output"] = same_output(rp["stdout"], ct["stdout"])
+                if not rp["same_output"]:
+                    rp["differing"] = differing(rp["stdout"], ct["stdout"])
                 y["verdict"] = verdict_of(rp, ct)
                 y["alternative"] = {k: pick[k] for k in ("cls", "level")}
                 for role in ("replay", "control"):
@@ -454,6 +469,54 @@ def replay(a):
                 fh.write(json.dumps(y) + "\n")
             print("%s %s %s (%s): %s" % (row["subject"], config, info["function"] or h, "bug" if info["bug_site"] else "-",
                                          y["verdict"]), flush=True)
+    return 0
+
+
+def recheck(a):
+    """For every replay whose verdict is "changed": the same replay and its control again REPEATS
+    times, and the control against a second control as often, each pair judged as rule 8 judges a
+    replay. A diagnostic of the confirmations (declared in README, "Rechecks"); the verdicts of
+    replays.jsonl stay as they are."""
+    from stretto.confirm import all_matched, run_checked
+    rows = {r["config"]: r for r in read_plan(a.plan, a.configs)}
+    runs = [x for x in load_jsonl(os.path.join(a.out, "runs.jsonl")) if x["config"] in rows]
+    path = os.path.join(a.out, "rechecks.jsonl")
+    done = {(x["config"], x["site"]) for x in load_jsonl(path)}
+    for y in load_jsonl(os.path.join(a.out, "replays.jsonl")):
+        if y.get("verdict") != "changed" or y["config"] not in rows or (y["config"], y["site"]) in done:
+            continue
+        row = rows[y["config"]]
+        pick = next(x["picks"][y["site"]] for x in sorted(runs, key=lambda x: x["run"])
+                    if x["config"] == y["config"] and y["site"] in x.get("picks", {}))
+        req = set(tuple(r) for r in pick["required"]) if pick["required"] is not None else None
+        env0 = dict(os.environ)
+        os.environ.update(launch_env(row))
+        res = {"replay-control": [], "control-control": []}
+        try:
+            for k in range(a.repeats):
+                for kind, first in (("replay-control", pick["pins"]), ("control-control", pick["control_pins"])):
+                    out = {}
+                    for role, p in (("first", first), ("control", pick["control_pins"])):
+                        wd = tempfile.mkdtemp(prefix="blindrc-", dir=a.out)
+                        prepare(row, wd)
+                        r = run_checked(row["np"], absolute(row["exe"]), [absolute(x) for x in row["args"]], p, y["timeout"],
+                                        row["mpi"], cwd=cwd_of(row, wd))
+                        out[role] = {"result": r.result, "matched": all_matched(p, r.proc.stderr, req if p is pick["pins"] else None, r.seen),
+                                     "misapplied": "; ".join(r.misapplied)[:300], "stdout": r.proc.stdout}
+                        shutil.rmtree(wd, ignore_errors=True)
+                    f, c = out["first"], out["control"]
+                    f["same_output"] = same_output(f["stdout"], c["stdout"])
+                    res[kind].append({"verdict": verdict_of(f, c), "differing": [] if f["same_output"] else differing(f["stdout"], c["stdout"], 4)})
+        finally:
+            os.environ.clear()
+            os.environ.update(env0)
+        z = {"subject": y["subject"], "config": y["config"], "site": y["site"], "function": y["function"],
+             "bug_site": y["bug_site"], **res}
+        with open(path, "a") as fh:
+            fh.write(json.dumps(z) + "\n")
+        print("%s %s %s: replay-control %s; control-control %s" % (
+            y["subject"], y["config"], y["function"], [v["verdict"] for v in res["replay-control"]],
+            [v["verdict"] for v in res["control-control"]]), flush=True)
     return 0
 
 
@@ -563,13 +626,18 @@ def main():
     q.add_argument("--plan", required=True)
     q.add_argument("--out", required=True)
     q.add_argument("--configs")
+    q = sub.add_parser("recheck")
+    q.add_argument("--plan", required=True)
+    q.add_argument("--out", required=True)
+    q.add_argument("--configs")
+    q.add_argument("--repeats", type=int, default=3)
     q = sub.add_parser("tables")
     q.add_argument("--dirs", nargs="+", required=True)
     q.add_argument("--outdir", default=os.path.join(ROOT, "experiments", "blind", "results"))
     q.add_argument("--commit", required=True)
     a = p.parse_args()
     os.chdir(ROOT)
-    return {"run": run, "analyse": analyse, "replay": replay, "tables": tables}[a.cmd](a)
+    return {"run": run, "analyse": analyse, "replay": replay, "recheck": recheck, "tables": tables}[a.cmd](a)
 
 
 if __name__ == "__main__":

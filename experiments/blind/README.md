@@ -182,6 +182,18 @@ replay rule applied unchanged ([plans/probe-&lt;subject&gt;.csv](plans/), `space
   has the overlap the bug needs;
 - NPB MG: none needed, every configuration of its space runs twice.
 
+## Rechecks of the confirmations (declared 3 Dec, after the first "changed" verdicts, before any recheck)
+
+Rule 8 judges a replay by its output against one control's. The first "changed" verdicts (HYPRE
+3.2.0's `ij -lobpcg`, whose LOBPCG seeds its vectors from the clock, and one at HYPRE 2.10.1's
+bug site, whose replay and control gave equal output when run again) raise the question whether
+an output difference comes from the pinned alternative or from the program's own run-to-run
+variation. So every "changed" replay is run again 3 times with its control, and its control 3
+times against a second control (`blind.py recheck`, `rechecks.jsonl`), each pair judged as rule
+8 judges a replay. The verdicts of rule 8, and with them "found blind", stay as they are; the
+rechecks are reported beside them. From now on a replay that differs records the first lines that
+differ (`differing`), which the earlier ones did not keep.
+
 ## Result
 
 (after the runs)
