@@ -229,11 +229,130 @@ differ (`differing`), which the earlier ones did not keep.
 
 ## Result
 
-(after the runs)
+230 traced runs of 215 configurations, 3 Dec on a-p13 in `stretto-exp:24.04`; tables in
+[results/](results/) (`runs.csv` per traced run, `sites.csv` per configuration and site with
+T's verdict, the replay's and the rechecks', `summary.csv` per bug; `results/probes/` the same for
+the probes). Machine time, summed over the workers: 5.35 hours (traced runs with their preparation
+0.44, analyses 4.15, replays 0.76), plus the rechecks and probes.
+
+| bug | configurations (traced runs) | reached | bug's alternative predicted | T: sites (at the bug's site) | false leads: replay "changed" (holds) | replays | found blind: rule 9 (after recheck) | triggering configuration in the space |
+|---|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0 ParaSails levels | 40 (40) | 3 | 0 | 91 (1) | 3 (0) | 91 | no (no) | campaign's: no; others: yes, 1 in 900 option draws |
+| SuperLU_DIST 9.3.1 3D solve | 40 (40) | 5 | 0 | 93 (4) | 8 (0) | 93 | yes (no) | no: no shipped matrix is reducible |
+| QE elph_prt spins | 40 (40) | 0 | 0 | 0 | 0 | 0 | no (no) | no: needs a file name and an undocumented k point |
+| NPB MG 2.4.1 | 15 (30) | 15 | 0 | 0 | 0 | 0 | no (no) | no: needs 16 or more processes |
+| HYPRE 2.10.1 ParaSails | 40 (40) | 3 | 0 | 89 (2) | 8 (0) | 89 | yes (no) | no: needs the undocumented `ij -pout 0` |
+| Cabana (PR 835) | 40 (40) | 3 of 37 analysed | 0 | 42 (0) | 0 | 0 (42 sites without a pin) | no (no) | yes: the registered 4-process test runs the bug's test case |
+
+*Reached*: configurations whose trace has a call at the bug's site. *Bug's alternative predicted*:
+configurations whose report has an alternative the campaign's classifier names (`named`). *T*:
+reported sites summed over configurations, with one traced run each every site with a predicted
+finding.
+
+**Found blind.** By rule 9, two of the six: HYPRE 2.10.1 (o02, `ex5 -solver 8` at 8 processes)
+and SuperLU_DIST (o06, `pddrive3d2` on `g20.rua`, 1 x 4 x 2): T reported the bug's site and the
+one replay there was judged "changed". Neither holds. In both the replay finished like its
+control with a correct result (o02 the same iterations and residual; o06 a relative error of
+2.8e-15 against the control's 2.1e-15), and the difference was elsewhere in the printed output:
+o02's does not come back in 3 rechecks (and both controls agree); o06's is a timing statistic
+SuperLU_DIST prints (". distribution", -4e24 in one run, 0.03 in the other), and it comes back
+between two controls as often as between replay and control (3 of 3 each). Neither trace has
+any of the bug's alternatives (`named` 0), and in SuperLU_DIST no shipped matrix can have them.
+After the declared recheck, no bug is found blind. In none of the 230 traced runs does the report
+contain the bug's alternative.
+
+**False leads.** T reported 315 sites over the 215 configurations (0 to 8 per configuration),
+all of them other sites than the bug's except 7 (HYPRE 3.2.0 1, HYPRE 2.10.1 2, SuperLU_DIST 4):
+308 false leads. One replay each: 19 were judged
+"changed" (HYPRE 3.2.0 3, HYPRE 2.10.1 8, SuperLU_DIST 8), none of which holds: in every recheck
+of them a control also differs from a second control (LOBPCG's clock-seeded vectors, the order
+of printed lines, SuperLU_DIST's printed statistics), or the difference does not come back.
+Cabana's 42 sites are completion orders of `Halo::gather`/`scatter` and test bodies, which have no
+pin. So a blind user replaying one alternative per site would have been sent after 19 false
+confirmations by the output comparison, and would have dismissed the bug's site each of the 7
+times T showed it.
+
+**Where the triggers are, and why the sample missed them** (decided by rules 1-4 after the
+freeze; the probes run points of the space chosen with knowledge of the bug):
+
+- *HYPRE 3.2.0.* The campaign's configurations are outside the space: `ex5_levels` is a driver
+  written for the hunt (hypre's `ex5` hard-codes one level, `ij` resets `-mxl` to 1 for its
+  ParaSails solvers), and PETSc's runs use `-m 48 -n 48`, which the rule leaves at the default.
+  The space does contain triggering points: PETSc `ex2` with ParaSails, `nlevels` 2 and `thresh`
+  changed (two changes; PETSc ignores `nlevels` without `thresh`, a separate PETSc bug). The
+  sampler reaches them with probability 1/3 x 1/5 x 1/3 x 1/10 x 1/2 = 1/900 per option draw
+  (1/2 700 at 8 processes, where the probe's replay hangs), about 2% over the 20 draws. The probes: `nlevels` 2 alone, 0 of 3 traces with the bug's
+  alternative; with `thresh` 0.01, 3 of 3 at 4 processes (2 alternatives each) and 3 of 3 at 8
+  (22 each). T reports `ReceiveRequest` in all three configurations; the one replay there finishes
+  like its control at 4 processes and hangs at 8 (and again in 3 of 3 rechecks, no control
+  hangs). Given the right two options at 8 processes, T finds it.
+- *HYPRE 2.10.1.* The campaign runs `ij -solver 8 -pout 0`. `-pout` is not in `ij -help`, and
+  without it ParaSails logs, and the logging's `Allreduce` between the two exchanges closes the
+  window (experiments/hypre/run.sh); `ex5` sets the logging itself. Probe: `ij -solver 8` at 4
+  and 8 processes, 0 of 6 traces with the bug's alternative; T reports `ReceiveRequest` and its
+  replays finish like the control.
+- *SuperLU_DIST.* The bug needs a reducible matrix; the README's matrices (and `g4.rua`) are
+  irreducible ([components.py](components.py)), and the campaign's matrices (NIST's NOS2 and
+  mhd3200b, generated block-diagonal ones) are not shipped. 5 configurations reach the 3D L-solve
+  (`pddrive3d2`, `pddrive3d3`, `pzdrive3d`, `pzdrive3d3`); T reports its receive in 4, with
+  `1f`/`1b` alternatives inside one solve's own tags.
+- *QE.* `electron_phonon='prt'` is in the space, but ph.x refuses it without `fildvscf` ("El-ph
+  needs a DeltaVscf file", 6 of 6 probe runs), a file name the rule does not sweep; with it added
+  (outside the space), ph.x stops at the default k point ("kpoint not found", 6 of 6): the k point
+  (`kx`, `ky`, `kz`) is not documented in INPUT_PH. The campaign also runs 3 processes and 3
+  pools. In the sample, 21 of 40 runs stop with an error of ph.x, 17 of them at its input checks
+  (each naming the conflicting variables); no run calls `elph_prt`.
+- *NPB MG 2.4.1.* The documented space (classes S to C, 2, 4 and 8 processes) runs in full,
+  twice: 30 traces, not one predicted finding. The campaign's configurations use 16 and 32
+  processes, which the documentation allows (any power of two) but the rule does not draw.
+- *Cabana.* The sample drew the binary that holds the bug's test case at both its registered
+  counts. At 2 processes the plan's `createWithoutTopology` runs and nothing is predicted (the
+  campaign's 3 and 4); at 4 processes the analysis with the campaign's single-path explorer ran to
+  the 1 800 s limit (as in 2 other of the 40 runs). Probes on that test: at L1 alone the analysis
+  takes 0.3 s and T reports two sites in `createWithoutTopology`; their replays finish (the
+  `1f` alternatives do not reach the deadlock), judged "changed" only by GoogleTest's printed
+  milliseconds and the order of the ranks' lines, which differ between two controls as
+  often (both hold in 0 rechecks). The declared 4-hour L1+SP probe was stopped after about ten
+  minutes of analysis, unfinished, to end the track: whether the explorer finds the deadlock in
+  the whole binary's trace was not measured.
+
+**What the misses have in common.** The analysis was not the limit wherever the configuration
+was right: in every probe trace of a triggering configuration the report has the bug's
+alternative, and at the right process count T's single replay confirms it. The misses are in the
+configuration: options a public description does not offer (`-pout`, `kx`), inputs a user must
+bring (a reducible matrix, a DeltaVscf file), process counts beyond the small ones (NPB MG), and
+interactions of two options in a sampled space of 10^3 to 3 x 10^5 points (HYPRE 3.2.0, behind a
+PETSc option bug). The two "found" verdicts of rule 9, and all 19 false confirmations, come from
+judging a replay by its printed output against one control, which run-to-run variation defeats;
+a replay oracle has to be a second control or the program's own check.
+
+## Reproduce
+
+```bash
+# a-p13, a copy of the repository whose third_party/apps holds the campaign's builds (repo43)
+experiments/blind/build.sh                                   # in stretto-exp:24.04, JOBS=16
+python3 experiments/blind/space.py plan && python3 experiments/blind/space.py probes
+for s in hypre3 hypre superlu3d qeelph npbmg cabana; do      # each in a container on our CPUs
+  python3 experiments/blind/blind.py run --plan experiments/blind/plans/plan-$s.csv --out OUT/$s
+  python3 experiments/blind/blind.py replay --plan experiments/blind/plans/plan-$s.csv --out OUT/$s
+  python3 experiments/blind/blind.py recheck --plan experiments/blind/plans/plan-$s.csv --out OUT/$s
+done                                                         # likewise probe-<subject>.csv
+python3 experiments/blind/blind.py tables --dirs OUT/* --outdir experiments/blind/results --commit C
+```
+
+The rows were produced by the harness of 6c5e5d0 to 77b4e58 (later commits add the rechecks, the
+record of differing lines and the corrected SuperLU_DIST matching; the analysis is the same), and
+the tables' `commit` column names 77b4e58. The run directories and traces were deleted after
+analysis; the raw `runs.jsonl`, `replays.jsonl`, `rechecks.jsonl` and `superseded.jsonl` (with
+output tails, 120 kB compressed) are kept on a-p13 in `~/blind/blind-out-jsonl.tar.xz`, not
+committed.
 
 ## Files
 
-- [space.py](space.py): the spaces and the seeded sample; [plans/](plans/): what it drew.
-- [build.sh](build.sh): the builds.
-- [inputs/](inputs/): the drivers' `-help`/`-h` output and SuperLU_DIST's CTest list, captured on
-  3 Dec before any traced run (reading public material, not part of the experiment).
+- [space.py](space.py): the spaces, the seeded sample and the probes; [plans/](plans/): what they
+  drew, with [plans/space.csv](plans/space.csv) the spaces' sizes.
+- [blind.py](blind.py): traced runs, analysis, T, replays, rechecks, tables.
+- [build.sh](build.sh): the builds; [components.py](components.py): the matrices' components.
+- [inputs/](inputs/): the drivers' `-help`/`-h` output and the CTest lists of SuperLU_DIST and
+  Cabana, captured on 3 Dec before the traced runs (reading public material).
+- [results/](results/): `runs.csv`, `sites.csv`, `summary.csv`; [results/probes/](results/probes/).

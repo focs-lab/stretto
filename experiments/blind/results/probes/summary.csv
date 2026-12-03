@@ -1,0 +1,5 @@
+subject,configs,traced_runs,finished,analysed,reached_configs,named_configs,T_sites,T_distinct_functions,T_bug_site_configs,false_leads,false_leads_changed,false_leads_changed_holding,replays,bug_site_replays_changed,found_blind,bug_site_changed_holding,found_after_recheck,traced_hours,analysis_hours,replay_hours,commit
+cabana,1,1,1,1,1,0,2,2,1,0,0,0,2,2,True,0,False,0.0,0.0,0.0,77b4e58
+hypre,2,6,6,6,2,0,12,7,2,10,0,0,12,0,False,0,False,0.01,0.0,0.03,77b4e58
+hypre3,3,9,9,9,3,2,21,7,3,18,0,0,21,1,True,1,True,0.0,0.0,0.02,77b4e58
+qeelph,4,12,0,12,0,0,0,0,0,0,0,0,0,0,False,0,False,0.05,0.01,0.0,77b4e58
