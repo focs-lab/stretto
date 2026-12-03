@@ -176,6 +176,10 @@ replay rule applied unchanged ([plans/probe-&lt;subject&gt;.csv](plans/), `space
 - HYPRE 2.10.1: `ij -solver 8` (a selection, no change) at 4 and at 8 processes;
 - QE: the `ph_base` Ni input with `electron_phonon='prt'` (one change) at 4 processes with
   `-nk 4` and at 8 with `-nk 8`;
+  Added 3 Dec after both stopped at once with ph.x's "El-ph needs a DeltaVscf file" (6 of 6
+  runs), before the additions ran: the same two with `fildvscf='dvscf'`, the error's remedy. A
+  file name is not a swept option, so these two are outside the space: they show what a user who
+  follows the error message would see;
 - SuperLU_DIST: no run. The bug needs a reducible matrix; [components.py](components.py) counts
   the connected components of the symmetrised pattern of the README's matrices (and `g4.rua`):
   `g20.rua`, `big.rua`, `cg20.cua` and `g4.rua` have one each, so no configuration of the space
@@ -191,7 +195,9 @@ an output difference comes from the pinned alternative or from the program's own
 variation. So every "changed" replay is run again 3 times with its control, and its control 3
 times against a second control (`blind.py recheck`, `rechecks.jsonl`), each pair judged as rule
 8 judges a replay. The verdicts of rule 8, and with them "found blind", stay as they are; the
-rechecks are reported beside them. From now on a replay that differs records the first lines that
+rechecks are reported beside them: a "changed" verdict *holds* when its replay differs from the
+control in at least 2 of the 3 new pairs and no control differs from the second control (written
+down when the HYPRE rechecks had run and the others had not). From now on a replay that differs records the first lines that
 differ (`differing`), which the earlier ones did not keep.
 
 ## Result

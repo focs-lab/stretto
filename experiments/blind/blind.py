@@ -528,10 +528,30 @@ def tables(a):
     for f in glob.glob(os.path.join(ROOT, "experiments", "blind", "plans", "p*-*.csv")):
         for r in read_plan(f):
             plans[(r["subject"], r["config"])] = r
-    runs, reps = [], []
+    runs, reps, rcs = [], [], {}
     for d in a.dirs:
         runs += load_jsonl(os.path.join(d, "runs.jsonl"))
         reps += load_jsonl(os.path.join(d, "replays.jsonl"))
+        for z in load_jsonl(os.path.join(d, "rechecks.jsonl")):
+            rcs[(z["subject"], z["config"], z["site"])] = z
+
+    def holds(y):
+        """A "changed" replay that the recheck repeats: changed in at least 2 of its 3 pairs with
+        a control, while no control differs from a second control (README, "Rechecks")."""
+        z = rcs.get((y["subject"], y["config"], y["site"]))
+        if y.get("verdict") != "changed" or z is None:
+            return None
+        rc = sum(v["verdict"] == "changed" for v in z["replay-control"])
+        cc = sum(v["verdict"] == "changed" for v in z["control-control"])
+        return rc >= 2 and cc == 0
+
+    def recheck_text(y):
+        z = rcs.get((y["subject"], y["config"], y["site"]))
+        if z is None:
+            return ""
+        return "replay %d/%d, control %d/%d" % (
+            sum(v["verdict"] == "changed" for v in z["replay-control"]), len(z["replay-control"]),
+            sum(v["verdict"] == "changed" for v in z["control-control"]), len(z["control-control"]))
     C = a.commit
     rfields = ["subject", "config", "run", "stratum", "driver", "np", "choice", "result", "seconds", "prep_seconds",
                "trace_mb", "status", "analyse_seconds", "records", "findings", "sites", "bug_site_reported", "reached",
@@ -555,7 +575,7 @@ def tables(a):
     rp = {(y["subject"], y["config"], y["site"]): y for y in reps}
     sfields = ["subject", "config", "site", "function", "location", "classes", "traces", "of", "bug_site",
                "reported_by_T", "verdict", "alternative", "replay_result", "replay_seconds", "control_result",
-               "control_seconds", "commit"]
+               "control_seconds", "recheck_changed", "holds", "commit"]
     with open(os.path.join(a.outdir, "sites.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, sfields, lineterminator="\n")
         w.writeheader()
@@ -577,11 +597,14 @@ def tables(a):
                             "replay_result": (y.get("replay") or {}).get("result", ""),
                             "replay_seconds": (y.get("replay") or {}).get("seconds", ""),
                             "control_result": (y.get("control") or {}).get("result", ""),
-                            "control_seconds": (y.get("control") or {}).get("seconds", ""), "commit": C})
+                            "control_seconds": (y.get("control") or {}).get("seconds", ""),
+                            "recheck_changed": recheck_text(y) if y else "", "holds": "" if not y or holds(y) is None else holds(y),
+                            "commit": C})
     # per bug
     fields = ["subject", "configs", "traced_runs", "finished", "analysed", "reached_configs", "named_configs",
               "T_sites", "T_distinct_functions", "T_bug_site_configs", "false_leads", "false_leads_changed",
-              "replays", "bug_site_replays_changed", "found_blind", "traced_hours", "analysis_hours", "replay_hours",
+              "false_leads_changed_holding", "replays", "bug_site_replays_changed", "found_blind",
+              "bug_site_changed_holding", "found_after_recheck", "traced_hours", "analysis_hours", "replay_hours",
               "commit"]
     with open(os.path.join(a.outdir, "summary.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fields, lineterminator="\n")
@@ -604,6 +627,9 @@ def tables(a):
                         "named_configs": len(named_cfg), "T_sites": len(ts), "T_distinct_functions": len(fns),
                         "T_bug_site_configs": len(tbug), "false_leads": len([1 for c, h in ts if (c, h) not in bug]),
                         "false_leads_changed": sum(y["verdict"] == "changed" for y in fl),
+                        "false_leads_changed_holding": sum(bool(holds(y)) for y in fl),
+                        "bug_site_changed_holding": sum(bool(holds(y)) for y in changed_bug),
+                        "found_after_recheck": any(holds(y) for y in changed_bug),
                         "replays": sum(1 for y in ys if y["verdict"] != "no pin"),
                         "bug_site_replays_changed": len(changed_bug), "found_blind": bool(changed_bug),
                         "traced_hours": round(sum(x["seconds"] + x["prep_seconds"] for x in xs) / 3600, 2),

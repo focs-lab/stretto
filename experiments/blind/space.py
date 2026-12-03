@@ -655,7 +655,15 @@ def probes(a):
                     "input=ph_base/ni.phX.in; layout=-nk 4; electron_phonon='prt' (one change)"),
                    ("p02", "ph.x", "mpich", 8, os.path.join(QE_BIN, "ph.x"), ["-nk", "8", "-i", ni[2]],
                     qe_setup(ni, 8, ["-nk", "8"], {"electron_phonon": "'prt'"}),
-                    "input=ph_base/ni.phX.in; layout=-nk 8; electron_phonon='prt' (one change)")],
+                    "input=ph_base/ni.phX.in; layout=-nk 8; electron_phonon='prt' (one change)"),
+                   # added after p01 and p02 stopped with ph.x's "El-ph needs a DeltaVscf file": its remedy,
+                   # a file name the rule does not sweep, so outside the space (README)
+                   ("p03", "ph.x", "mpich", 4, os.path.join(QE_BIN, "ph.x"), ["-nk", "4", "-i", ni[2]],
+                    qe_setup(ni, 4, ["-nk", "4"], {"electron_phonon": "'prt'", "fildvscf": "'dvscf'"}),
+                    "as p01 with fildvscf='dvscf' (outside the space)"),
+                   ("p04", "ph.x", "mpich", 8, os.path.join(QE_BIN, "ph.x"), ["-nk", "8", "-i", ni[2]],
+                    qe_setup(ni, 8, ["-nk", "8"], {"electron_phonon": "'prt'", "fildvscf": "'dvscf'"}),
+                    "as p02 with fildvscf='dvscf' (outside the space)")],
     }
     for subj, rows in P.items():
         with open(os.path.join(a.out, "probe-%s.csv" % subj), "w", newline="") as fh:
