@@ -87,3 +87,8 @@ numbers ([docs/findings.md](../../../docs/findings.md), "Rerun at one clean comm
    the limit (apollo: "changed", the experiment machine: "intact", 10 of 10 each). The test now
    expects the mode's outcome (94b60f3). The unit tests at a42d3a5 on a-p13 (`run_remaining.sh
    tests`): 752, 18 skipped, all pass.
+
+**E6 taken from here (6 Dec 2026).** The tables `e6_checker_vs_explorer.csv`, `e6_reads_never.csv` and
+`e6_reads_random.csv` of this directory, at the clean commit a42d3a5, replace those of 22 Oct in
+`experiments/results/`: they cover every trace of the corpus, the threaded idioms included, and
+name a clean commit. 868 pairs, 0 unsound; with read bounds 1 736, 0 unsound.

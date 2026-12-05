@@ -637,14 +637,15 @@ HYPRE 2.10.1 (`distributed_ls/ParaSails/ParaSails.c` with the MPI wrappers of `u
 
 E6 with read bounds (`e6_checker_vs_explorer.py --reads never|random`): the checker judges with rule H1',
 the rest of the changed rank kept up to a bound (never read, or a random bound per receive), against the
-exhaustive explorer of the straight-line program, which reads nothing, so every bound is sound for it.
+exhaustive explorer of the straight-line program, which reads nothing, so every bound is sound for it
+(traces of several chains: the explorer of several threads, as in E6).
 
-| bounds | traces | pairs (alternative, B) | with a window after the receive | agree | unsound | incomplete | skipped | contained deadlocks confirmed | not confirmed |
-|---|---|---|---|---|---|---|---|---|---|
-| never | 197 | 824 | 822 | 823 | 0 | 1 | 0 | 171 | 0 |
-| random | 197 | 824 | 644 | 823 | 0 | 1 | 0 | 127 | 0 |
+| bounds | traces | pairs (alternative, B) | with a window after the receive | agree | unsound | incomplete | skipped | out of scope | contained deadlocks confirmed | not confirmed |
+|---|---|---|---|---|---|---|---|---|---|---|
+| never | 208 | 868 | 840 | 855 | 0 | 1 | 0 | 12 | 169 | 0 |
+| random | 208 | 868 | 650 | 855 | 0 | 1 | 0 | 12 | 125 | 0 |
 
-Rows by code commit: 415a6ed-dirty (1648).
+Rows by code commit: a42d3a5 (1736).
 
 Replays of the L1 consequences (1c, 1d) of the 11 programs whose levels change, each with the pins of its witness (`run_mbi.py --replay-only --reads`, the rule of E1): 52 confirmed, 14 inconclusive, 0 not confirmed, of 66. With the same pins in the E1 replays: 46 confirmed, 11 inconclusive, 0 not confirmed, 9 not replayed there (the E1 replay of a consequence that holds in every single-path execution pins the horizon, not a witness). Rows by code commit: 415a6ed-dirty (67).
 
@@ -1781,15 +1782,20 @@ pairs of the alternative on the receives inside its cut. Incomplete: some execut
 alternative on every receive inside the cut and the checker rejects. Exact: some execution realises the
 whole matching, beyond the horizon too, which the single-change checker does not claim. An execution in which
 a ready send inside the cut, or one issued before a compared pair can match, is not taken by a receive
-posted before its issue is erroneous and counts for none of these.
+posted before its issue is erroneous and counts for none of these. A trace whose processes have several
+chains (threads, tasks) is no straight-line program of ranks: since 5 Dec 2026 it is compared with the
+explorer of several threads on its chains, critical sections and hard happens-before
+(`explore_threads.program_of_trace`), where incomplete is an upper bound (the changed pairs realised); a
+trace outside that explorer's fragment is out of scope (not compared).
 
-| traces | pairs (alternative, B) | agree | unsound | incomplete | skipped (explorer cap) | exact as well | events per trace, max | checker time | explorer time |
-|---|---|---|---|---|---|---|---|---|---|
-| corpus and idiom traces (72) | 310 | 310 | 0 | 0 | 0 | 121 | 48 | 35 ms | 199 ms |
-| synthetic traces (125) | 514 | 513 | 0 | 1 | 0 | 73 | 77 | 114 ms | 26198 ms |
+| traces | pairs (alternative, B) | agree | unsound | incomplete | skipped (explorer cap) | out of scope | exact as well | events per trace, max | checker time | explorer time |
+|---|---|---|---|---|---|---|---|---|---|---|
+| corpus and idiom traces (73) | 318 | 318 | 0 | 0 | 0 | 0 | 118 | 48 | 66 ms | 309 ms |
+| idiom traces of several chains, explorer of several threads (10) | 36 | 24 | 0 | 0 | 0 | 12 | 24 | 24 | 10 ms | 13 ms |
+| synthetic traces (125) | 514 | 513 | 0 | 1 | 0 | 0 | 73 | 77 | 169 ms | 37649 ms |
 
 Contained deadlocks (theorem T7, class 1d at L1) among the accepted pairs: 25 confirmed by the explorer,
-0 not. Rows by code commit: 415a6ed-dirty (824).
+0 not. Rows by code commit: a42d3a5 (868).
 
 ## E7: the value skeleton on MBI (level L2)
 

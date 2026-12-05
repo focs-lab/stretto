@@ -111,7 +111,7 @@ erroneous programs (10 with a clean run) get such a consequence; F1 counting
 only what needs no single-path assumption rises from 0.00 to
 0.29, with 0 new false positives. The 4
 value checks still need L2. Against the explorer with read bounds, 0 of
-1 648 judged alternatives are unsound.
+1 736 judged alternatives are unsound.
 
 **A real bug.** HYPRE 2.10.1's ParaSails preconditioner reuses one tag for two exchanges behind
 a wildcard probe; a probe can take a request of the next exchange, and the solver hangs. A
@@ -192,7 +192,7 @@ builds the code with the bug and with the proposed fix (`experiments/superlu3d/`
 | Quantum ESPRESSO 615e40c `elph_prt`, one spin's receives take the other spin's data (Ni, LSDA, `-nk 3`) | 6 of 6 (L1) | 18 of 18 replays print a wrong table, each other than its control's | 18 of 18 finish, 12 correct (a control pins only the horizon) | 40 of 80 runs print a wrong table (14 of 40 plain) | no cross alternative in 10 runs; 0 of 80 runs wrong |
 
 **Soundness in practice.** Against an exhaustive explorer, 0 of
-824 judged alternatives are unsound. Replays on MBI: 60
+868 judged alternatives are unsound. Replays on MBI: 60
 confirmed, 14 inconclusive (the control itself hung),
 0 contradicted. Random samples of 30 alternatives on AMG
 and on Nekbone: every replay matched its pins and finished, and so did every control.
