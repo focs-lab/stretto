@@ -2667,6 +2667,95 @@ listed apart. MUST's S is a lower bound: MUST stops a run at a deadlock it predi
 | LAMMPS | np8-eager0 (supplementary) | 0/40 [0, 0.088] | 40/40 [0.912, 1] | 40/40 [0.912, 1] | 40/40 [0.912, 1] | 40/40 [0.912, 1] | supported; out-of-scope |
 | LAMMPS | pooled | 80/80 [0.954, 1] | 0/80 [0, 0.046] | 0/80 [0, 0.046] | 0/80 [0, 0.046] | 80/80 [0.954, 1] | supported; out-of-scope |
 
+Per configuration (the bug's version, main configurations): Stretto's cell against each other tool's,
+Fisher's exact two-sided test, with Holm's adjustment over all 107 tests of the table; a cell that
+cannot run or whose runs are mostly tool failures is not tested. Each entry: configurations where Stretto's
+rate is significantly higher after the adjustment / where the other's is / configurations tested (least
+adjusted p).
+
+| bug | plain | random delays (D50) | NINJA, random | MUST 1.11.2 |
+|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (1.3e-16) | - |
+| HYPRE 3.2.0, hypre's `ex5` | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (7.5e-12) | 2 / 0 / 2 (2.0e-21) |
+| SuperLU_DIST 9.3.1 | 8 / 0 / 8 (2.0e-21) | 4 / 0 / 8 (2.0e-9) | 6 / 0 / 8 (1.3e-17) | 8 / 0 / 8 (2.0e-21) |
+| QE, `elph_prt` | 1 / 0 / 1 (2.2e-7) | 1 / 0 / 1 (0.000037) | 1 / 0 / 1 (0.00023) | - |
+| HYPRE 2.10.1 | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (1.9e-11) | 2 / 0 / 2 (2.0e-21) |
+| NPB MG 2.4.1 | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (5.4e-14) | 2 / 0 / 2 (1.6e-12) | 2 / 0 / 2 (2.0e-21) |
+| deal.II 9.3.0-rc1 | 1 / 0 / 1 (2.0e-21) | 0 / 0 / 1 (1) | 0 / 0 / 1 (1) | 1 / 0 / 1 (2.0e-21) |
+| deal.II, NBX | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) |
+| Cabana | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-9) | 2 / 0 / 2 (1.1e-15) | 2 / 0 / 2 (2.0e-21) |
+| stempy 3.3.5 | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (1.4e-10) | 2 / 0 / 2 (1.6e-12) | 0 / 0 / 2 (1) |
+| MFEM 3.3.2 | 2 / 0 / 2 (0.0000011) | 0 / 0 / 2 (0.052) | 0 / 0 / 2 (0.052) | - |
+| LAMMPS | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) | 0 / 0 / 2 (1) |
+
+Over the table: 95 of 107 comparisons at p < 0.05 raw, 91 after Holm's adjustment (91 with Stretto higher).
+
+The pooled rows above sum configurations that differ (process counts, inputs, MPI libraries), so their
+interval is not that of one proportion; the intervals per configuration, the lowest lower bound and the
+highest upper bound over a bug's main configurations (`Camp<bug><tool>CfgCILo`, `...CfgCIHi`):
+
+| bug | tool | per configuration |
+|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | Stretto, traced | np4 40/40 [0.912, 1]; np8 40/40 [0.912, 1] |
+| HYPRE 3.2.0, PETSc's `ex2` | plain | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| HYPRE 3.2.0, PETSc's `ex2` | random delays (D50) | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| HYPRE 3.2.0, PETSc's `ex2` | NINJA, random | np4 4/40 [0.040, 0.23]; np8 16/40 [0.26, 0.55] |
+| HYPRE 3.2.0, PETSc's `ex2` | MUST 1.11.2 | np4 **failed** in 40/40, 0 revealed; np8 **failed** in 40/40, 0 revealed |
+| HYPRE 3.2.0, hypre's `ex5` | Stretto, traced | np4 40/40 [0.912, 1]; np8 40/40 [0.912, 1] |
+| HYPRE 3.2.0, hypre's `ex5` | plain | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| HYPRE 3.2.0, hypre's `ex5` | random delays (D50) | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| HYPRE 3.2.0, hypre's `ex5` | NINJA, random | np4 10/40 [0.14, 0.40]; np8 12/40 [0.18, 0.45] |
+| HYPRE 3.2.0, hypre's `ex5` | MUST 1.11.2 | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| SuperLU_DIST 9.3.1 | Stretto, traced | blk12x6-mpich 40/40 [0.912, 1]; blk12x6-openmpi 40/40 [0.912, 1]; blk8x10-mpich 40/40 [0.912, 1]; blk8x10-openmpi 40/40 [0.912, 1]; mhd3200b-mpich 40/40 [0.912, 1]; mhd3200b-openmpi 40/40 [0.912, 1]; nos2-mpich 40/40 [0.912, 1]; nos2-openmpi 40/40 [0.912, 1] |
+| SuperLU_DIST 9.3.1 | plain | blk12x6-mpich 0/40 [0, 0.088]; blk12x6-openmpi 0/40 [0, 0.088]; blk8x10-mpich 2/40 [0.014, 0.17]; blk8x10-openmpi 3/40 [0.026, 0.20]; mhd3200b-mpich 0/40 [0, 0.088]; mhd3200b-openmpi 0/40 [0, 0.088]; nos2-mpich 0/40 [0, 0.088]; nos2-openmpi 0/40 [0, 0.088] |
+| SuperLU_DIST 9.3.1 | random delays (D50) | blk12x6-mpich 38/40 [0.83, 0.986]; blk12x6-openmpi 40/40 [0.912, 1]; blk8x10-mpich 40/40 [0.912, 1]; blk8x10-openmpi 40/40 [0.912, 1]; mhd3200b-mpich 14/40 [0.22, 0.50]; mhd3200b-openmpi 18/40 [0.31, 0.60]; nos2-mpich 17/40 [0.29, 0.58]; nos2-openmpi 20/40 [0.35, 0.65] |
+| SuperLU_DIST 9.3.1 | NINJA, random | blk12x6-mpich 14/40 [0.22, 0.50]; blk12x6-openmpi 19/40 [0.33, 0.63]; blk8x10-mpich 33/40 [0.68, 0.913]; blk8x10-openmpi 35/40 [0.74, 0.945]; mhd3200b-mpich 3/40 [0.026, 0.20]; mhd3200b-openmpi 5/40 [0.055, 0.26]; nos2-mpich 3/40 [0.026, 0.20]; nos2-openmpi 4/40 [0.040, 0.23] |
+| SuperLU_DIST 9.3.1 | MUST 1.11.2 | blk12x6-mpich 0/40 [0, 0.088]; blk12x6-openmpi 0/40 [0, 0.088]; blk8x10-mpich 5/40 [0.055, 0.26]; blk8x10-openmpi 4/40 [0.040, 0.23]; mhd3200b-mpich 0/40 [0, 0.088]; mhd3200b-openmpi 0/40 [0, 0.088]; nos2-mpich 0/40 [0, 0.088]; nos2-openmpi 0/40 [0, 0.088] |
+| QE, `elph_prt` | Stretto, traced | np3 40/40 [0.912, 1] |
+| QE, `elph_prt` | plain | np3 18/40 [0.31, 0.60] |
+| QE, `elph_prt` | random delays (D50) | np3 23/40 [0.42, 0.71] |
+| QE, `elph_prt` | NINJA, random | np3 25/40 [0.47, 0.76] |
+| HYPRE 2.10.1 | Stretto, traced | np4 33/40 [0.68, 0.913]; np8 40/40 [0.912, 1] |
+| HYPRE 2.10.1 | plain | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| HYPRE 2.10.1 | random delays (D50) | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| HYPRE 2.10.1 | NINJA, random | np4 2/40 [0.014, 0.17]; np8 12/40 [0.18, 0.45] |
+| HYPRE 2.10.1 | MUST 1.11.2 | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| NPB MG 2.4.1 | Stretto, traced | np16 40/40 [0.912, 1]; np32 40/40 [0.912, 1] (5 moved) |
+| NPB MG 2.4.1 | plain | np16 0/40 [0, 0.088]; np32 1/40 [0.0044, 0.13] (1 failed, 1 moved) |
+| NPB MG 2.4.1 | random delays (D50) | np16 7/40 [0.087, 0.32]; np32 10/40 [0.14, 0.40] (3 moved) |
+| NPB MG 2.4.1 | NINJA, random | np16 9/40 [0.12, 0.38]; np32 9/40 [0.12, 0.38] (4 failed, 7 moved) |
+| NPB MG 2.4.1 | MUST 1.11.2 | np16 0/40 [0, 0.088]; np32 0/40 [0, 0.088] |
+| deal.II 9.3.0-rc1 | Stretto, traced | np4 40/40 [0.912, 1] |
+| deal.II 9.3.0-rc1 | plain | np4 0/40 [0, 0.088] |
+| deal.II 9.3.0-rc1 | random delays (D50) | np4 38/40 [0.83, 0.986] |
+| deal.II 9.3.0-rc1 | NINJA, random | np4 40/40 [0.912, 1] |
+| deal.II 9.3.0-rc1 | MUST 1.11.2 | np4 0/40 [0, 0.088] |
+| deal.II, NBX | Stretto, traced | np4 40/40 [0.912, 1]; np8 40/40 [0.912, 1] |
+| deal.II, NBX | plain | np4 0/40 [0, 0.088]; np8 1/40 [0.0044, 0.13] |
+| deal.II, NBX | random delays (D50) | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| deal.II, NBX | NINJA, random | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| deal.II, NBX | MUST 1.11.2 | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| Cabana | Stretto, traced | np3 40/40 [0.912, 1]; np4 40/40 [0.912, 1] |
+| Cabana | plain | np3 0/40 [0, 0.088]; np4 2/40 [0.014, 0.17] |
+| Cabana | random delays (D50) | np3 14/40 [0.22, 0.50]; np4 26/40 [0.50, 0.78] |
+| Cabana | NINJA, random | np3 5/40 [0.055, 0.26]; np4 17/40 [0.29, 0.58] |
+| Cabana | MUST 1.11.2 | np3 0/40 [0, 0.088]; np4 0/40 [0, 0.088] |
+| stempy 3.3.5 | Stretto, traced | np4 40/40 [0.912, 1]; np8 40/40 [0.912, 1] |
+| stempy 3.3.5 | plain | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| stempy 3.3.5 | random delays (D50) | np4 12/40 [0.18, 0.45] (1 failed); np8 29/40 [0.57, 0.84] (5 failed) |
+| stempy 3.3.5 | NINJA, random | np4 9/40 [0.12, 0.38] (1 failed); np8 14/40 [0.22, 0.50] (4 failed) |
+| stempy 3.3.5 | MUST 1.11.2 | np4 39/40 [0.87, 0.9956]; np8 40/40 [0.912, 1] |
+| MFEM 3.3.2 | Stretto, traced | np4 28/40 [0.55, 0.82]; np8 39/40 [0.87, 0.9956] |
+| MFEM 3.3.2 | plain | np4 4/40 [0.040, 0.23]; np8 21/40 [0.37, 0.67] |
+| MFEM 3.3.2 | random delays (D50) | np4 14/40 [0.22, 0.50]; np8 37/40 [0.80, 0.974] |
+| MFEM 3.3.2 | NINJA, random | np4 16/40 [0.26, 0.55]; np8 29/40 [0.57, 0.84] |
+| MFEM 3.3.2 | MUST 1.11.2 | np4 **failed** in 40/40, 0 revealed; np8 **failed** in 40/40, 0 revealed |
+| LAMMPS | Stretto, traced | np4 40/40 [0.912, 1]; np8 40/40 [0.912, 1] |
+| LAMMPS | plain | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| LAMMPS | random delays (D50) | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| LAMMPS | NINJA, random | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| LAMMPS | MUST 1.11.2 | np4 40/40 [0.912, 1]; np8 40/40 [0.912, 1] |
+
 False alarms on the fixed version (pooled over the main configurations; RULE.md Section 3: F without the
 bug), every tool:
 
@@ -3119,6 +3208,60 @@ their control on the fixed program; beside them the campaign's replays of the bu
 Over the fixes: 224 of 225 replayed alternatives ran like their control, 0 changed the outcome, 1 were not realised, 0 inconclusive (6 leads without a pin); on the bugs' versions the campaign confirmed 649 of 732.
 
 
+### Ablations on the kept traces (declared addition, 5 Dec 2026)
+
+The campaign's kept traces of the main configurations analysed again (`experiments/protocol/ablations.py`), as
+the campaign did and without one part of the analysis; each cell: the bug's traces whose report names the bug
+(the subject's classifier) / traces analysed, then the fix's traces whose report names the bug's class
+(false alarms); the generic check on a seeded sample of 10 traces per configuration and version.
+Rows by code commit: b4f0fc8 (168).
+
+| bug | as the campaign | L1 only | without SP | B fixed at 0 | B fixed at infinity | without read bounds | generic check (sample) |
+|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | 80/80, fix 0/80 (1.08 s) | 80/80, fix 0/80 (1.08 s) | 80/80, fix 0/80 (1.08 s) | 0/80, fix 0/80 (1.08 s) | 80/80, fix 0/80 (1.08 s) | 80/80, fix 0/80 (1.08 s) | 20/20, fix 0/20 (14.7 s) |
+| HYPRE 3.2.0, hypre's `ex5` | 80/80, fix 0/80 (0.43 s) | 80/80, fix 0/80 (0.43 s) | 80/80, fix 0/80 (0.43 s) | 0/80, fix 0/80 (0.43 s) | 80/80, fix 0/80 (0.43 s) | 80/80, fix 0/80 (0.43 s) | 20/20, fix 0/20 (4.47 s) |
+| SuperLU_DIST 9.3.1 | 320/320, fix 0/320 (2.09 s) | 320/320, fix 0/320 (2.09 s) | 320/320, fix 0/320 (2.09 s) | 320/320, fix 0/320 (2.09 s) | 320/320, fix 0/320 (2.09 s) | 320/320, fix 0/320 (2.09 s) | 57/57, fix 0/59, 44 unfinished (17.92 s) |
+| QE, `elph_prt` | 40/40, fix 0/40 (14.43 s) | 40/40, fix 0/40 (14.43 s) | 40/40, fix 0/40 (14.43 s) | 40/40, fix 0/40 (14.43 s) | 40/40, fix 0/40 (14.43 s) | 40/40, fix 0/40 (14.43 s) | 10/10, fix 0/10 (18.86 s) |
+| HYPRE 2.10.1 | 73/80, fix 0/80 (0.29 s) | 73/80, fix 0/80 (0.29 s) | 73/80, fix 0/80 (0.29 s) | 40/80, fix 0/80 (0.29 s) | 73/80, fix 0/80 (0.29 s) | 73/80, fix 0/80 (0.29 s) | 18/20, fix 0/20 (5.59 s) |
+| NPB MG 2.4.1 | 80/80, fix 0/80 (23.0 s) | 80/80, fix 0/80 (23.0 s) | 80/80, fix 0/80 (23.0 s) | 0/80, fix 0/80 (23.0 s) | 80/80, fix 0/80 (23.0 s) | 80/80, fix 0/80 (23.0 s) | 10/10, fix 0/20, 10 unfinished (641.82 s) |
+| deal.II 9.3.0-rc1 | 40/40, fix 0/40 (1.12 s) | 40/40, fix 0/40 (1.12 s) | 40/40, fix 0/40 (1.12 s) | 40/40, fix 0/40 (1.12 s) | 40/40, fix 0/40 (1.12 s) | 40/40, fix 0/40 (1.12 s) | 10/10, fix 0/10 (83.88 s) |
+| deal.II, NBX | 80/80, fix 0/80 (1.23 s) | 80/80, fix 0/80 (1.23 s) | 80/80, fix 0/80 (1.23 s) | 80/80, fix 0/80 (1.23 s) | 80/80, fix 0/80 (1.23 s) | 80/80, fix 0/80 (1.23 s) | 20/20, fix 0/20 (137.8 s) |
+| Cabana | 80/80, fix 0/80 (341.94 s) | 0/80, fix 0/80 (0.01 s) | 0/80, fix 0/80 (0.01 s) | 80/80, fix 0/80 (341.94 s) | 40/80, fix 0/80 (341.94 s) | 80/80, fix 0/80 (341.94 s) | 17/17, fix 0/20, 3 unfinished (111.02 s) |
+| stempy 3.3.5 | 80/80, fix 0/80 (0.03 s) | 80/80, fix 0/80 (0.03 s) | 80/80, fix 0/80 (0.03 s) | 80/80, fix 0/80 (0.03 s) | 80/80, fix 0/80 (0.03 s) | 80/80, fix 0/80 (0.03 s) | 20/20, fix 0/20 (0.02 s) |
+| MFEM 3.3.2 | 67/80, fix 0/80 (0.55 s) | 67/80, fix 0/80 (0.55 s) | 67/80, fix 0/80 (0.55 s) | 67/80, fix 0/80 (0.55 s) | 67/80, fix 0/80 (0.55 s) | 67/80, fix 0/80 (0.55 s) | 14/20, fix 0/20 (0.44 s) |
+| LAMMPS | 80/80, fix 0/80 (1.11 s) | 0/80, fix 0/80 (1.11 s) | 80/80, fix 0/80 (1.11 s) | 80/80, fix 0/80 (1.11 s) | 0/80, fix 0/80 (1.11 s) | 80/80, fix 0/80 (1.11 s) | 20/20, fix 0/20 (4.51 s) |
+
+Subjects whose naming finding survives in every trace the campaign's report names it in, and that lose it in
+every such trace: L1 only 10 and 2; without SP 11 and 1; B fixed at 0 8 and 3; B fixed at infinity 10 and 1; without read bounds 12 and 0; generic check (sample) 12 and 0 (of 12 subjects; PETSc's ex2 and hypre's ex5 are one bug).
+
+
+### End-to-end cell of a traced run (declared addition, 5 Dec 2026)
+
+Per counted traced run (main configurations): the triage rule T on the run's own report, then at most 3 forced
+replays down its order, each with its control, judged by the version's own judge; a run reveals when one
+replay's outcome changed (pins matched, control correct) and the user stops there (`endtoend.py`, rule
+committed before it was computed). On the fix a revealing run is a false alarm. *symptom*: the change was the
+bug's own symptom; *bug's site*: the replayed site was the bug's; *undecided*: a run whose next replay was not
+made. Rows by code commit: 466055e (80).
+
+| bug | bug: revealing runs | symptom | bug's site | fix: revealing runs | replays (bug + fix) | replay minutes | undecided |
+|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | 0/80 [0, 0.046] | 0 | 0 | 0/80 | 480 | 14 | 0 |
+| HYPRE 3.2.0, hypre's `ex5` | 0/80 [0, 0.046] | 0 | 0 | 0/80 | 480 | 12 | 0 |
+| SuperLU_DIST 9.3.1 | 140/320 [0.38, 0.49] | 140 | 107 | 0/320 | 1609 | 383 | 0 |
+| QE, `elph_prt` | 19/40 [0.33, 0.63] | 19 | 19 | 0/40 | 61 | 31 | 0 |
+| HYPRE 2.10.1 | 0/80 [0, 0.046] | 0 | 0 | 0/80 | 480 | 78 | 0 |
+| NPB MG 2.4.1 | 0/80 [0, 0.046] | 0 | 0 | 0/80 | 200 | 101 | 0 |
+| deal.II 9.3.0-rc1 | 3/40 [0.026, 0.20] | 3 | 0 | 0/40 | 237 | 47 | 0 |
+| deal.II, NBX | 13/80 [0.097, 0.26] | 13 | 13 | 0/80 | 160 | 7 | 0 |
+| Cabana | 0/80 [0, 0.046] | 0 | 0 | 0/80 | 160 | 5 | 0 |
+| stempy 3.3.5 | 80/80 [0.954, 1] | 80 | 0 | 0/80 | 80 | 1 | 0 |
+| MFEM 3.3.2 | 0/80 [0, 0.046] | 0 | 0 | 0/80 | 350 | 6 | 0 |
+| LAMMPS | 0/80 [0, 0.046] | 0 | 0 | 0/80 | 160 | 3 | 0 |
+
+Over the bugs: 255 of 1120 runs on the bugs' versions reveal the bug this way (5 of the 12 subjects in some run, 1 in every run; PETSc's ex2 and hypre's ex5 are one bug), 0 of 1120 runs on the fixes raise a false alarm; 4457 replays, 689 minutes; 0 runs undecided.
+
+
 ### The thread bugs
 
 Each cell's runs as the committed scripts make them, one run per job (RULE.md amendment 20). Series: untraced
@@ -3342,6 +3485,20 @@ and recall per pass.
 
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 9 only Stretto, 0 only the other, p = 0.0039; DelaysBudget: 12 only Stretto, 4 only the other, p = 0.077; NinjaRandomBudget: 12 only Stretto, 4 only the other, p = 0.077; over the passes, Must: paired permutation p = 0.00024 (13 labelled errors more often with Stretto, 0 less); over the passes, Delays: paired permutation p = 2.5e-8 (41 labelled errors more often with Stretto, 4 less); MUST's first pass and the delays' budget together find 65; Stretto's first pass finds 61, 0 of them found by neither.
 
+Per program, over the paired passes (Stretto's pass i against the other tool's pass i): McNemar's exact test
+on the passes in which one reports the program and the other does not, for every program with such a pass
+(*better*: Stretto reports an erroneous program more often or a correct one less often). Holm's adjustment runs
+over the suite's whole family of 109 tests: these and the sign and permutation tests above.
+
+| against | programs tested | better, p < 0.05 | worse, p < 0.05 | least p | better after Holm | worse after Holm |
+|---|---|---|---|---|---|---|
+| Must | 19 | 16 | 0 | 0.0020 | 0 | 0 |
+| Delays | 45 | 21 | 3 | 0.0020 | 0 | 0 |
+| NinjaRandom | 40 | 25 | 4 | 0.0020 | 0 | 0 |
+
+The sign and permutation tests above, raw, after Holm's adjustment over these tests alone (`...HolmAgg`)
+and over the whole family (`...Holm`): `CampMBISignMustP` 0.0039, 0.012, 0.29; `CampMBISignDelaysBudgetP` 0.077, 0.15, 1; `CampMBISignNinjaRandomBudgetP` 0.077, 0.15, 1; `CampMBIPermMustP` 0.00024, 0.00098, 0.026; `CampMBIPermDelaysP` 2.5e-8, 1.2e-7, 0.0000027.
+
 #### MPI-BugBench (388 programs, 236 labelled erroneous)
 
 | tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |
@@ -3367,6 +3524,20 @@ and recall per pass.
 
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 6 only Stretto, 7 only the other, p = 1; DelaysBudget: 41 only Stretto, 4 only the other, p = 9.3e-9; NinjaRandomBudget: 77 only Stretto, 4 only the other, p = 1.4e-18; over the passes, Must: paired permutation p = 1 (6 labelled errors more often with Stretto, 7 less); over the passes, Delays: paired permutation p = 9.3e-9 (41 labelled errors more often with Stretto, 4 less); MUST's first pass and the delays' budget together find 219; Stretto's first pass finds 212, 0 of them found by neither.
 
+Per program, over the paired passes (Stretto's pass i against the other tool's pass i): McNemar's exact test
+on the passes in which one reports the program and the other does not, for every program with such a pass
+(*better*: Stretto reports an erroneous program more often or a correct one less often). Holm's adjustment runs
+over the suite's whole family of 157 tests: these and the sign and permutation tests above.
+
+| against | programs tested | better, p < 0.05 | worse, p < 0.05 | least p | better after Holm | worse after Holm |
+|---|---|---|---|---|---|---|
+| Must | 17 | 10 | 7 | 0.0020 | 0 | 0 |
+| Delays | 49 | 45 | 4 | 0.0020 | 0 | 0 |
+| NinjaRandom | 86 | 81 | 4 | 0.0020 | 0 | 0 |
+
+The sign and permutation tests above, raw, after Holm's adjustment over these tests alone (`...HolmAgg`)
+and over the whole family (`...Holm`): `CampMBBSignMustP` 1, 1, 1; `CampMBBSignDelaysBudgetP` 9.3e-9, 3.7e-8, 0.0000015; `CampMBBSignNinjaRandomBudgetP` 1.4e-18, 7.2e-18, 2.3e-16; `CampMBBPermMustP` 1, 1, 1; `CampMBBPermDelaysP` 9.3e-9, 3.7e-8, 0.0000015.
+
 #### MPI-CorrBench, Open MPI (513 programs, 311 labelled erroneous)
 
 | tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |
@@ -3385,6 +3556,20 @@ Sign tests on the labelled errors, Stretto's first pass against each other tool'
 | NINJA, application-centric, up to 30 runs | budget | 1 | 243 | 75 | 0.77 | 0 | 21/318 | a-p13 1 |
 
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 1 only Stretto, 117 only the other, p = 7.2e-34; DelaysBudget: 8 only Stretto, 220 only the other, p = 7.7e-55; NinjaRandomBudget: 10 only Stretto, 221 only the other, p = 5.9e-53; over the passes, Must: paired permutation p = 1.3e-36 (1 labelled errors more often with Stretto, 127 less); over the passes, Delays: paired permutation p = 7.7e-55 (8 labelled errors more often with Stretto, 220 less); MUST's first pass and the delays' budget together find 271; Stretto's first pass finds 30, 0 of them found by neither.
+
+Per program, over the paired passes (Stretto's pass i against the other tool's pass i): McNemar's exact test
+on the passes in which one reports the program and the other does not, for every program with such a pass
+(*better*: Stretto reports an erroneous program more often or a correct one less often). Holm's adjustment runs
+over the suite's whole family of 756 tests: these and the sign and permutation tests above.
+
+| against | programs tested | better, p < 0.05 | worse, p < 0.05 | least p | better after Holm | worse after Holm |
+|---|---|---|---|---|---|---|
+| Must | 164 | 37 | 122 | 0.0020 | 0 | 0 |
+| Delays | 290 | 70 | 220 | 0.0020 | 0 | 0 |
+| NinjaRandom | 297 | 75 | 221 | 0.0020 | 0 | 0 |
+
+The sign and permutation tests above, raw, after Holm's adjustment over these tests alone (`...HolmAgg`)
+and over the whole family (`...Holm`): `CampCBOSignMustP` 7.2e-34, 7.2e-34, 5.4e-31; `CampCBOSignDelaysBudgetP` 7.7e-55, 3.8e-54, 5.8e-52; `CampCBOSignNinjaRandomBudgetP` 5.9e-53, 1.8e-52, 4.5e-50; `CampCBOPermMustP` 1.3e-36, 2.7e-36, 1.0e-33; `CampCBOPermDelaysP` 7.7e-55, 3.8e-54, 5.8e-52.
 
 #### MPI-CorrBench, MPICH (513 programs, 311 labelled erroneous)
 
@@ -3405,6 +3590,20 @@ Sign tests on the labelled errors, Stretto's first pass against each other tool'
 
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 0 only Stretto, 132 only the other, p = 3.7e-40; DelaysBudget: 10 only Stretto, 197 only the other, p = 3.3e-46; NinjaRandomBudget: 10 only Stretto, 189 only the other, p = 5.6e-44; over the passes, Must: paired permutation p = 3.6e-43 (0 labelled errors more often with Stretto, 142 less); over the passes, Delays: paired permutation p = 4.6e-47 (10 labelled errors more often with Stretto, 197 less); MUST's first pass and the delays' budget together find 251; Stretto's first pass finds 32, 0 of them found by neither.
 
+Per program, over the paired passes (Stretto's pass i against the other tool's pass i): McNemar's exact test
+on the passes in which one reports the program and the other does not, for every program with such a pass
+(*better*: Stretto reports an erroneous program more often or a correct one less often). Holm's adjustment runs
+over the suite's whole family of 603 tests: these and the sign and permutation tests above.
+
+| against | programs tested | better, p < 0.05 | worse, p < 0.05 | least p | better after Holm | worse after Holm |
+|---|---|---|---|---|---|---|
+| Must | 186 | 44 | 133 | 0.0020 | 0 | 0 |
+| Delays | 208 | 11 | 196 | 0.0020 | 0 | 0 |
+| NinjaRandom | 204 | 14 | 187 | 0.0020 | 0 | 0 |
+
+The sign and permutation tests above, raw, after Holm's adjustment over these tests alone (`...HolmAgg`)
+and over the whole family (`...Holm`): `CampCBMSignMustP` 3.7e-40, 3.7e-40, 2.2e-37; `CampCBMSignDelaysBudgetP` 3.3e-46, 1.3e-45, 2.0e-43; `CampCBMSignNinjaRandomBudgetP` 5.6e-44, 1.7e-43, 3.4e-41; `CampCBMPermMustP` 3.6e-43, 7.2e-43, 2.2e-40; `CampCBMPermDelaysP` 4.6e-47, 2.3e-46, 2.8e-44.
+
 #### MPI-CorrBench OpenMP, Open MPI (103 programs, 59 labelled erroneous)
 
 | tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |
@@ -3423,6 +3622,20 @@ Sign tests on the labelled errors, Stretto's first pass against each other tool'
 | NINJA, application-centric, up to 30 runs | budget | 1 | 31 | 14 | 0.60 | 0 | 6/45 | a-p13 1 |
 
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 15 only Stretto, 17 only the other, p = 0.86; DelaysBudget: 17 only Stretto, 10 only the other, p = 0.25; NinjaRandomBudget: 13 only Stretto, 9 only the other, p = 0.52; over the passes, Must: paired permutation p = 0.44 (20 labelled errors more often with Stretto, 20 less); over the passes, Delays: paired permutation p = 0.048 (20 labelled errors more often with Stretto, 10 less); MUST's first pass and the delays' budget together find 28; Stretto's first pass finds 22, 14 of them found by neither.
+
+Per program, over the paired passes (Stretto's pass i against the other tool's pass i): McNemar's exact test
+on the passes in which one reports the program and the other does not, for every program with such a pass
+(*better*: Stretto reports an erroneous program more often or a correct one less often). Holm's adjustment runs
+over the suite's whole family of 115 tests: these and the sign and permutation tests above.
+
+| against | programs tested | better, p < 0.05 | worse, p < 0.05 | least p | better after Holm | worse after Holm |
+|---|---|---|---|---|---|---|
+| Must | 45 | 14 | 18 | 0.0020 | 0 | 0 |
+| Delays | 34 | 18 | 10 | 0.0020 | 0 | 0 |
+| NinjaRandom | 31 | 14 | 8 | 0.0020 | 0 | 0 |
+
+The sign and permutation tests above, raw, after Holm's adjustment over these tests alone (`...HolmAgg`)
+and over the whole family (`...Holm`): `CampOMPOSignMustP` 0.86, 1, 1; `CampOMPOSignDelaysBudgetP` 0.25, 0.99, 1; `CampOMPOSignNinjaRandomBudgetP` 0.52, 1, 1; `CampOMPOPermMustP` 0.44, 1, 1; `CampOMPOPermDelaysP` 0.048, 0.24, 1.
 
 #### MPI-CorrBench OpenMP, MPICH (103 programs, 59 labelled erroneous)
 
@@ -3443,11 +3656,83 @@ Sign tests on the labelled errors, Stretto's first pass against each other tool'
 
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 9 only Stretto, 10 only the other, p = 1; DelaysBudget: 14 only Stretto, 12 only the other, p = 0.85; NinjaRandomBudget: 14 only Stretto, 10 only the other, p = 0.54; over the passes, Must: paired permutation p = 0.78 (18 labelled errors more often with Stretto, 15 less); over the passes, Delays: paired permutation p = 0.37 (18 labelled errors more often with Stretto, 12 less); MUST's first pass and the delays' budget together find 28; Stretto's first pass finds 20, 8 of them found by neither.
 
+Per program, over the paired passes (Stretto's pass i against the other tool's pass i): McNemar's exact test
+on the passes in which one reports the program and the other does not, for every program with such a pass
+(*better*: Stretto reports an erroneous program more often or a correct one less often). Holm's adjustment runs
+over the suite's whole family of 114 tests: these and the sign and permutation tests above.
+
+| against | programs tested | better, p < 0.05 | worse, p < 0.05 | least p | better after Holm | worse after Holm |
+|---|---|---|---|---|---|---|
+| Must | 38 | 12 | 8 | 0.0020 | 0 | 0 |
+| Delays | 36 | 15 | 12 | 0.0020 | 0 | 0 |
+| NinjaRandom | 35 | 16 | 11 | 0.0020 | 0 | 0 |
+
+The sign and permutation tests above, raw, after Holm's adjustment over these tests alone (`...HolmAgg`)
+and over the whole family (`...Holm`): `CampOMPMSignMustP` 1, 1, 1; `CampOMPMSignDelaysBudgetP` 0.85, 1, 1; `CampOMPMSignNinjaRandomBudgetP` 0.54, 1, 1; `CampOMPMPermMustP` 0.78, 1, 1; `CampOMPMPermDelaysP` 0.37, 1, 1.
+
 
 ### The tracer's cost on the applications
 
 Median wall time of Stretto's traced runs over that of the plain runs, per configuration and version, where the
 plain median lasts at least 1 s (22 of them; the others are the launcher's start-up): 1.00 to 1.07 (the greatest dealii np4, fix). Runs shared the machine, on disjoint processors (RULE.md Section 1). Median analysis time per traced run: under a second in 46 of 68 configurations and versions, at most 1875 s (npbmg np32 bug).
+
+
+### The amendments (RULE.md Sections 10 to 14)
+
+Each amendment with its date, the phase in which it was made (before the counted runs, during them, after the
+counted phase ended on 29 Nov), whose cells it can move and which way (by reading it), and
+the counted rows it moved: superseded under it, reclassified by `tables.py` (35, 42), kept apart (39) or run
+on another host (37). An amendment made before the counted runs moved none.
+
+| # | date | phase | amendment | direction | why | rows moved |
+|---|---|---|---|---|---|---|
+| 1 | 24 Nov | before | MUST's layout | for MUST | a layout under which MUST runs at 8 ranks |  |
+| 2 | 24 Nov | before | Launcher | for MUST | one launcher, under which MUST's ranks start |  |
+| 3 | 24 Nov | before | A run MUST stops at a deadlock | for MUST | a run MUST stops at the racing calls counts as predicted |  |
+| 4 | 24 Nov | before | What MUST reports | against MUST | warnings no longer count, on bug and fix alike |  |
+| 5 | 24 Nov | before | Calibration that does not end | neutral | every tool's calibration |  |
+| 6 | 24 Nov | before | MUST's warm-up | for MUST | the layout is built outside the counted runs |  |
+| 7 | 24 Nov | before | NINJA's learning run | for NINJA | its learning run gets the cap and three tries |  |
+| 8 | 24 Nov | before | Binding | neutral | every tool is bound alike |  |
+| 9 | 24 Nov | before | Where Stretto's analysis runs | for Stretto | its analysis gets the job's threads |  |
+| 10 | 24 Nov | before | Replay rows | neutral | how replay rows are written |  |
+| 11 | 24 Nov | before | MUST's vector-clock checks | neutral | MUST-vc added as its own tool |  |
+| 12 | 24 Nov | before | MFEM's symptom | for the baselines | a second message of MFEM's symptom |  |
+| 13 | 24 Nov | before | `tables.py` | neutral | tables only |  |
+| 14 | 24 Nov | before | The analysis of a job that runs alone | for Stretto | NPB MG's 32-rank analysis gets a thread of its own |  |
+| 15 | 24 Nov | before | Timeouts of the suites | neutral | one calibrated T per suite and tool |  |
+| 16 | 24 Nov | before | MUST on programs with threads | for MUST | ThreadSanitizer on the programs with threads |  |
+| 17 | 24 Nov | before | Thread replays | neutral | thread replays as the applications' |  |
+| 18 | 24 Nov | before | Builds of the thread campaigns | neutral | builds checked |  |
+| 19 | 24 Nov | before | MPI-PRV on Fortran subjects | for MPI-PRV | attempted on the Fortran subjects |  |
+| 20 | 24 Nov | before | Thread campaigns | neutral | T and the concurrency check for threads |  |
+| 21 | 24 Nov | before | MUST's cells on the suites | for MUST | MUST with ThreadSanitizer is the main OpenMP cell |  |
+| 22 | 24 Nov | before | Verdicts on the suites | for MUST | any MUST error counts on a suite program |  |
+| 23 | 24 Nov | before | Stretto's run on a suite | against Stretto | untraced runs no longer count under Stretto |  |
+| 24 | 24 Nov | before | A thread alternative's verdict | for Stretto | a thread alternative confirmed by one of two replays |  |
+| 25 | 24 Nov | before | Runs that end early or leave nothing | neutral | early ends are tool failures for every tool |  |
+| 26 | 24 Nov | before | Replays use the counted analysis | neutral | replays from the counted analyses |  |
+| 27 | 24 Nov | before | Uintah's symptom | for the baselines | every failed Uintah run is the symptom |  |
+| 28 | 25 Nov | before | Timeouts on the suites | for the baselines | a timeout on an erroneous suite program is the symptom |  |
+| 29 | 25 Nov | before | Which kill is a tool failure | neutral | which kill is a tool failure |  |
+| 30 | 25 Nov | before | Uintah's cells | neutral | every Uintah cell runs |  |
+| 31 | 25 Nov | before | MUST's warm-up comes first | for MUST | no MUST run before its warm-up |  |
+| 32 | 25 Nov | before | Stretto's F on the suites | against Stretto | observed-only findings on a failed suite run do not count |  |
+| 33 | 25 Nov | before | Which kill is a tool failure | neutral | which kill is a tool failure |  |
+| 34 | 25 Nov | before | A tool that cannot run its fixed version | neutral | a cell that cannot run, for every tool |  |
+| 35 | 25 Nov | during | The launcher's own abort after the program ended | for Stretto and NINJA | launcher aborts after the program's end judged by its output | 47 |
+| 36 | 25 Nov | during | MUST-vc on Uintah and DLA-Future run again after the campaign | for MUST-vc | its Uintah block run again with its input, DLA-Future in Open MPI added | 360 |
+| 37 | 26 Nov | during | More machines for MUST's passes over MPI-CorrBench | neutral | MUST's CorrBench passes on two more machines | 11088 |
+| 38 | 26 Nov | during | Random delays on MPI-CorrBench run again after a harness fix | for the delays | their CorrBench blocks run after a harness fix |  |
+| 39 | 27 Nov | during | MUST with ThreadSanitizer under MPICH back to the experiment machine | for MUST | ThreadSanitizer's start-up failures on one host not counted | 1030 |
+| 40 | 28 Nov | during | The tables read fields beyond 128 KiB | neutral | fields beyond 128 KiB read |  |
+| 41 | 29 Nov | during | A replay's output that is not UTF-8 | neutral | replay output with bytes that are not UTF-8 |  |
+| 42 | 29 Nov | during | A MUST-vc run that did not reach the driver's end | against MUST-vc | crashed runs become tool failures instead of misses | 200 |
+| 43 | 30 Nov | after | The re-execution shim was never built | for Stretto | its L2 block run again with the shim | 1150 |
+| 44 | 30 Nov | after | Two MBI blocks shared one work directory | neutral | Stretto's two MBI blocks run again apart | 1150 |
+| 45 | 30 Nov | after | NINJA and MUST on the cluster | neutral | the cluster's replication only |  |
+
+45 amendments: 34 before the counted runs, 8 during them and 3 after; by direction neutral 20, for MUST 9, for Stretto 4, for the baselines 3, against Stretto 2, against MUST 1, for NINJA 1, for MPI-PRV 1, for Stretto and NINJA 1, for MUST-vc 1, for the delays 1, against MUST-vc 1. Rows moved: 15025 in all, by 7 amendments.
 
 
 ## E12b: the campaign on the cluster
@@ -4231,6 +4516,25 @@ Uintah's nightly tests (12 concurrent collective pairs per trace before, 0 after
 Global Arrays' forced replays of the steals: 74 of 74 finished with every pin matched beside a finished control, none misapplied or diverged. Lines added by the fixes of the hangs the observed findings located: `ga/nbtest-progress.patch` 15, `smilei/envelope-gil.patch` 3, `starpu/large-set-dump.patch` 2.
 
 Zoltan's sends that need buffering, untraced: at a forced eager limit of 0 payload bytes 30 of 35 runs hang, at the default limit 35 of 35 pass; with the fix (`zoltan/fix-buffering.patch`, 19 lines added) 70 of 70 pass at both limits.
+
+## E15b: MUST and forced eager limits on the blind scans' buffering deadlocks (experiments/bufdeadlocks)
+
+Rows by code commit: 5d827f1 (150). N runs per cell; MUST at the default eager limits (*deadlock*: a
+MUST_ERROR_DEADLOCK in its report; *at the fix's files*: one of the deadlock's calls has a frame in a file
+the code's fix changes), plain runs untraced at each forced limit (payload bytes).
+
+| code | MUST runs | MUST: deadlock | at the fix's files | MUST: other ends | plain, limit: hang / runs |
+|---|---|---|---|---|---|
+| Zoltan | 10 | 10 | 10 | - | 0 B: 10 / 10 |
+| Zoltan2 | 10 | 10 | 10 | - | 0 B: 10 / 10 |
+| LAMMPS RCB | 10 | 10 | 10 | - | 0 B: 10 / 10 |
+| SPARTA | 10 | 10 | 10 | - | 0 B: 10 / 10 |
+| SPPARKS | 10 | 10 | 10 | - | 0 B: 10 / 10 |
+| LIGGGHTS | 10 | 10 | 10 | - | 0 B: 10 / 10 |
+| StarPU-MPI | 10 | 0 | 0 | hang 10 | 0 B: 0 / 10; 16 B: 10 / 10 |
+
+MUST reports the deadlock in every run of 6 of the 7 codes (6 with a call in the fix's files in every run), and in no run of 1.
+
 
 ## E16: the blind user (configurations from public material, the triage rule T, replays)
 
