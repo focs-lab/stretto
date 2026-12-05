@@ -91,36 +91,146 @@ single-path horizon a steal of an eager message needs no graph at all (\cref{th:
 barrier does not apply to it. Whether all steals of rendezvous messages can be decided in
 $\tilde O(nP)$ total is open.
 
-\subsection{Several changes: what is known}
+\subsection{Several changes}
+\label{th:cx-many}
 
-\paragraph{The problem.} MC: given $\sigma$, $B$, a pair $(r,s)$ and $k$, is there a matching
-$M'$ with $M'(r)=s$ that differs from $M_0$ on at most $k$ further receives and is feasible at
-$B$ (survives, (O1)--(O3), acyclic graph over its horizon)? MC is in NP: a certificate is $M'$,
-checked in $O((n+|M'|T)\log n)$ (cost theorem (ii)).
+\paragraph{The problem.} $\mathrm{MC}$: given $\sigma$, $B$, a kernel steal $r\mapsto s$ and $k$,
+is there a matching $M''$ with $M''(r)=s$ that differs from $M_0$ on at most $k$ receives other
+than $r$ (and on the receives those leave without a message) and is feasible at $B$: it survives,
+(O1)--(O3) hold and its graph over its horizon $H(M'')$ is acyclic? $\mathrm{MC}_k$ fixes $k$.
 
-\paragraph{Hardness: not established.} We did not find a correct NP-hardness reduction, and we
-report why the standard ones do not transfer. The hardness proofs for consistency of
-message-passing executions (POPL 2026, Theorems 1.1--1.3, 1.6; reductions from Hamiltonian
-cycle, positive 1-in-3-SAT and VSC-read) and for deadlock prediction of single-path MPI programs
-use a receive whose choice of message enables different later events of its own thread. Rule H1
-removes exactly those events: every changed receive's rank is cut right after it, so a choice
-acts on the rest of the run only through (a) which blocking send it lets complete, (b) which
-receive it leaves without a message (cut at that receive by H2), and (c) the obligations (O1),
-(O2) of other receives. Moreover a choice cannot break a dependency path into a kept event by a
-cut, since the horizon is closed under predecessors. Two facts follow from Lemma~\ref{th:sink}'s
-argument:
+\begin{proposition}[Upper bounds]\label{th:mc-upper}
+$\mathrm{MC}$ is in NP, and $\mathrm{MC}_k$ is decided in
+$O(n^{2k}\,(n+|M''|T)\log n)$ time: XP in $k$.
+\end{proposition}
+\begin{proof}
+A certificate is $M''$, checked by one generic check (cost theorem (ii)). For fixed $k$,
+enumerate the at most $\binom{n}{k}$ sets of further changed receives and, for each, the at most
+$n$ sends each may take.
+\end{proof}
+
+\begin{lemma}[Horizons are closed under predecessors]\label{th:predclosed}
+For every matching $M$, every predecessor in $G(M)$ over the whole trace of a node of
+$H(M)$ whose pair or event belongs to $H(M)$ is in $H(M)$.
+\end{lemma}
+\begin{proof}
+Each edge kind is guarded by a rule: program order by prefixes; \ref{G:match} by H2 and the
+definition of judged; rendezvous by H3; \ref{G:ready} by H7; \ref{G:coll} by H4; \ref{G:probe} by
+H5; the order edges by H6 and (O1)--(O2) (the argument of Lemma~\ref{th:back} in
+\texttt{fast-check.tex}, without the exceptions, which come from comparing with $M_0$).
+\end{proof}
+
+\begin{lemma}[Cycles persist]\label{th:persist}
+Let $C$ be a cycle of $G(H(M'))$ for the single steal $M'$, and $M''\supseteq\{r\mapsto s\}$ a
+matching that agrees with $M'$ on every receive whose match node or completion lies on $C$. If
+$M''$ survives, $C$ is a cycle of $G(H(M''))$.
+\end{lemma}
+\begin{proof}
+Every node of $C$ reaches $m(r,s)$ along $C$, and $C$'s edges depend only on the pairs of the
+receives on $C$, on $B$ and on the order of $\sigma$, so they are edges of $G(M'')$ over the
+whole trace. $m(r,s)$ is in $H(M'')$ (survival), so by Lemma~\ref{th:predclosed} all of $C$ is.
+\end{proof}
+
+So further changes rescue a steal that its own graph rejects only by re-matching a receive whose
+match lies on the cycle. By Lemma~\ref{th:sink} the cycle leaves $m(r,s)$ through
+$\mathit{compl}(s)$, so $s$ blocks at $B$; and a re-matched receive's rank is cut right after it
+(H1), so the cycle must leave its old match through a rendezvous completion or an order edge,
+not through its rank. Without rendezvous, nothing can be rescued:
+
+\begin{proposition}[Eager steals need no further change]\label{th:collapse}
+Let $\hat G_B$ be acyclic, $r$ a blocking receive, and $s$ a message that neither blocks at $B$
+nor is a ready send. If some $M''$ in which every further changed receive is blocking and takes a
+message that neither blocks at $B$ nor is a ready send is feasible at $B$, then the single steal
+$M'$ is feasible at $B$. So on this fragment $\mathrm{MC}_k=\mathrm{MC}_0$ for every $k$, decided
+for all steals at once by \cref{th:shared}.
+\end{proposition}
+\begin{proof}
+Let $Q$ be the further changed receives, $Y=H(M'')$, and $Y^-$ the prefix $Y$ without the
+return of each $q\in Q$ whose $M_0$-message is not issued in $Y$ (calls are unchanged, so the
+issued sends are). We show that no rule of $M'$ targets an event of $Y^-$, so $Y^-\subseteq H(M')$.
+H1 for $r$ is shared. H2 for $y\notin Q\cup\{r\}$: $M'(y)=M''(y)$ unless $M''$ left $y$ without a
+message, and then $M''$ targets $y$ too; for $q\in Q$, $M'$ targets $q$'s return iff
+$M_0(q)$ is not issued, and that return is not in $Y^-$. H3 and H7: the sends whose receive
+differs between $M'$ and $M''$ are the messages $Q$ takes, which neither block nor are ready
+sends, and the messages $Q$ releases, which have no receive in $M''$, so $M''$ targets them at
+least as much as $M'$. H4 and H5 depend on issues only. H6 with a pending $y\notin Q$: the same or
+also pending in $M''$; with $q\in Q$ pending in $M'$: its targets are later records of its rank,
+which H1 of $M''$ removes. So $r$ and $s$ survive in $H(M')$. (O2) for $r$: a receive before $r$
+that accepts $s$ and is unmatched by $M_0$ is not in $Q$ (a blocking changed receive before $r$
+would make H1 cut $r$), so it is unmatched in $M''$ too, against the feasibility of $M''$. By
+\cref{th:fast-exact}(a) these are all the obligations of $M'$, and by \cref{th:fast-exact}(b) its
+graph is acyclic, since $s$ neither blocks nor is a ready send.
+\end{proof}
+
+\paragraph{Open problem.} Is $\mathrm{MC}$ NP-hard when further changed receives may take
+rendezvous messages or be nonblocking, and is it W[1]-hard in $k$? The natural source is VSC-read,
+which yields NP-hardness for a single synchronous channel when reads-from is not given
+(\emph{The Complexity of Testing Message-Passing Concurrency}, POPL 2026, Theorem 1.3). We spent a
+bounded effort on a reduction from 3-SAT along those lines and did not get one. These are the
+obstacles, each a consequence of the horizon rules:
+\begin{enumerate}
+\item A choice cannot drive the chooser's continuation: H1 removes everything after a changed
+  receive, so a gadget can act only through the completion of the blocking send it takes, the
+  receive it leaves without a message, and the obligations of other receives.
+\item A cut cannot play a ``false'' branch. Removing a dependency path into a kept event is
+  impossible (Lemma~\ref{th:predclosed}). A cut gadget chain also removes the messages the target
+  needs, and then H2 or H6 cuts the target, or (O1) fails at it.
+\item A cycle survives unless a receive on it is re-matched (Lemma~\ref{th:persist}). A
+  re-matched receive releases its own message, and if that message is a rendezvous one, H3 cuts its
+  sender unless another changed receive on the same destination rank takes it. So changes come in
+  chains of re-pairings on one destination rank, since a message's destination is fixed.
+  Exclusivity between literal gadgets must come from these chains.
+\end{enumerate}
+\paragraph{The reduction we tried, and where it fails.} The attempt is a reduction from 3-SAT
+with $k$ unbounded. Rendezvous messages make dependencies; every other message is eager.
 \begin{itemize}
-\item if every changed receive is blocking and every message it may take is eager and not ready
-  at $B$, each new match node is a sink of the graph over the horizon, every other edge is an
-  edge of $\hat G_B$, and acyclicity holds whenever $\hat G_B$ is acyclic: MC restricted so
-  is a problem of survival and obligations only;
-\item cycles in MC therefore need rendezvous messages or nonblocking changed receives, and the
-  choice they encode is the pairing of blocking senders with changed receivers (which
-  receiver's posting a sender's completion waits for), the shape of VSC-read and of the
-  synchronous single-channel case of POPL 2026, Theorem 1.3. Adapting that reduction requires
-  gadgets in which a message's destination rank is fixed while its receiver varies; we have not
-  built them.
+\item \emph{Target.} On $r$'s rank $R$:
+  \texttt{Irecv}$(x,\mathit{ANY},2)$, then \texttt{Irecv}$(q'',S,2)$,
+  \texttt{Recv}$(r,\mathit{ANY},\mathit{ANY})$ and \texttt{Recv}$(r_2,\mathit{ANY},1)$, then a
+  wait for $x$ and $q''$. Rank $S$ sends $s''$ (tag 2), then $s$ (tag 1, synchronous), then the
+  clause and variable starts. This is the trace of \texttt{FastGraphStepExact} with clauses in
+  place of rank 3. In $\sigma$, $x$ takes a message $m_x$ that rank $E$ sends after receiving the
+  end of every clause chain. The steal's cycle is
+  $m(r,s)\to\mathit{compl}(s)\leadsto m_x\to m(x,m_x)\to m(q'',s'')\to m(r,s)$.
+\item \emph{Clause chain.} A clause is a chain of three links. Link $i$ is a synchronous message
+  $b_i$ from rank $L_i$ to rank $D_i$. $D_i$ receives the chain's token $u_i$, posts
+  \texttt{Irecv}$(q_{\mathit{late}},\mathit{ANY})$ (which takes $b_i$ in $\sigma$), then
+  receives a ``go'' from the guard of the link's literal, then posts
+  \texttt{Irecv}$(\theta,\mathit{ANY})$ (which takes a dummy eager $d_i$ in $\sigma$). $L_i$
+  sends $b_i$ and then $u_{i+1}$.
+\item \emph{Breaking a link.} Swapping the link ($q_{\mathit{late}}\gets d_i$, $\theta\gets b_i$,
+  two changes, both allowed by matching order) makes $\mathit{compl}(b_i)$ wait for $\theta$
+  instead of $q_{\mathit{late}}$. That breaks the chain iff the guard is independent of
+  $\mathit{compl}(s)$. Swapping a link of an unselected literal breaks nothing and cuts
+  nothing.
+\item \emph{Variable switch.} The switch rank $V_x$ posts \texttt{Irecv}$(w,\mathit{ANY})$
+  (which takes a dummy message in $\sigma$), then receives a token from $S$ sent after
+  $\mathit{compl}(s)$, then posts \texttt{Irecv}$(w',\mathit{ANY})$ and
+  \texttt{Irecv}$(w'',\mathit{ANY})$, which take the guards' synchronous messages $g_x$ and
+  $g_{\neg x}$. Selecting $x$ means $w\gets g_x$ and $w'\gets g_{\neg x}$, which leaves $w''$
+  without a message; selecting $\neg x$ means $w\gets g_{\neg x}$. Either way the selected guard
+  completes independently of $\mathit{compl}(s)$, and the other guard still completes but stays
+  dependent. At most one guard of a variable is independent.
 \end{itemize}
-So the complexity of MC (NP-hard or not, and W[1]-hardness in $k$) is open. What the paper can
-state: MC is in NP; it is decided in $O(\binom{c}{k}\,(n+|M'|T)\log n)$ time for $c$ candidate
-pairs by enumeration, polynomial for fixed $k$ (an XP bound); and for $k=0$, \cref{th:shared}.
+We checked by hand that these gadgets have no cuts. An unselected guard keeps its receive, so
+the earlier failure, where an unselected guard was cut, is gone. Every chain must be broken, and
+a chain broken at its first broken link uses a selected literal. So a satisfying assignment gives
+a feasible $M''$, and a feasible $M''$ that changes only the gadgets' receives gives a satisfying
+assignment.
+
+The reduction fails at the target. $M''$ may also re-match the receives on $R$ posted before $r$:
+$x\gets s''$, with $q''$ left without a message, or $q''$ given a later tag-2 message of $S$. Then
+the sender-side predecessor of $m(r,s)$ is $m(x,s'')$, which depends only on calls made before
+$\mathit{compl}(s)$, and every clause chain is bypassed at once. Adding earlier receives or
+earlier tag-2 messages of $S$ only moves the problem. The earliest receive on $R$ that accepts
+the earliest message of $s$'s channel may always take it, since matching order does not forbid
+that. A receive that delays the predecessor must accept such a message, otherwise the order edge
+does not exist, so it can always be made to take one instead.
+
+The steal's own cycle can thus be bypassed on $r$'s rank. A hardness proof needs another place
+for the choice: cycles through the further changed pairs themselves, which nonblocking or
+rendezvous further changes create. Whether MC is NP-hard (and whether it is W[1]-hard in $k$)
+stays open. We conjecture that it is NP-hard with rendezvous further changes: pairing blocking
+senders with receivers under an acyclicity constraint is the core of VSC-read. We also
+conjecture that a steal rejected by its own cycle can always be rescued by re-matching
+nonblocking receives of its rank posted before it; we have neither proved nor refuted this.

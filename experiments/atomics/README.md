@@ -24,7 +24,7 @@ Before and after in one session; "before" is the same build traced with `STRETTO
 
 | case | before | with the atomics recorded | details |
 |---|---|---|---|
-| HDF5 Subfiling `pre`, 13 traces | 60 data-receive alternatives, 56 across two files' pools | 5, 0 across pools (the real race, 2 traces) | [subfiling](../subfiling/README.md), `results-atomics.csv` |
+| HDF5 Subfiling `pre`, 13 traces | 60 data-receive alternatives, 56 across two files' pools (rerun of 6 Dec with the current tracer: 3, 0 across pools) | 5, 0 across pools (the real race, 2 traces; 6 Dec: the same) | [subfiling](../subfiling/README.md), `results-atomics.csv`, `results-atomics-6dec.csv`: the tracer's lock fix of 2 Nov removed the cross-pool over-predictions without the atomics |
 | HDF5 Subfiling `fix`, 13 traces | (0 on 30 Oct) | 0 | the same |
 | DLA-Future, 40 traces with several workers | observed `2-thread-collective` up to 15, `2-thread-wait` 2 to 6 per trace | 0 and 0 in all | [dlaf](../dlaf/README.md), `traced-atomics*.csv` |
 | Uintah ARCHES nightly, 3 traces | 12 concurrent collective pairs and 2 `2-thread-collective` per trace | 0 and 0 | [uintah](../uintah/README.md) |

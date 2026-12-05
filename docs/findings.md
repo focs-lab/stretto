@@ -1186,13 +1186,45 @@ Statements and proofs in [docs/theory](theory/README.md); no committed cell chan
   stated (rule H1 removes the gadgets of the known reductions).
 - **Explorer reduction proved sound** (`explorer-reduction.tex`): the persistent-set reduction
   reaches every terminal state of the unreduced explorer under four stated premises. Fuzzing:
-  16 491 random programs, no difference. Defect found: `explore()` keeps one outcome per `sig()`,
-  which leaves out the sends issued (`sent`, `ncoll`). So an L2 twin whose sends depend on a
-  `Waitany` index can lose an execution, and with it an L2 "diverges in every execution" claim or
-  dismissal (`SigHidesSent`, an expected failure until fixed).
+  16 491 random programs, no difference. Defect found: `explore()` kept one outcome per `sig()`,
+  which left out the sends issued (`sent`, `ncoll`). So an L2 twin whose sends depend on a
+  `Waitany` index could lose an execution, and with it an L2 "diverges in every execution" claim
+  or dismissal. Fixed 6 Dec (a9d2aa6); see the next entry.
+- **Explorer outcomes deduplicated by the theorem's observation** (6 Dec, a9d2aa6). The defect was
+  found by the reduction proof. `Outcome.sig()` now holds the sends issued, the collective counts
+  and the final positions. Errors, undetermined ranks and probe results count as sets, and marks
+  as a multiset. A collective group that never fires after its last issue now has its name
+  mismatch recorded at the terminal state, so premise (P3) of the theorem keeps only "every
+  communicator is named".
+  - The tests `SigHidesSent`, `RawSigOrder` and `RootOutsideCommunicator` pass. The full unit
+    suite passes: 727 tests, 52 skipped (`stretto-exp:24.04`, a-p13).
+  - No report and no L2 claim changed. `report_diff.py` against main 60c5dc0 (text and `--json`)
+    compared the 503 corpus traces of the last corpus run, the 84 golden traces and 100 of E6's
+    random programs: 0 of 1 374 comparisons differ. `experiments/l2_diff.py` compared both
+    versions on the same traces in three settings:
+    - E7's hand-written twins on the corpus MBI traces: 4 programs, same claims.
+    - The idiom twins on the golden Open MPI traces: 10 idioms, same claims.
+    - Automatic L2 by re-execution, on one new `run_mbi.py --rerun` pass of the 115 MBI
+      programs: 115 reports, 14 with L2 findings, 155 dismissals and 48 undetermined judgements,
+      the same with both versions. The abort is found in the four value-check programs, as in
+      `results/l2auto`.
+  - So no committed L2 claim or dismissal was wrong. On these corpora no twin's continuation
+    depends on a result that the matching leaves open, which is what the defect needs.
 - **Thread numbers** (`thread-numbers.md`): 37 of the paper's 45 thread macros were computed after
   the proof fixes of 6 Nov (1544c79, 56b8a47). 6 come from the atomics CSVs of 1 Nov, and 2 are
   partly from earlier scans. The HDF5 Subfiling atomics counts were not rechecked.
+- **HDF5 Subfiling atomics rerun** (6 Dec, a declared addition; `experiments/subfiling`, README
+  "Rerun at the current code", da3b9af). The uninstrumented build now has 3 data alternatives in
+  13 traces, none across pools, against 60 with 56 across pools on 1 Nov. The instrumented builds
+  are unchanged: 5 and 0 in 13 traces each.
+  - The thread fixes of 6 Nov change no count on the same traces (70 = 70, 3 = 3).
+  - The tracer's lock fix of 2 Nov (04d9f71, found by bisection) removed the cross-pool
+    over-predictions without the atomics.
+  - So the paper's "55 gone with the atomics" for HDF5 no longer holds, and the macros are
+    regenerated.
+  - The other four pre-fix thread macros are unaffected (`docs/theory/thread-numbers.md`,
+    update of 6 Dec): one is an observed count read from happens-before, one a tracer timing,
+    and two are patch sizes.
 
 ## Not yet traced
 

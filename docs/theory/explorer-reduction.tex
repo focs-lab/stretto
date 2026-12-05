@@ -136,8 +136,10 @@ order (\code{order}). We write
 \text{stops}\bigr),
 \]
 the outcome without \code{order}, with the probe results as a set and the marks as a multiset.
-\code{Outcome.sig()} is the first eight components with probes and marks as tuples; it lacks
-\code{sent}, \code{ncoll} and \code{stops}.
+Since 6 Dec 2026 \code{Outcome.sig()} is $\Obs(z)$, with the errors and the undetermined
+ranks as sets too. Before, it was the first eight components with probes and marks as tuples,
+without \code{sent}, \code{ncoll} and \code{stops} (Propositions~\ref{prop:order}
+and~\ref{prop:dedup}).
 
 \section{Premises}
 
@@ -147,8 +149,10 @@ the outcome without \code{order}, with the probe results as a set and the marks 
   commute.)
 \item\label{P:proc} One process per rank. This is \code{explore.py}'s model; the several-thread
   explorer \code{explore\_threads.py} has no reduction.
-\item\label{P:coll} $C$ names every communicator a collective uses, and the root and the
-  in-neighbours (\code{srcs}) of every collective are members of its communicator.
+\item\label{P:coll} $C$ names every communicator a collective uses. (Until 6 Dec 2026 the root
+  and the in-neighbours, \code{srcs}, of every collective also had to be members of its
+  communicator: Proposition~\ref{prop:root}. The terminal state now records the mismatch of
+  every fully issued group, which removes that part.)
 \item\label{P:lazy} A \code{Lazy} op's function is a function of the rank's variables (its
   key determines it, as the DSL requires), and \code{If} conditions are functions of the
   rank's variables. (For termination, not for the theorem: every rank executes finitely many
@@ -198,7 +202,8 @@ what \code{explore()} returns.
 
 \begin{proposition}[What is not preserved]\label{prop:order}
 The reduction does not preserve the order of the \code{probed} and \code{marks} entries that
-different processes append, and therefore not \code{Outcome.sig()}: for
+different processes append, and therefore not the \code{Outcome.sig()} of before 6 Dec 2026,
+which kept them as tuples: for
 $P=\{0:[\code{Iprobe}(\ANY,\ANY)],\ 1:[\code{Iprobe}(\ANY,\ANY)]\}$ with both probes forced to
 $\bot$, the reduced explorer returns one outcome with probes $((0,0),\bot),((1,0),\bot)$ and
 the unreduced one also the reverse order; likewise two marked waits on two ranks. Nor does it
@@ -208,9 +213,10 @@ results are looked up by key and the marks by membership
 \end{proposition}
 
 \begin{proposition}[Premise \ref{P:coll} is needed]\label{prop:root}
-For $P=\{0:[\code{Coll}(\code{bcast}, \text{root}=7)],\ 1:[\code{Coll}(\code{reduce},
-\text{root}=0)]\}$ over $C(0)=\{0,1\}$, the unreduced explorer has two deadlocks, with and
-without the collective-mismatch error, the reduced explorer only the one with it.
+Before 6 Dec 2026: for $P=\{0:[\code{Coll}(\code{bcast}, \text{root}=7)],\ 1:[\code{Coll}(\code{reduce},
+\text{root}=0)]\}$ over $C(0)=\{0,1\}$, the unreduced explorer had two deadlocks, with and
+without the collective-mismatch error, the reduced explorer only the one with it. Since then
+the terminal state records the mismatch, and both return the deadlock with the error.
 \end{proposition}
 
 \begin{proof}
@@ -222,25 +228,27 @@ of the lowest process first, so rank 0 issues first and the error is always reco
 \end{proof}
 
 \begin{proposition}[Deduplication by signature]\label{prop:dedup}
-\code{explore()} keeps one outcome per \code{Outcome.sig()}, which omits \code{sent},
-\code{ncoll} and \code{stops}. With either value of \code{reduce}, two executions with the same
-signature that differ in those fields are returned as one. For
+Until 6 Dec 2026 \code{explore()} kept one outcome per \code{Outcome.sig()}, which omitted
+\code{sent}, \code{ncoll} and \code{stops}. With either value of \code{reduce}, two executions
+with the same signature that differ in those fields were returned as one. For
 $P=\{0:[\code{Irecv}(1,1,a),\code{Irecv}(2,1,b),\code{Waitany}((a,b),\code{i}),
 \code{If}(i=0, [\code{Send}(3,5)], [\code{Send}(3,6)])],\ 1:[\code{Send}(0,1)],\
 2:[\code{Send}(0,1)],\ 3:[\code{Recv}(0,\ANY)]\}$ at $B=\infty$, both executions finish with the
 same matching, and rank 0's send carries tag 5 in one and 6 in the other; \code{explore()}
-returns one outcome. Since \code{report.skeleton\_divergence} reads \code{sent} and
+returned one outcome. Since \code{report.skeleton\_divergence} reads \code{sent} and
 \code{ncoll}, the \Ltwo{} verdicts ``diverges in every execution'' and ``dismissed: every
-execution \dots{} does not depart from the trace's calls'' are evaluated on one representative
-per signature and can be wrong for a twin whose continuation depends on a \code{Waitany}
+execution \dots{} does not depart from the trace's calls'' were evaluated on one representative
+per signature and could be wrong for a twin whose continuation depends on a \code{Waitany}
 index, a probe result or a payload that the matching does not determine. The witness search
-for a respecting witness (\code{stops}) can likewise miss one, which costs only completeness.
-This is a gap between the explorer's output and the claims, not of the reduction.
+for a respecting witness (\code{stops}) could likewise miss one, which costs only completeness.
+This was a gap between the explorer's output and the claims, not of the reduction. It is fixed:
+\code{sig()} is $\Obs$, so \code{explore()} keeps one outcome per observation. No report changed
+on the regression corpus or on the \Ltwo{} corpora (\code{docs/findings.md}, 6 Dec 2026).
 \end{proposition}
 
 All three propositions are executable tests in \code{analysis/tests/test\_explorer\_reduction.py}
-(classes \code{RawSigOrder}, \code{RootOutsideCommunicator}, \code{SigHidesSent}; they fail
-as stated, and \code{NormalisedSig} passes).
+(classes \code{RawSigOrder}, \code{RootOutsideCommunicator}, \code{SigHidesSent}). They failed
+as stated until the fix of 6 Dec 2026 and pass since, as \code{NormalisedSig} always did.
 
 \section{Proof}
 
@@ -395,12 +403,11 @@ unknown, matching, \code{sent}, \code{ncoll}, \code{stops} and the force-blocked
 functions of the components that $\eqv$ compares; probes and marks are compared as a set and a
 multiset. For the errors it suffices that a terminal $z$ has $\Err(z)=\text{errors}(z)$, i.e.\
 that every group $g$ fully issued in $H(z)$ with differing names has $\mathit{mis}(g)$ recorded.
-Let $\ell$ be the member of $g$ that issued last. Once every member has issued, every member is
-ready: shapes ``all'' and ``root-in'' need everyone, ``root-out'' its root, ``in'' its
-in-neighbours, the scan its predecessors, all members by \ref{P:coll}. As $z$ is terminal,
-$\ell$'s member has completed, by a fire after $\ell$'s issue, when $g$ was fully issued and
-still in \code{colls} (not all of its members had completed); that fire recorded
-$\mathit{mis}(g)$.
+A group leaves \code{colls} only in a fire at which it is fully issued, and that fire
+records $\mathit{mis}(g)$; a fully issued group still in \code{colls} at $z$ has it recorded by
+\code{\_Ctx.terminal}, which since 6 Dec 2026 adds the mismatch of every such group. (Before,
+the argument needed every member to be ready once all had issued, which fails for a root
+outside the communicator: Proposition~\ref{prop:root}.)
 \end{proof}
 
 \begin{lemma}[Moving an alone transition forward]\label{lem:swap}
@@ -539,7 +546,8 @@ Proposition~\ref{prop:order} is the one compared.
 \begin{itemize}[leftmargin=*]
 \item \code{analysis/tests/test\_explorer\_reduction.py}: \code{NormalisedSig} (2 tests)
   passes; \code{RawSigOrder} (2), \code{RootOutsideCommunicator} (1) and \code{SigHidesSent}
-  (1) fail, as Propositions~\ref{prop:order}--\ref{prop:dedup} state.
+  (1) failed, as Propositions~\ref{prop:order}--\ref{prop:dedup} state, until the fix of 6 Dec
+  2026, and pass since. The full unit suite passes with the fix (727 tests, 52 skipped).
 \item A differential fuzzer (random programs of 2--4 ranks and up to 7 ops per rank: every
   send mode but ready, blocking and nonblocking receives with \ANY{} source and tag and small
   capacities, blocking and nonblocking collectives of six shapes on two communicators, probes
@@ -570,8 +578,7 @@ For the appendix, Theorem~\ref{thm:reduction} as \texttt{thm:app-reduction} with
 lemmas of the proof section, compressed to: confinement and monotone visibility
 (Lemmas~\ref{lem:conf}, \ref{lem:vis}), the three independence lemmas
 (\ref{lem:stay}--\ref{lem:comm}) as one table by transition kind, and the covering induction.
-Proposition~\ref{prop:dedup} should be fixed in the tool (deduplicate by $\Obs$ without
-\code{stops}, or keep \code{sent} and \code{ncoll} in the signature) before the \Ltwo{}
-dismissal is stated for every execution.
+Proposition~\ref{prop:dedup} is fixed in the tool (6 Dec 2026: \code{explore()} deduplicates by
+$\Obs$), so the \Ltwo{} dismissal holds for every execution of the twin.
 
 \end{document}

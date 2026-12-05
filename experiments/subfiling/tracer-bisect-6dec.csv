@@ -1,0 +1,11 @@
+tracer_commit,analysis_commit,build,version,runs,l1_data_tag_per_run,l1_data_tag,note,commit
+342428a,342428a,gcc,pre,13,2 6 6 9 4 4 9 4 4 4 8 4 6,70,the code of the table of 1 Nov (results-atomics.csv: 60 in 13 runs),342428a
+342428a,2971d7d,gcc,pre,13,2 6 6 9 4 4 9 4 4 4 8 4 6,70,the same traces; analysis just before the thread fixes of 6 Nov,2971d7d
+342428a,da3b9af,gcc,pre,13,2 6 6 9 4 4 9 4 4 4 8 4 6,70,the same traces; current analysis,da3b9af
+da3b9af,2971d7d,gcc,pre,13,0 0 0 0 3 0 0 0 0 0 0 0 0,3,the traces of results-atomics-6dec.csv; analysis just before the thread fixes,2971d7d
+da3b9af,da3b9af,gcc,pre,13,0 0 0 0 3 0 0 0 0 0 0 0 0,3,results-atomics-6dec.csv,da3b9af
+57cad0c,57cad0c,gcc,pre,3,6 6 4,16,bisection of the tracer,57cad0c
+85fe6cd,85fe6cd,gcc,pre,3,4 2 6,12,bisection of the tracer,85fe6cd
+3b7abb5,3b7abb5,gcc,pre,3,6 4 4,14,bisection of the tracer,3b7abb5
+04d9f71,04d9f71,gcc,pre,3,0 0 0,0,bisection of the tracer: the first commit without the cross-pool alternatives,04d9f71
+37376a4,37376a4,gcc,pre,3,0 0 0,0,bisection of the tracer,37376a4
