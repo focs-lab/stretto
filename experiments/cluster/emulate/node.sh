@@ -45,7 +45,9 @@ EOF
 # node; here the container's own cgroup tree (a private cgroup namespace, remounted writable)
 # holds it, with this script's processes moved into a leaf first (cgroup v2 lets only leaves
 # hold processes). Nothing is constrained.
-mount -o remount,rw /sys/fs/cgroup
+# Where the container host lets no container remount its cgroup tree (a host that is itself a
+# container, as a-p13), the read-only mount is replaced by a fresh one of the same tree, writable.
+mount -o remount,rw /sys/fs/cgroup 2> /dev/null || { umount /sys/fs/cgroup && mount -t cgroup2 none /sys/fs/cgroup; }
 mkdir -p /sys/fs/cgroup/init /sys/fs/cgroup/system.slice
 for p in $(cat /sys/fs/cgroup/cgroup.procs); do echo "$p" > /sys/fs/cgroup/init/cgroup.procs 2>/dev/null || true; done
 printf 'CgroupPlugin=cgroup/v2\nIgnoreSystemd=yes\nConstrainCores=no\nConstrainRAMSpace=no\nConstrainDevices=no\n' \
