@@ -63,7 +63,10 @@ python3 experiments/protocol/summary.py --results artifact/out/smoke/results
 ```
 
 The smoke's counts are two runs per cell and say only that every path runs; the claims are those
-of `tables`, from the committed tables, and of RQ3 and RQ4 from the corpus run just made.
+of `tables`, from the committed tables, and of RQ3 and RQ4 from the corpus run just made. Measured
+on 5 Dec 2026 on 8 cores of apollo beside other jobs (`JOBS=4`): the corpus run 1 h, RQ3 30 min, RQ4
+(E3 alone) seconds; the campaign's smoke took minutes per subject on a-p13 (experiments/protocol/
+README.md, "Smoke test"), the builds of HYPRE and LAMMPS about 20 min.
 
 **Reduced N (about a quarter of the campaign).** The uniform campaign (experiments/protocol, RULE.md)
 with at most 10 runs per cell instead of 40 and 3 passes per suite instead of 10, through the

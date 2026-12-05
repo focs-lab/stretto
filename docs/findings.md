@@ -1169,6 +1169,13 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   the campaign confirmed 649 of 732. So a forced replay tells each bug from its fix, including at
   the bug's own call site. QE's, NPB MG's and stempy's fixes, and the thread bugs' fixed cells, have
   nothing to replay.
+- **RQ1, RQ3 and RQ4 at one clean commit** (5 Dec, apollo, 45402de;
+  [experiments/results/rerun-45402de](../experiments/results/rerun-45402de/README.md), kept apart
+  from the committed tables). RQ3's and RQ4's claims hold, their counts move by a few programs.
+  RQ1's fail: E6 now counts 36 unsound pairs and 8 unconfirmed contained deadlocks, all on the
+  multithreaded idioms added after 22 Oct, which E6's one-program-per-rank explorer does not model
+  (a guess, unchecked); 28 of Nekbone's 30 sampled replays did not match their pins (unexplained).
+  RQ2 was still running.
 - **Ablations on the kept traces** (5 Dec, a declared addition; [protocol
   README](../experiments/protocol/README.md), "Ablations"; `experiments/results/ablations/`). The
   2 240 main traces analysed again reproduce every classifier count. Without SP Cabana's bug is
