@@ -62,8 +62,10 @@ step_summary() {
 step_sample() {
     need_lib "$PINLIB" replay
     # the replays run ./nekbone data from the case directory, as the traced run did
+    # FROM_CSV: replay the alternatives of that earlier sample instead (its finding column), into
+    # SAMPLE_OUT (default the committed table's place)
     (cd "$CASE" && python3 "$R/experiments/replay_sample.py" --sample 30 --timeout 600 --mpi mpich \
-        --out "$R/$D/replay_sample.csv" "$R/$D/trace8" 8 ./nekbone data)
+        ${FROM_CSV:+--from-csv "$R/$FROM_CSV"} --out "$R/${SAMPLE_OUT:-$D/replay_sample.csv}" "$R/$D/trace8" 8 ./nekbone data)
 }
 for step in "${@:-all}"; do
     case "$step" in
