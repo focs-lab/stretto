@@ -2555,10 +2555,16 @@ def e6():
            "alternative on every receive inside the cut and the checker rejects. Exact: some execution realises the",
            "whole matching, beyond the horizon too, which the single-change checker does not claim. An execution in which",
            "a ready send inside the cut, or one issued before a compared pair can match, is not taken by a receive",
-           "posted before its issue is erroneous and counts for none of these.", "",
-           "| traces | pairs (alternative, B) | agree | unsound | incomplete | skipped (explorer cap) | exact as well | events per trace, max | checker time | explorer time |",
-           "|---|---|---|---|---|---|---|---|---|---|"]
-    for label, sel in (("corpus and idiom traces", [r for r in rs if not r["trace"].startswith("synthetic/")]),
+           "posted before its issue is erroneous and counts for none of these. A trace whose processes have several",
+           "chains (threads, tasks) is no straight-line program of ranks: since 5 Dec 2026 it is compared with the",
+           "explorer of several threads on its chains, critical sections and hard happens-before",
+           "(`explore_threads.program_of_trace`), where incomplete is an upper bound (the changed pairs realised); a",
+           "trace outside that explorer's fragment is out of scope (not compared).", "",
+           "| traces | pairs (alternative, B) | agree | unsound | incomplete | skipped (explorer cap) | out of scope | exact as well | events per trace, max | checker time | explorer time |",
+           "|---|---|---|---|---|---|---|---|---|---|---|"]
+    thr = [r for r in rs if r.get("explorer") == "threads"]
+    for label, sel in (("corpus and idiom traces", [r for r in rs if not r["trace"].startswith("synthetic/") and r not in thr]),
+                       ("idiom traces of several chains, explorer of several threads", thr),
                        ("synthetic traces", [r for r in rs if r["trace"].startswith("synthetic/")])):
         if not sel:
             continue
@@ -2568,9 +2574,16 @@ def e6():
         exact = sum(1 for r in sel if r["kind"] == "agree" and r["checker"] == "True" and r.get("explorer_exact") == "True")
         traces = len({r["trace"] for r in sel})
         ev = max((int(r["events"]) for r in sel if r.get("events")), default=0)
-        out.append(f"| {label} ({traces}) | {len(sel)} | {c['agree']} | {c['UNSOUND']} | {c['incomplete']} | {c['skip']} | {exact} | {ev} | {tc:.0f} ms | {te:.0f} ms |")
+        out.append(f"| {label} ({traces}) | {len(sel)} | {c['agree']} | {c['UNSOUND']} | {c['incomplete']} | {c['skip']} | {c['out of scope']} | {exact} | {ev} | {tc:.0f} ms | {te:.0f} ms |")
     c = collections.Counter(r["kind"] for r in rs)
     t7 = collections.Counter(r.get("l1_deadlock", "") for r in rs)
+    ct = collections.Counter(r["kind"] for r in thr)
+    num("nEsixThreadPairs", len(thr))
+    num("nEsixThreadTraces", len({r["trace"] for r in thr if r["kind"] != "out of scope"}))
+    num("nEsixThreadCompared", len(thr) - ct["out of scope"])
+    num("nEsixThreadUnsound", ct["UNSOUND"])
+    num("nEsixOutOfScope", c["out of scope"])
+    num("nEsixOutOfScopeTraces", len({r["trace"] for r in rs if r["kind"] == "out of scope"}))
     num("nEsixPairs", len(rs))
     num("nEsixUnsound", c["UNSOUND"])
     num("nEsixIncomplete", c["incomplete"])
@@ -2894,21 +2907,25 @@ def reads_section():
     if e6:
         out += ["", "E6 with read bounds (`e6_checker_vs_explorer.py --reads never|random`): the checker judges with rule H1',",
                 "the rest of the changed rank kept up to a bound (never read, or a random bound per receive), against the",
-                "exhaustive explorer of the straight-line program, which reads nothing, so every bound is sound for it.", "",
-                "| bounds | traces | pairs (alternative, B) | with a window after the receive | agree | unsound | incomplete | skipped | contained deadlocks confirmed | not confirmed |",
-                "|---|---|---|---|---|---|---|---|---|---|"]
+                "exhaustive explorer of the straight-line program, which reads nothing, so every bound is sound for it",
+                "(traces of several chains: the explorer of several threads, as in E6).", "",
+                "| bounds | traces | pairs (alternative, B) | with a window after the receive | agree | unsound | incomplete | skipped | out of scope | contained deadlocks confirmed | not confirmed |",
+                "|---|---|---|---|---|---|---|---|---|---|---|"]
         tot = collections.Counter()
         for kind, rs in e6:
             c = collections.Counter(r["kind"] for r in rs)
             t7 = collections.Counter(r.get("l1_deadlock", "") for r in rs)
             win = sum(1 for r in rs if r.get("window") == "True")
-            out.append(f"| {kind} | {len({r['trace'] for r in rs})} | {len(rs)} | {win} | {c['agree']} | {c['UNSOUND']} | {c['incomplete']} | {c['skip']} | {t7['ok']} | {t7['UNSOUND']} |")
-            tot.update({"pairs": len(rs), "win": win, "unsound": c["UNSOUND"], "ok": t7["ok"], "bad": t7["UNSOUND"]})
+            out.append(f"| {kind} | {len({r['trace'] for r in rs})} | {len(rs)} | {win} | {c['agree']} | {c['UNSOUND']} | {c['incomplete']} | {c['skip']} | {c['out of scope']} | {t7['ok']} | {t7['UNSOUND']} |")
+            tot.update({"pairs": len(rs), "win": win, "unsound": c["UNSOUND"], "ok": t7["ok"], "bad": t7["UNSOUND"],
+                        "scope": c["out of scope"], "thr": sum(1 for r in rs if r.get("explorer") == "threads" and r["kind"] != "out of scope")})
         num("nReadsEsixPairs", tot["pairs"])
         num("nReadsEsixWindows", tot["win"])
         num("nReadsEsixUnsound", tot["unsound"])
         num("nReadsEsixLdead", tot["ok"])
         num("nReadsEsixLdeadUnsound", tot["bad"])
+        num("nReadsEsixOutOfScope", tot["scope"])
+        num("nReadsEsixThreadCompared", tot["thr"])
         out += ["", f"Rows by code commit: {commits([r for _, rs in e6 for r in rs])}."]
     # replays of the findings the bounds promote
     rp = rows(os.path.join(RES, "reads", "replays.csv"))

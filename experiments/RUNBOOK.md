@@ -71,6 +71,20 @@ it has no alternative, so E6 lost its 2 pairs and every other row is the same. T
 read bounds had come from the traces of an earlier corpus run; their corpus rows now come from
 the traces E6 uses (310 pairs instead of 308).
 
+Amendment of 5 Dec 2026, traces of several chains. The idioms with threads and tasks (15 to 53)
+came after the tables of 22 Oct, and the rerun of 5 Dec (`experiments/results/rerun-45402de`)
+gave E6 its first traces whose processes have several chains: 36 pairs (72 with read bounds) on
+10 idioms came out unsound, and 8 (16) contained deadlocks unconfirmed. The single-path explorer
+had made each chain a rank of its own, to which no message is addressed, so no execution matched
+any of their receives; the check was not at fault. Since then E6 compares such a trace with the
+explorer of several threads (`stretto.explore_threads.program_of_trace`: the trace's chains,
+the critical sections the analysis may reorder, the hard happens-before), against the analysis
+of several threads as the report runs it (`threads.candidates`, `threads.contained_deadlock`).
+A trace outside that explorer's fragment (a probe, a nonblocking call, a collective, a created
+communicator) or whose program does not reproduce its own observed matching is not compared:
+its pairs are rows of kind `out of scope` with the reason. The column `explorer` names the
+explorer of each row. The rows of single-chain traces are computed as before.
+
 The stress baseline with the eager limit forced down is opt-in too: `run_remaining.sh
 stresseager` runs `stress_baseline.py --eager 0` on MBI and on MPI-BugBench's call-ordering and
 correct programs, with the runs, delays and timeout of `stress`, and writes `stress-eager.csv`

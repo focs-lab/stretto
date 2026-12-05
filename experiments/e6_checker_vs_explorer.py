@@ -20,6 +20,18 @@ the comparison looks for is matched, is not taken by a receive posted before its
 erroneous (MPI 4.1 §3.4) and counts for neither (model_executions); the column note says when
 such an execution alone would have changed the row's verdict.
 
+A trace whose processes have several chains (threads, tasks) is no straight-line program of
+ranks: the single-path explorer would make each chain a rank of its own, to which no message is
+addressed (the 36 "unsound" rows of the rerun of 5 Dec 2026). Such a trace is compared with the
+explorer of several threads instead (compare_threads, stretto.explore_threads.program_of_trace:
+its chains, critical sections and hard happens-before), with the analysis of several threads on
+the checker's side, as the report runs it (threads.candidates, threads.contained_deadlock); a
+trace outside that explorer's fragment (a probe, a nonblocking operation, a collective, ...) or
+whose program does not reproduce its own observed matching is not compared, and its pairs are
+rows of kind "out of scope" that name the reason. The column explorer says which explorer
+judged a row. There the completeness test is an upper bound, as in e6_locks.py: a rejected
+alternative counts as incomplete when some execution realises its changed pairs.
+
 With --reads, the checker cuts the rank of a changed receive at a read bound (rule H1',
 docs/firstread.md) instead of right after the receive: `never` (no result is ever read, the
 whole rest of the rank stays) or `random` (a bound drawn per receive between the receive and
@@ -52,7 +64,7 @@ import time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(ROOT, "analysis"))
-from stretto import dsl, explore, report, trace  # noqa: E402
+from stretto import dsl, explore, explore_threads, report, threads, trace  # noqa: E402
 from stretto.feasible import check, without  # noqa: E402
 from stretto.matching import build_graph, candidates_full, match_node, observed_hb  # noqa: E402
 from stretto.deadlock import contained_deadlock  # noqa: E402
@@ -182,9 +194,87 @@ def compare(t, name, args, rows, counts, times):
                    "B": "inf" if B is None else B, "checker": v.feasible, "checker_reason": v.reason,
                    "explorer_prefix": reach_prefix, "explorer_kept_exact": reach_kept_exact, "explorer_exact": reach_exact,
                    "note": exp_err, "t_checker_ms": round((t1 - t0) * 1000, 2), "t_explorer_ms": round((t2 - t1) * 1000, 2), "kind": kind,
-                   "l1_deadlock": t7, "commit": code_commit()}
+                   "l1_deadlock": t7, "explorer": "single-path", "commit": code_commit()}
             if bounds is not None:
                 # does the bound keep records of the changed rank after the receive (rule H1')?
+                row["window"] = bounds.extends(t, a.changed, a.M)
+            rows.append(row)
+
+
+def compare_threads(t, name, args, rows, counts, times, scope):
+    """The alternatives of a trace with several chains against stretto.explore_threads on the
+    trace's program (program_of_trace), at B = 0 and B = inf. Sound: the checker accepts and
+    some execution realises the judged pairs together; incomplete (an upper bound): the checker
+    rejects and some execution realises the changed pairs; a contained deadlock (T7) is
+    confirmed when some execution realises the changed pairs and none that does finishes. A
+    trace the explorer cannot run gives rows of kind "out of scope", and its reason goes to
+    scope."""
+    alts, _ = candidates_full(t)
+    bounds = read_bounds(t, args.reads, random.Random(f"{args.seed}/{name}"))
+    why = ""
+    try:
+        prog, rop, sop = explore_threads.program_of_trace(t)
+        obs = {(rop[rk], sop[sk]) for rk, sk in t.observed.items() if rk in rop and sk in sop}
+        if not explore_threads.exists(prog, None, obs, max_states=args.max_states):
+            why = "the program does not reproduce the observed matching"
+    except ValueError as e:
+        why = str(e)
+    except explore_threads.StateCap:
+        why = "state-space"
+    if why and alts:
+        scope.append(f"{name}: {why}")
+    ev = sum(len(v_) for v_ in t.ranks.values())
+
+    def ex(B, pairs, finished=False):
+        return explore_threads.exists(prog, B, pairs, max_states=args.max_states, finished=finished)
+
+    for a in alts:
+        for B in (0, None):
+            t0 = time.perf_counter()
+            v = check(t, a.M, a.changed, B, "L1", bounds=bounds)
+            t1 = time.perf_counter()
+            reach_prefix = reach_kept = reach_exact = None
+            exp_err, t7 = why, ""
+            if not why:
+                try:
+                    keys = set(judged(t, a.M, v.cut, v.deprived)) | set(a.changed)
+                    if a.kind == "steal" and a.stolen_from is not None:
+                        keys.add(a.stolen_from)
+                    pairs = {(rop[rk], sop[a.M[rk]]) for rk in keys if rk in a.M}
+                    changed = {(rop[rk], sop[a.M[rk]]) for rk in a.changed if rk in a.M}
+                    reach_prefix = ex(B, pairs)
+                    reach_kept = reach_prefix or ex(B, changed)
+                    reach_exact = ex(B, {(rop[rk], sop[sk]) for rk, sk in a.M.items()})
+                    if v.feasible:
+                        rule1 = bounds.rule1(t, a.changed, a.M) if bounds is not None else None
+                        dl = threads.contained_deadlock(t, without(a.M, v.deprived), a.changed, v.cut, v.issued, B, rule1)
+                        if dl:
+                            t7 = "ok" if ex(B, changed) and not ex(B, changed, finished=True) else "UNSOUND"
+                except explore_threads.StateCap:
+                    reach_prefix = reach_kept = reach_exact = None
+                    exp_err, t7 = "state-space", ""
+            t2 = time.perf_counter()
+            times[0] += t1 - t0
+            times[1] += t2 - t1
+            if why:
+                kind = "out of scope"
+            elif reach_prefix is None:
+                kind = "skip"
+            elif v.feasible and not reach_prefix:
+                kind = "UNSOUND"
+            elif not v.feasible and reach_kept:
+                kind = "incomplete"
+            else:
+                kind = "agree"
+            counts[kind] += 1
+            if t7:
+                counts["t7_" + t7] += 1
+            row = {"trace": name, "events": ev, "alt": f"{a.recv}<-{a.send} [{a.kind}]", "B": "inf" if B is None else B,
+                   "checker": v.feasible, "checker_reason": v.reason, "explorer_prefix": reach_prefix,
+                   "explorer_kept_exact": reach_kept, "explorer_exact": reach_exact, "note": exp_err,
+                   "t_checker_ms": round((t1 - t0) * 1000, 2), "t_explorer_ms": round((t2 - t1) * 1000, 2), "kind": kind,
+                   "l1_deadlock": t7, "explorer": "threads", "commit": code_commit()}
+            if bounds is not None:
                 row["window"] = bounds.extends(t, a.changed, a.M)
             rows.append(row)
 
@@ -268,7 +358,7 @@ def compare_probes(t, name, args, rows, counts, times):
                          "B": "inf" if B is None else B, "checker": v.feasible, "checker_reason": v.reason,
                          "explorer_prefix": reach_prefix, "explorer_kept_exact": reach_kept_exact, "explorer_exact": "",
                          "note": exp_err, "t_checker_ms": round((t1 - t0) * 1000, 2), "t_explorer_ms": round((t2 - t1) * 1000, 2),
-                         "kind": kind, "l1_deadlock": "", "commit": code_commit()})
+                         "kind": kind, "l1_deadlock": "", "explorer": "single-path", "commit": code_commit()})
 
 
 def synthetic(args, rows, counts, times) -> int:
@@ -326,7 +416,8 @@ def main() -> int:
     dirs = args.dirs or sorted(glob.glob(os.path.join(ROOT, "traces", "openmpi", "*")) +
                                glob.glob(os.path.join(ROOT, "experiments", "results", "*", "*", "trace")))
     rows: list = []
-    counts = {"agree": 0, "UNSOUND": 0, "incomplete": 0, "skip": 0, "t7_ok": 0, "t7_UNSOUND": 0}
+    counts = {"agree": 0, "UNSOUND": 0, "incomplete": 0, "skip": 0, "out of scope": 0, "t7_ok": 0, "t7_UNSOUND": 0}
+    scope: list = []
     times = [0.0, 0.0]
     skipped = 0
     unloadable = []
@@ -341,13 +432,17 @@ def main() -> int:
         if sum(len(v) for v in t.ranks.values()) > args.max_events:
             skipped += 1
             continue
+        if t.multi:
+            # several chains: the explorer of several threads (compare_threads)
+            compare_threads(t, d.replace(ROOT + "/", ""), args, rows, counts, times, scope)
+            continue
         compare(t, d.replace(ROOT + "/", ""), args, rows, counts, times)
         if args.probes:
             compare_probes(t, d.replace(ROOT + "/", ""), args, rows, counts, times)
     made = synthetic(args, rows, counts, times) if args.synthetic else 0
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     keys = ["trace", "events", "alt", "B", "checker", "checker_reason", "explorer_prefix", "explorer_kept_exact", "explorer_exact",
-            "note", "t_checker_ms", "t_explorer_ms", "kind", "l1_deadlock", "commit"] + (["window"] if args.reads else [])
+            "note", "t_checker_ms", "t_explorer_ms", "kind", "l1_deadlock", "explorer", "commit"] + (["window"] if args.reads else [])
     with open(args.out, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=keys, lineterminator="\n")
         w.writeheader()
@@ -355,6 +450,11 @@ def main() -> int:
     ev = [r["events"] for r in rows]
     if args.reads:
         print(f"read bounds {args.reads}: {sum(1 for r in rows if r.get('window'))} pairs with a window after the changed receive")
+    thr = [r for r in rows if r["explorer"] == "threads"]
+    print(f"several chains: {len(thr)} pairs, {sum(1 for r in thr if r['kind'] == 'UNSOUND')} unsound, "
+          f"{sum(1 for r in thr if r['kind'] == 'out of scope')} out of scope")
+    for x in scope:
+        print("  out of scope: " + x)
     print(f"pairs={len(rows)} agree={counts['agree']} unsound={counts['UNSOUND']} incomplete={counts['incomplete']} "
           f"l1-deadlocks ok={counts['t7_ok']} unsound={counts['t7_UNSOUND']} "
           f"skipped-traces={skipped} synthetic-programs={made} events max={max(ev) if ev else 0} "
