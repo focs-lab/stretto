@@ -791,5 +791,187 @@ class ClusterJob(unittest.TestCase):
             self.assertIn("Open MPI", v)        # stretto.confirm then passes variables as -x NAME=VALUE
 
 
+class ClusterSeries(unittest.TestCase):
+    """The series of 5 Dec 2026 on the cluster: the campaign's subjects at more ranks
+    (experiments/cluster/scaled.py), MUST's tool process beside a job that holds the whole QOS, the
+    traced runs' analyses after the counted runs, and the timed and measured runs of the tracer's
+    cost (experiments/cluster/job.py)."""
+
+    def setUp(self):
+        self.job = module("experiments/cluster/job.py", "cluster_job_series_under_test")
+
+    def _scaled(self, nps, code):
+        import subprocess
+        import sys
+        p = subprocess.run([sys.executable, "-c", "import sys; sys.path[:0] = [%r, %r]; import scaled; scaled.install(); %s"
+                            % (os.path.join(ROOT, "experiments", "protocol"), os.path.join(ROOT, "experiments", "cluster"),
+                               code)], stdout=subprocess.PIPE, universal_newlines=True, check=True,
+                           env=dict(os.environ, STRETTO_SCALED_NPS=nps))
+        return p.stdout.split("\n")[:-1]
+
+    def test_the_scaled_configurations(self):
+        """The configurations are added beside the campaign's, which stay as they are; each keeps
+        its subject's density of rows per rank, NPB MG runs the binary of its class and is judged
+        by that class's norm, and MUST's tool processes follow run.must_layout's rule."""
+        sc = module("experiments/cluster/scaled.py", "scaled_under_test")
+        self.assertEqual([sc.grid3(n) for n in (4, 8, 64, 128, 256)], [[2, 2, 1], [2, 2, 2], [4, 4, 4], [8, 4, 4], [8, 8, 4]])
+        self.assertEqual([sc.grid2(n) for n in (4, 8, 64, 128, 256)], [(2, 2), (2, 4), (8, 8), (8, 16), (16, 16)])
+        self.assertEqual([sc.must_extra(n) for n in (4, 8, 16, 64, 256)], [3, 4, 6, 1, 1])
+        got = self._scaled("8 256", "import subjects; S = subjects.subjects(); "
+                                    "print(sorted(S['npbmg']['configs'])); print(sorted(S['hypre']['configs'])); "
+                                    "print(subjects.program(S['npbmg'], 'B-s256', 'fix')[0].rsplit('/', 1)[1]); "
+                                    "print(subjects.program(S['npbmg'], 'np16', 'bug')[0].rsplit('/', 1)[1]); "
+                                    "print(' '.join(subjects.program(S['hypre'], 's8', 'bug')[1])); "
+                                    "print(' '.join(subjects.program(S['mfem332'], 's8', 'bug')[1])); "
+                                    "print(subjects.program(S['petsc'], 's256', 'bug')[1][:4]); "
+                                    "print(S['superlu3d']['configs']['blk48x64-s256-openmpi']['args'][:6]); "
+                                    "import plan; print(plan.must_procs(256), plan.must_procs(8))")
+        self.assertEqual(got, ["['A-s256', 'A-s8', 'B-s256', 'B-s8', 'np16', 'np32']",
+                               "['np4', 'np8', 's256', 's8']", "mg.B.256", "mg.S.16",
+                               "-solver 8 -pout 0 -P 2 2 2 -n 10 10 10", "16 16 30 7",
+                               "['-m', '272', '-n', '272']", "['-r', '16', '-c', '16', '-d', '1']", "257 11"])
+        # the class's norm: NPB 3.3.1's class A value passes, class S's does not
+        got = self._scaled("64", "import run, scaled, subjects; scaled.install(run); s = subjects.subjects()['npbmg']; "
+                                 "print(run.judge(s, 'fix', 'A-s64', ' L2 Norm is  0.2433365309069E-05', '/')); "
+                                 "print(run.judge(s, 'fix', 'A-s64', ' L2 Norm is  0.5307707005734E-04', '/')); "
+                                 "print(run.judge(s, 'fix', 'np16', ' L2 Norm is  0.5307707005734E-04', '/'))")
+        self.assertEqual(got, ["(True, 'ok')", "(False, 'norm 0.5307707005734E-04')", "(True, 'ok')"])
+
+    def test_must_overloads_only_where_asked(self):
+        """At 256 ranks on 4 nodes of 64 threads (the QOS) MUST's one tool process may take a
+        node's 65th slot, and only MUST's, and only in a job submitted so; the protocol's processes
+        then allow Open MPI to overload a thread."""
+        import subprocess
+        import sys
+        job = {"nodes": ["n1", "n2", "n3", "n4"], "ppn": 64}
+        with self.assertRaises(SystemExit):
+            self.job.protocol_map(job, 257)
+        self.assertEqual(self.job.protocol_map(job, 257, overload=True), "ppr:65:node")
+        with self.assertRaises(SystemExit):
+            self.job.protocol_map(job, 261, overload=True)
+        probe = "e = run.launcher_env('openmpi'); print(e['OMPI_MCA_hwloc_base_binding_policy'], e.get('OMPI_MCA_rmaps_base_oversubscribe'))"
+        env = dict(os.environ, STRETTO_MPIRUN="/x/mpirun", STRETTO_PROTOCOL_MAP="ppr:65:node")
+        for extra, want in (({}, ["hwthread", "None"]), ({"STRETTO_PROTOCOL_OVERLOAD": "1"}, ["hwthread:overload-allowed", "1"])):
+            p = subprocess.run([sys.executable, "-c", self.job.PATCH % "run.py" + probe], stdout=subprocess.PIPE,
+                               universal_newlines=True, env=dict(env, **extra))
+            self.assertEqual(p.stdout.split(), want)
+
+    def test_the_timed_sections(self):
+        """--timed sums the seconds of every timed section a program reports."""
+        hypre = ("Setup phase times:\n  wall clock time = 0.250000 seconds\n  cpu clock time  = 0.24 seconds\n"
+                 "Solve phase times:\n  wall clock time = 1.500000 seconds\n")
+        self.assertEqual(self.job.timed(r"wall clock time *= *([0-9.eE+-]+) *seconds", hypre), (1.75, 2))
+        self.assertEqual(self.job.timed(r"Time in seconds *= *([0-9.eE+-]+)", " Time in seconds =     12.34\n"), (12.34, 1))
+        self.assertEqual(self.job.timed(r"Time in seconds *= *([0-9.eE+-]+)", "no timer"), ("", 0))
+        self.assertEqual(self.job.timed("", "anything"), ("", 0))
+
+    def test_traced_runs_measured_not_kept(self):
+        """--keep-traces -1 keeps no trace: each traced run's is measured on its nodes (bytes and
+        records), then removed; the runs interleave by --first, and the program's timed sections
+        are read."""
+        import argparse
+        import csv
+        import json
+        import tempfile
+        if not os.path.isfile(self.job.TRACER.format(mpi="openmpi")):
+            self.skipTest("no tracer build")
+        with tempfile.TemporaryDirectory() as d:
+            fake = os.path.join(d, "mpirun")
+            with open(fake, "w") as fh:
+                # node-wide steps (measure, remove) run their command on the one node; the program
+                # writes two ranks' traces and reports a timed section
+                fh.write('#!/bin/sh\n'
+                         'case "$*" in *"--map-by node"*) shift 4; [ "$1" = --bind-to ] && shift 2; exec "$@";; esac\n'
+                         'dir=$(printf "%s\\n" "$@" | sed -n "s/^STRETTO_TRACE_DIR=//p")\n'
+                         '[ -n "$dir" ] && mkdir -p "$dir" && printf "a\\nb\\n" > "$dir/rank-0.jsonl" && printf "c\\n" > "$dir/rank-1.jsonl"\n'
+                         'echo " Time in seconds =  2.5"\n')
+            os.chmod(fake, 0o755)
+            out = os.path.join(d, "out")
+            os.makedirs(out)
+            with open(os.path.join(out, "job.json"), "w") as fh:
+                json.dump({"mpirun": fake, "launcher": "mpirun", "pmi": "", "node_exec": "", "hostfile": "", "net": "",
+                           "mpich_prefix": "", "ppn": 2, "tmp": os.path.join(d, "tmp"), "local": os.path.join(d, "local"),
+                           "nodes": ["n1"], "job": "1", "scheduler": "none", "commit": "c"}, fh)
+            saved = dict(os.environ)
+            try:
+                for i in (1, 2):
+                    for tool in ("plain", "traced"):
+                        self.job.run(argparse.Namespace(
+                            out=out, name="app-np2", tool=tool, np=2, mpi="openmpi", runs=1, first=i, timeout=30, map="block",
+                            bind="core", cwd=d, keep_traces=-1, env=[], ok="", timed=r"Time in seconds *= *([0-9.]+)",
+                            cmd=["/bin/true"]))
+            finally:
+                os.environ.clear()
+                os.environ.update(saved)
+            with open(os.path.join(out, "app-np2", "runs.csv")) as fh:
+                runs = list(csv.DictReader(fh))
+            self.assertEqual([(r["tool"], r["run"], r["timed_s"], r["trace_bytes"], r["trace_records"]) for r in runs],
+                             [("plain", "1", "2.5", "", ""), ("traced", "1", "2.5", "6", "3"),
+                              ("plain", "2", "2.5", "", ""), ("traced", "2", "2.5", "6", "3")])
+            self.assertEqual(os.listdir(os.path.join(d, "local", "stretto-1", "app-np2")), [])
+            self.assertFalse(os.path.exists(os.path.join(out, "app-np2", "traced", "run01", "trace")))
+
+    def test_deferred_analyses_complete_the_rows(self):
+        """A traced run of the protocol with --defer-analysis leaves its row aside; the analyses step
+        adds the complete rows to the table in the order of version and run, and only those."""
+        import argparse
+        import csv
+        import json
+        import tempfile
+        saved = dict(os.environ)
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "job.json"), "w") as fh:
+                json.dump({"mpirun": "/bin/false", "launcher": "mpirun", "pmi": "", "node_exec": "", "hostfile": "",
+                           "net": "", "mpich_prefix": "", "ppn": 2, "tmp": os.path.join(d, "tmp"), "nodes": ["n1", "n2"],
+                           "job": "7", "scheduler": "slurm", "commit": "c"}, fh)
+
+            def fake_run(job, dd, args, row):
+                a = dict(zip(args[::2], args[1::2]))
+                os.makedirs(os.path.dirname(row), exist_ok=True)
+                with open(row, "w") as fh:
+                    json.dump({"subject": "hypre", "config": "np4", "np": 4, "mpi": "mpich", "version": a["--version"],
+                               "label": "", "tool": "stretto", "setting": "traced", "run": int(a["--run"]),
+                               "result": "FINISHED", "seconds": 1, "says": "ok", "symptom": False, "reported": False,
+                               "failure": "", "detail": json.dumps({"analysis": "deferred", "archive": "x"})}, fh)
+                return argparse.Namespace(returncode=0)
+            real = self.job.protocol_run
+            self.job.protocol_run = fake_run
+            try:
+                for v, i in (("fix", 1), ("bug", 2), ("bug", 1)):
+                    self.job.protocol(argparse.Namespace(out=d, cmd=[
+                        "--subject", "hypre", "--config", "np4", "--version", v, "--tool", "stretto", "--setting", "traced",
+                        "--run", str(i), "--timeout", "30", "--defer-analysis"]))
+            finally:
+                self.job.protocol_run = real
+                os.environ.clear()
+                os.environ.update(saved)
+            p = os.path.join(d, "protocol")
+            todo = self.job.deferred_rows(p, "hypre", "np4")
+            rs = []
+            for x, _ in todo:
+                with open(x) as fh:
+                    rs.append(json.load(fh))
+            self.assertEqual(["%s%d" % (r["version"], r["run"]) for r in rs], ["bug1", "bug2", "fix1"])
+            self.assertFalse(os.path.exists(os.path.join(p, "results", "hypre", "stretto-traced.csv")))
+            # two of the three analysed (the third ran out of the job's time): only their rows go in
+            for (x, y), r in list(zip(todo, rs))[:2]:
+                r.update(reported=True, outcome="predicted")
+                with open(y, "w") as fh:
+                    json.dump(r, fh)
+            real = self.job.subprocess.run
+            self.job.subprocess.run = lambda *a, **k: argparse.Namespace(returncode=0)
+            try:
+                rc = self.job.protocol_analyses(argparse.Namespace(out=d, subject="hypre", config="np4", per_node=1, weight=1))
+            finally:
+                self.job.subprocess.run = real
+                os.environ.clear()
+                os.environ.update(saved)
+            self.assertEqual(rc, 1)
+            with open(os.path.join(p, "results", "hypre", "stretto-traced.csv")) as fh:
+                got = [(r["version"], r["run"], r["outcome"]) for r in csv.DictReader(fh)]
+            self.assertEqual(got, [("bug", "1", "predicted"), ("bug", "2", "predicted")])
+            self.assertEqual(len(self.job.deferred_rows(p, "hypre", "np4")), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

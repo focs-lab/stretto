@@ -37,7 +37,12 @@
 #            tool setting, RULE.md Section 2.1), subjects (the campaign's subjects of SUBJECTS
 #            through experiments/protocol/run.py and replays.py at the calibrated T; their builds
 #            must exist), scaleruns, scaleanalyse, scalereplays (the scale series of APP,
-#            experiments/cluster/scale.sh)
+#            experiments/cluster/scale.sh), osubuild, osuruns, ovbuild, ovruns (the tracer's cost,
+#            experiments/cluster/overhead.sh), scaledbuild (what the configurations of
+#            experiments/cluster/scaled.py need: STRETTO_SCALED)
+#   DEFER    1: the subjects step leaves every traced run's analysis for later (run.py
+#            --defer-analysis) and runs them all, in parallel on every node of the job, before the
+#            replays (job.py protocol-analyses; ANALYSIS_WEIGHT tasks' memory each, default 1)
 #   SUBJECTS "subject:config ..." for the buildsubjects, calibrate and subjects steps (default
 #            "npbmg:np16 hypre:np8")
 #   TOOLS    the protocol's tool settings, tool:setting (default "plain:- delays:D50 stretto:traced",
@@ -188,18 +193,48 @@ step_subjects() {
                     # NINJA's no-noise check: its own count (RULE.md 2.4)
                     [ "$ts" = ninja:nonoise ] && [ "$i" -gt "${NONOISE_RUNS:-10}" ] && continue
                     "${J[@]}" protocol --out "$OUT" -- --subject "$s" --config "$c" --version $v --tool "${ts%%:*}" \
-                        --setting "${ts#*:}" --run "$i" ${TIMEOUT:+--timeout "$TIMEOUT"}
+                        --setting "${ts#*:}" --run "$i" ${TIMEOUT:+--timeout "$TIMEOUT"} \
+                        $( [ "${DEFER:-0}" = 1 ] && [ "$ts" = stretto:traced ] && echo --defer-analysis)
                 done
             done
         done
         case " $TOOLS " in
-            *" stretto:traced "*) "${J[@]}" protocol-replays --out "$OUT" --subject "$s" --config "$c" --max "$REPLAYS" \
-                                      ${TIMEOUT:+--timeout "$TIMEOUT"};;
+            *" stretto:traced "*)
+                # deferred analyses (DEFER=1): every traced run's, in parallel on the job's nodes,
+                # before the replays need their alternatives
+                if [ "${DEFER:-0}" = 1 ]; then
+                    "${J[@]}" protocol-analyses --out "$OUT" --subject "$s" --config "$c" --weight "${ANALYSIS_WEIGHT:-1}" \
+                        || echo "job.sh: some analyses of $s $c did not complete"
+                fi
+                "${J[@]}" protocol-replays --out "$OUT" --subject "$s" --config "$c" --max "$REPLAYS" \
+                    ${TIMEOUT:+--timeout "$TIMEOUT"};;
         esac
     done
 }
+step_scaledbuild() {
+    # what experiments/cluster/scaled.py's configurations of the subjects in SUBJECTS need beyond
+    # the campaign's builds: NPB MG 2.4.1 and 3.3.1 at its classes and counts; SuperLU_DIST's
+    # larger matrix, by the campaign's generator, its sha256 checked
+    local apps cls m k sha f
+    apps="$(mkdir -p third_party/apps && cd third_party/apps && pwd -P)"
+    eval "$("$PYTHON" experiments/cluster/scaled.py --build)"
+    case " $SUBJECTS " in *" npbmg:"*)
+        for cls in $MG_CLASSES; do
+            NPB_MG_DIR="$apps/npb-mg" MPICH_BIN="$MPICH_PREFIX/bin" CLASS="$cls" NPS="$SCALED_NPS" \
+                experiments/npbmg/run.sh fetch build || return 1
+        done;;
+    esac
+    case " $SUBJECTS " in *" superlu3d:"*)
+        read -r f m k sha <<< "$SLU_MATRIX"
+        mkdir -p "$apps/superlu3d/mats"
+        [ -f "$apps/superlu3d/mats/$f.mtx" ] || "$PYTHON" -I experiments/superlu3d/blkdiag.py "$m" "$k" "$apps/superlu3d/mats/$f.mtx"
+        echo "$sha  $apps/superlu3d/mats/$f.mtx" | sha256sum -c - || return 1;;
+    esac
+}
 # the scale series' steps (scaleruns, scaleanalyse, scalereplays) and their parameters
 source "$R/experiments/cluster/scale.sh"
+# the tracer's cost: OSU micro-benchmarks (osubuild, osuruns) and the applications (ovbuild, ovruns)
+source "$R/experiments/cluster/overhead.sh"
 for s in ${STEPS:-setup bimpl idioms}; do
     echo "== $s ($(date -u +%FT%TZ))"
     "step_$s"

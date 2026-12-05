@@ -44,8 +44,21 @@
 #              stretto:traced among TOOLS
 #   MUST_PREFIX  MUST's native installs (default $HOME/opt/must-1.11.2, experiments/cluster/must.sh)
 #   PIN        1 (default): from the pinned worktree; 0: from the checkout itself
+#   PIN_COMMIT the commit to pin (default HEAD): series submitted in turns name one commit, though
+#              collect.sh adds result commits between the turns
 #   DRY        1: print the sbatch commands, submit nothing and make no worktree (no --test-only
 #              checks either)
+#   SCALED     1: series S4 of 5 Dec 2026, the subjects whose inputs grow with the ranks at more
+#              ranks (experiments/cluster/scaled.py's configurations, a declared addition beside
+#              the campaign's): SUBJECTS "hypre hypre3 petsc npbmg superlu3d stempy mfem332", every
+#              tool (TOOLS "plain:- delays:D50 stretto:traced ninja:random ninja:nonoise
+#              must:1.11.2"; NINJA's appendix rows left out), JOB_NODES 4, the jobs in the order of
+#              their process count; each job's traced runs analysed after its counted runs, in
+#              parallel on its nodes (job.sh DEFER), then the replays. SCALED_NPS (default "64 128
+#              256") the counts: submitted one count at a time, the user's 32 submitted jobs
+#              allow it. A MUST run at 256 ranks has one tool process more than the QOS's 256
+#              threads: it overloads one thread of each node (job.py protocol_map, MUST_OVERLOAD)
+#   QOS_CPUS   the user's QOS, CPUs over every running job (default 256): no job asks for more
 #   EMULATE    1: the same chain on the two-node emulation (experiments/cluster/emulate/): small
 #              jobs, hypre and hypre3 at 4 ranks and SuperLU_DIST's blk12x6 under MPICH (3 ranks
 #              on 2 nodes, 2 + 1), 2 runs per tool and version, 3 calibration runs, 4 replays, the
@@ -54,29 +67,36 @@
 set -euo pipefail
 R="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$R"
 EMU="${EMULATE:-0}"
+SCALED="${SCALED:-0}"
+QOS_CPUS="${QOS_CPUS:-256}"
+if [ "$SCALED" = 1 ]; then
+    export STRETTO_SCALED=1 STRETTO_SCALED_NPS="${SCALED_NPS:-64 128 256}" DEFER=1
+    SUBJECTS="${SUBJECTS:-hypre hypre3 petsc npbmg superlu3d stempy mfem332}"
+    CONFIGS="${CONFIGS:-(^|-)s[0-9]+(-|\$)}"
+    JOB_NODES="${JOB_NODES:-4}"
+    TOOLS="${TOOLS:-plain:- delays:D50 stretto:traced ninja:random ninja:nonoise must:1.11.2}"
+fi
 SUBJECTS="${SUBJECTS:-npbmg hypre hypre3 stempy mfem332 lammps cabana superlu3d}"
 CONFIGS="${CONFIGS:-.}"
 JOB_NODES="${JOB_NODES:-2}"; MAXN=4
 export RUNS="${RUNS:-40}" REPLAYS=0 CAL_RUNS=10
 TOOLS="${TOOLS:-}"
 export MUST_PREFIX="${MUST_PREFIX:-$HOME/opt/must-1.11.2}"
-needs_tools=0; case " $TOOLS " in *" ninja:"*|*" must:"*) needs_tools=1;; esac
-with_must=0; case " $TOOLS " in *" must:"*) with_must=1;; esac
-with_traced=1; [ -z "$TOOLS" ] || case " $TOOLS " in *" stretto:traced "*) ;; *) with_traced=0;; esac
-P=stretto-p CN=stretto-collect; [ -n "$TOOLS" ] && P=stretto-pt CN=stretto-pt-collect
 export MACHINE=soc-cluster RUNTIME=native LAUNCHER=mpirun
 # every job names the commit of the code it runs (experiments/provenance.py in its tree), not one
 # handed down from here
 unset STRETTO_COMMIT
 PIN="${PIN:-1}"
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "submit-protocol.sh: the checkout has changes; commit or stash them" >&2; exit 1; }
-[ "$EMU" = 1 ] || [ "$(git rev-parse --abbrev-ref HEAD)" = cluster-runs ] \
+[ "$EMU" = 1 ] || [ "${DRY:-0}" = 1 ] || [ "$(git rev-parse --abbrev-ref HEAD)" = cluster-runs ] \
     || { echo "submit-protocol.sh: check out the branch cluster-runs first (collect.sh pushes there)" >&2; exit 1; }
 [ "$JOB_NODES" -ge 2 ] && [ "$JOB_NODES" -le "$MAXN" ] || { echo "submit-protocol.sh: JOB_NODES is 2 to $MAXN" >&2; exit 1; }
 # the jobs' shapes; every one is checked with sbatch --test-only before anything is submitted
 O_TOOLS=(-p normal -C xcni -N 1 --ntasks-per-node 4 -c 8 --mem 32G -t 01:00:00)     # modules.sh runs a 3-rank check
 O_BUILD=(-p long -C xcni -N 1 --ntasks-per-node 1 -c 16 --mem 64G -t 08:00:00)   # deal.II's two versions
 O_RUN=(-p long -C xcni --mem-per-cpu 4G)                                             # nodes, ranks and time per job
+# at 256 ranks on 4 nodes, 4 GB a thread would be a whole xcni node's memory: 3 GB
+[ "$SCALED" = 1 ] && O_RUN=(-p long -C xcni --mem-per-cpu 3G)
 O_COLLECT=(-p normal -N 1 -n 1 -c 1 --mem 4G -t 00:30:00)
 O_TOOLBUILD=(-p long -C xcni -N 1 --ntasks-per-node 1 -c 16 --mem 64G -t 08:00:00)   # MUST twice, from source
 if [ "$EMU" = 1 ]; then
@@ -91,19 +111,38 @@ if [ "$EMU" = 1 ]; then
     # each node has 8 CPUs and no memory configured: no --mem, and 4 make jobs per build, so that
     # the two nodes' builds together run at most 8
     export MAKE_JOBS=4 JOBS=4
-    O_TOOLS=(-p normal -C xcni -N 1 --ntasks-per-node 4 -c 2 -t 00:30:00)
-    O_BUILD=(-p long -C xcni -N 1 --ntasks-per-node 1 -c 8 -t 02:00:00)
+    # (a node of the emulation has 8 CPUs by default, or what run.sh's NCPUS gave it)
+    ncpu=$(sinfo -h -o %c 2> /dev/null | sort -n | head -1); ncpu=${ncpu:-8}
+    O_TOOLS=(-p normal -C xcni -N 1 --ntasks-per-node 4 -c $(( ncpu / 4 )) -t 00:30:00)
+    O_BUILD=(-p long -C xcni -N 1 --ntasks-per-node 1 -c "$ncpu" -t 02:00:00)
     O_RUN=(-p long -C xcni)
     O_COLLECT=(-p normal -N 1 -n 1 -t 00:10:00)
-    O_TOOLBUILD=(-p long -C xcni -N 1 --ntasks-per-node 1 -c 8 -t 04:00:00)
+    O_TOOLBUILD=(-p long -C xcni -N 1 --ntasks-per-node 1 -c "$ncpu" -t 04:00:00)
     export MUST_PREFIX="${EMU_MUST_PREFIX:-$R/build/cluster-emulate/must-1.11.2}"
+    if [ "$SCALED" = 1 ]; then
+        # the scaled rules at small counts, on the emulation's two nodes
+        export STRETTO_SCALED_NPS="${SCALED_NPS:-4}"
+        SUBJECTS="${EMU_SUBJECTS:-hypre npbmg}"; CONFIGS="${EMU_CONFIGS:-^(s[0-9]+|A-s[0-9]+)$}"
+        TOOLS="${EMU_TOOLS:-plain:- delays:D50 stretto:traced}"; QOS_CPUS="${QOS_CPUS_EMU:-8}"
+    fi
 fi
+
+# (after the emulation's settings, which change TOOLS)
+needs_tools=0; case " $TOOLS " in *" ninja:"*|*" must:"*) needs_tools=1;; esac
+with_must=0; case " $TOOLS " in *" must:"*) with_must=1;; esac
+with_traced=1; [ -z "$TOOLS" ] || case " $TOOLS " in *" stretto:traced "*) ;; *) with_traced=0;; esac
+P=stretto-p CN=stretto-collect; [ -n "$TOOLS" ] && P=stretto-pt CN=stretto-pt-collect
+[ "$SCALED" = 1 ] && P=stretto-ps CN=stretto-ps-collect
 
 # the jobs: one per subject, process count and library; "subject np mpi nconfigs config,..." and
 # whether every program, input and reference of the subject is built
 groups=$(python3 - "$CONFIGS" $SUBJECTS <<'PY'
 import os, re, sys
 sys.path.insert(0, "experiments/protocol")
+sys.path.insert(0, "experiments/cluster")
+if os.environ.get("STRETTO_SCALED"):
+    import scaled
+    scaled.install()
 import subjects
 S = subjects.subjects()
 want, names = sys.argv[1], sys.argv[2:]
@@ -114,18 +153,24 @@ for name in names:
     for config, c in s["configs"].items():
         if not re.search(want, config):
             continue
-        by.setdefault((c["np"], c["mpi"]), []).append(config)
+        # one job per count and library; in the scaled series one per configuration (NPB MG's two
+        # classes at one count would otherwise share a job of twice the time)
+        by.setdefault((c["np"], c["mpi"]) + ((config,) if os.environ.get("STRETTO_SCALED") else ()), []).append(config)
         for version in ("bug", "fix"):
             exe, _ = subjects.program(s, config, version)
             built = built and os.access(exe, os.X_OK)
     # inputs a run copies or a judge reads (Quantum ESPRESSO's run directory and reference table)
     need = [s["base"]] if s.get("base") else []
+    # the scaled configurations' inputs (SuperLU_DIST's generated matrix)
+    need += [x for config, c in s["configs"].items() if re.search(want, config) and c.get("scaled")
+             for x in c.get("args") or [] if x.startswith("/")]
     if isinstance(s.get("judge"), tuple):
         need += [x for x in s["judge"][1] if isinstance(x, str) and x.startswith("/")]
     built = built and all(os.path.exists(x) for x in need)
-    mpis = set(m for _, m in by)
+    mpis = set(k[1] for k in by)
     import plan
-    for (np, mpi), configs in sorted(by.items()):
+    for key, configs in sorted(by.items()):
+        np, mpi = key[:2]
         # the processes of a MUST run (MUST's tool processes beside the ranks, plan.must_procs)
         print(name, np, mpi, len(configs), ",".join(configs), int(built), int(len(mpis) > 1), plan.must_procs(np))
 PY
@@ -141,6 +186,16 @@ shape() {   # shape <np>: "nodes ranks-per-node", nodes x ranks = np where some 
     n=$(( np < MAXN ? np : MAXN )); echo "$n $(( (np + n - 1) / n ))"
 }
 hours_of() {   # hours_of <subject> <np>: the time limit of one configuration's chain (estimates, docs/cluster.md)
+    if [ "$SCALED" = 1 ]; then
+        # every tool at 64 to 256 ranks (estimates; docs/cluster.md, "The audit's series"): about
+        # 600 launches, MUST's centralised layout and D50 the longest; NPB MG's analyses at the
+        # campaign's 3 600 s budget each, run in parallel; at most partition long's 3 days
+        case "$1:$2" in
+            npbmg:64) echo 30;; npbmg:128) echo 48;; npbmg:*) echo 72;;
+            *:64) echo 24;; *:128) echo 36;; *) echo 60;;
+        esac
+        return
+    fi
     case "$1:$2" in
         npbmg:32) echo 12;;          # each traced run's analysis takes minutes at 32 ranks
         npbmg:*|dealii:*|dealii8929:*|petsc:*) echo 6;;
@@ -165,7 +220,7 @@ limit() {   # limit <hours>: Slurm's D-HH:MM:SS, at most partition long's 3 days
 }
 
 # the code the jobs run: a worktree pinned at HEAD (light: a checkout of the repository's files)
-sha=$(git rev-parse HEAD); W="$R"
+sha=$(git rev-parse "${PIN_COMMIT:-HEAD}^{commit}"); W="$R"
 if [ "$PIN" = 1 ]; then
     W="$R/build/cluster/src/${sha:0:12}"
     if [ "${DRY:-0}" != 1 ]; then
@@ -199,15 +254,26 @@ while read -r s np mpi n configs built per_mpi procs; do
     read -r nodes ppn <<< "$(shape "$np")"
     # MUST's tool processes need slots beside the ranks: as many per node as the block mapping
     # gives them (job.py protocol_map at plan.must_procs)
-    [ "$with_must" = 1 ] && ppn=$(( ppn > (procs + nodes - 1) / nodes ? ppn : (procs + nodes - 1) / nodes ))
+    must_ppn=$(( ppn > (procs + nodes - 1) / nodes ? ppn : (procs + nodes - 1) / nodes ))
+    over=0
+    if [ "$with_must" = 1 ]; then
+        # MUST's tool processes beside the ranks, unless the job would then exceed the QOS, which
+        # would hold it pending for ever: its MUST runs overload a thread instead (MUST_OVERLOAD)
+        if [ $(( nodes * must_ppn )) -le "$QOS_CPUS" ]; then ppn=$must_ppn; elif [ "$must_ppn" -gt "$ppn" ]; then over=1; fi
+    fi
+    [ $(( nodes * ppn )) -le "$QOS_CPUS" ] \
+        || { echo "submit-protocol.sh: $s at $np ranks needs $((nodes * ppn)) CPUs, more than the QOS's $QOS_CPUS" >&2; exit 1; }
     name="$P-$s-np$np"; [ "$per_mpi" = 1 ] && name="$name-$mpi"
+    [ "$SCALED" = 1 ] && name="$P-$s-$configs"
     h=$(hours_of "$s" "$np")
     [ "$with_traced" = 1 ] && h=$(( h + $(traced_hours "$s" "$np") ))
     # NINJA's and MUST's columns: on the experiment machine they took 0.2 to 3.6 h per configuration
     # (HYPRE 2.10.1 at 8 ranks the longest, its 1.2 s noise included); the nodes add a launch to each
-    [ "$needs_tools" = 1 ] && h=$(( h + 2 )) && [ "$s" = hypre ] && h=$(( h + 2 ))
-    plan+=("$name $nodes $ppn $(limit $(( n * h ))) $built $s $np $mpi $configs")
+    [ "$needs_tools" = 1 ] && [ "$SCALED" != 1 ] && h=$(( h + 2 )) && [ "$s" = hypre ] && h=$(( h + 2 ))
+    plan+=("$name $nodes $ppn $(limit $(( n * h ))) $built $s $np $mpi $over $configs")
 done <<< "$groups"
+# the smaller counts first: their jobs are submitted, and so start, before the larger ones
+mapfile -t plan < <(printf '%s\n' "${plan[@]}" | sort -s -n -k7,7)
 
 check() {   # check <script> <sbatch options...>: whether the cluster would take a job of this shape
     local script=$1; shift
@@ -252,17 +318,28 @@ fi
 declare -A built_by=()
 total=0
 for p in "${plan[@]}"; do
-    read -r name nodes ppn t built s np mpi configs <<< "$p"
+    read -r name nodes ppn t built s np mpi over configs <<< "$p"
     dep="$after"
     if [ "$built" = 0 ]; then
         if [ -z "${built_by[$s]:-}" ]; then
-            built_by[$s]=$(sub "$P-build-$s" STEPS="setup buildsubjects" SUBJECTS="$s:-" -- "${O_BUILD[@]}")
+            bsteps="setup buildsubjects"; [ "$SCALED" = 1 ] && bsteps="$bsteps scaledbuild"
+            built_by[$s]=$(sub "$P-build-$s" STEPS="$bsteps" SUBJECTS="$s:-" STRETTO_SCALED="${STRETTO_SCALED:-}" \
+                           STRETTO_SCALED_NPS="${STRETTO_SCALED_NPS:-}" -- "${O_BUILD[@]}")
             ids+=("${built_by[$s]}"); echo "build      ${built_by[$s]} $s"
         fi
         dep="$dep:${built_by[$s]}"
     fi
     pairs=$(echo "$configs" | tr ',' '\n' | sed "s/^/$s:/" | tr '\n' ' ')
-    if [ -n "$TOOLS" ]; then
+    if [ "$SCALED" = 1 ]; then
+        # NPB MG's analyses take the most memory, about as its trace grows (13 GB at 256 ranks, class
+        # A, at 7069be4; class B's trace is about 5 times A's): N / 8 tasks' memory each, at least 5, so
+        # that 2 run at once on a node of N / 4 tasks of 3 GB
+        w=1; [ "$s" = npbmg ] && w=$(( np / 8 > 5 ? np / 8 : 5 ))
+        j=$(sub "$name" STEPS="setup prereq calibrate subjects" SUBJECTS="${pairs% }" TOOLS="$TOOLS" MUST_PREFIX="$MUST_PREFIX" \
+            STRETTO_SCALED=1 STRETTO_SCALED_NPS="$STRETTO_SCALED_NPS" DEFER=1 ANALYSIS_WEIGHT=$w \
+            STRETTO_MUST_OVERLOAD=$( [ "$over" = 1 ] && echo 1) \
+            -- "${O_RUN[@]}" -N "$nodes" --ntasks-per-node "$ppn" -t "$t" ${dep:+--dependency=afterok"$dep"})
+    elif [ -n "$TOOLS" ]; then
         tl="$TOOLS"; [ "$s" = hypre ] && case " $TOOLS " in *" ninja:random "*) tl="$tl ninja:random-1.2s";; esac
         j=$(sub "$name" STEPS="setup prereq calibrate subjects" SUBJECTS="${pairs% }" TOOLS="$tl" MUST_PREFIX="$MUST_PREFIX" \
             -- "${O_RUN[@]}" -N "$nodes" --ntasks-per-node "$ppn" -t "$t" ${dep:+--dependency=afterok"$dep"})
@@ -271,7 +348,8 @@ for p in "${plan[@]}"; do
             -- "${O_RUN[@]}" -N "$nodes" --ntasks-per-node "$ppn" -t "$t" ${dep:+--dependency=afterok"$dep"})
     fi
     ids+=("$j"); total=$((total + nodes * ppn))
-    printf '%-10s %s %dx%d, %s: %s\n' "$j" "$name" "$nodes" "$ppn" "$t" "${pairs% }"
+    printf '%-10s %s %dx%d, %s: %s%s\n' "$j" "$name" "$nodes" "$ppn" "$t" "${pairs% }" \
+        "$( [ "$over" = 1 ] && echo " (MUST overloads a thread a node)")"
 done
 echo "ranks      $total over ${#plan[@]} jobs (at most 16 run at once)"
 deps=$(IFS=:; echo "${ids[*]}")
