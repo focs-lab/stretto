@@ -366,6 +366,26 @@ with the hunt notes, outside this repository.
   barrier (the sound direction). Open.
 - The single-path explorer took over 13 minutes on 1 500-record Zoltan traces and over 10 on some
   4-rank AMReX traces (1 Dec); those scans ran with `--no-sp`. Open.
+- The tracer and the analysis were costly on large runs (systems audit, 5 Dec): a `malloc`, the
+  global lock and an `fflush` (`write(2)`) per record, and an analysis in one Python process whose
+  loader held every line as its own JSON dictionary (about 1.45 kB a line). Fixed, a declared
+  addition ([experiments/perf](../experiments/perf/README.md)): the tracer copies its records into
+  a shared mapping of the file (13e09a6), which still keeps every record of a run killed by any
+  signal; `--workers N` judges the alternatives, probes, completion orders and contained
+  deadlocks in N forked processes with the same report (2a8858a); the loader parses a rank's
+  lines with one `json.loads` and folds each rank at once (303b3d9). On a-p13 (OSU, 8-byte
+  ping-pong) a call costs 1.21 us instead of 1.86 at 2 processes and 1.98 instead of 2.83 at 4;
+  the rest is building the record (not profiled). Neither tracer slows NPB's kernels at 2 and 4
+  processes outside the host's noise; E4's 5-7x of small kernels was NPB's timer, which prints
+  hundredths of a second. The loader's peak halves (LU A at 16: 4.4 to 2.0 GB; LU A at 64's whole
+  analysis 23.1 to 11.7 GB). Four workers take NPB MG 2.4.1 at 64 from 84 to 46 s (eight no
+  better), AMG at 64 from 1 120 to 940 s at 2.5 times the memory, and nothing off LU, which has
+  no wildcard. Reports unchanged: `report_diff.py` against 45402de on the 603 corpus, idiom
+  and golden traces, 1 809 comparisons with one worker and 1 809 with four, and 600 on synthetic
+  traces, none differing. Open:
+  the rest of a record's cost, the serial part of the analysis (candidate
+  enumeration, the observed run's graphs and clocks; all of NPB LU's, which has no wildcard), and
+  the loaded trace's objects (a columnar layout was not tried).
 
 ## Multithreaded benchmarks (L1, and L1+L since 30 Oct)
 

@@ -986,6 +986,15 @@ lanes loading the host), MG's bug trace took 36, 176 and 958 s before and 4.3, 1
 after at 16, 32 and 64 processes; peak memory 310 MB before and 667 MB after at 64, the vector
 clocks of the observed run at each threshold at which some graph is checked.
 
+The changes of 5 Dec 2026 (the alternatives judged by `--workers N` forked processes,
+`report._pool_map`; a rank's lines parsed by one `json.loads` and folded at once,
+`trace._parse_all`) were compared with 45402de on a-p13 (CPUs 16-19,56-59, in
+stretto-exp:24.04, `STRETTO_COMMIT` fixed for both), every mode, on the 603 corpus, idiom and
+golden traces of the gate of 3 Dec: 1 809 comparisons with one worker and 1 809 with four
+(`STRETTO_WORKERS=4`), none differing; the scaling traces' text reports are compared in
+`experiments/perf` (README.md). A worker count is always given explicitly: the analysis shares
+its machine.
+
 ## Shared-host protocol on the development host
 
 Jobs that may exceed 20 GiB or use 8 sustained cores run one at a time through
