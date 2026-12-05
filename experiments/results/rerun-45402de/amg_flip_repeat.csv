@@ -1,0 +1,11 @@
+finding,cls,pin,site,pins,replay,matched,run_valid,violation,control,control_matched,control_valid,control_violation,commit
+"iprobe(0, 35501) src=ANY tag=2000 could return true with send(7, 1031)->0 tag=2000 48B instead of false",probe-flip,STRETTO_PIN_FLIP=0:2477:7@0:2000:9fa96:53,amg+0x9fa96,959,FINISHED,True,True,,FINISHED,True,True,,a42d3a5
+"iprobe(0, 35501) src=ANY tag=2000 could return true with send(7, 1031)->0 tag=2000 48B instead of false",probe-flip,STRETTO_PIN_FLIP=0:2477:7@0:2000:9fa96:53,amg+0x9fa96,959,FINISHED,True,True,,FINISHED,True,True,,a42d3a5
+"iprobe(0, 35501) src=ANY tag=2000 could return true with send(7, 1031)->0 tag=2000 48B instead of false",probe-flip,STRETTO_PIN_FLIP=0:2477:7@0:2000:9fa96:53,amg+0x9fa96,959,FINISHED,True,True,,FINISHED,True,True,,a42d3a5
+"iprobe(0, 35501) src=ANY tag=2000 could return true with send(7, 1031)->0 tag=2000 48B instead of false",probe-flip,STRETTO_PIN_FLIP=0:2477:7@0:2000:9fa96:53,amg+0x9fa96,959,FINISHED,True,True,,FINISHED,True,True,,a42d3a5
+"iprobe(0, 35501) src=ANY tag=2000 could return true with send(7, 1031)->0 tag=2000 48B instead of false",probe-flip,STRETTO_PIN_FLIP=0:2477:7@0:2000:9fa96:53,amg+0x9fa96,959,FINISHED,True,True,,FINISHED,True,True,,a42d3a5
+"iprobe(1, 29293) src=ANY tag=1000 could return true with send(4, 1038)->1 tag=1000 16B instead of false",probe-flip,STRETTO_PIN_FLIP=1:2509:4@0:1000:9fa96:60,amg+0x9fa96,927,FINISHED,True,True,,FINISHED,False,True,,a42d3a5
+"iprobe(1, 29293) src=ANY tag=1000 could return true with send(4, 1038)->1 tag=1000 16B instead of false",probe-flip,STRETTO_PIN_FLIP=1:2509:4@0:1000:9fa96:60,amg+0x9fa96,927,FINISHED,False,True,,FINISHED,True,True,,a42d3a5
+"iprobe(1, 29293) src=ANY tag=1000 could return true with send(4, 1038)->1 tag=1000 16B instead of false",probe-flip,STRETTO_PIN_FLIP=1:2509:4@0:1000:9fa96:60,amg+0x9fa96,927,FINISHED,False,True,,FINISHED,False,True,,a42d3a5
+"iprobe(1, 29293) src=ANY tag=1000 could return true with send(4, 1038)->1 tag=1000 16B instead of false",probe-flip,STRETTO_PIN_FLIP=1:2509:4@0:1000:9fa96:60,amg+0x9fa96,927,FINISHED,True,True,,FINISHED,True,True,,a42d3a5
+"iprobe(1, 29293) src=ANY tag=1000 could return true with send(4, 1038)->1 tag=1000 16B instead of false",probe-flip,STRETTO_PIN_FLIP=1:2509:4@0:1000:9fa96:60,amg+0x9fa96,927,FINISHED,True,True,,FINISHED,True,True,,a42d3a5

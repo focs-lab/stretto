@@ -1,0 +1,13 @@
+program,committed,other,reps_shapes,varies_in_reps,other_shape_in_reps,events_differ,commit
+MessageRace_Allgather_Isend_Irecv_nok,3 / 1c 1d 1f / 28,4 / 1c 1f 2-blocked 2-buffering / 27,3 / 1c 1d 1f / 28 | 4 / 1c 1f 2-blocked 2-buffering / 27,True,True,True,af91b47
+MessageRace_Alltoall_Send_Irecv_nok,3 / 1c 1d 1f / 26,4 / 1c 1f 2-blocked 2-buffering / 25,3 / 1c 1d 1f / 26 | 4 / 1c 1f 2-blocked 2-buffering / 25,True,True,True,af91b47
+MessageRace_Alltoallv_Isend_Irecv_nok,4 / 1c 1f 2-blocked 2-buffering / 27,3 / 1c 1d 1f / 28,3 / 1c 1d 1f / 28 | 4 / 1c 1f 2-blocked 2-buffering / 27,True,True,True,af91b47
+MessageRace_Alltoallv_Send_Irecv_nok,4 / 1c 1f 2-blocked 2-buffering / 25,3 / 1c 1d 1f / 26,3 / 1c 1d 1f / 26 | 4 / 1c 1f 2-blocked 2-buffering / 25,True,True,True,af91b47
+MessageRace_Gather_Send_Irecv_nok,3 / 1c 1d 1f / 26,4 / 1c 1f 2-blocked 2-buffering / 25,3 / 1c 1d 1f / 26,False,False,True,af91b47
+MessageRace_Loop_Isend_Irecv_ok,2 / 1f / 48,3 / 1f / 48,2 / 1f / 48 | 3 / 1f / 48,True,True,False,af91b47
+MessageRace_Loop_Isend_Recv_nok,25 / 1c 1d 1f / 40,26 / 1c 1d 1f / 40,22 / 1c 1d 1f / 40 | 24 / 1c 1d 1f 2-blocked 2-buffering / 39 | 25 / 1c 1d 1f / 40,True,False,False,af91b47
+MessageRace_Loop_Send_Irecv_nok,24 / 1c 1d 1f 2-blocked 2-buffering / 39,22 / 1c 1d 1f / 40,22 / 1c 1d 1f / 40 | 24 / 1c 1d 1f 2-blocked 2-buffering / 39 | 25 / 1c 1d 1f / 40 | 27 / 1c 1d 1f 2-blocked 2-buffering / 39,True,True,True,af91b47
+MessageRace_Loop_Send_Irecv_ok,2 / 1f / 40,3 / 1f / 40,2 / 1f / 40 | 3 / 1f / 40,True,True,False,af91b47
+MessageRace_Loop_Send_Recv_nok,22 / 1c 1d 1f / 32,24 / 1c 1d 1f 2-blocked 2-buffering / 31,22 / 1c 1d 1f / 32 | 24 / 1c 1d 1f 2-blocked 2-buffering / 31 | 27 / 1c 1d 1f 2-blocked 2-buffering / 31,True,True,True,af91b47
+MessageRace_Recv_Isend_nok,4 / 1f abort / 24,3 / 1f / 25,3 / 1f / 25 | 4 / 1f abort / 24,True,True,True,af91b47
+MessageRace_Recv_Send_nok,3 / 1f / 22,4 / 1f abort / 21,3 / 1f / 22 | 4 / 1f abort / 21,True,True,True,af91b47

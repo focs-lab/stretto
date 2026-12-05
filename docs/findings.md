@@ -1195,6 +1195,7 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   RQ1's fail: E6 now counts 36 unsound pairs and 8 unconfirmed contained deadlocks, all on the
   multithreaded idioms added after 22 Oct, which E6's one-program-per-rank explorer does not model
   (a guess, unchecked); 28 of Nekbone's 30 sampled replays did not match their pins (unexplained).
+  Both explained and fixed later the same day: "Rerun at one clean commit" below.
   RQ2 was still running.
 - **Ablations on the kept traces** (5 Dec, a declared addition; [protocol
   README](../experiments/protocol/README.md), "Ablations"; `experiments/results/ablations/`). The
@@ -1296,6 +1297,69 @@ Statements and proofs in [docs/theory](theory/README.md); no committed cell chan
   - The other four pre-fix thread macros are unaffected (`docs/theory/thread-numbers.md`,
     update of 6 Dec): one is an observed count read from happens-before, one a tracer timing,
     and two are patch sizes.
+
+## Rerun at one clean commit: four differences explained (5 Dec)
+
+The rerun of RQ1 at 45402de on apollo (`experiments/results/rerun-45402de`) differed from the
+tables of 22 Oct in four places. Evidence and the rerun's own tables:
+`experiments/results/rerun-45402de/` (the rerun's own tables as `rerun_*.csv`). No committed cell
+changed.
+
+- **E6 on threaded idioms: a defect of the comparison, not of the check.** `nEsixUnsound` 0 -> 36
+  and `nEsixLdeadUnsound` 0 -> 8 (72 and 16 with read bounds), all on the idioms with threads or
+  tasks added after 22 Oct. E6's single-path explorer made each chain a rank of its own, to which
+  no message is addressed (idiom 15: the sends go to "rank 0", whose program is empty, the receives
+  sit on "ranks 0.1 and 0.2"), so no execution realised any pair; its contained deadlocks were
+  also judged with the single-chain `deadlock.contained_deadlock`, not the threads version the
+  report uses. Fixed (75628fe, 2ebd6d6): such traces go to the explorer of several threads
+  (`explore_threads.program_of_trace`: chains, reorderable critical sections, hard
+  happens-before as dependencies); traces outside its fragment are rows "out of scope" with the
+  reason. Rerun on the rerun's own traces at a42d3a5: 868 pairs, 0 unsound, 1 incomplete, 25
+  contained deadlocks confirmed, 0 not; the 832 rows of single-chain traces are identical to the
+  rerun's; of the 36 threaded pairs (10 idioms) 24 (7 idioms) are compared, all accepted and all
+  realised, and 12 (idioms 16 and 17: a probe; 47: a created communicator) are out of scope. With
+  read bounds the same per bound (1 736 pairs, 0 unsound, 294 contained deadlocks confirmed, 0
+  not; 48 threaded pairs compared, 24 out of scope). The threads version of the contained-deadlock
+  test claims none of the 8 (16).
+- **Nekbone's sampled replays: a defect of the replay check.** 28 of 30 "not matched" (all matched
+  on 22 Oct). Since 28 Oct (a1befb9) a replay trace over 200 MB is not read, and Nekbone's are
+  about 1 GB, so its pins were judged from the report lines in mpirun's merged stderr, which cuts
+  lines apart: replaying three of the rerun's alternatives again, the one with 831 pins had 4
+  lines glued to others and a required "matched" line lost, while the same replay judged from its
+  trace (limit lifted) matched and was a run of the program, as on 22 Oct. The pins, the trace
+  format and the tracer were not the cause. Fixed (bcad2a1): the library also writes its lines to
+  pin-<rank>.log in the trace directory, and the judge counts those; a cut line no longer
+  swallows the line glued to it. The rerun's 30 alternatives replayed at a42d3a5 with the
+  rerun's trace: 30 of 30 matched and finished, 30 controls matched and finished
+  (`nekbone_pinlog.csv`); their traces are still too large to be judged as runs of the program.
+  AMG (traces under the limit): the rerun's one unmatched replay, a probe flip whose replay and
+  control both lacked their line (flips are read from the report lines only), now matches, 5 of 5
+  times. But AMG's sample now draws probe flips, which did not exist on 22 Oct, and another flip
+  (`iprobe(1, 29293)`) is not matched in 2 of 5 repeats: the replay library reports "flip pin
+  key=2509 unused", its target call never came, since a flip is named by the count of the rank's
+  earlier calls other than failed polls and that count differed in those runs; the replays still
+  finished and were runs of the program. So on AMG 29 of 30 matched (`amg_pinlog.csv`,
+  `amg_flip_repeat.csv`): a limit of flip replays, not fixed, and the claim "every AMG replay
+  matched its pins" no longer holds as stated.
+- **`nValidMBICommitted` 76 -> 73, `nValidReadsCommitted` 67 -> 63: run-to-run variation,
+  mislabelled.** They count one replay per finding of the corpus run's single traced run per
+  program. 12 MBI programs have other findings in the rerun; 11 of them vary among the ten
+  traced runs of `results/reps/` at the committed code, 9 have a trace of another length, and the
+  12th (`MessageRace_Gather_Send_Irecv_nok`) shows the shape its sibling programs show in other
+  runs (`run_variation.py`, `mbi_variation.csv` there). No analysis change is involved. The
+  claims check had them, and the MBI and read-bound replay counts, among the numbers the inputs
+  fix; now among the run-dependent ones (49aadbd). `nValid{MBI,Reads}SamePins` (75 -> 40,
+  67 -> 45) compare the replays of 22 Oct with the new corpus run, and hold only when RQ6's
+  validity replays are rerun from the same corpus run.
+- **`test_buffers.Replays.test_38_openmpi`: not flaky, decided by the container.** Below the
+  4 000-byte limit idiom 38's outcome is Open MPI's single copy's: with it (Docker 29 on apollo)
+  the receiver's get runs inside `MPI_Irecv`, before the write ("changed", 10 of 10); where the
+  container refuses `process_vm_readv` (Docker 20.10 on the experiment machine) the get fails and
+  the message comes later ("intact", 10 of 10, one EPERM each); with single copy off the first part
+  travels with the rendezvous header ("changed", 10 of 10 on both). Both orders are predicted
+  executions. The test now expects the outcome of the container's mode (94b60f3); the committed
+  thresholds row `idiom-38,openmpi,below` ("intact", verdict "consistent") is that of the
+  experiment machine's Docker.
 
 ## Not yet traced
 
