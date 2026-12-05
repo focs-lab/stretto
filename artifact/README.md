@@ -196,6 +196,19 @@ one code version.
 `~` a difference in a count taken from the runs or in a time, and with `!` one in a number
 the inputs fix.
 
+## Tables without a clean commit
+
+`python3 experiments/provenance.py --audit` lists every table under `experiments/` whose commit
+column has rows that name no clean commit (empty, `unknown`, `unset`, `-dirty`, `-unchecked`). On
+5 Dec 2026 they were 103 tables with 26 807 such rows. The ones behind RQ1 to RQ4 (the corpus run of
+22 Oct and what it fed) are 43 of them: `mbi/` and `mbb/` (the traced corpus runs, MUST's columns,
+the stress tables), `e2_*`, `e6_*`, `e8_hb*`, `e4/e4.csv`, `b_impl.csv`, `reads/`, `guard/`,
+`valid/`, `amg/` and `nekbone/replay_sample.csv` and `scale/` at `415a6ed-dirty`, and `must/` and
+`mpiprv/` at `8ec4e74-dirty`. The rest are the scans' and hunts' tables
+(`experiments/<project>/scan-*.csv` and the like, mostly at `6dc71fc-dirty` or with no commit). A
+dirty row written from 5 Dec on names its difference (`<commit>-dirty-<hash>`, the difference kept
+in `experiments/results/dirty/`).
+
 ## Keeping the traces
 
 The scripts analyse the traces they record and then delete them, or leave the last one in

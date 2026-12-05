@@ -153,7 +153,39 @@ def write_commit(root: str = None) -> str:
     return head
 
 
+def audit(root: str = None):
+    """[(path, rows, rows whose commit is empty, unknown, unset or dirty, the commits of those rows)]
+    of every table under experiments/ that has a commit column (commit, code_commit or
+    analysis_commit, the first of them), the tables with such rows only."""
+    import collections
+    import csv
+    import glob
+    csv.field_size_limit(1 << 30)
+    root = root or ROOT
+    out = []
+    for p in sorted(glob.glob(os.path.join(root, "experiments", "**", "*.csv"), recursive=True)):
+        with open(p, newline="", errors="replace") as fh:
+            r = csv.reader(fh)
+            head = next(r, None) or []
+            col = next((head.index(c) for c in ("commit", "code_commit", "analysis_commit") if c in head), None)
+            if col is None:
+                continue
+            n, bad = 0, collections.Counter()
+            for row in r:
+                n += 1
+                v = row[col] if col < len(row) else ""
+                if v in ("", "unknown", "unset") or "-dirty" in v or v.endswith("-unchecked"):
+                    bad[v or "(empty)"] += 1
+        if bad:
+            out.append((os.path.relpath(p, root), n, sum(bad.values()), ";".join("%s=%d" % kv for kv in bad.most_common())))
+    return out
+
+
 if __name__ == "__main__":
+    if "--audit" in sys.argv[1:]:
+        for path, n, k, which in audit():
+            print("%s\t%d\t%d\t%s" % (path, n, k, which))
+        sys.exit(0)
     if "--write" in sys.argv[1:]:
         write_commit()
     print(code_commit())
