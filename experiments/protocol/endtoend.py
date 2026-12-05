@@ -33,7 +33,7 @@ and control (result, judge, pins matched, misapplied); the rest are replayed her
 the campaign's subject builds, as fixreplays.py replays.
 
   endtoend.py pick --traces DIR --out PICK.csv [--jobs N] [--subjects RE]
-  endtoend.py missing --pick PICK.csv --out TODO.csv
+  endtoend.py missing --pick PICK.csv --out TODO.csv [--rows ROWS.csv ...] [--staged]
   endtoend.py replay --todo TODO.csv --out ROWS.csv [--subjects RE] [--configs RE] [--min-np N] [--max-np N]
   endtoend.py summary --pick PICK.csv --rows ROWS.csv ... --outdir DIR [--commit C]
 
@@ -223,25 +223,39 @@ def own(paths):
 
 
 def missing(a):
-    seen = earlier()
-    todo, keys = [], set()
+    """The alternatives no earlier replay covers. With --staged, only those the rule reaches: per
+    run, down its order, the first alternative without a verdict, unless an earlier one of the run
+    changed the outcome (the user stops there); run again after their replays (--rows), until none
+    is left. Each alternative is listed once, under the first run that reaches it, with an index
+    that names that run and rank (so that `replay` resumes across rounds)."""
+    seen = {**earlier(), **own(a.rows)}
+    by_run = collections.defaultdict(list)
     for x in read_csv(a.pick):
-        if x["rank"] == "0":
-            continue
-        k = key_of(x["subject"], x["config"], x["version"], x["pins"], x["control_pins"])
-        if k in seen or k in keys:
-            continue
-        keys.add(k)
-        todo.append(x)
+        if x["rank"] != "0":
+            by_run[(x["subject"], x["config"], x["version"], x["archive"])].append(x)
+    todo, keys = [], set()
+    for run_key in sorted(by_run):
+        for x in sorted(by_run[run_key], key=lambda x: int(x["rank"])):
+            k = key_of(x["subject"], x["config"], x["version"], x["pins"], x["control_pins"])
+            v = seen.get(k)
+            if v is not None:
+                if a.staged and v[0] == "changed":
+                    break
+                continue
+            if k not in keys:
+                keys.add(k)
+                todo.append(dict(x, index="%s-r%s" % (x["archive"], x["rank"])))
+            if a.staged:
+                break
     with open(a.out, "w", newline="") as fh:
         w = csv.DictWriter(fh, ["index"] + PICK_FIELDS, lineterminator="\n")
         w.writeheader()
-        for i, x in enumerate(todo, 1):
-            w.writerow({"index": i, **{k: x.get(k, "") for k in PICK_FIELDS}})
+        for x in todo:
+            w.writerow({k: x.get(k, "") for k in ["index"] + PICK_FIELDS})
     c = collections.Counter((x["subject"], x["version"]) for x in todo)
     for k, n in sorted(c.items()):
         print("%-11s %-4s %4d to replay" % (k[0], k[1], n))
-    print("%d to replay, %d alternatives covered by earlier replays" % (len(todo), len(seen)))
+    print("%d to replay, %d alternatives with a verdict" % (len(todo), len(seen)))
     return 0
 
 
@@ -419,6 +433,8 @@ def main(argv=None):
     m = sub.add_parser("missing")
     m.add_argument("--pick", required=True)
     m.add_argument("--out", required=True)
+    m.add_argument("--rows", nargs="*", default=[], help="this script's replay rows so far")
+    m.add_argument("--staged", action="store_true", help="only the alternatives the rule reaches next")
     r = sub.add_parser("replay")
     r.add_argument("--todo", required=True)
     r.add_argument("--out", required=True)
