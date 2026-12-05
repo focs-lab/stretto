@@ -4909,6 +4909,109 @@ def _camp_suites(C) -> list:
     return out
 
 
+# What each amendment of RULE.md changes, for whom, by reading it (5 Dec 2026): (direction, why).
+# "for"/"against" a tool: it makes that tool's cells count more or fewer of its runs as revealing
+# or failed; "neutral": logistics, or the same for every tool.
+AMENDMENT_EFFECT = {
+    1: ("for MUST", "a layout under which MUST runs at 8 ranks"), 2: ("for MUST", "one launcher, under which MUST's ranks start"),
+    3: ("for MUST", "a run MUST stops at the racing calls counts as predicted"),
+    4: ("against MUST", "warnings no longer count, on bug and fix alike"),
+    5: ("neutral", "every tool's calibration"), 6: ("for MUST", "the layout is built outside the counted runs"),
+    7: ("for NINJA", "its learning run gets the cap and three tries"), 8: ("neutral", "every tool is bound alike"),
+    9: ("for Stretto", "its analysis gets the job's threads"), 10: ("neutral", "how replay rows are written"),
+    11: ("neutral", "MUST-vc added as its own tool"), 12: ("for the baselines", "a second message of MFEM's symptom"),
+    13: ("neutral", "tables only"), 14: ("for Stretto", "NPB MG's 32-rank analysis gets a thread of its own"),
+    15: ("neutral", "one calibrated T per suite and tool"), 16: ("for MUST", "ThreadSanitizer on the programs with threads"),
+    17: ("neutral", "thread replays as the applications'"), 18: ("neutral", "builds checked"),
+    19: ("for MPI-PRV", "attempted on the Fortran subjects"), 20: ("neutral", "T and the concurrency check for threads"),
+    21: ("for MUST", "MUST with ThreadSanitizer is the main OpenMP cell"),
+    22: ("for MUST", "any MUST error counts on a suite program"),
+    23: ("against Stretto", "untraced runs no longer count under Stretto"),
+    24: ("for Stretto", "a thread alternative confirmed by one of two replays"),
+    25: ("neutral", "early ends are tool failures for every tool"), 26: ("neutral", "replays from the counted analyses"),
+    27: ("for the baselines", "every failed Uintah run is the symptom"),
+    28: ("for the baselines", "a timeout on an erroneous suite program is the symptom"),
+    29: ("neutral", "which kill is a tool failure"), 30: ("neutral", "every Uintah cell runs"),
+    31: ("for MUST", "no MUST run before its warm-up"),
+    32: ("against Stretto", "observed-only findings on a failed suite run do not count"),
+    33: ("neutral", "which kill is a tool failure"), 34: ("neutral", "a cell that cannot run, for every tool"),
+    35: ("for Stretto and NINJA", "launcher aborts after the program's end judged by its output"),
+    36: ("for MUST-vc", "its Uintah block run again with its input, DLA-Future in Open MPI added"),
+    37: ("neutral", "MUST's CorrBench passes on two more machines"),
+    38: ("for the delays", "their CorrBench blocks run after a harness fix"),
+    39: ("for MUST", "ThreadSanitizer's start-up failures on one host not counted"),
+    40: ("neutral", "fields beyond 128 KiB read"), 41: ("neutral", "replay output with bytes that are not UTF-8"),
+    42: ("against MUST-vc", "crashed runs become tool failures instead of misses"),
+    43: ("for Stretto", "its L2 block run again with the shim"),
+    44: ("neutral", "Stretto's two MBI blocks run again apart"),
+    45: ("neutral", "the cluster's replication only")}
+COUNTED_PHASE_LAST_DAY = 29          # Nov 2026: the last counted runs (protocol README: replays and amendment 36's blocks)
+
+
+def amendments(C) -> list:
+    """The amendments of experiments/protocol/RULE.md as one table (docs/results.md, E12): number,
+    date (the item's own, else its section's), phase (before the counted runs: Sections 10 to 13;
+    during: Section 14 up to the counted phase's last day; after), direction (AMENDMENT_EFFECT) and
+    the counted rows it moved: rows superseded under it, reclassified by tables.py (35, 42), kept
+    apart (39: a host's table not counted) or run on another host (37)."""
+    rule = open(os.path.join(C.P, "RULE.md")).read()
+    sections = [(m.start(), int(m.group(1)), m.group(2))
+                for m in re.finditer(r"^## (\d+)\. Amendments .*\((\d+) Nov 2026\)", rule, re.M)]
+    items = []
+    for m in re.finditer(r"^(\d+)\. \*\*(.+?)\*\*", rule, re.M | re.S):
+        own = [s for s in sections if s[0] < m.start()]
+        if own:
+            items.append([int(m.group(1)), re.sub(r"\s+", " ", m.group(2)), own[-1][1], own[-1][2]])
+    supersede = collections.Counter()
+    host_moved, focs_apart = 0, 0
+    for path in glob.glob(os.path.join(C.RESULTS, "**", "*.csv"), recursive=True):
+        if "replay-alternatives" in path:
+            continue
+        if path.endswith(".focs.csv"):
+            focs_apart += len(C.prow.read(path))
+            continue
+        for r in C.prow.read(path):
+            m = re.match(r"amendment (\d+)", r.get("superseded") or "")
+            if m:
+                supersede[int(m.group(1))] += 1
+            elif (r.get("host") or "a-p13") not in ("a-p13", "unset") and "/corrbench" in path.replace(C.RESULTS, ""):
+                host_moved += 1
+    moved = {35: _count("CampAmendThirtyFiveMoved") or 0, 42: _count("CampAmendFortyTwoMoved") or 0,
+             39: focs_apart, 37: host_moved}
+    out = ["### The amendments (RULE.md Sections 10 to 14)", "",
+           "Each amendment with its date, the phase in which it was made (before the counted runs, during them, after the",
+           f"counted phase ended on {COUNTED_PHASE_LAST_DAY} Nov), whose cells it can move and which way (by reading it), and",
+           "the counted rows it moved: superseded under it, reclassified by `tables.py` (35, 42), kept apart (39) or run",
+           "on another host (37). An amendment made before the counted runs moved none.", "",
+           "| # | date | phase | amendment | direction | why | rows moved |", "|---|---|---|---|---|---|---|"]
+    phases = collections.Counter()
+    dirs = collections.Counter()
+    total = 0
+    for n, title, section, sdate in items:
+        m = re.search(r"(\d+) Nov 2026\)?\.?$", title)
+        day = int(m.group(1)) if m else int(sdate)
+        title = re.sub(r"\s*\([^()]*\)\.?$", "", title).rstrip(".")
+        phase = "before" if section < 14 else ("during" if day <= COUNTED_PHASE_LAST_DAY else "after")
+        direction, why = AMENDMENT_EFFECT.get(n, ("?", ""))
+        rows_ = supersede[n] + moved.get(n, 0)
+        phases[phase] += 1
+        dirs[direction] += 1
+        total += rows_
+        out.append(f"| {n} | {day} Nov | {phase} | {title} | {direction} | {why} | {rows_ or ''} |")
+    num("CampAmendments", len(items))
+    for ph, name in (("before", "Before"), ("during", "During"), ("after", "After")):
+        num(f"CampAmend{name}", phases[ph])
+    num("CampAmendRowsMoved", total)
+    num("CampAmendWithRows", sum(1 for n, *_ in items if supersede[n] + moved.get(n, 0)))
+    for d, name in (("for MUST", "ForMust"), ("against MUST", "AgainstMust"), ("for Stretto", "ForStretto"),
+                    ("against Stretto", "AgainstStretto"), ("for the baselines", "ForBaselines"), ("neutral", "Neutral")):
+        num(f"CampAmend{name}", dirs[d])
+    out += ["", f"{len(items)} amendments: {phases['before']} before the counted runs, {phases['during']} during them and "
+            f"{phases['after']} after; by direction " + ", ".join(f"{d} {k}" for d, k in sorted(dirs.items(), key=lambda kv: -kv[1]))
+            + f". Rows moved: {total} in all, by {sum(1 for n, *_ in items if supersede[n] + moved.get(n, 0))} amendments.", ""]
+    return out
+
+
 def campaign() -> str:
     """E12: the uniform campaign (experiments/protocol/RULE.md), from experiments/protocol/results/
     through experiments/campaign.py."""
@@ -4932,6 +5035,7 @@ def campaign() -> str:
     out += [""] + _camp_threads(C)
     out += [""] + _camp_suites(C)
     out += [""] + _camp_overhead(C)
+    out += [""] + amendments(C)
     return "\n".join(out) + "\n"
 
 

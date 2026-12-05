@@ -3623,6 +3623,64 @@ Median wall time of Stretto's traced runs over that of the plain runs, per confi
 plain median lasts at least 1 s (22 of them; the others are the launcher's start-up): 1.00 to 1.07 (the greatest dealii np4, fix). Runs shared the machine, on disjoint processors (RULE.md Section 1). Median analysis time per traced run: under a second in 46 of 68 configurations and versions, at most 1875 s (npbmg np32 bug).
 
 
+### The amendments (RULE.md Sections 10 to 14)
+
+Each amendment with its date, the phase in which it was made (before the counted runs, during them, after the
+counted phase ended on 29 Nov), whose cells it can move and which way (by reading it), and
+the counted rows it moved: superseded under it, reclassified by `tables.py` (35, 42), kept apart (39) or run
+on another host (37). An amendment made before the counted runs moved none.
+
+| # | date | phase | amendment | direction | why | rows moved |
+|---|---|---|---|---|---|---|
+| 1 | 24 Nov | before | MUST's layout | for MUST | a layout under which MUST runs at 8 ranks |  |
+| 2 | 24 Nov | before | Launcher | for MUST | one launcher, under which MUST's ranks start |  |
+| 3 | 24 Nov | before | A run MUST stops at a deadlock | for MUST | a run MUST stops at the racing calls counts as predicted |  |
+| 4 | 24 Nov | before | What MUST reports | against MUST | warnings no longer count, on bug and fix alike |  |
+| 5 | 24 Nov | before | Calibration that does not end | neutral | every tool's calibration |  |
+| 6 | 24 Nov | before | MUST's warm-up | for MUST | the layout is built outside the counted runs |  |
+| 7 | 24 Nov | before | NINJA's learning run | for NINJA | its learning run gets the cap and three tries |  |
+| 8 | 24 Nov | before | Binding | neutral | every tool is bound alike |  |
+| 9 | 24 Nov | before | Where Stretto's analysis runs | for Stretto | its analysis gets the job's threads |  |
+| 10 | 24 Nov | before | Replay rows | neutral | how replay rows are written |  |
+| 11 | 24 Nov | before | MUST's vector-clock checks | neutral | MUST-vc added as its own tool |  |
+| 12 | 24 Nov | before | MFEM's symptom | for the baselines | a second message of MFEM's symptom |  |
+| 13 | 24 Nov | before | `tables.py` | neutral | tables only |  |
+| 14 | 24 Nov | before | The analysis of a job that runs alone | for Stretto | NPB MG's 32-rank analysis gets a thread of its own |  |
+| 15 | 24 Nov | before | Timeouts of the suites | neutral | one calibrated T per suite and tool |  |
+| 16 | 24 Nov | before | MUST on programs with threads | for MUST | ThreadSanitizer on the programs with threads |  |
+| 17 | 24 Nov | before | Thread replays | neutral | thread replays as the applications' |  |
+| 18 | 24 Nov | before | Builds of the thread campaigns | neutral | builds checked |  |
+| 19 | 24 Nov | before | MPI-PRV on Fortran subjects | for MPI-PRV | attempted on the Fortran subjects |  |
+| 20 | 24 Nov | before | Thread campaigns | neutral | T and the concurrency check for threads |  |
+| 21 | 24 Nov | before | MUST's cells on the suites | for MUST | MUST with ThreadSanitizer is the main OpenMP cell |  |
+| 22 | 24 Nov | before | Verdicts on the suites | for MUST | any MUST error counts on a suite program |  |
+| 23 | 24 Nov | before | Stretto's run on a suite | against Stretto | untraced runs no longer count under Stretto |  |
+| 24 | 24 Nov | before | A thread alternative's verdict | for Stretto | a thread alternative confirmed by one of two replays |  |
+| 25 | 24 Nov | before | Runs that end early or leave nothing | neutral | early ends are tool failures for every tool |  |
+| 26 | 24 Nov | before | Replays use the counted analysis | neutral | replays from the counted analyses |  |
+| 27 | 24 Nov | before | Uintah's symptom | for the baselines | every failed Uintah run is the symptom |  |
+| 28 | 25 Nov | before | Timeouts on the suites | for the baselines | a timeout on an erroneous suite program is the symptom |  |
+| 29 | 25 Nov | before | Which kill is a tool failure | neutral | which kill is a tool failure |  |
+| 30 | 25 Nov | before | Uintah's cells | neutral | every Uintah cell runs |  |
+| 31 | 25 Nov | before | MUST's warm-up comes first | for MUST | no MUST run before its warm-up |  |
+| 32 | 25 Nov | before | Stretto's F on the suites | against Stretto | observed-only findings on a failed suite run do not count |  |
+| 33 | 25 Nov | before | Which kill is a tool failure | neutral | which kill is a tool failure |  |
+| 34 | 25 Nov | before | A tool that cannot run its fixed version | neutral | a cell that cannot run, for every tool |  |
+| 35 | 25 Nov | during | The launcher's own abort after the program ended | for Stretto and NINJA | launcher aborts after the program's end judged by its output | 47 |
+| 36 | 25 Nov | during | MUST-vc on Uintah and DLA-Future run again after the campaign | for MUST-vc | its Uintah block run again with its input, DLA-Future in Open MPI added | 360 |
+| 37 | 26 Nov | during | More machines for MUST's passes over MPI-CorrBench | neutral | MUST's CorrBench passes on two more machines | 11088 |
+| 38 | 26 Nov | during | Random delays on MPI-CorrBench run again after a harness fix | for the delays | their CorrBench blocks run after a harness fix |  |
+| 39 | 27 Nov | during | MUST with ThreadSanitizer under MPICH back to the experiment machine | for MUST | ThreadSanitizer's start-up failures on one host not counted | 1030 |
+| 40 | 28 Nov | during | The tables read fields beyond 128 KiB | neutral | fields beyond 128 KiB read |  |
+| 41 | 29 Nov | during | A replay's output that is not UTF-8 | neutral | replay output with bytes that are not UTF-8 |  |
+| 42 | 29 Nov | during | A MUST-vc run that did not reach the driver's end | against MUST-vc | crashed runs become tool failures instead of misses | 200 |
+| 43 | 30 Nov | after | The re-execution shim was never built | for Stretto | its L2 block run again with the shim | 1150 |
+| 44 | 30 Nov | after | Two MBI blocks shared one work directory | neutral | Stretto's two MBI blocks run again apart | 1150 |
+| 45 | 30 Nov | after | NINJA and MUST on the cluster | neutral | the cluster's replication only |  |
+
+45 amendments: 34 before the counted runs, 8 during them and 3 after; by direction neutral 20, for MUST 9, for Stretto 4, for the baselines 3, against Stretto 2, against MUST 1, for NINJA 1, for MPI-PRV 1, for Stretto and NINJA 1, for MUST-vc 1, for the delays 1, against MUST-vc 1. Rows moved: 15025 in all, by 7 amendments.
+
+
 ## E12b: the campaign on the cluster
 
 Each cluster job of the campaign's protocol (`experiments/cluster/submit-protocol.sh`, and step 3 of the first
