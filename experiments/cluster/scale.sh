@@ -20,6 +20,8 @@
 #            hardware threads, and their times are not timing claims
 #   FROM     scaleanalyse, scalereplays: the scaleruns job's OUT; PLAN (scalereplays) the
 #            scaleanalyse job's OUT
+#   CLEAN    1: a kept trace is removed once the series no longer needs it: by scaleanalyse when
+#            it has no sample to replay, by scalereplays after its sample (default 0: kept)
 #   SAMPLE   alternatives replayed per trace (default 10); TIMEOUT a run's limit (default 1200 s),
 #            ANALYSE_TIMEOUT an analysis's (default 21600 s), REPLAY_TIMEOUT the least limit of a
 #            replay (default 120 s; ten times the plain runs' median if that is more)
@@ -110,6 +112,8 @@ PY
                 "$PYTHON" "$R/experiments/replay_sample.py" --plan-only --sample "${SAMPLE:-10}" --mpi "$MPI" \
                 --out "$log-plan.csv" "$tdir" "$np" "${CMD[@]}" > "$log.plan" 2>&1 || echo "scale.sh: no plan for $name"
         fi
+        # a trace with nothing to replay is no longer needed
+        if [ "${CLEAN:-0}" = 1 ] && [ ! -s "$log-plan.csv" ]; then rm -rf "$tdir"; echo "scale.sh: removed $tdir"; fi
     done
 }
 
@@ -137,6 +141,7 @@ PY
                 --out "$OUT/samples/$name.csv" "$tdir" "$np" "${CMD[@]}") \
             > "$OUT/samples/$name.log" 2>&1 || echo "scale.sh: the sample of $name did not finish"
         tail -1 "$OUT/samples/$name.log" || true
+        if [ "${CLEAN:-0}" = 1 ]; then rm -rf "$tdir"; echo "scale.sh: removed $tdir"; fi
     done
 }
 

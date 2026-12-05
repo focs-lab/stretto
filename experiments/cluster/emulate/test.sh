@@ -22,6 +22,9 @@
 #            (the repository must be a git checkout the nodes can read): tools, the subjects'
 #            builds where missing, per subject and process count the calibration, counted runs
 #            and replays, collect; then each job's tables (experiments/protocol/summary.py)
+#   overhead experiments/cluster/submit-overhead.sh's chain (series S1 and S2) with EMULATE=1
+#   scale3   experiments/cluster/submit-scale.sh's chain as series S3 submits it (pinned, CLEAN=1)
+#   scaled   experiments/cluster/submit-protocol.sh's chain with SCALED=1 (series S4) at small counts
 #   tools    the same chain with NINJA's and MUST's columns (TOOLS, default every NINJA mode and MUST
 #            1.11.2) on HYPRE 2.10.1 at 4 ranks (EMU_SUBJECTS, EMU_CONFIGS): the native build of
 #            NINJA and of MUST (experiments/cluster/must.sh, elfutils' headers from the snapshot, as
@@ -82,6 +85,50 @@ step_srun() {
 step_mpirun() {
     submit mpirun LAUNCHER=mpirun RUNTIME=native MPIS="openmpi mpich" STEPS="build setup idioms calibrate subjects" \
         SUBJECTS="npbmg:np16" CAL_RUNS=3 CAL_CAP=300
+}
+chain() {   # chain <submit script> <name>: the script's chain, as from a login node, waited for
+    local ids j
+    EMULATE=1 "$1" | tee "$OUT/$2-submit.txt"
+    # every job id the script printed: "<what> <id>", "<id> <name>", and submit-scale.sh's "runs <id>, ..."
+    ids=$( { grep -v '^ranks' "$OUT/$2-submit.txt" | grep -oE '^[a-z0-9-]* *[0-9]+' | grep -oE '[0-9]+$' || true
+             grep -oE '(runs|analyse|replays) [0-9]+' "$OUT/$2-submit.txt" | grep -oE '[0-9]+$' || true; } | sort -un | paste -sd,)
+    [ -n "$ids" ] || return 1
+    echo "$ids" > "$OUT/$2-ids.txt"
+    while [ -n "$(squeue -h -j "$ids" -o %i 2> /dev/null)" ]; do sleep 20; done
+    for j in ${ids//,/ }; do
+        # (the emulation keeps no accounting: each job's last line says how it ended)
+        echo "job $j: $(tail -n 1 "build/cluster/slurm-$j.out" 2> /dev/null)"
+    done
+}
+step_overhead() {
+    # submit-overhead.sh's chain (S1 and S2 at 2, 4 and 8 ranks), then its tables
+    local j
+    chain experiments/cluster/submit-overhead.sh overhead
+    for j in $(tr , ' ' < "$OUT/overhead-ids.txt"); do
+        [ -d "build/cluster/$j" ] || continue
+        for f in "build/cluster/$j"/*/runs.csv "build/cluster/$j"/osu/*.csv "build/cluster/$j"/cpusets.csv; do
+            [ -f "$f" ] && { echo "== $f"; head -3 "$f"; }
+        done
+    done
+}
+step_scale3() {
+    # submit-scale.sh's chain as series S3 submits it (pinned, traces removed when done)
+    local j
+    CLEAN=1 STEP3=0 chain experiments/cluster/submit-scale.sh scale3
+    for j in $(tr , ' ' < "$OUT/scale3-ids.txt"); do
+        [ -f "build/cluster/$j/scale.csv" ] && tail -n +2 "build/cluster/$j/scale.csv"
+        [ -f "build/cluster/$j/job.json" ] && grep -h '"pinned"' "build/cluster/$j/job.json"
+    done
+    find build/cluster -path '*/traced/run*/trace' -type d | head
+}
+step_scaled() {
+    # submit-protocol.sh's chain with SCALED=1 (series S4) at small counts, then every job's tables
+    local j
+    SCALED=1 chain experiments/cluster/submit-protocol.sh scaled
+    for j in $(tr , ' ' < "$OUT/scaled-ids.txt"); do
+        [ -d "build/cluster/$j/protocol/results" ] || continue
+        echo "== job $j"; STRETTO_SCALED=1 python3 experiments/protocol/summary.py --results "build/cluster/$j/protocol/results" || true
+    done
 }
 step_protocol() {
     # the chain of submit-protocol.sh, as from a login node, then every job's tables when the queue is empty

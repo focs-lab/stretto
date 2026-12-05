@@ -40,6 +40,15 @@ OUT on the shared file system:
            campaign's schedule.py runs them before the calibration: NINJA's learning run of each
            version (the application-centric mode's files) and MUST's warm-up (its layout), at the
            calibration's cap; the rows in OUT/protocol/results/<subject>/{ninja-learn,must-warmup}.csv
+  protocol-analyses  the analyses of a configuration's traced runs left for later (run.py
+           --defer-analysis, job.sh DEFER=1), in parallel over every node of the job, each within
+           the campaign's budget; then their complete rows go to the traced runs' table
+
+With STRETTO_SCALED the protocol's steps know the configurations of experiments/cluster/scaled.py
+(the campaign's subjects at more ranks, series S4). A traced run of the run step can be measured
+instead of kept (--keep-traces -1: its trace's bytes and records on the nodes, then removed) and
+timed by the program's own report (--timed: the seconds of its timed sections), as the tracer's
+cost series (experiments/cluster/overhead.sh) take them.
 
 NINJA's library and MUST, built natively by job.sh's buildtools step (experiments/ninja/build.sh,
 experiments/cluster/must.sh), are where run.py looks: third_party/ninja/<mpi>/ in the tree, and
@@ -61,7 +70,7 @@ usage: job.py setup --out OUT [--launcher srun|mpirun] [--pmi pmix|pmi2] [--runt
        job.py bimpl --out OUT [--mpi M]
        job.py run --out OUT --name NAME --tool plain|traced|delays --np N [--mpi M] [--runs R]
                   [--timeout T] [--ok REGEX] [--map node|slot|block] [--bind core|hwthread|none]
-                  [--cwd DIR] [--env NAME=VALUE ...] [--keep-traces K] -- EXE [ARGS...]
+                  [--cwd DIR] [--env NAME=VALUE ...] [--keep-traces K] [--first I] [--timed REGEX] -- EXE [ARGS...]
        job.py env --out OUT [--map node|slot|block] [--np N] [--bind core|hwthread|none]
        job.py analyse --out OUT --name NAME [--sp]
        job.py replay --out OUT --name NAME [--timeout T] [--all] [--max K] -- EXE [ARGS...]
@@ -69,6 +78,7 @@ usage: job.py setup --out OUT [--launcher srun|mpirun] [--pmi pmix|pmi2] [--runt
        job.py protocol --out OUT -- <run.py run arguments without --row; --timeout only to override the calibration>
        job.py protocol-replays --out OUT --subject S --config C [--timeout T] [--max K]
        job.py protocol-prereq --out OUT --subject S --config C [--tools TOOL:SETTING ...]
+       job.py protocol-analyses --out OUT --subject S --config C [--weight W] [--per-node K]
 """
 import argparse
 import csv
@@ -87,7 +97,13 @@ PROTOCOL = os.path.join(ROOT, "experiments", "protocol")
 sys.path.insert(0, os.path.join(ROOT, "analysis"))
 sys.path.insert(0, os.path.join(ROOT, "experiments"))
 sys.path.insert(0, PROTOCOL)
+sys.path.insert(0, HERE)
 import rows  # noqa: E402  (the campaign's common columns, read only)
+
+if os.environ.get("STRETTO_SCALED"):
+    # the campaign's subjects at more ranks (experiments/cluster/scaled.py, series S4)
+    import scaled  # noqa: E402
+    scaled.install()
 
 SRUN_MPIRUN = os.path.join(HERE, "srun-mpirun")
 TRACER = os.path.join(ROOT, "tracer", "bin", "{mpi}", "libstretto-trace.so")
@@ -349,6 +365,27 @@ def collect(job, src, dest, tries=3):
     return False
 
 
+def local_size(job, src):
+    """(bytes, records) of a node-local trace directory summed over every node, measured where the
+    trace was written, before it is collected or removed: the files' bytes (du -sb) and their
+    lines, one record each; ("", "") when the measure failed."""
+    script = 'if [ -d "$0" ]; then echo "$(du -sb "$0" | cut -f1) $(cat "$0"/rank-*.jsonl 2> /dev/null | wc -l)"; else echo "0 0"; fi'
+    p = subprocess.run(["/usr/bin/timeout", "600", job["mpirun"], "-np", str(len(job["nodes"])), "--map-by", "node",
+                        "--bind-to", "none", "sh", "-c", script, src], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                       universal_newlines=True, stdin=subprocess.DEVNULL)
+    got = [line.split() for line in p.stdout.splitlines() if len(line.split()) == 2]
+    if p.returncode or len(got) != len(job["nodes"]):
+        return "", ""
+    return sum(int(b) for b, _ in got), sum(int(r) for _, r in got)
+
+
+def timed(regex, text):
+    """The sum of the seconds a program reports for its timed sections (the first group of every
+    match of regex in its output), and how many it reported: ("", 0) when none."""
+    xs = [float(m.group(1).replace("D", "E")) for m in re.finditer(regex, text)] if regex else []
+    return (round(sum(xs), 6) if xs else ""), len(xs)
+
+
 def discard(job, src):
     """Remove a node-local directory on every node (a traced run kept for its time only)."""
     subprocess.run(["/usr/bin/timeout", "600", job["mpirun"], "-np", str(len(job["nodes"])), "--map-by", "node",
@@ -381,7 +418,8 @@ def run(a):
     if a.tool in ("traced", "delays") and not os.path.isfile(lib):
         raise SystemExit("job.py: %s is missing (make -C tracer, make -C replay, MPI=%s)" % (lib, a.mpi))
     kept = 0
-    for i in range(1, a.runs + 1):
+    first, timed_re = getattr(a, "first", 1), getattr(a, "timed", "")
+    for i in range(first, first + a.runs):
         rd = os.path.join(base, a.tool, "run%02d" % i)
         if os.path.exists(rd):
             shutil.rmtree(rd)
@@ -405,8 +443,10 @@ def run(a):
                 fh.write(v)
         result = classify_rc(p.returncode, p.stderr, el, a.timeout)
         ok = result == "FINISHED" and (not a.ok or bool(re.search(a.ok, p.stdout + p.stderr)))
-        ranks = ""
-        if a.tool == "traced" and (not a.keep_traces or kept < a.keep_traces):
+        ranks, size, records = "", "", ""
+        if a.tool == "traced" and (timed_re or a.keep_traces < 0):
+            size, records = local_size(job, local)
+        if a.tool == "traced" and a.keep_traces >= 0 and (not a.keep_traces or kept < a.keep_traces):
             copied = collect(job, local, os.path.join(rd, "trace"))
             ranks = len([f for f in os.listdir(os.path.join(rd, "trace")) if f.startswith("rank-")])
             if not copied:
@@ -419,14 +459,23 @@ def run(a):
                 kept += 1
         elif a.tool == "traced":
             discard(job, local)
+        sec, nsec = timed(timed_re, p.stdout)
         row = {"name": a.name, "exe": exe, "args": " ".join(args), "tool": a.tool, "run": i, "np": a.np, "mpi": a.mpi,
                "result": result, "seconds": round(el, 1), "ok": ok, "trace_ranks": ranks, "bind": a.bind}
+        if timed_re:
+            # the program's own timed sections (NPB's "Time in seconds", hypre's wall clock times)
+            row.update({"wall_s": round(el, 3), "timed_s": sec, "timed_sections": nsec})
+        if timed_re or a.keep_traces < 0:
+            row.update({"trace_bytes": size, "trace_records": records})
         row.update(job_columns(job, a.map, a.np))
         row.update(common(job, a.timeout, seed, rows.outcome(not ok, not ok)))
         append(os.path.join(base, "runs.csv"), row)
-        print("%s %s run %d: %s %.1f s ok=%s%s" % (a.name, a.tool, i, result, el, ok,
-                                                  " ranks traced %s/%d" % (ranks, a.np) if a.tool == "traced" else ""),
-              flush=True)
+        what = ""
+        if a.tool == "traced":
+            what = (" trace %s bytes, %s records (removed)" % (size, records) if a.keep_traces < 0
+                    else " ranks traced %s/%d" % (ranks, a.np))
+        print("%s %s run %d: %s %.1f s ok=%s%s%s" % (a.name, a.tool, i, result, el, ok, what,
+                                                    " timed %s s" % sec if timed_re else ""), flush=True)
     return 0
 
 
@@ -504,13 +553,20 @@ def replay(a):
 # binds every rank to a hardware thread of its own and maps by hardware thread, so that the
 # ranks fill the first node's slots before the next and a program of fewer ranks than the
 # allocation's slots would stay on one node: mapped instead in blocks of consecutive ranks per
-# node (STRETTO_PROTOCOL_MAP, protocol_map()), each rank still bound to a hardware thread of its own
-PATCH = ("import os, sys; sys.path.insert(0, %r); sys.argv[0] = os.path.join(%r, %%r); "
+# node (STRETTO_PROTOCOL_MAP, protocol_map()), each rank still bound to a hardware thread of its own;
+# with STRETTO_PROTOCOL_OVERLOAD (a MUST run whose one tool process exceeds the slots of a job that
+# holds the whole QOS, protocol_map) one more process than a node's slots, binding allowed to
+# overload; with STRETTO_SCALED the configurations of experiments/cluster/scaled.py
+PATCH = ("import os, sys; sys.path.insert(0, %r); sys.path.insert(1, %r); sys.argv[0] = os.path.join(%r, %%r); "
          "import run, subjects; run.LAUNCHER = os.environ['STRETTO_MPIRUN']; "
          "run.MUST_ROOT = os.environ.get('STRETTO_MUST_ROOT') or run.MUST_ROOT; "
          "subjects.EAGER0['OMPI_MCA_btl_tcp_if_include'] = os.environ.get('STRETTO_TCP_IF') or 'lo'; "
+         "_over = {'OMPI_MCA_rmaps_base_oversubscribe': '1', 'OMPI_MCA_hwloc_base_binding_policy': "
+         "'hwthread:overload-allowed'} if os.environ.get('STRETTO_PROTOCOL_OVERLOAD') else {}; "
          "_env = run.launcher_env; run.launcher_env = lambda mpi: dict(_env(mpi), "
-         "OMPI_MCA_rmaps_base_mapping_policy=os.environ['STRETTO_PROTOCOL_MAP']); ") % (PROTOCOL, PROTOCOL)
+         "OMPI_MCA_rmaps_base_mapping_policy=os.environ['STRETTO_PROTOCOL_MAP'], **_over); "
+         "exec('import scaled; scaled.install(run)') if os.environ.get('STRETTO_SCALED') else None; "
+         ) % (PROTOCOL, HERE, PROTOCOL)
 RUN_PY = PATCH % "run.py" + "sys.exit(run.main())"
 REPLAYS_PY = PATCH % "replays.py" + "import replays; sys.exit(replays.main())"
 # the tools and settings of the protocol that run without the image or a build of their own
@@ -533,15 +589,17 @@ def protocol_config(subject, config):
     return s, s["configs"][config]
 
 
-def protocol_map(job, np):
+def protocol_map(job, np, overload=False):
     """The mapping of np ranks on the job's nodes: blocks of K = ceil(np / nodes) consecutive ranks
     per node (Open MPI's ppr:K:node), so that a run spans every node. Refused when a node would get
     no rank (np at most (nodes - 1) x K) or more ranks than its slots: such a run would not cross
     the nodes the job asked for, or would oversubscribe them (submit-protocol.sh asks for np =
-    nodes x ranks per node)."""
+    nodes x ranks per node). With overload, a node may take one process more than its slots: a
+    MUST run in a job that already holds the user's whole QOS (256 ranks on 4 x 64 threads), whose
+    one tool process has no slot to ask for (submit-protocol.sh, MUST_OVERLOAD)."""
     n, ppn = len(job["nodes"]), job["ppn"]
     k = -(-np // n)
-    if k > ppn or (n - 1) * k >= np:
+    if k > ppn + bool(overload) or (n - 1) * k >= np:
         raise SystemExit("job.py: %d ranks do not span the job's %d nodes of %d slots each: in blocks of %d a node "
                          "would have %s; ask for %d ranks as nodes x ranks per node"
                          % (np, n, ppn, k, "more ranks than slots" if k > ppn else "none", np))
@@ -550,7 +608,14 @@ def protocol_map(job, np):
 
 def protocol_env(job, d, np, tool=""):
     apply_env(job, "block", np)
-    os.environ["STRETTO_PROTOCOL_MAP"] = protocol_map(job, procs_of(np, tool))
+    procs = procs_of(np, tool)
+    # only MUST's own tool process may overload a node, and only where the job was submitted so
+    overload = tool == "must" and procs > np and bool(os.environ.get("STRETTO_MUST_OVERLOAD"))
+    os.environ["STRETTO_PROTOCOL_MAP"] = protocol_map(job, procs, overload)
+    if overload and -(-procs // len(job["nodes"])) > job["ppn"]:
+        os.environ["STRETTO_PROTOCOL_OVERLOAD"] = "1"
+    else:
+        os.environ.pop("STRETTO_PROTOCOL_OVERLOAD", None)
     os.environ.setdefault("STRETTO_COMMIT", job["commit"])
     os.environ.setdefault("PROTOCOL_STATE", os.path.join(d, "state"))
     os.environ.setdefault("KEEP_TRACES", os.path.join(d, "keep"))
@@ -618,9 +683,103 @@ def protocol(a):
         cmd += ["--timeout", str(t)]
     p = protocol_run(job, d, cmd, row)
     if p.returncode == 0 and os.path.exists(row):
+        if "--defer-analysis" in cmd and known.tool == "stretto":
+            # the row without its analysis waits for protocol-analyses, which completes it
+            # (run.py analyse-row) and only then adds it to the table
+            os.replace(row, row[:-len(".json")] + DEFERRED)
+            return 0
         with open(row) as fh:
             protocol_row(job, d, c["np"], json.load(fh), table)
     return p.returncode
+
+
+DEFERRED = ".deferred.json"
+
+
+def deferred_rows(d, subject, config):
+    """The deferred rows of a configuration's traced runs (protocol --defer-analysis), in the
+    order of version and run: [(path of the deferred row, path of the complete row)]."""
+    rdir = os.path.join(d, "rows")
+    out = []
+    for f in sorted(os.listdir(rdir)) if os.path.isdir(rdir) else []:
+        if not f.endswith(DEFERRED):
+            continue
+        with open(os.path.join(rdir, f)) as fh:
+            r = json.load(fh)
+        if (r["subject"], r["config"]) == (subject, config):
+            out.append(((r["version"], int(r["run"])), os.path.join(rdir, f),
+                        os.path.join(rdir, f[:-len(DEFERRED)] + ".analysed.json")))
+    return [(x, y) for _, x, y in sorted(out)]
+
+
+def protocol_analyses(a):
+    """The analyses of a configuration's deferred traced runs, in parallel over every node of the
+    job, after its counted runs (RULE.md amendment 14's deferral, on the job's own threads as
+    amendment 9 has them, so that the job's processors do not wait for one analysis at a time):
+    one worker per node (protocol-analyses-worker) runs run.py analyse-row on its share, at most
+    --per-node at once; each analysis keeps the campaign's budget (run.py ANALYSIS_TIMEOUT). Then
+    the complete rows, in the order of version and run, are added to the traced runs' table."""
+    job = load(a.out)
+    d = os.path.join(os.path.abspath(a.out), "protocol")
+    s, c = protocol_config(a.subject, a.config)
+    todo = [x for x, y in deferred_rows(d, a.subject, a.config) if not os.path.exists(y)]
+    per = a.per_node or max(1, job["ppn"] // max(1, a.weight))
+    print("%s %s: %d deferred analyses, %d nodes, at most %d at once on each" % (a.subject, a.config, len(todo),
+                                                                                 len(job["nodes"]), per), flush=True)
+    if todo:
+        apply_env(job, "node")
+        lst = os.path.join(d, "rows", "analyses-%s-%s.txt" % (a.subject, a.config))
+        with open(lst, "w") as fh:
+            fh.writelines(x + "\n" for x in todo)
+        # one worker on each node, unbound (it starts its analyses itself); the node's own /tmp
+        # unpacks the traces
+        n = min(len(job["nodes"]), len(todo))
+        p = subprocess.run([job["mpirun"], "-np", str(n), "--map-by", "node", "--bind-to", "none",
+                            "-x", "STRETTO_SCALED=" + os.environ.get("STRETTO_SCALED", ""),
+                            sys.executable, os.path.abspath(__file__), "protocol-analyses-worker", "--out", a.out,
+                            "--subject", a.subject, "--config", a.config, "--list", lst, "--per-node", str(per)],
+                           stdin=subprocess.DEVNULL)
+        if p.returncode:
+            print("job.py: a worker of the analyses ended with status %d" % p.returncode, file=sys.stderr, flush=True)
+    done = 0
+    for x, y in deferred_rows(d, a.subject, a.config):
+        if os.path.exists(y):
+            with open(y) as fh:
+                protocol_row(job, d, c["np"], json.load(fh), "stretto-traced")
+            os.replace(x, x[:-len(DEFERRED)] + ".deferred-done.json")
+            done += 1
+    left = len(deferred_rows(d, a.subject, a.config))
+    print("%s %s: %d rows complete, %d not analysed" % (a.subject, a.config, done, left), flush=True)
+    return 1 if left else 0
+
+
+def protocol_analyses_worker(a):
+    """One node's share of protocol-analyses: the deferred rows i of the list with i mod workers =
+    this worker's rank (Open MPI's OMPI_COMM_WORLD_RANK), --per-node at a time."""
+    from concurrent.futures import ThreadPoolExecutor
+    job = load(a.out)
+    d = os.path.join(os.path.abspath(a.out), "protocol")
+    s, c = protocol_config(a.subject, a.config)
+    rank, size = int(os.environ.get("OMPI_COMM_WORLD_RANK", 0)), int(os.environ.get("OMPI_COMM_WORLD_SIZE", 1))
+    with open(a.list) as fh:
+        mine = [x for i, x in enumerate(fh.read().split()) if i % size == rank]
+    protocol_env(job, d, c["np"])
+    tmp = os.path.join(os.environ.get("STRETTO_NODE_TMP", "/tmp"), "stretto-analyses-%s" % job["job"])
+    os.makedirs(tmp, exist_ok=True)
+    env = dict(os.environ, TMPDIR=tmp)
+
+    def one(x):
+        y = x[:-len(DEFERRED)] + ".analysed.json"
+        p = subprocess.run([sys.executable, "-c", RUN_PY, "analyse-row", "--deferred", x, "--row", y + ".part"],
+                           env=env, stdin=subprocess.DEVNULL)
+        if p.returncode == 0 and os.path.exists(y + ".part"):
+            os.replace(y + ".part", y)
+        return p.returncode
+    with ThreadPoolExecutor(max_workers=max(1, a.per_node)) as ex:
+        rcs = list(ex.map(one, mine))
+    shutil.rmtree(tmp, ignore_errors=True)
+    print("%s: %d analyses, %d failed" % (os.uname().nodename, len(mine), sum(1 for r in rcs if r)), flush=True)
+    return 1 if any(rcs) else 0
 
 
 def protocol_calibrate(a):
@@ -757,12 +916,22 @@ def main():
     e.add_argument("--map", default="node", choices=["node", "slot", "block"])
     e.add_argument("--np", type=int, default=0)
     e.add_argument("--bind", default="core", choices=["core", "hwthread", "none"])
-    for name in ("bimpl", "run", "analyse", "replay", "protocol", "protocol-calibrate", "protocol-replays", "protocol-prereq"):
+    for name in ("bimpl", "run", "analyse", "replay", "protocol", "protocol-calibrate", "protocol-replays", "protocol-prereq",
+                 "protocol-analyses", "protocol-analyses-worker"):
         p = sub.add_parser(name)
         p.add_argument("--out", required=True)
-        if name in ("protocol-calibrate", "protocol-replays", "protocol-prereq"):
+        if name in ("protocol-calibrate", "protocol-replays", "protocol-prereq", "protocol-analyses",
+                    "protocol-analyses-worker"):
             p.add_argument("--subject", required=True)
             p.add_argument("--config", required=True)
+        if name in ("protocol-analyses", "protocol-analyses-worker"):
+            p.add_argument("--per-node", type=int, default=0, help="analyses at once on a node (default: the job's "
+                           "tasks per node over --weight)")
+        if name == "protocol-analyses":
+            p.add_argument("--weight", type=int, default=1, help="the tasks' memory one analysis needs (the job's "
+                           "memory is per task)")
+        if name == "protocol-analyses-worker":
+            p.add_argument("--list", required=True, help="the deferred rows, one per line")
         if name in ("protocol-calibrate", "protocol-prereq"):
             p.add_argument("--tools", nargs="+", default=NATIVE_TOOLS, metavar="TOOL:SETTING",
                            help="the tool settings to calibrate, or whose prerequisites to run (default: %s)"
@@ -795,7 +964,13 @@ def main():
             p.add_argument("--env", action="append", default=[], metavar="NAME=VALUE",
                            help="give every rank this variable (mpirun -x)")
             p.add_argument("--keep-traces", type=int, default=0,
-                           help="traced: collect the traces of the first K runs that every rank traced; the others are timed and removed")
+                           help="traced: collect the traces of the first K runs that every rank traced; the others are timed "
+                           "and removed (0: every run's; -1: none, each trace measured on its nodes and removed)")
+            p.add_argument("--first", type=int, default=1, help="the number of the first run (runs of one tool "
+                           "interleaved with another's, one at a time)")
+            p.add_argument("--timed", default="", help="a regular expression whose first group is the seconds of one of the "
+                           "program's timed sections in its output; their sum is the row's timed_s, and every traced "
+                           "run's trace is measured on its nodes (trace_bytes, trace_records)")
         if name == "replay":
             p.add_argument("--all", action="store_true", help="also replay informational findings")
             p.add_argument("--max", type=int, default=0, help="at most this many findings per trace")
@@ -806,7 +981,8 @@ def main():
         a.cmd = a.cmd[1:]
     return {"setup": setup, "env": env, "bimpl": bimpl, "run": run, "analyse": analyse, "replay": replay, "protocol": protocol,
             "protocol-calibrate": protocol_calibrate, "protocol-replays": protocol_replays,
-            "protocol-prereq": protocol_prereq}[a.step](a)
+            "protocol-prereq": protocol_prereq, "protocol-analyses": protocol_analyses,
+            "protocol-analyses-worker": protocol_analyses_worker}[a.step](a)
 
 
 if __name__ == "__main__":

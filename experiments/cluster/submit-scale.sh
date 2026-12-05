@@ -17,6 +17,12 @@
 #            each entry is one analyse job of APPS (one application) at those counts, and a replays
 #            job at the replayed ones (default: all of them; "-": none). Implies STEP3=0, and
 #            collect keeps no earlier jobs unless EARLIER_RUNS_FROM names them
+#   PIN      1 (default): the jobs run from a worktree pinned at the checkout's HEAD (pin.sh), so
+#            that every row of the series names one commit; 0: from the checkout itself
+#   CLEAN    1: remove each kept trace once nothing of the series needs it (after its analysis
+#            when it has no replays, after its replays otherwise); 0 (default): keep them
+#   ANALYSE_FAMILY  the node family of the analyse jobs (default xcnf: 1 TB, the most memory the
+#            probe of 28 Nov 2026 found)
 #   DRY      1: print the sbatch commands, submit nothing (no --test-only checks either)
 #   EMULATE  1: the same chain on the two-node emulation (experiments/cluster/emulate/), at 4 and 8
 #            ranks on class S, with small jobs, the image's MPICH, and collect without git
@@ -26,26 +32,30 @@ R="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$R"
 APPS="${APPS:-hypre amg lu mg-bug mg-fix}"
 export NPS="${NPS:-16 32 64 128 256}"
 STEP3="${STEP3:-1}"
-EARLIER="${EARLIER:-1218019 1218021 1218022}"
+EARLIER="${EARLIER-1218019 1218021 1218022}"      # (set and empty: none)
 [ -z "${RUNS_FROM:-}" ] || { STEP3=0; EARLIER="${EARLIER_RUNS_FROM:-}"; }
-export MACHINE=soc-cluster RUNTIME=native LAUNCHER=mpirun
+export MACHINE=soc-cluster RUNTIME=native LAUNCHER=mpirun CLEAN="${CLEAN:-0}"
+unset STRETTO_COMMIT        # every job names the commit of the code it runs
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "submit-scale.sh: the checkout has changes; commit or stash them" >&2; exit 1; }
-[ "${EMULATE:-0}" = 1 ] || [ "$(git rev-parse --abbrev-ref HEAD)" = cluster-runs ] \
+[ "${EMULATE:-0}" = 1 ] || [ "${DRY:-0}" = 1 ] || [ "$(git rev-parse --abbrev-ref HEAD)" = cluster-runs ] \
     || { echo "submit-scale.sh: check out the branch cluster-runs first (collect.sh pushes there)" >&2; exit 1; }
 mkdir -p build/cluster
-B=experiments/cluster/slurm.sbatch
+source experiments/cluster/pin.sh
+pin_worktree
+B="$W/experiments/cluster/slurm.sbatch"
 ids=()
 sub() {   # sub <name> <environment...> -- <sbatch options...>: submit, print, remember the id
     local name=$1; shift
     local envs=()
     while [ "$1" != -- ]; do envs+=("$1"); shift; done; shift
     if [ "${DRY:-0}" = 1 ]; then
-        echo "env ${envs[*]} sbatch -J $name $* $B" >&2
+        echo "(cd $W && env ${envs[*]} sbatch -J $name $* $B)" >&2
         echo "<$name>"
     else
         # a job whose dependency can no longer be met (its build failed) is cancelled, not left
-        # pending, so that collect, after all of them, still runs
-        env "${envs[@]}" sbatch --parsable --kill-on-invalid-dep=yes -J "$name" "$@" "$B"
+        # pending, so that collect, after all of them, still runs; the job's directory is the
+        # pinned worktree, whose job.sh it runs
+        (cd "$W" && env "${envs[@]}" sbatch --parsable --kill-on-invalid-dep=yes -J "$name" "$@" "$B")
     fi
 }
 # the jobs' shapes; every one is checked with sbatch --test-only before anything is submitted
@@ -53,11 +63,18 @@ O_BUILD=(-p normal -N 1 --ntasks-per-node 4 -c 8 --mem 64G -t 01:30:00)   # modu
 # every hardware thread of two xcni nodes (the QOS's 256 CPUs, so no other job shares their
 # processors); --exclusive is not permitted for users, and DefMemPerCPU times 128 exceeds a node
 O_RUNS=(-p long -N 2 --ntasks-per-node 128 --mem 200G -t 04:00:00)
-O_ANALYSE=(-p long -C xcnf -N 1 --ntasks-per-node 1 -c 4 -t "${ANALYSE_TIME:-1-00:00:00}")
+O_ANALYSE=(-p long -C "${ANALYSE_FAMILY:-xcnf}" -N 1 --ntasks-per-node 1 -c 4)
 # an analysis is one process: its memory by application, from E11b's peaks at 256 ranks (LU 102 GB,
 # HYPRE 0.7 GB; MG 1.1 GB at 128; AMG 24.6 GB at 128, unmeasured above), with room to spare. The
 # partition grants CPUs by memory, and --mem 500G held 64 of them for one process.
-analyse_mem() { [ "${EMULATE:-0}" = 1 ] && return; case $1 in lu) echo 160G;; amg) echo 500G;; *) echo 32G;; esac; }
+# AMG's 24 GB at 128 ranks grew about 2.6-fold a doubling from 32 ranks: 160 GB covers 256
+analyse_mem() { [ "${EMULATE:-0}" = 1 ] && return; case $1 in lu|amg) echo 160G;; *) echo 32G;; esac; }
+# an analyse job's limit and each analysis's (ANALYSE_TIME, ANALYSE_TIMEOUT override them): AMG's
+# took 7 423 s at 128 ranks (commit 4a3e383) and grew about 5-fold a doubling, so about 10 h at
+# 256; the others took at most 1.6 h at 256 (commit 7069be4)
+analyse_time() { [ "${EMULATE:-0}" = 1 ] && echo 01:00:00 && return
+                 case $1 in amg) echo "${ANALYSE_TIME:-2-12:00:00}";; *) echo "${ANALYSE_TIME:-1-00:00:00}";; esac; }
+analyse_timeout() { case $1 in amg) echo "${ANALYSE_TIMEOUT:-86400}";; *) echo "${ANALYSE_TIMEOUT:-21600}";; esac; }
 O_REPLAYS=(-p long -N 2 --ntasks-per-node 128 --mem 200G -t 12:00:00)        # the trace is loaded again
 O_S3MG=(-N 4 --ntasks-per-node 8 --mem-per-cpu 2G -t 02:30:00)
 O_S3HY=(-p long -N 4 --ntasks-per-node 2 --mem-per-cpu 2G -t 08:00:00)
@@ -67,16 +84,19 @@ if [ "${EMULATE:-0}" = 1 ]; then
     for w in mpicc.mpich mpicxx.mpich mpifort.mpich mpichversion; do ln -sf "/usr/bin/$w" "$pre/bin/$w"; done
     export NPS="4 8" CLASS=S CORES=2 MPICH_PREFIX="$pre" NET=eth0 LOCAL=/scratch MACHINE=emulation SAMPLE=4 COLLECT_NO_GIT=1
     EARLIER=""; STEP3=0
-    O_BUILD=(-N 1 --ntasks-per-node 4 -t 01:00:00); O_RUNS=(-N 2 --ntasks-per-node 8 -t 01:00:00)
-    O_ANALYSE=(-N 1 --ntasks-per-node 1 -t 01:00:00); O_REPLAYS=(-N 2 --ntasks-per-node 8 -t 01:00:00)
+    # (a node of the emulation has 8 CPUs by default, or what run.sh's NCPUS gave it)
+    ncpu=$(sinfo -h -o %c 2> /dev/null | sort -n | head -1); ncpu=${ncpu:-8}
+    O_BUILD=(-N 1 --ntasks-per-node 4 -t 01:00:00); O_RUNS=(-N 2 --ntasks-per-node "$ncpu" -t 01:00:00)
+    O_ANALYSE=(-N 1 --ntasks-per-node 1); O_REPLAYS=(-N 2 --ntasks-per-node "$ncpu" -t 01:00:00)
     O_COLLECT=(-N 1 -n 1 -t 00:10:00)
 fi
 if [ "${DRY:-0}" != 1 ]; then
     for shape in O_BUILD O_RUNS O_ANALYSE O_REPLAYS O_COLLECT $( [ "$STEP3" = 1 ] && echo O_S3MG O_S3HY); do
         declare -n o=$shape
-        sbatch --test-only "${o[@]}" --wrap true > /dev/null 2>&1 \
-            || { echo "submit-scale.sh: the cluster refuses the $shape job's options: ${o[*]}" >&2
-                 sbatch --test-only "${o[@]}" --wrap true; exit 1; }
+        opts=("${o[@]}"); [ "$shape" = O_ANALYSE ] && opts+=(-t "$(analyse_time amg)")
+        sbatch --test-only "${opts[@]}" --wrap true > /dev/null 2>&1 \
+            || { echo "submit-scale.sh: the cluster refuses the $shape job's options: ${opts[*]}" >&2
+                 sbatch --test-only "${opts[@]}" --wrap true; exit 1; }
     done
     # a refusal half-way cancels what was submitted before it
     trap '[ ${#ids[@]} -gt 0 ] && scancel "${ids[@]}"; echo "submit-scale.sh: failed; cancelled ${ids[*]:-nothing}" >&2' ERR
@@ -89,8 +109,8 @@ if [ -n "${RUNS_FROM:-}" ]; then
         IFS=: read -r runs nps rnps <<< "$entry"
         nps=${nps//,/ }; rnps=${rnps:-$nps}; rnps=${rnps//,/ }
         [ -d "$R/build/cluster/$runs" ] || { echo "submit-scale.sh: no build/cluster/$runs to analyse" >&2; exit 1; }
-        an=$(sub "stretto-scale-$app-analyse" APP="$app" NPS="$nps" STEPS="setup scaleanalyse" \
-             FROM="$R/build/cluster/$runs" -- "${O_ANALYSE[@]}" ${mem:+--mem "$mem"})
+        an=$(sub "stretto-scale-$app-analyse" APP="$app" NPS="$nps" STEPS="setup scaleanalyse" ANALYSE_TIMEOUT="$(analyse_timeout "$app")" \
+             FROM="$R/build/cluster/$runs" -- "${O_ANALYSE[@]}" -t "$(analyse_time "$app")" ${mem:+--mem "$mem"})
         ids+=("$an")
         if [ "$rnps" = - ]; then printf '%-10s from %s at %s: analyse %s\n' "$app" "$runs" "$nps" "$an"; continue; fi
         rep=$(sub "stretto-scale-$app-replays" APP="$app" NPS="$rnps" STEPS="setup scalereplays" \
@@ -107,7 +127,8 @@ for app in $APPS; do
     ids+=("$runs")
     mem="${ANALYSE_MEM:-$(analyse_mem "$app")}"
     an=$(sub "stretto-scale-$app-analyse" APP="$app" STEPS="setup scaleanalyse" FROM="$R/build/cluster/$runs" \
-         -- "${O_ANALYSE[@]}" ${mem:+--mem "$mem"} --dependency=afterany:"$runs")
+         ANALYSE_TIMEOUT="$(analyse_timeout "$app")" \
+         -- "${O_ANALYSE[@]}" -t "$(analyse_time "$app")" ${mem:+--mem "$mem"} --dependency=afterany:"$runs")
     ids+=("$an")
     # NPB LU and MG 3.3.1 have no wildcard receive or probe, so no alternatives: a replays job of
     # theirs would hold two nodes for nothing (an empty job, which the cluster's rules forbid)
