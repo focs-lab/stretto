@@ -5,21 +5,24 @@
 # job submits another. The jobs, chained by dependencies, from a worktree pinned at HEAD (pin.sh):
 #   build     the tracer and replay library at the pinned commit, OSU 7.5.3, NPB 3.4.3 LU, MG and CG
 #             at classes C and D, HYPRE 2.10.1 and AMG where missing (normal partition, one node)
-#   osu       S1: OSU micro-benchmarks plain and traced on all 128 threads of two xcni nodes (the
-#             QOS's 256 CPUs, so no other job shares their processors): 2 ranks on one node and on
-#             two, mbw_mr and allreduce at 128 ranks (a core each) and 256 (a hardware thread each)
-#   ov-<app>  S2, per application: 5 plain and 5 traced runs, interleaved, at 16 to 256 ranks in
-#             blocks over 4 xcni nodes of 64 threads each (the QOS's 256 CPUs; a 4-node job may
-#             not take whole nodes, so they are shared with other users' jobs)
+#   osu       S1: OSU micro-benchmarks plain and traced on OSU_TASKS (64) threads of two xcni nodes:
+#             2 ranks on one node and on two, mbw_mr and allreduce at 64 ranks (a core each) and
+#             128 (a hardware thread each)
+#   ov-<app>  S2, per application: 5 plain and 5 traced runs, interleaved, at 16 to 128 ranks in
+#             blocks over 4 xcni nodes of 32 threads each (a job may not take whole nodes, so
+#             they are shared with other users' jobs)
 #   collect   after all of them: experiments/cluster/collect.sh keeps every job's CSVs in
 #             experiments/results/cluster/<job>/ and pushes them to the branch cluster-runs
-# Each of the osu and ov-* jobs holds the user's whole QOS: they run one after another, in the
-# order submitted, and any other series' jobs queue behind them (or before, by Slurm's priority).
+# Since 5 Dec 2026 no job asks for more than MAX_CPUS (224: the QOS's 256 less what the user's other
+# lane holds) and each of the osu and ov-* jobs for 128, so one of them runs beside S3's and S4's
+# jobs; 256 ranks would need two a thread, which makes a cost per call meaningless, so S1 and S2
+# stop at 128.
 #   SERIES   "s1 s2" (default), or one of them
 #   APPS     S2's applications (default "npb-lu npb-mg npb-cg ij amg")
-#   NPS      S2's process counts (default "16 32 64 128 256")
-#   S2_NODES S2's nodes per job (default 4: 64 threads each); 2 takes two whole nodes instead
-#            (128 threads each, nothing else on them; 256 ranks then two to a core)
+#   NPS      S2's process counts (default "16 32 64 128")
+#   S2_NODES S2's nodes per job (default 4: 32 threads each); 2: 64 threads each
+#   OSU_TASKS  S1's threads per node (default 64)
+#   MAX_CPUS no job asks for more CPUs (default 224)
 #   DRY      1: print the sbatch commands, submit nothing, make no worktree
 #   EMULATE  1: the same chain on the two-node emulation (experiments/cluster/emulate/): 2 ranks,
 #            4 and 8 for the larger counts, NPB class S and W, small grids, 2 repetitions
@@ -28,8 +31,11 @@ set -euo pipefail
 R="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$R"
 SERIES="${SERIES:-s1 s2}"
 APPS="${APPS:-npb-lu npb-mg npb-cg ij amg}"
-export NPS="${NPS:-16 32 64 128 256}"
-S2_NODES="${S2_NODES:-4}"
+export NPS="${NPS:-16 32 64 128}" OSU_NPS="${OSU_NPS:-64 128}" OV_BIG_NPS="${OV_BIG_NPS:-128}"
+S2_NODES="${S2_NODES:-4}"; OSU_TASKS="${OSU_TASKS:-64}"; MAX_CPUS="${MAX_CPUS:-224}"
+OV_TASKS=$(( 128 / S2_NODES ))
+[ $(( 2 * OSU_TASKS )) -le "$MAX_CPUS" ] && [ $(( S2_NODES * OV_TASKS )) -le "$MAX_CPUS" ] \
+    || { echo "submit-overhead.sh: a job would exceed MAX_CPUS=$MAX_CPUS" >&2; exit 1; }
 export MACHINE=soc-cluster RUNTIME=native LAUNCHER=mpirun
 unset STRETTO_COMMIT        # every job names the commit of the code it runs
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "submit-overhead.sh: the checkout has changes; commit or stash them" >&2; exit 1; }
@@ -37,15 +43,15 @@ unset STRETTO_COMMIT        # every job names the commit of the code it runs
     || { echo "submit-overhead.sh: check out the branch cluster-runs first (collect.sh pushes there)" >&2; exit 1; }
 mkdir -p build/cluster
 O_BUILD=(-p normal -C xcni -N 1 --ntasks-per-node 4 -c 8 --mem 64G -t 02:00:00)    # modules.sh runs a 3-rank check
-# S1: every hardware thread of two xcni nodes (--exclusive is not permitted for users)
-O_OSU=(-p long -C xcni -N 2 --ntasks-per-node 128 --mem 200G -t 06:00:00)
-# S2: 4 nodes of 64 threads; NPB class D at 256 ranks needs about 30 GB in all (MG), AMG's 48^3 points
+# S1: OSU_TASKS threads of two xcni nodes (--exclusive is not permitted for users)
+O_OSU=(-p long -C xcni -N 2 --ntasks-per-node "$OSU_TASKS" --mem 200G -t 06:00:00)
+# S2: 4 nodes of 32 threads; NPB class D at 128 ranks needs about 30 GB in all (MG), AMG's 48^3 points
 # a rank about 0.5 GB a rank
-O_OV=(-p long -C xcni -N "$S2_NODES" --ntasks-per-node $(( 256 / S2_NODES )) --mem 96G -t 10:00:00)
+O_OV=(-p long -C xcni -N "$S2_NODES" --ntasks-per-node "$OV_TASKS" --mem 96G -t 10:00:00)
 O_COLLECT=(-p normal -N 1 -n 1 -c 1 --mem 4G -t 00:30:00)
-# the whole cores of an S2 job's node: a 4-node job's 64 threads are 32 cores where Slurm allocates
-# whole cores (job.json's cpusets.csv tells); two whole nodes have 64
-export OV_CORES="${OV_CORES:-$(( S2_NODES == 2 ? 64 : 32 ))}"
+# the whole cores of an S2 job's node: its threads are half as many cores where Slurm allocates
+# whole cores (job.json's cpusets.csv tells)
+export OV_CORES="${OV_CORES:-$(( OV_TASKS / 2 ))}"
 if [ "${EMULATE:-0}" = 1 ]; then
     pre="$R/build/cluster-emulate/mpich-prefix"; mkdir -p "$pre/bin"
     for w in mpicc.mpich mpicxx.mpich mpifort.mpich mpichversion; do ln -sf "/usr/bin/$w" "$pre/bin/$w"; done

@@ -8,12 +8,12 @@
 #   osubuild   OSU for each library of OSU_MPIS (default openmpi) under third_party/apps/osu/<mpi>
 #   osuruns    osu_latency, osu_bw, osu_mbw_mr and osu_allreduce at 2 ranks on one node and on two,
 #              osu_mbw_mr (multi-pair bandwidth and message rate, each pair across the nodes) and
-#              osu_allreduce at 128 and 256 ranks, OSU_REPS (10) repetitions of each, messages up
+#              osu_allreduce at OSU_NPS (64 128) ranks, OSU_REPS (10) repetitions of each, messages up
 #              to OSU_MAX (1 MiB); the tables of every run in OUT/osu/<case>.csv (osu_table.py)
 # S2, the overhead on applications, weak and strong scaling:
 #   ovbuild    NPB 3.4.3 LU, MG and CG at the classes of OV_CLASSES (C) and OV_BIG_CLASS (D) with
 #              the MPICH wrappers, HYPRE 2.10.1 (ij) and AMG, unless built
-#   ovruns     per application of OV_APP and count of NPS (16 32 64 128 256): RUNS (5) plain and
+#   ovruns     per application of OV_APP and count of NPS (16 32 64 128): RUNS (5) plain and
 #              RUNS traced runs, interleaved, in blocks of np / nodes ranks per node, each rank
 #              on a core of its own up to OV_CORES ranks a node (the job's whole cores), on a
 #              hardware thread beyond; the wall time, the program's own timed sections (NPB's
@@ -72,7 +72,7 @@ step_osuruns() {
             osu_case "$m" "$b" 2 slot core          # both ranks on the first node
             osu_case "$m" "$b" 2 node core          # one on each of two nodes
         done
-        for np in ${OSU_NPS:-128 256}; do
+        for np in ${OSU_NPS:-64 128}; do
             bind=$(scale_bind "$OUT" "$np")
             for b in mbw_mr allreduce; do osu_case "$m" "$b" "$np" block "$bind"; done
         done
@@ -101,7 +101,7 @@ ov_app() {   # ov_app <app> <np> <class>: sets MPI, CWD, CMD, OK and TIMED
 
 ov_classes() {   # ov_classes <app> <np>: the NPB classes of that count, "-" for the others
     case $1 in
-        npb-*) echo "${OV_CLASSES:-C}"; case " ${OV_BIG_NPS:-256} " in *" $2 "*) echo "${OV_BIG_CLASS:-D}";; esac;;
+        npb-*) echo "${OV_CLASSES:-C}"; case " ${OV_BIG_NPS:-128} " in *" $2 "*) echo "${OV_BIG_CLASS:-D}";; esac;;
         *) echo -;;
     esac
 }
@@ -121,7 +121,7 @@ step_ovbuild() {
     [ -z "${need// }" ] || NPB_MPIS=mpich NPB_BENCHES="lu mg cg" NPB_CLASSES="$need" MPICH_BIN="$MPICH_PREFIX/bin" third_party/fetch.sh npb
     local app np cls
     for app in npb-lu npb-mg npb-cg ij amg; do
-        for np in ${NPS:-16 32 64 128 256}; do
+        for np in ${NPS:-16 32 64 128}; do
             for cls in $(ov_classes "$app" "$np"); do ov_app "$app" "$np" "$cls"; done
         done
     done
@@ -156,7 +156,7 @@ job_nodes() { "$PYTHON" -c 'import json,sys; print(len(json.load(open(sys.argv[1
 step_ovruns() {
     local np cls name bind i ppn
     ov_cpusets
-    for np in ${NPS:-16 32 64 128 256}; do
+    for np in ${NPS:-16 32 64 128}; do
         ppn=$(( (np + $(job_nodes) - 1) / $(job_nodes) ))
         bind=core; [ "$ppn" -gt "${OV_CORES:-32}" ] && bind=hwthread
         for cls in $(ov_classes "$OV_APP" "$np"); do
