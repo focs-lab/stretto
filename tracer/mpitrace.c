@@ -190,6 +190,132 @@ static int g_truncated = 0;
 static long g_payload = 0;        /* STRETTO_PAYLOAD: record message contents up to this many bytes */
 static pthread_mutex_t g_mu = PTHREAD_MUTEX_INITIALIZER;
 
+#ifndef STRETTO_PIN_ONLY
+/* ------------------------------------------------------------- trace writer
+   Since 5 Dec 2026 the records reach the rank's file through a shared mapping of it: g_out is a
+   stdio stream whose writes are copied into the mapped window (tw_write), so the fflush that
+   ends every record costs a copy instead of a write(2). A copied byte is in the page cache at
+   once, so the file keeps every record written before the process ended, however it ended
+   (SIGKILL included), as it did when each record was written by write(2). The file is
+   allocated a window ahead (posix_fallocate: a full disk fails the write instead of raising
+   SIGBUS in the program) and cut to the bytes written when the stream is closed
+   (MPI_Finalize), at MPI_Abort, at exit, and on a signal that ends the process (the harness's
+   SIGTERM at its timeout, a fatal fault: tw_signal). A process that had no chance to cut it
+   (SIGKILL, _exit) leaves zero bytes after its last record, up to the window's end, which the
+   loader drops (stretto.trace.load). Where the file cannot be mapped, g_out is the plain file,
+   flushed per record as before. The bytes of the file are the same either way. */
+#define TW_MIN (64L << 10)        /* the first window; each next one is as large as the file before it */
+#define TW_MAX (8L << 20)         /* up to this */
+static int g_tw_fd = -1;
+static pid_t g_tw_pid;            /* the process that writes the file: a forked child never cuts it */
+static char *g_tw_map;            /* the window: file offsets [g_tw_base, g_tw_base + g_tw_len) */
+static off_t g_tw_base, g_tw_len, g_tw_pos;   /* g_tw_pos: bytes of the window written */
+static off_t g_tw_end;            /* file offset after the last byte written (atomic: tw_signal reads it) */
+static int g_tw_cut;              /* the file was cut at g_tw_end: allocate the window again before a copy */
+static int g_tw_err;              /* a window could not be allocated or mapped: the stream fails */
+static int g_tw_child;            /* a forked child: what its stdio flushes never reaches the file */
+static struct sigaction g_tw_prev[NSIG];   /* the actions tw_signal hands a signal on to */
+
+static int tw_window(void) {      /* map the next window */
+    off_t base = g_tw_base + g_tw_len, len = base < TW_MIN ? TW_MIN : base > TW_MAX ? TW_MAX : base;
+    if (g_tw_map) { munmap(g_tw_map, g_tw_len); g_tw_map = NULL; }
+    if (posix_fallocate(g_tw_fd, base, len) != 0) return -1;
+    void *m = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_SHARED, g_tw_fd, base);
+    if (m == MAP_FAILED) return -1;
+    g_tw_map = m; g_tw_base = base; g_tw_len = len; g_tw_pos = 0;
+    return 0;
+}
+static ssize_t tw_write(void *cookie, const char *buf, size_t n) {
+    (void)cookie;
+    size_t done = 0;
+    if (g_tw_child) return n;
+    if (__atomic_load_n(&g_tw_cut, __ATOMIC_ACQUIRE)) {
+        off_t end = __atomic_load_n(&g_tw_end, __ATOMIC_ACQUIRE);
+        if (g_tw_map && end < g_tw_base + g_tw_len && posix_fallocate(g_tw_fd, end, g_tw_base + g_tw_len - end) != 0)
+            g_tw_err = 1;
+        __atomic_store_n(&g_tw_cut, 0, __ATOMIC_RELEASE);
+    }
+    while (done < n) {
+        if (g_tw_err) return done;
+        if (!g_tw_map || g_tw_pos == g_tw_len) {
+            if (tw_window() != 0) { g_tw_err = 1; return done; }
+        }
+        size_t k = n - done;
+        if ((off_t)k > g_tw_len - g_tw_pos) k = g_tw_len - g_tw_pos;
+        memcpy(g_tw_map + g_tw_pos, buf + done, k);
+        g_tw_pos += k; done += k;
+        __atomic_store_n(&g_tw_end, g_tw_base + g_tw_pos, __ATOMIC_RELEASE);
+    }
+    return n;
+}
+/* the file ends at the last byte written; async-signal-safe */
+static int tw_cut(void) {
+    if (g_tw_fd < 0 || g_tw_child || getpid() != g_tw_pid) return 0;
+    __atomic_store_n(&g_tw_cut, 1, __ATOMIC_RELEASE);
+    return ftruncate(g_tw_fd, __atomic_load_n(&g_tw_end, __ATOMIC_ACQUIRE));
+}
+static int tw_close(void *cookie) {
+    (void)cookie;
+    int rc = tw_cut() != 0 || g_tw_err ? -1 : 0;
+    if (g_tw_map) munmap(g_tw_map, g_tw_len);
+    g_tw_map = NULL;
+    if (close(g_tw_fd) != 0) rc = -1;
+    g_tw_fd = -1;
+    return rc;
+}
+/* exit without MPI_Finalize: every record was flushed into the window, only the cut is left
+   (without g_mu, which exit called from a signal handler could find taken) */
+static void tw_atexit(void) { tw_cut(); }
+static void tw_forked(void) { g_tw_child = 1; }
+/* a signal whose action may end the process: cut the file, then the signal's own action (the
+   program's or the MPI library's handler, or the default, which ends the process) */
+static void tw_signal(int sig, siginfo_t *si, void *ctx) {
+    int saved = errno;
+    tw_cut();
+    struct sigaction *p = &g_tw_prev[sig];
+    if ((p->sa_flags & SA_SIGINFO) && p->sa_sigaction) p->sa_sigaction(sig, si, ctx);
+    else if (!(p->sa_flags & SA_SIGINFO) && p->sa_handler != SIG_DFL && p->sa_handler != SIG_IGN) p->sa_handler(sig);
+    else {
+        struct sigaction d;           /* the default action: a fault faults again, a sent signal is raised */
+        memset(&d, 0, sizeof d); d.sa_handler = SIG_DFL; sigemptyset(&d.sa_mask);
+        sigaction(sig, &d, NULL);
+        if (si == NULL || si->si_code <= 0) raise(sig);
+    }
+    errno = saved;
+}
+/* the rank's trace file as a stream over its mapping, or NULL (the caller opens it plainly) */
+static FILE *tw_open(const char *path) {
+    static const int sigs[] = {SIGTERM, SIGINT, SIGHUP, SIGQUIT, SIGABRT, SIGBUS, SIGFPE, SIGILL, SIGSEGV, SIGXCPU};
+    const char *e = getenv("STRETTO_TRACE_MMAP");
+    if (e && strcmp(e, "0") == 0) return NULL;
+    g_tw_fd = open(path, O_RDWR | O_CREAT | O_TRUNC | O_CLOEXEC, 0666);
+    if (g_tw_fd < 0) return NULL;
+    g_tw_pid = getpid();
+    cookie_io_functions_t io = {.read = NULL, .write = tw_write, .seek = NULL, .close = tw_close};
+    FILE *f = tw_window() == 0 ? fopencookie(NULL, "w", io) : NULL;
+    if (!f) {
+        if (g_tw_map) munmap(g_tw_map, g_tw_len);
+        close(g_tw_fd);
+        g_tw_fd = -1; g_tw_map = NULL; g_tw_base = g_tw_len = g_tw_pos = 0;
+        return NULL;
+    }
+    setvbuf(f, NULL, _IOFBF, 1 << 16);   /* a record reaches tw_write whole, at its fflush */
+    atexit(tw_atexit);
+    pthread_atfork(NULL, NULL, tw_forked);
+    for (size_t i = 0; i < sizeof sigs / sizeof sigs[0]; i++) {
+        struct sigaction old, sa;
+        if (sigaction(sigs[i], NULL, &old) != 0 || (!(old.sa_flags & SA_SIGINFO) && old.sa_handler == SIG_IGN)) continue;
+        memset(&sa, 0, sizeof sa);
+        sa.sa_sigaction = tw_signal;
+        sa.sa_mask = old.sa_mask;
+        sa.sa_flags = SA_SIGINFO | SA_ONSTACK | (old.sa_flags & (SA_RESTART | SA_NODEFER));
+        g_tw_prev[sigs[i]] = old;
+        sigaction(sigs[i], &sa, NULL);
+    }
+    return f;
+}
+#endif
+
 /* ---------------------------------------------------------- chains (state)
    A chain is a POSIX thread, or the implicit task of thread j > 0 of an OpenMP parallel region
    (thread 0 continues the chain that entered the region). Chain 0 is the thread that
@@ -287,9 +413,12 @@ static groupent *g_groups = NULL;
 static int g_ngroups = 0, g_capgroups = 0;
 
 /* --------------------------------------------------------------- records */
-typedef struct { char *p; size_t len, cap; void *site; } rec_t;
+/* A record is built in the caller's frame (inl) and moves to the heap only when it outgrows it. */
+#define RB_INL 512
+typedef struct { char *p; size_t len, cap; void *site; char inl[RB_INL]; } rec_t;
 
-static void rb_init(rec_t *b) { b->cap = 256; b->len = 0; b->p = malloc(b->cap); b->p[0] = 0; b->site = NULL; }
+static void rb_init(rec_t *b) { b->cap = RB_INL; b->len = 0; b->p = b->inl; b->p[0] = 0; b->site = NULL; }
+static void rb_free(rec_t *b) { if (b->p != b->inl) free(b->p); b->p = b->inl; }
 static void rb_printf(rec_t *b, const char *fmt, ...) {
     va_list ap;
     for (;;) {
@@ -299,7 +428,12 @@ static void rb_printf(rec_t *b, const char *fmt, ...) {
         if (n < 0) return;
         if ((size_t)n < b->cap - b->len) { b->len += n; return; }
         b->cap = (b->cap + n + 1) * 2;
-        b->p = xrealloc(b->p, b->cap);
+        if (b->p == b->inl) {
+            char *q = xrealloc(NULL, b->cap);
+            memcpy(q, b->inl, b->len);
+            b->p = q;
+        } else
+            b->p = xrealloc(b->p, b->cap);
     }
 }
 /* Busy-polling loops (Iprobe/Improbe/Test* returning flag 0) would write one record per
@@ -408,7 +542,7 @@ static void rb_emit_kind(rec_t *b, int failed_poll) {
         if (failed_poll && g_poll_body && g_poll_chain == c && strcmp(g_poll_body, b->p) == 0) {
             g_poll_rep++;
             pthread_mutex_unlock(&g_mu);
-            free(b->p);
+            rb_free(b);
             return;
         }
         flush_poll_locked();
@@ -487,7 +621,7 @@ static void rb_emit_kind(rec_t *b, int failed_poll) {
 #else
     (void)failed_poll;
 #endif
-    free(b->p);
+    rb_free(b);
 }
 static void rb_emit(rec_t *b) { rb_emit_kind(b, 0); }
 /* The logical name of the calling thread's chain, for the replay's chain pins and gates
@@ -1393,7 +1527,7 @@ static int comm_register(const char *how, MPI_Comm parent, MPI_Comm c, int req) 
         free(rr);
     }
     rb_printf(&b, ",\"gord\":%d", gord);
-    free(kb.p); free(wr);
+    rb_free(&kb); free(wr);
     rb_emit(&b);
     return id;
 }
@@ -1553,7 +1687,8 @@ static void open_trace(int provided) {
     make_dirs(dir);
     char path[1024];
     snprintf(path, sizeof path, "%s/rank-%d.jsonl", dir, g_rank);
-    g_out = fopen(path, "w");
+    g_out = tw_open(path);
+    if (!g_out) g_out = fopen(path, "w");
     if (!g_out) {
         /* no trace for this rank: the loader reports the rank as missing, and nothing is
            written into the program's own output */
@@ -1678,8 +1813,8 @@ int MPI_Abort(MPI_Comm comm, int code) {
     GUARD;
     guard_finish();
     REC(b, "abort"); rb_printf(&b, ",\"code\":%d", code); rb_emit(&b);
-    pthread_mutex_lock(&g_mu); if (g_out) fflush(g_out); pthread_mutex_unlock(&g_mu);
 #ifndef STRETTO_PIN_ONLY
+    pthread_mutex_lock(&g_mu); if (g_out) { fflush(g_out); tw_cut(); } pthread_mutex_unlock(&g_mu);
     sync_log_flush();
 #endif
     return PMPI_Abort(comm, code);

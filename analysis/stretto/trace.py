@@ -599,7 +599,9 @@ def load(tracedir: str) -> Trace:
         rank = int(f[len("rank-"):-len(".jsonl")])
         recs = []
         with open(os.path.join(tracedir, f)) as fh:
-            lines = fh.read().split("\n")
+            # a rank the tracer could not close its file for (SIGKILL) leaves zero bytes after
+            # its last record, up to the end of the window it had mapped (tracer: trace writer)
+            lines = fh.read().rstrip("\0").split("\n")
         for i, line in enumerate(lines):
             line = line.strip()
             if not line:
