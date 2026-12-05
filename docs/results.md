@@ -4196,7 +4196,7 @@ DLA-Future 2x1, 10 copies of 2048x2048 (`overhead-dlaf-2048.csv`), mean wall tim
 
 DLA-Future (`experiments/dlaf/traced-atomics*.csv`): the 20 traces of the patched variant with several workers have up to 15 observed `2-thread-collective` findings per trace without the atomics (17 with `2-thread-wait`); with the atomics recorded, at most 0 in these traces and 0 in any of the 50.
 
-HDF5 Subfiling (`experiments/subfiling/results-atomics.csv`): 60 data-receive alternatives without the atomics (56 across two files' pools), 5 with them (0 across pools): 55 gone.
+HDF5 Subfiling (`experiments/subfiling/results-atomics-6dec.csv`): 3 data-receive alternatives without the atomics (0 across two files' pools), 5 with them (0 across pools): none gone: since the tracer's lock fix of 2 Nov (04d9f71) the uninstrumented build has no cross-pool alternatives either (`experiments/subfiling/tracer-bisect-6dec.csv`).
 
 Uintah's nightly tests (12 concurrent collective pairs per trace before, 0 after) are in `experiments/uintah/README.md` only: `pairs.py`'s output is not committed as a table.
 

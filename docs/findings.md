@@ -1213,6 +1213,18 @@ Statements and proofs in [docs/theory](theory/README.md); no committed cell chan
 - **Thread numbers** (`thread-numbers.md`): 37 of the paper's 45 thread macros were computed after
   the proof fixes of 6 Nov (1544c79, 56b8a47). 6 come from the atomics CSVs of 1 Nov, and 2 are
   partly from earlier scans. The HDF5 Subfiling atomics counts were not rechecked.
+- **HDF5 Subfiling atomics rerun** (6 Dec, a declared addition; `experiments/subfiling`, README
+  "Rerun at the current code", da3b9af). The uninstrumented build now has 3 data alternatives in
+  13 traces, none across pools, against 60 with 56 across pools on 1 Nov. The instrumented builds
+  are unchanged: 5 and 0 in 13 traces each.
+  - The thread fixes of 6 Nov change no count on the same traces (70 = 70, 3 = 3).
+  - The tracer's lock fix of 2 Nov (04d9f71, found by bisection) removed the cross-pool
+    over-predictions without the atomics.
+  - So the paper's "55 gone with the atomics" for HDF5 no longer holds, and the macros are
+    regenerated.
+  - The other four pre-fix thread macros are unaffected (`docs/theory/thread-numbers.md`,
+    update of 6 Dec): one is an observed count read from happens-before, one a tracer timing,
+    and two are patch sizes.
 
 ## Not yet traced
 

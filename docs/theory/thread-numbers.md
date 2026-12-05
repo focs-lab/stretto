@@ -111,3 +111,29 @@ counts MBB's local-concurrency errors.
 - Bookkeeping: the plain rows of `starpu/eager-confirm-openmpi.csv` have commit `unknown`, and
   several non-thread scan CSVs carry `-dirty` commits (gslib, p4est, parmetis, petsc-suite,
   sparta, trilinos). Both break the rule of 5 Dec that every commit is clean.
+
+## Update of 6 Dec 2026: the six macros that predated the fixes
+
+- `nAtomicsHdfAltsBefore`, `nAtomicsHdfAltsGone` (and the other HDF5 atomics macros).
+  - **Rerun** at da3b9af with `experiments/subfiling/atomics.sh`: 39 new traces, table
+    `results-atomics-6dec.csv`, which `tables.py` now reads. New values:
+    `nAtomicsHdfAltsBefore` 3 (was 60), `nAtomicsHdfAcrossBefore` 0 (was 56),
+    `nAtomicsHdfAltsAfter` 5 (unchanged), `nAtomicsHdfAcrossAfter` 0, `nAtomicsHdfFixAfter` 0, and
+    `nAtomicsHdfAltsGone` 0 (was 55).
+  - **The analysis fixes are not the cause.** On the same traces the analysis before the fixes
+    (2971d7d) and the current one give equal counts: 70 and 70 on traces of the 1 Nov tracer,
+    3 and 3 on traces of the current tracer.
+  - **The tracer is.** The change comes from its lock fix of 2 Nov, 04d9f71, found by bisection
+    (`experiments/subfiling/tracer-bisect-6dec.csv`).
+  - **Consequence for the paper:** the HDF5 sentence of the atomics evaluation (60 before, 5
+    after, 55 gone) no longer holds. With the current tracer, recording the atomics removes
+    nothing at HDF5.
+- `nAtomicsDlafFixedThreadMax` (17): unaffected.
+  - It counts observed findings (`threads.observed_findings`). These are read from
+    happens-before (`threads.concurrent`) and use neither code path that the fixes change: the
+    orientation in `thread_edges` and `sender_orders` of 1544c79, and the profiles of
+    `report._profiles_generic` of 56b8a47 (`git diff 1544c79^ 56b8a47`).
+  - The recheck of 23 Nov found 0 differing reports on DLA-Future's retraced atomics campaign
+    (50 traces).
+- `AtomicsOverheadPct`: unaffected. It is the tracer's wall time, and no analysis is involved.
+- `nScanFixLinesMin`, `nScanFixLinesMax`: unaffected. They are line counts of patches.

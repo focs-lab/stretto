@@ -6012,20 +6012,28 @@ def atomics() -> str:
                    f"several workers have up to {max(map(coll, fb))} observed `2-thread-collective` findings per trace without "
                    f"the atomics ({max(map(thr, fb))} with `2-thread-wait`); with the atomics recorded, at most "
                    f"{max(map(thr, fa))} in these traces and {max(map(thr, after))} in any of the {len(after)}.")
-    h = rows(os.path.join(ROOT, "experiments", "subfiling", "results-atomics.csv"))
+    # the rerun of 6 Dec 2026 at a commit with the thread fixes of 6 Nov (atomics.sh) replaces the
+    # table of 1 Nov, which an analysis without them made
+    hp = os.path.join(ROOT, "experiments", "subfiling", "results-atomics-6dec.csv")
+    if not os.path.exists(hp):
+        hp = os.path.join(ROOT, "experiments", "subfiling", "results-atomics.csv")
+    h = rows(hp)
     if h:
         alts = lambda b, v, c="l1_data_tag": sum(int(r[c] or 0) for r in h if r["build"] == b and r["version"] == v)   # noqa: E731
         bef, aft = alts("gcc", "pre"), alts("clang-tsan", "pre")
         num("nAtomicsHdfTraces", sum(1 for r in h if r["build"] == "gcc" and r["version"] == "pre"))
         num("nAtomicsHdfAltsBefore", bef)
         num("nAtomicsHdfAltsAfter", aft)
-        num("nAtomicsHdfAltsGone", bef - aft)
+        num("nAtomicsHdfAltsGone", max(bef - aft, 0))
         num("nAtomicsHdfAcrossBefore", alts("gcc", "pre", "across_pools"))
         num("nAtomicsHdfAcrossAfter", alts("clang-tsan", "pre", "across_pools"))
         num("nAtomicsHdfFixAfter", alts("clang-tsan", "fix"))
-        out.append(f"HDF5 Subfiling (`experiments/subfiling/results-atomics.csv`): {bef} data-receive alternatives without the "
+        out.append(f"HDF5 Subfiling (`experiments/subfiling/{os.path.basename(hp)}`): {bef} data-receive alternatives without the "
                    f"atomics ({alts('gcc', 'pre', 'across_pools')} across two files' pools), {aft} with them "
-                   f"({alts('clang-tsan', 'pre', 'across_pools')} across pools): {bef - aft} gone.")
+                   f"({alts('clang-tsan', 'pre', 'across_pools')} across pools): "
+                   + (f"{bef - aft} gone." if bef > aft else
+                      "none gone: since the tracer's lock fix of 2 Nov (04d9f71) the uninstrumented build has no "
+                      "cross-pool alternatives either (`experiments/subfiling/tracer-bisect-6dec.csv`)."))
     out.append("Uintah's nightly tests (12 concurrent collective pairs per trace before, 0 after) are in "
                "`experiments/uintah/README.md` only: `pairs.py`'s output is not committed as a table.")
     return "\n\n".join(out) + "\n"
