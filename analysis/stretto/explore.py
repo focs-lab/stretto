@@ -153,7 +153,16 @@ class Outcome:
     marks: Tuple[str, ...] = ()                         # marks of the marked waits that returned
 
     def sig(self):
-        return (self.kind, self.matching, self.orphans, self.leaked, self.errors, self.unknown, self.probes, self.marks)
+        """What tells two terminal states apart for every claim read off the outcomes, and
+        nothing else: the observation the reduction theorem preserves
+        (docs/theory/explorer-reduction.tex). The history fields that independent steps of
+        different ranks append to (errors, unknown ranks, probe results, marks, sends issued)
+        count as sets or multisets; the sends issued, the collective counts and the final
+        positions are part of it, since the L2 skeleton comparison and stretto.reads read them
+        (before 6 Dec 2026 they were not, and explore() kept one of two executions that differ
+        only in a send's tag)."""
+        return (self.kind, self.matching, self.orphans, self.leaked, frozenset(self.errors), frozenset(self.unknown),
+                frozenset(self.probes), tuple(sorted(self.marks)), frozenset(self.sent), self.ncoll, self.stops)
 
     @property
     def error_kinds(self):
@@ -371,6 +380,16 @@ class _Ctx:
         stops = tuple((self.ranks[i], p.pos, "send" if p.blocked_send is not None else "recv" if p.blocked_recv is not None
                        else "coll" if p.blocked_coll is not None else "") for i, p in enumerate(st.procs))
         errors = st.errors
+        # a group whose members have all issued but that no member's completion fired after the
+        # last issue (a member whose shape is never ready, such as a root outside the
+        # communicator) has its name mismatch recorded here, so that the errors do not depend
+        # on the order in which members issued and fired (coll_fire records it otherwise)
+        groups: Dict[Tuple[int, int], List[CollIssue]] = {}
+        for c in st.colls:
+            groups.setdefault((c.comm, c.ordinal), []).append(c)
+        for (comm, k), group in sorted(groups.items()):
+            if {c.rank for c in group} == set(self.comms.get(comm, [])) and len({c.name for c in group}) > 1:
+                errors = _add_error(errors, f"collective-mismatch: comm {comm} #{k}: {sorted({c.name for c in group})}")
         for key, _ in st.ready:
             # a ready send that no receive took has no matching receive at all
             errors = _add_error(errors, _ready_error(key))

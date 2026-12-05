@@ -1,20 +1,21 @@
 """The persistent-set reduction of stretto.explore against the unreduced explorer, beyond T10.
 
 docs/theory/explorer-reduction.tex proves that reduce=True reaches, up to an equivalence of
-states, every terminal state that reduce=False reaches. The equivalence forgets the order in
-which transitions of different ranks appended to the ordered history fields Outcome.probes and
-Outcome.marks, so Outcome.sig(), which keeps those tuples in order, may differ:
+states, every terminal state that reduce=False reaches. Three gaps that the proof found were
+fixed on 6 Dec 2026, and these tests, expected failures until then, now pass:
 
   * RawSigOrder: two forced probes, or two marked waits, on different ranks. Both are taken
-    alone, rank by rank, so the reduced explorer records one order and the unreduced one both.
-    Expected to fail while sig() keeps the cross-rank order (the theorem's normalised
-    signature, normalised_sigs below, agrees, which NormalisedSig checks).
-  * SigHidesSent: explore() keeps one outcome per sig(), and sig() has neither the sends'
+    alone, rank by rank, so the reduced explorer records one order and the unreduced one both;
+    Outcome.sig() now counts probe results as a set and marks as a multiset, as the theorem's
+    equivalence does (normalised_sigs below, which NormalisedSig checks, is the same).
+  * SigHidesSent: explore() keeps one outcome per sig(), which had neither the sends'
     destinations and tags (Outcome.sent) nor the collective counts (Outcome.ncoll), which
-    report.skeleton_divergence reads for the L2 "every execution" and dismissal claims. Two
-    executions with the same matching that issue a send with different tags are one outcome.
-    Expected to fail while explore() deduplicates by sig(); with either value of reduce.
-  * RootOutsideCommunicator: the theorem's premise (P3) is needed; see the class."""
+    report.skeleton_divergence reads for the L2 "every execution" and dismissal claims: two
+    executions with the same matching that issue a send with different tags were one outcome,
+    with either value of reduce. sig() now has them, and the final positions (Outcome.stops).
+  * RootOutsideCommunicator: a group whose members have all issued but that never fires after
+    the last issue had its collective-mismatch error recorded or not depending on the order of
+    the issues; the terminal state now records it, so premise (P3) is no longer needed for it."""
 import os
 import sys
 
@@ -40,13 +41,11 @@ FORCED = {(0, 0): None, (1, 0): None}
 
 
 class RawSigOrder(unittest.TestCase):
-    @unittest.expectedFailure        # a gap documented in docs/theory/explorer-reduction.tex
     def test_marked_waits_on_two_ranks(self):
         red = explore(MARKS, None)
         naive = explore(MARKS, None, reduce=False)
         self.assertEqual(red.sigs(), naive.sigs())
 
-    @unittest.expectedFailure        # a gap documented in docs/theory/explorer-reduction.tex
     def test_forced_probes_on_two_ranks(self):
         red = explore(PROBES, None, force_probes=FORCED)
         naive = explore(PROBES, None, force_probes=FORCED, reduce=False)
@@ -67,11 +66,10 @@ class RootOutsideCommunicator(unittest.TestCase):
     """Premise (P3) of the theorem: every root and in-neighbour of a collective is a member of
     its communicator. Here rank 0's bcast names root 7, so its member is never ready, and the
     collective-mismatch error is recorded only if rank 1's member fires after rank 0 has issued:
-    the reduced explorer issues rank 0 first and always records it, the unreduced one also
-    fires rank 1 before and does not. Expected to fail (an erroneous MPI program: invalid root)."""
+    before 6 Dec 2026 the reduced explorer issued rank 0 first and always recorded it, the
+    unreduced one also fired rank 1 before and did not (an erroneous MPI program: invalid root)."""
     prog = {0: [Coll("bcast", root=7)], 1: [Coll("reduce", root=0)]}
 
-    @unittest.expectedFailure        # a gap documented in docs/theory/explorer-reduction.tex
     def test_mismatch_error_does_not_depend_on_the_order(self):
         self.assertEqual(normalised_sigs(explore(self.prog, None)),
                          normalised_sigs(explore(self.prog, None, reduce=False)))
@@ -84,7 +82,6 @@ class SigHidesSent(unittest.TestCase):
                 If(lambda e: e["i"] == 0, (Send(3, 5),), (Send(3, 6),))],
             1: [Send(0, 1)], 2: [Send(0, 1)], 3: [Recv(0, ANY)]}
 
-    @unittest.expectedFailure        # a gap documented in docs/theory/explorer-reduction.tex
     def test_both_tags_reach_the_outcomes(self):
         for reduce in (True, False):
             res = explore(self.prog, None, reduce=reduce)
