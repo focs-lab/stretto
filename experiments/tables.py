@@ -4561,6 +4561,69 @@ def _camp_triage(C) -> list:
     return out
 
 
+ABL_MODES = (("campaign", "Campaign", "as the campaign"), ("l1", "Lone", "L1 only"), ("nosp", "NoSP", "without SP"),
+             ("b0", "BZero", "B fixed at 0"), ("binf", "BInf", "B fixed at infinity"),
+             ("noreads", "NoReads", "without read bounds"), ("generic", "Generic", "generic check (sample)"))
+
+
+def _camp_ablations(C) -> list:
+    """Ablations of the analysis on the campaign's kept traces (experiments/protocol/ablations.py, a
+    declared addition of 5 Dec 2026): per bug and ablation, the traces whose report names the bug
+    (the subject's classifier), on the bug's version and on the fix, and what the analysis cost.
+    Macros: Abl<bug><mode>{Named,Traces,FixNamed,FixTraces,Seconds}; Abl<mode>{Kept,Lost} (bugs
+    named in every trace the campaign's report names it in, and in none); AblBugs."""
+    sm = rows(os.path.join(ROOT, "experiments", "results", "ablations", "summary.csv"))
+    tr = rows(os.path.join(ROOT, "experiments", "results", "ablations", "traces.csv"))
+    if not sm:
+        return []
+    cell = {(r["subject"], r["version"], r["ablation"]): r for r in sm}
+    key = {s: k for s, k, _ in C.BUGS}
+    out = ["### Ablations on the kept traces (declared addition, 5 Dec 2026)", "",
+           "The campaign's kept traces of the main configurations analysed again (`experiments/protocol/ablations.py`), as",
+           "the campaign did and without one part of the analysis; each cell: the bug's traces whose report names the bug",
+           "(the subject's classifier) / traces analysed, then the fix's traces whose report names the bug's class",
+           "(false alarms); the generic check on a seeded sample of 10 traces per configuration and version.",
+           f"Rows by code commit: {commits(sm)}.", "",
+           "| bug | " + " | ".join(lab for _, _, lab in ABL_MODES) + " |", "|---|" + "---|" * len(ABL_MODES)]
+    kept, lost = collections.Counter(), collections.Counter()
+    bugs = []
+    for s, k, label in C.BUGS:
+        if (s, "bug", "campaign") not in cell:
+            continue
+        bugs.append(s)
+        cells = []
+        base = {(r["config"], r["run"]) for r in tr if r["subject"] == s and r["version"] == "bug"
+                and r["ablation"] == "campaign" and r["named"] and int(r["named"]) > 0}
+        for m, mk, _ in ABL_MODES:
+            b, f = cell.get((s, "bug", m)), cell.get((s, "fix", m))
+            if b is None:
+                cells.append("-")
+                continue
+            num(f"Abl{k}{mk}Named", int(b["named_traces"]))
+            num(f"Abl{k}{mk}Traces", int(b["analysed"]))
+            num(f"Abl{k}{mk}Seconds", b["seconds_median"] or "-")
+            if f is not None:
+                num(f"Abl{k}{mk}FixNamed", int(f["named_traces"]))
+                num(f"Abl{k}{mk}FixTraces", int(f["analysed"]))
+            mine = {(r["config"], r["run"]): r for r in tr if r["subject"] == s and r["version"] == "bug" and r["ablation"] == m}
+            have = [x for x in base if x in mine and mine[x]["named"] != ""]
+            if have and all(int(mine[x]["named"]) > 0 for x in have):
+                kept[m] += 1
+            if have and not any(int(mine[x]["named"]) > 0 for x in have):
+                lost[m] += 1
+            unf = int(b["unfinished"]) + (int(f["unfinished"]) if f else 0)
+            cells.append(f"{b['named_traces']}/{b['analysed']}, fix {f['named_traces'] if f else '-'}/{f['analysed'] if f else '-'}"
+                         + (f", {unf} unfinished" if unf else "") + f" ({b['seconds_median']} s)")
+        out.append(f"| {label} | " + " | ".join(cells) + " |")
+    num("AblBugs", len(bugs))
+    for m, mk, _ in ABL_MODES:
+        num(f"Abl{mk}Kept", kept[m])
+        num(f"Abl{mk}Lost", lost[m])
+    out += ["", "Subjects whose naming finding survives in every trace the campaign's report names it in, and that lose it in",
+            "every such trace: " + "; ".join(f"{lab} {kept[m]} and {lost[m]}" for m, _, lab in ABL_MODES[1:]) + f" (of {len(bugs)} subjects; PETSc's ex2 and hypre's ex5 are one bug).", ""]
+    return out
+
+
 def _camp_endtoend(C) -> list:
     """The end-to-end cell of a traced run (experiments/protocol/endtoend.py, a declared addition
     of 5 Dec 2026): per bug, the runs that reveal it by the triage rule T on the run's own report
@@ -5089,6 +5152,7 @@ def campaign() -> str:
     out += [""] + _camp_raw(C)
     out += [""] + _camp_triage(C)
     out += [""] + _camp_fixreplays(C)
+    out += [""] + _camp_ablations(C)
     out += [""] + _camp_endtoend(C)
     out += [""] + _camp_threads(C)
     out += [""] + _camp_suites(C)

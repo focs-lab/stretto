@@ -3208,6 +3208,33 @@ their control on the fixed program; beside them the campaign's replays of the bu
 Over the fixes: 224 of 225 replayed alternatives ran like their control, 0 changed the outcome, 1 were not realised, 0 inconclusive (6 leads without a pin); on the bugs' versions the campaign confirmed 649 of 732.
 
 
+### Ablations on the kept traces (declared addition, 5 Dec 2026)
+
+The campaign's kept traces of the main configurations analysed again (`experiments/protocol/ablations.py`), as
+the campaign did and without one part of the analysis; each cell: the bug's traces whose report names the bug
+(the subject's classifier) / traces analysed, then the fix's traces whose report names the bug's class
+(false alarms); the generic check on a seeded sample of 10 traces per configuration and version.
+Rows by code commit: b4f0fc8 (168).
+
+| bug | as the campaign | L1 only | without SP | B fixed at 0 | B fixed at infinity | without read bounds | generic check (sample) |
+|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | 80/80, fix 0/80 (1.08 s) | 80/80, fix 0/80 (1.08 s) | 80/80, fix 0/80 (1.08 s) | 0/80, fix 0/80 (1.08 s) | 80/80, fix 0/80 (1.08 s) | 80/80, fix 0/80 (1.08 s) | 20/20, fix 0/20 (14.7 s) |
+| HYPRE 3.2.0, hypre's `ex5` | 80/80, fix 0/80 (0.43 s) | 80/80, fix 0/80 (0.43 s) | 80/80, fix 0/80 (0.43 s) | 0/80, fix 0/80 (0.43 s) | 80/80, fix 0/80 (0.43 s) | 80/80, fix 0/80 (0.43 s) | 20/20, fix 0/20 (4.47 s) |
+| SuperLU_DIST 9.3.1 | 320/320, fix 0/320 (2.09 s) | 320/320, fix 0/320 (2.09 s) | 320/320, fix 0/320 (2.09 s) | 320/320, fix 0/320 (2.09 s) | 320/320, fix 0/320 (2.09 s) | 320/320, fix 0/320 (2.09 s) | 57/57, fix 0/59, 44 unfinished (17.92 s) |
+| QE, `elph_prt` | 40/40, fix 0/40 (14.43 s) | 40/40, fix 0/40 (14.43 s) | 40/40, fix 0/40 (14.43 s) | 40/40, fix 0/40 (14.43 s) | 40/40, fix 0/40 (14.43 s) | 40/40, fix 0/40 (14.43 s) | 10/10, fix 0/10 (18.86 s) |
+| HYPRE 2.10.1 | 73/80, fix 0/80 (0.29 s) | 73/80, fix 0/80 (0.29 s) | 73/80, fix 0/80 (0.29 s) | 40/80, fix 0/80 (0.29 s) | 73/80, fix 0/80 (0.29 s) | 73/80, fix 0/80 (0.29 s) | 18/20, fix 0/20 (5.59 s) |
+| NPB MG 2.4.1 | 80/80, fix 0/80 (23.0 s) | 80/80, fix 0/80 (23.0 s) | 80/80, fix 0/80 (23.0 s) | 0/80, fix 0/80 (23.0 s) | 80/80, fix 0/80 (23.0 s) | 80/80, fix 0/80 (23.0 s) | 10/10, fix 0/20, 10 unfinished (641.82 s) |
+| deal.II 9.3.0-rc1 | 40/40, fix 0/40 (1.12 s) | 40/40, fix 0/40 (1.12 s) | 40/40, fix 0/40 (1.12 s) | 40/40, fix 0/40 (1.12 s) | 40/40, fix 0/40 (1.12 s) | 40/40, fix 0/40 (1.12 s) | 10/10, fix 0/10 (83.88 s) |
+| deal.II, NBX | 80/80, fix 0/80 (1.23 s) | 80/80, fix 0/80 (1.23 s) | 80/80, fix 0/80 (1.23 s) | 80/80, fix 0/80 (1.23 s) | 80/80, fix 0/80 (1.23 s) | 80/80, fix 0/80 (1.23 s) | 20/20, fix 0/20 (137.8 s) |
+| Cabana | 80/80, fix 0/80 (341.94 s) | 0/80, fix 0/80 (0.01 s) | 0/80, fix 0/80 (0.01 s) | 80/80, fix 0/80 (341.94 s) | 40/80, fix 0/80 (341.94 s) | 80/80, fix 0/80 (341.94 s) | 17/17, fix 0/20, 3 unfinished (111.02 s) |
+| stempy 3.3.5 | 80/80, fix 0/80 (0.03 s) | 80/80, fix 0/80 (0.03 s) | 80/80, fix 0/80 (0.03 s) | 80/80, fix 0/80 (0.03 s) | 80/80, fix 0/80 (0.03 s) | 80/80, fix 0/80 (0.03 s) | 20/20, fix 0/20 (0.02 s) |
+| MFEM 3.3.2 | 67/80, fix 0/80 (0.55 s) | 67/80, fix 0/80 (0.55 s) | 67/80, fix 0/80 (0.55 s) | 67/80, fix 0/80 (0.55 s) | 67/80, fix 0/80 (0.55 s) | 67/80, fix 0/80 (0.55 s) | 14/20, fix 0/20 (0.44 s) |
+| LAMMPS | 80/80, fix 0/80 (1.11 s) | 0/80, fix 0/80 (1.11 s) | 80/80, fix 0/80 (1.11 s) | 80/80, fix 0/80 (1.11 s) | 0/80, fix 0/80 (1.11 s) | 80/80, fix 0/80 (1.11 s) | 20/20, fix 0/20 (4.51 s) |
+
+Subjects whose naming finding survives in every trace the campaign's report names it in, and that lose it in
+every such trace: L1 only 10 and 2; without SP 11 and 1; B fixed at 0 8 and 3; B fixed at infinity 10 and 1; without read bounds 12 and 0; generic check (sample) 12 and 0 (of 12 subjects; PETSc's ex2 and hypre's ex5 are one bug).
+
+
 ### End-to-end cell of a traced run (declared addition, 5 Dec 2026)
 
 Per counted traced run (main configurations): the triage rule T on the run's own report, then at most 3 forced

@@ -1,0 +1,169 @@
+subject,label,version,ablation,configs,traces,analysed,unfinished,named_traces,named_median,predicted_median,seconds_median,seconds_total,named_levels,commit
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",bug,campaign,2,80,80,0,80,4.0,107.0,1.08,125.2,probe-alt/L1,b4f0fc8
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",bug,l1,2,80,80,0,80,4.0,107.0,1.08,125.2,probe-alt/L1,b4f0fc8
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",bug,nosp,2,80,80,0,80,4.0,107.0,1.08,125.2,probe-alt/L1,b4f0fc8
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",bug,b0,2,80,80,0,0,0.0,103.0,1.08,125.2,,b4f0fc8
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",bug,binf,2,80,80,0,80,4.0,107.0,1.08,125.2,probe-alt/L1,b4f0fc8
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",bug,noreads,2,80,80,0,80,4.0,107.0,1.08,125.2,probe-alt/L1,b4f0fc8
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",bug,generic,2,20,20,0,20,4.0,107.0,14.7,409.3,probe-alt/L1,b4f0fc8
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",fix,campaign,2,80,80,0,0,0.0,104.0,1.01,147.5,,b4f0fc8
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",fix,l1,2,80,80,0,0,0.0,104.0,1.01,147.5,,b4f0fc8
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",fix,nosp,2,80,80,0,0,0.0,104.0,1.01,147.5,,b4f0fc8
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",fix,b0,2,80,80,0,0,0.0,104.0,1.01,147.5,,b4f0fc8
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",fix,binf,2,80,80,0,0,0.0,104.0,1.01,147.5,,b4f0fc8
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",fix,noreads,2,80,80,0,0,0.0,104.0,1.01,147.5,,b4f0fc8
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",fix,generic,2,20,20,0,0,0.0,103.0,13.04,410.2,,b4f0fc8
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",bug,campaign,2,80,80,0,80,4.0,87.0,0.43,46.1,probe-alt/L1,b4f0fc8
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",bug,l1,2,80,80,0,80,4.0,87.0,0.43,46.1,probe-alt/L1,b4f0fc8
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",bug,nosp,2,80,80,0,80,4.0,87.0,0.43,46.1,probe-alt/L1,b4f0fc8
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",bug,b0,2,80,80,0,0,0.0,83.0,0.43,46.1,,b4f0fc8
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",bug,binf,2,80,80,0,80,4.0,87.0,0.43,46.1,probe-alt/L1,b4f0fc8
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",bug,noreads,2,80,80,0,80,4.0,87.0,0.43,46.1,probe-alt/L1,b4f0fc8
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",bug,generic,2,20,20,0,20,4.0,87.5,4.47,95.2,probe-alt/L1,b4f0fc8
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",fix,campaign,2,80,80,0,0,0.0,83.5,0.39,39.3,,b4f0fc8
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",fix,l1,2,80,80,0,0,0.0,83.5,0.39,39.3,,b4f0fc8
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",fix,nosp,2,80,80,0,0,0.0,83.5,0.39,39.3,,b4f0fc8
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",fix,b0,2,80,80,0,0,0.0,83.5,0.39,39.3,,b4f0fc8
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",fix,binf,2,80,80,0,0,0.0,83.5,0.39,39.3,,b4f0fc8
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",fix,noreads,2,80,80,0,0,0.0,83.5,0.39,39.3,,b4f0fc8
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",fix,generic,2,20,20,0,0,0.0,84.0,4.48,97.5,,b4f0fc8
+superlu3d,SuperLU_DIST 9.3.1,bug,campaign,8,320,320,0,320,3.0,285.5,2.09,4803.6,1b/L1,b4f0fc8
+superlu3d,SuperLU_DIST 9.3.1,bug,l1,8,320,320,0,320,3.0,285.5,2.09,4803.6,1b/L1,b4f0fc8
+superlu3d,SuperLU_DIST 9.3.1,bug,nosp,8,320,320,0,320,3.0,285.5,2.09,4803.6,1b/L1,b4f0fc8
+superlu3d,SuperLU_DIST 9.3.1,bug,b0,8,320,320,0,320,3.0,285.5,2.09,4803.6,1b/L1,b4f0fc8
+superlu3d,SuperLU_DIST 9.3.1,bug,binf,8,320,320,0,320,3.0,285.5,2.09,4803.6,1b/L1,b4f0fc8
+superlu3d,SuperLU_DIST 9.3.1,bug,noreads,8,320,320,0,320,3.0,285.5,2.09,4803.6,1b/L1,b4f0fc8
+superlu3d,SuperLU_DIST 9.3.1,bug,generic,8,80,57,23,57,5,222,17.92,18312.8,1b/L1,b4f0fc8
+superlu3d,SuperLU_DIST 9.3.1,fix,campaign,8,320,320,0,0,0.0,281.5,2.04,4889.3,,b4f0fc8
+superlu3d,SuperLU_DIST 9.3.1,fix,l1,8,320,320,0,0,0.0,281.5,2.04,4889.3,,b4f0fc8
+superlu3d,SuperLU_DIST 9.3.1,fix,nosp,8,320,320,0,0,0.0,281.5,2.04,4889.3,,b4f0fc8
+superlu3d,SuperLU_DIST 9.3.1,fix,b0,8,320,320,0,0,0.0,281.5,2.04,4889.3,,b4f0fc8
+superlu3d,SuperLU_DIST 9.3.1,fix,binf,8,320,320,0,0,0.0,281.5,2.04,4889.3,,b4f0fc8
+superlu3d,SuperLU_DIST 9.3.1,fix,noreads,8,320,320,0,0,0.0,281.5,2.04,4889.3,,b4f0fc8
+superlu3d,SuperLU_DIST 9.3.1,fix,generic,8,80,59,21,0,0,215,15.77,22326.9,,b4f0fc8
+qeelph,"QE, `elph_prt`",bug,campaign,1,40,40,0,40,3.0,3.0,14.43,895.4,1f/L1,b4f0fc8
+qeelph,"QE, `elph_prt`",bug,l1,1,40,40,0,40,3.0,3.0,14.43,895.4,1f/L1,b4f0fc8
+qeelph,"QE, `elph_prt`",bug,nosp,1,40,40,0,40,3.0,3.0,14.43,895.4,1f/L1,b4f0fc8
+qeelph,"QE, `elph_prt`",bug,b0,1,40,40,0,40,3.0,3.0,14.43,895.4,1f/L1,b4f0fc8
+qeelph,"QE, `elph_prt`",bug,binf,1,40,40,0,40,3.0,3.0,14.43,895.4,1f/L1,b4f0fc8
+qeelph,"QE, `elph_prt`",bug,noreads,1,40,40,0,40,3.0,3.0,14.43,895.4,1f/L1,b4f0fc8
+qeelph,"QE, `elph_prt`",bug,generic,1,10,10,0,10,3.5,3.5,18.86,181.3,1f/L1,b4f0fc8
+qeelph,"QE, `elph_prt`",fix,campaign,1,40,40,0,0,0.0,0.0,3.95,147.8,,b4f0fc8
+qeelph,"QE, `elph_prt`",fix,l1,1,40,40,0,0,0.0,0.0,3.95,147.8,,b4f0fc8
+qeelph,"QE, `elph_prt`",fix,nosp,1,40,40,0,0,0.0,0.0,3.95,147.8,,b4f0fc8
+qeelph,"QE, `elph_prt`",fix,b0,1,40,40,0,0,0.0,0.0,3.95,147.8,,b4f0fc8
+qeelph,"QE, `elph_prt`",fix,binf,1,40,40,0,0,0.0,0.0,3.95,147.8,,b4f0fc8
+qeelph,"QE, `elph_prt`",fix,noreads,1,40,40,0,0,0.0,0.0,3.95,147.8,,b4f0fc8
+qeelph,"QE, `elph_prt`",fix,generic,1,10,10,0,0,0.0,0.0,4.36,45.9,,b4f0fc8
+hypre,HYPRE 2.10.1,bug,campaign,2,80,80,0,73,7.0,137.0,0.29,41.8,probe-alt/L1,b4f0fc8
+hypre,HYPRE 2.10.1,bug,l1,2,80,80,0,73,7.0,137.0,0.29,41.8,probe-alt/L1,b4f0fc8
+hypre,HYPRE 2.10.1,bug,nosp,2,80,80,0,73,7.0,137.0,0.29,41.8,probe-alt/L1,b4f0fc8
+hypre,HYPRE 2.10.1,bug,b0,2,80,80,0,40,1.5,131.0,0.29,41.8,probe-alt/L1,b4f0fc8
+hypre,HYPRE 2.10.1,bug,binf,2,80,80,0,73,7.0,137.0,0.29,41.8,probe-alt/L1,b4f0fc8
+hypre,HYPRE 2.10.1,bug,noreads,2,80,80,0,73,7.0,137.0,0.29,41.8,probe-alt/L1,b4f0fc8
+hypre,HYPRE 2.10.1,bug,generic,2,20,20,0,18,7.0,135.0,5.59,111.8,probe-alt/L1,b4f0fc8
+hypre,HYPRE 2.10.1,fix,campaign,2,80,80,0,0,0.0,128.5,0.28,38.8,,b4f0fc8
+hypre,HYPRE 2.10.1,fix,l1,2,80,80,0,0,0.0,128.5,0.28,38.8,,b4f0fc8
+hypre,HYPRE 2.10.1,fix,nosp,2,80,80,0,0,0.0,128.5,0.28,38.8,,b4f0fc8
+hypre,HYPRE 2.10.1,fix,b0,2,80,80,0,0,0.0,128.5,0.28,38.8,,b4f0fc8
+hypre,HYPRE 2.10.1,fix,binf,2,80,80,0,0,0.0,128.5,0.28,38.8,,b4f0fc8
+hypre,HYPRE 2.10.1,fix,noreads,2,80,80,0,0,0.0,128.5,0.28,38.8,,b4f0fc8
+hypre,HYPRE 2.10.1,fix,generic,2,20,20,0,0,0.0,129.0,5.29,110.5,,b4f0fc8
+npbmg,NPB MG 2.4.1,bug,campaign,2,80,80,0,80,240.0,240.0,23.0,1546.3,1f/L1,b4f0fc8
+npbmg,NPB MG 2.4.1,bug,l1,2,80,80,0,80,240.0,240.0,23.0,1546.3,1f/L1,b4f0fc8
+npbmg,NPB MG 2.4.1,bug,nosp,2,80,80,0,80,240.0,240.0,23.0,1546.3,1f/L1,b4f0fc8
+npbmg,NPB MG 2.4.1,bug,b0,2,80,80,0,0,0.0,0.0,23.0,1546.3,,b4f0fc8
+npbmg,NPB MG 2.4.1,bug,binf,2,80,80,0,80,240.0,240.0,23.0,1546.3,1f/L1,b4f0fc8
+npbmg,NPB MG 2.4.1,bug,noreads,2,80,80,0,80,240.0,240.0,23.0,1546.3,1f/L1,b4f0fc8
+npbmg,NPB MG 2.4.1,bug,generic,2,20,10,10,10,160.0,160.0,641.82,6464.3,1f/L1,b4f0fc8
+npbmg,NPB MG 2.4.1,fix,campaign,2,80,80,0,0,0.0,0.0,3.44,321.4,,b4f0fc8
+npbmg,NPB MG 2.4.1,fix,l1,2,80,80,0,0,0.0,0.0,3.44,321.4,,b4f0fc8
+npbmg,NPB MG 2.4.1,fix,nosp,2,80,80,0,0,0.0,0.0,3.44,321.4,,b4f0fc8
+npbmg,NPB MG 2.4.1,fix,b0,2,80,80,0,0,0.0,0.0,3.44,321.4,,b4f0fc8
+npbmg,NPB MG 2.4.1,fix,binf,2,80,80,0,0,0.0,0.0,3.44,321.4,,b4f0fc8
+npbmg,NPB MG 2.4.1,fix,noreads,2,80,80,0,0,0.0,0.0,3.44,321.4,,b4f0fc8
+npbmg,NPB MG 2.4.1,fix,generic,2,20,20,0,0,0.0,0.0,4.07,139.6,,b4f0fc8
+dealii,deal.II 9.3.0-rc1,bug,campaign,1,40,40,0,40,72.0,582.0,1.12,41.5,probe-alt/L1,b4f0fc8
+dealii,deal.II 9.3.0-rc1,bug,l1,1,40,40,0,40,72.0,582.0,1.12,41.5,probe-alt/L1,b4f0fc8
+dealii,deal.II 9.3.0-rc1,bug,nosp,1,40,40,0,40,72.0,582.0,1.12,41.5,probe-alt/L1,b4f0fc8
+dealii,deal.II 9.3.0-rc1,bug,b0,1,40,40,0,40,72.0,582.0,1.12,41.5,probe-alt/L1,b4f0fc8
+dealii,deal.II 9.3.0-rc1,bug,binf,1,40,40,0,40,72.0,582.0,1.12,41.5,probe-alt/L1,b4f0fc8
+dealii,deal.II 9.3.0-rc1,bug,noreads,1,40,40,0,40,72.0,582.0,1.12,41.5,probe-alt/L1,b4f0fc8
+dealii,deal.II 9.3.0-rc1,bug,generic,1,10,10,0,10,72.0,583.0,83.88,936.1,probe-alt/L1,b4f0fc8
+dealii,deal.II 9.3.0-rc1,fix,campaign,1,40,40,0,0,0.0,510.0,1.0,38.0,,b4f0fc8
+dealii,deal.II 9.3.0-rc1,fix,l1,1,40,40,0,0,0.0,510.0,1.0,38.0,,b4f0fc8
+dealii,deal.II 9.3.0-rc1,fix,nosp,1,40,40,0,0,0.0,510.0,1.0,38.0,,b4f0fc8
+dealii,deal.II 9.3.0-rc1,fix,b0,1,40,40,0,0,0.0,510.0,1.0,38.0,,b4f0fc8
+dealii,deal.II 9.3.0-rc1,fix,binf,1,40,40,0,0,0.0,510.0,1.0,38.0,,b4f0fc8
+dealii,deal.II 9.3.0-rc1,fix,noreads,1,40,40,0,0,0.0,510.0,1.0,38.0,,b4f0fc8
+dealii,deal.II 9.3.0-rc1,fix,generic,1,10,10,0,0,0.0,511.0,67.78,730.8,,b4f0fc8
+dealii8929,"deal.II, NBX",bug,campaign,2,80,80,0,80,68.0,455.0,1.23,133.0,probe-flip/L1,b4f0fc8
+dealii8929,"deal.II, NBX",bug,l1,2,80,80,0,80,68.0,455.0,1.23,133.0,probe-flip/L1,b4f0fc8
+dealii8929,"deal.II, NBX",bug,nosp,2,80,80,0,80,68.0,455.0,1.23,133.0,probe-flip/L1,b4f0fc8
+dealii8929,"deal.II, NBX",bug,b0,2,80,80,0,80,68.0,455.0,1.23,133.0,probe-flip/L1,b4f0fc8
+dealii8929,"deal.II, NBX",bug,binf,2,80,80,0,80,68.0,455.0,1.23,133.0,probe-flip/L1,b4f0fc8
+dealii8929,"deal.II, NBX",bug,noreads,2,80,80,0,80,68.0,455.0,1.23,133.0,probe-flip/L1,b4f0fc8
+dealii8929,"deal.II, NBX",bug,generic,2,20,20,0,20,68.0,469.0,137.8,10186.2,probe-flip/L1,b4f0fc8
+dealii8929,"deal.II, NBX",fix,campaign,2,80,80,0,0,0.0,375.0,0.63,69.7,,b4f0fc8
+dealii8929,"deal.II, NBX",fix,l1,2,80,80,0,0,0.0,375.0,0.63,69.7,,b4f0fc8
+dealii8929,"deal.II, NBX",fix,nosp,2,80,80,0,0,0.0,375.0,0.63,69.7,,b4f0fc8
+dealii8929,"deal.II, NBX",fix,b0,2,80,80,0,0,0.0,375.0,0.63,69.7,,b4f0fc8
+dealii8929,"deal.II, NBX",fix,binf,2,80,80,0,0,0.0,375.0,0.63,69.7,,b4f0fc8
+dealii8929,"deal.II, NBX",fix,noreads,2,80,80,0,0,0.0,375.0,0.63,69.7,,b4f0fc8
+dealii8929,"deal.II, NBX",fix,generic,2,20,20,0,0,0.0,375.0,93.74,4834.7,,b4f0fc8
+cabana,Cabana,bug,campaign,2,80,80,0,80,6.5,30.5,341.94,42286.5,1d/L1+SP,b4f0fc8
+cabana,Cabana,bug,l1,2,80,80,0,0,0.0,12.0,0.01,1.5,,b4f0fc8
+cabana,Cabana,bug,nosp,2,80,80,0,0,0.0,12.0,0.01,1.5,,b4f0fc8
+cabana,Cabana,bug,b0,2,80,80,0,80,5.5,24.0,341.94,42286.5,1d/L1+SP,b4f0fc8
+cabana,Cabana,bug,binf,2,80,80,0,40,4.5,23.0,341.94,42286.5,1d/L1+SP,b4f0fc8
+cabana,Cabana,bug,noreads,2,80,80,0,80,6.5,30.5,341.94,42286.5,1d/L1+SP,b4f0fc8
+cabana,Cabana,bug,generic,2,20,17,3,17,9,37,111.02,11394.8,1d/L1+SP,b4f0fc8
+cabana,Cabana,fix,campaign,2,80,80,0,0,0.0,10.5,242.5,26467.1,,b4f0fc8
+cabana,Cabana,fix,l1,2,80,80,0,0,0.0,10.5,0.01,1.1,,b4f0fc8
+cabana,Cabana,fix,nosp,2,80,80,0,0,0.0,10.5,0.01,1.1,,b4f0fc8
+cabana,Cabana,fix,b0,2,80,80,0,0,0.0,10.5,242.5,26467.1,,b4f0fc8
+cabana,Cabana,fix,binf,2,80,80,0,0,0.0,10.5,242.5,26467.1,,b4f0fc8
+cabana,Cabana,fix,noreads,2,80,80,0,0,0.0,10.5,242.5,26467.1,,b4f0fc8
+cabana,Cabana,fix,generic,2,20,20,0,0,0.0,10.5,414.29,12065.6,,b4f0fc8
+stempy,stempy 3.3.5,bug,campaign,2,80,80,0,80,12.0,24.0,0.03,3.9,1f/L1,b4f0fc8
+stempy,stempy 3.3.5,bug,l1,2,80,80,0,80,12.0,24.0,0.03,3.9,1f/L1,b4f0fc8
+stempy,stempy 3.3.5,bug,nosp,2,80,80,0,80,12.0,24.0,0.03,3.9,1f/L1,b4f0fc8
+stempy,stempy 3.3.5,bug,b0,2,80,80,0,80,12.0,24.0,0.03,3.9,1f/L1,b4f0fc8
+stempy,stempy 3.3.5,bug,binf,2,80,80,0,80,12.0,24.0,0.03,3.9,1f/L1,b4f0fc8
+stempy,stempy 3.3.5,bug,noreads,2,80,80,0,80,12.0,24.0,0.03,3.9,1f/L1,b4f0fc8
+stempy,stempy 3.3.5,bug,generic,2,20,20,0,20,12.0,24.0,0.02,0.4,1f/L1,b4f0fc8
+stempy,stempy 3.3.5,fix,campaign,2,80,80,0,0,0.0,0.0,0.0,0.1,,b4f0fc8
+stempy,stempy 3.3.5,fix,l1,2,80,80,0,0,0.0,0.0,0.0,0.1,,b4f0fc8
+stempy,stempy 3.3.5,fix,nosp,2,80,80,0,0,0.0,0.0,0.0,0.1,,b4f0fc8
+stempy,stempy 3.3.5,fix,b0,2,80,80,0,0,0.0,0.0,0.0,0.1,,b4f0fc8
+stempy,stempy 3.3.5,fix,binf,2,80,80,0,0,0.0,0.0,0.0,0.1,,b4f0fc8
+stempy,stempy 3.3.5,fix,noreads,2,80,80,0,0,0.0,0.0,0.0,0.1,,b4f0fc8
+stempy,stempy 3.3.5,fix,generic,2,20,20,0,0,0.0,0.0,0.0,0.0,,b4f0fc8
+mfem332,MFEM 3.3.2,bug,campaign,2,80,80,0,67,3.0,70.0,0.55,57.6,1f/L1,b4f0fc8
+mfem332,MFEM 3.3.2,bug,l1,2,80,80,0,67,3.0,70.0,0.55,57.6,1f/L1,b4f0fc8
+mfem332,MFEM 3.3.2,bug,nosp,2,80,80,0,67,3.0,70.0,0.55,57.6,1f/L1,b4f0fc8
+mfem332,MFEM 3.3.2,bug,b0,2,80,80,0,67,3.0,70.0,0.55,57.6,1f/L1,b4f0fc8
+mfem332,MFEM 3.3.2,bug,binf,2,80,80,0,67,3.0,70.0,0.55,57.6,1f/L1,b4f0fc8
+mfem332,MFEM 3.3.2,bug,noreads,2,80,80,0,67,3.0,70.0,0.55,57.6,1f/L1,b4f0fc8
+mfem332,MFEM 3.3.2,bug,generic,2,20,20,0,14,3.5,70.0,0.44,28.3,1f/L1,b4f0fc8
+mfem332,MFEM 3.3.2,fix,campaign,2,80,80,0,0,0.0,132.5,0.49,53.0,,b4f0fc8
+mfem332,MFEM 3.3.2,fix,l1,2,80,80,0,0,0.0,132.5,0.49,53.0,,b4f0fc8
+mfem332,MFEM 3.3.2,fix,nosp,2,80,80,0,0,0.0,132.5,0.49,53.0,,b4f0fc8
+mfem332,MFEM 3.3.2,fix,b0,2,80,80,0,0,0.0,132.5,0.49,53.0,,b4f0fc8
+mfem332,MFEM 3.3.2,fix,binf,2,80,80,0,0,0.0,132.5,0.49,53.0,,b4f0fc8
+mfem332,MFEM 3.3.2,fix,noreads,2,80,80,0,0,0.0,132.5,0.49,53.0,,b4f0fc8
+mfem332,MFEM 3.3.2,fix,generic,2,20,20,0,0,0.0,136.5,1.98,51.0,,b4f0fc8
+lammps,LAMMPS,bug,campaign,2,80,80,0,80,1.0,90.0,1.11,251.0,2-buffering/observed,b4f0fc8
+lammps,LAMMPS,bug,l1,2,80,80,0,0,0.0,90.0,1.11,251.0,,b4f0fc8
+lammps,LAMMPS,bug,nosp,2,80,80,0,80,1.0,90.0,1.11,251.0,2-buffering/observed,b4f0fc8
+lammps,LAMMPS,bug,b0,2,80,80,0,80,1.0,90.0,1.11,251.0,2-buffering/observed,b4f0fc8
+lammps,LAMMPS,bug,binf,2,80,80,0,0,0.0,90.0,1.11,251.0,,b4f0fc8
+lammps,LAMMPS,bug,noreads,2,80,80,0,80,1.0,90.0,1.11,251.0,2-buffering/observed,b4f0fc8
+lammps,LAMMPS,bug,generic,2,20,20,0,20,1.0,90.0,4.51,95.2,2-buffering/observed,b4f0fc8
+lammps,LAMMPS,fix,campaign,2,80,80,0,0,0.0,90.0,0.21,44.8,,b4f0fc8
+lammps,LAMMPS,fix,l1,2,80,80,0,0,0.0,90.0,0.21,44.8,,b4f0fc8
+lammps,LAMMPS,fix,nosp,2,80,80,0,0,0.0,90.0,0.21,44.8,,b4f0fc8
+lammps,LAMMPS,fix,b0,2,80,80,0,0,0.0,90.0,0.21,44.8,,b4f0fc8
+lammps,LAMMPS,fix,binf,2,80,80,0,0,0.0,90.0,0.21,44.8,,b4f0fc8
+lammps,LAMMPS,fix,noreads,2,80,80,0,0,0.0,90.0,0.21,44.8,,b4f0fc8
+lammps,LAMMPS,fix,generic,2,20,20,0,0,0.0,90.0,3.51,74.0,,b4f0fc8
