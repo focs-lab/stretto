@@ -11,6 +11,8 @@
 #   tables   regenerate docs/results.md and the paper's numbers from the result tables in
 #            experiments/results/ and check the paper's claims against them (seconds)
 #   rq1..rq6 rerun the experiments behind one research question of the evaluation, then tables
+#            (RQ7's claims, the thread bugs and the blind scans, are checked by tables from the
+#            committed tables; their runs are the campaign's, experiments/protocol/README.md)
 #   all      rq1, rq2, rq3, rq4, rq6 and rq5, each shared step once
 #   paper    build the paper from a copy of its sources named by PAPER_DIR, with the numbers
 #            of experiments/generated/, in a TeX image pinned by digest
@@ -226,7 +228,7 @@ t_inputs() {
     third_party/fetch.sh must
 }
 t_kick() { box kick experiments/run_remaining.sh build tests; }
-t_tables() { claims 1 2 3 4 5 6; }
+t_tables() { claims 1 2 3 4 5 6 7; }
 t_rq1() {
     corpora
     box rq1 experiments/run_remaining.sh e6 $([ "${READS:-1}" = 0 ] || echo e6reads)
@@ -298,11 +300,13 @@ t_rq6() {
     claims 1 6
 }
 # every question; the claims of all once more at the end, since rq6's E8c reruns replays of RQ1
-t_all() { t_rq1; t_rq2; t_rq3; t_rq4; t_rq6; t_rq5; claims 1 2 3 4 5 6; }
+t_all() { t_rq1; t_rq2; t_rq3; t_rq4; t_rq6; t_rq5; claims 1 2 3 4 5 6 7; }
 t_paper() {   # the paper's sources are kept apart from this repository; PAPER_DIR names a copy
     [ -n "${PAPER_DIR:-}" ] && [ -f "$PAPER_DIR/main.tex" ] \
         || { log "paper: set PAPER_DIR to a copy of the paper's sources (main.tex)"; return 2; }
-    mkdir -p "$PAPER_DIR/generated" && cp experiments/generated/numbers.tex experiments/generated/rq2.tex "$PAPER_DIR/generated/"
+    # every file tables.py generates (numbers.tex and the table bodies: rq2, campcost, camprq2,
+    # evidence, ...), so that a table the paper inputs is never one regenerated run behind
+    mkdir -p "$PAPER_DIR/generated" && cp experiments/generated/*.tex "$PAPER_DIR/generated/"
     docker run --rm --cpuset-cpus "$CPUS" -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$(cd "$PAPER_DIR" && pwd):/p" -w /p \
         --entrypoint bash "$TEX_IMAGE" -c 'mkdir -p build && P="pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex" \
         && $P > /dev/null && BIBINPUTS=. bibtex build/main > /dev/null && $P > /dev/null && $P > build/pdflatex.log && ls -l build/main.pdf'

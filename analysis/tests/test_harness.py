@@ -328,10 +328,16 @@ class Provenance(unittest.TestCase):
                 with open(f, "a") as fh:
                     fh.write("changed\n")
                 prov.code_commit.cache_clear()
-                self.assertEqual(prov.code_commit(), "abc1234-dirty")
+                changed = prov.code_commit()
+                # the difference is named by its hash and kept beside the results
+                self.assertRegex(changed, r"^abc1234-dirty-[0-9a-f]{12}$")
+                with open(os.path.join(d, prov.DIFFS, changed.replace("-dirty", "") + ".diff"), "rb") as fh:
+                    self.assertEqual(fh.read(), b"changed file analysis/x.py\nhello\nchanged\n\n")
                 os.unlink(f)
                 prov.code_commit.cache_clear()
-                self.assertEqual(prov.code_commit(), "abc1234-dirty")
+                missing = prov.code_commit()
+                self.assertRegex(missing, r"^abc1234-dirty-[0-9a-f]{12}$")
+                self.assertNotEqual(missing, changed)
                 os.environ["STRETTO_COMMIT"] = "def5678-dirty"   # what a driver found and passed on
                 prov.code_commit.cache_clear()
                 self.assertEqual(prov.code_commit(), "def5678-dirty")
@@ -363,6 +369,16 @@ class Provenance(unittest.TestCase):
                 prov.ROOT = d
                 prov.code_commit.cache_clear()
                 self.assertEqual(prov.code_commit(), head)
+                with open(os.path.join(d, "analysis", "x.py"), "a") as fh:
+                    fh.write("edited\n")
+                prov.code_commit.cache_clear()
+                edited = prov.code_commit()
+                self.assertRegex(edited, "^%s-dirty-[0-9a-f]{12}$" % head)
+                with open(os.path.join(d, prov.DIFFS, edited.replace("-dirty", "") + ".diff")) as fh:
+                    self.assertIn("+edited", fh.read())          # git diff HEAD of the code
+                git("checkout", "--", "analysis/x.py")
+                prov.code_commit.cache_clear()
+                self.assertEqual(prov.code_commit(), head)          # the kept difference is not code
                 with open(os.path.join(d, "experiments", "results", "y.csv"), "a") as fh:
                     fh.write("a row a run wrote\n")
                 prov.code_commit.cache_clear()
@@ -374,7 +390,7 @@ class Provenance(unittest.TestCase):
                 with open(os.path.join(d, "analysis", "x.py"), "a") as fh:
                     fh.write("2\n")
                 prov.code_commit.cache_clear()
-                self.assertEqual(prov.code_commit(), head + "-dirty")
+                self.assertRegex(prov.code_commit(), "^%s-dirty-[0-9a-f]{12}$" % head)
         finally:
             if saved is not None:
                 os.environ["STRETTO_COMMIT"] = saved
