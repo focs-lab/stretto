@@ -57,7 +57,10 @@ RQ_OF = [
         r"|^nHB|^nMG|^Deal(Buf)"),
 ]
 # numbers the inputs fix: a difference there is unexpected; every other number is a time or a
-# count taken from recorded runs, which depends on their schedule
+# count taken from recorded runs, which depends on their schedule. The MBI replays behind the
+# claims (nValid{MBI,Reads}{Committed,Replays}) are of the second kind (5 Dec 2026): one replay
+# per finding of the corpus run's traced runs, and 21 of MBI's programs show other findings in
+# other traced runs (experiments/results/reps/mbi-*.csv)
 FIXED = re.compile(r"^n(MBI|MBB)(progs|notBuilt|correct|errors|race)$|^B[a-z]+OMPI$|^n(AMG|Nek)sample$|^nEfourReps$"
                    r"|^n(MBI|MBB)Stress(Runs|Progs)$|^n(MBI|MBB)StressEager(Runs|Bytes|Err)$|^nHypre(Fixed)?(Traced|(Four|Eight)(Local)?Runs)$|^nHypreStressRuns$"
                    r"|^nMBBLC$|^nGuardLC(OMPI|MPICH)built$|^nGuardCases$|^nGuardAppRuns$"
@@ -70,7 +73,7 @@ FIXED = re.compile(r"^n(MBI|MBB)(progs|notBuilt|correct|errors|race)$|^B[a-z]+OM
                    r"|^nScale(Traces|Sample|NpMin|NpMax)$"
                    r"|^nPRV(rqOne(Rounds|Props)|rqTwo(Configs|Absent|Matched)|adeptTraces|adept(Orig|Fixed)Runs"
                    r"|adept[A-Za-z]*(Pairs|Delayed)|probe[A-Za-z]*Runs|corpus|inScope|outScope|twins|apps|appConfigs)$"
-                   r"|^nValid(MBI|Reads|MG|Deal|Hypre|AMG|Nek)Replays$|^nValid(MBI|Reads)Committed$|^nValid(MG|Deal|Hypre)Traced$"
+                   r"|^nValid(MG|Deal|Hypre|AMG|Nek)Replays$|^nValid(MG|Deal|Hypre)Traced$"
                    r"|^n(Cabana|Stempy|MfemGroup|Lammps)(Fix)?(Three|Four|Eight)?Traced$|^n(Cabana|Stempy|MfemGroup|Lammps)Ranks$"
                    r"|^n(Cabana|Stempy|MfemGroup|Lammps)(Fix)?Stress(Plain|Delay|Eager)?Runs$"
                    r"|^nLammps(Fix)?(Three|Four|Eight)?(Default|Below|At)Runs$|^BLammps$"

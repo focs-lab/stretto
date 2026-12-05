@@ -4,6 +4,7 @@
 #include <limits.h>
 #include <mpi.h>
 #include <pthread.h>
+#include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -55,6 +56,33 @@ static struct { int is_send, k, ms; } *g_at = NULL;
 static int g_nat = 0;
 static pthread_mutex_t g_pmu = PTHREAD_MUTEX_INITIALIZER;
 
+/* Every report line goes to stderr and, when the tracer records the run into STRETTO_TRACE_DIR,
+   to pin-<rank>.log there too. The launcher merges the ranks' stderr in chunks and can cut a line
+   apart (a replay of Nekbone's 8 ranks with 831 pins lost a "matched" line that way, 5 Dec 2026);
+   a rank's own file keeps every line whole, and stretto.confirm.judge_replay reads it. */
+static FILE *g_pinlog = NULL;
+static void pin_say(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
+static void pin_say(const char *fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    if (g_pinlog) {
+        va_list aq;
+        va_copy(aq, ap);
+        vfprintf(g_pinlog, fmt, aq);
+        va_end(aq);
+    }
+    vfprintf(stderr, fmt, ap);
+    va_end(ap);
+}
+static void pinlog_open(int rank) {
+    const char *d = getenv("STRETTO_TRACE_DIR");
+    if (g_pinlog || !d || !*d) return;
+    char path[PATH_MAX];
+    if (snprintf(path, sizeof path, "%s/pin-%d.log", d, rank) >= (int)sizeof path) return;
+    g_pinlog = fopen(path, "w");
+    if (g_pinlog) setvbuf(g_pinlog, NULL, _IOLBF, 0);   /* whole lines, also when the run is killed */
+}
+
 static void msleep(int ms) {
     if (ms <= 0) return;
     struct timespec ts = { ms / 1000, (long)(ms % 1000) * 1000000L };
@@ -98,7 +126,7 @@ static char *pin_spec(const char *name, int rank) {
     mine = buf ? rank : np;
     PMPI_Allreduce(&mine, &from, 1, MPI_INT, MPI_MIN, MPI_COMM_WORLD);
     if (from == np) {
-        if (rank == 0) fprintf(stderr, "[stretto-pin] rank %d: cannot read %s from %s on any rank\n", rank, name, v + 1);
+        if (rank == 0) pin_say("[stretto-pin] rank %d: cannot read %s from %s on any rank\n", rank, name, v + 1);
         PMPI_Abort(MPI_COMM_WORLD, 3);
     }
     PMPI_Bcast(&n, 1, MPI_LONG, from, MPI_COMM_WORLD);
@@ -147,7 +175,7 @@ static int parse_pins(const char *name, int rank, struct pin **out) {
         if (at) *at = '\0';
         int r, k = sscanf(tok, "%d:%d:%d:%d", &r, &p.idx, &p.src, &p.tag);
         if (k < 3) {
-            fprintf(stderr, "[stretto-pin] rank %d: %s: token '%s' does not parse\n", rank, name, tok);
+            pin_say("[stretto-pin] rank %d: %s: token '%s' does not parse\n", rank, name, tok);
             PMPI_Abort(MPI_COMM_WORLD, 3);
         }
         if (r != rank) continue;
@@ -230,12 +258,13 @@ HIDDEN void stretto_pin_init(int rank) {
                    || getenv("STRETTO_RECV_DELAY_MS") || getenv("STRETTO_DELAY_AT");
     const char *what = "tracer";
 #endif
-    if (announce && rank == 0) fprintf(stderr, "[stretto-pin] rank 0: loaded (%s)\n", what);
+    if (announce) pinlog_open(rank);
+    if (announce && rank == 0) pin_say("[stretto-pin] rank 0: loaded (%s)\n", what);
     g_rank = rank;
     g_nwild = g_nsend = g_nrecv = 0;
     g_npins = parse_pins("STRETTO_PIN", rank, &g_pins);
     if (g_npins)
-        fprintf(stderr, "[stretto-pin] rank %d: %d pin(s) active\n", rank, g_npins);
+        pin_say("[stretto-pin] rank %d: %d pin(s) active\n", rank, g_npins);
     g_nprobe = 0;
     g_nenv = 0;
     g_nppins = parse_pins("STRETTO_PIN_PROBE", rank, &g_ppins);
@@ -306,7 +335,7 @@ static void misapplied(const char *what, int idx, const struct pin *p) {
     if (p->has_otag) snprintf(t, sizeof t, "%d", p->otag);
     if (p->has_site) snprintf(s, sizeof s, "%lx", p->site);
     snprintf(want, sizeof want, "%s:%s:%s", c, t, s);
-    fprintf(stderr, "[stretto-pin] rank %d: %s=%d misapplied: the run's operation has%s, the trace's id=%s\n",
+    pin_say("[stretto-pin] rank %d: %s=%d misapplied: the run's operation has%s, the trace's id=%s\n",
             g_rank, what, idx, seen_ident(p, seen, sizeof seen), want);
     fflush(stderr);
     PMPI_Abort(MPI_COMM_WORLD, STRETTO_PIN_MISAPPLIED);
@@ -338,13 +367,13 @@ static int wild_pin_recv(int *src, int *tag, MPI_Comm comm, int *widx) {
     if (*src == MPI_ANY_SOURCE) {
         int cr = to_comm_rank(comm, p->src);
         if (cr == MPI_UNDEFINED) {
-            fprintf(stderr, "[stretto-pin] rank %d: pin widx=%d names world rank %d, not a member of the communicator: not applied\n", g_rank, idx, p->src);
+            pin_say("[stretto-pin] rank %d: pin widx=%d names world rank %d, not a member of the communicator: not applied\n", g_rank, idx, p->src);
             return 0;
         }
         *src = cr;
     }
     if (*tag == MPI_ANY_TAG && p->tag != MPI_ANY_TAG) *tag = p->tag;
-    fprintf(stderr, "[stretto-pin] rank %d: applied widx=%d src=%d (world %d) tag=%d%s\n", g_rank, idx, *src, p->src, *tag,
+    pin_say("[stretto-pin] rank %d: applied widx=%d src=%d (world %d) tag=%d%s\n", g_rank, idx, *src, p->src, *tag,
             seen_ident(p, id, sizeof id));
     return idx + 1;
 }
@@ -357,7 +386,7 @@ HIDDEN void stretto_pin_matched(int h, int comm_src) {
     int widx = h - 1;
     char id[96] = "";
     struct pin *p = find_pin(g_pins, g_npins, widx);
-    fprintf(stderr, "[stretto-pin] rank %d: matched widx=%d src=%d%s\n", g_rank, widx, comm_src,
+    pin_say("[stretto-pin] rank %d: matched widx=%d src=%d%s\n", g_rank, widx, comm_src,
             p ? seen_ident(p, id, sizeof id) : "");
 }
 
@@ -407,13 +436,13 @@ HIDDEN int stretto_pin_probe(int *src, int *tag, MPI_Comm comm, int *pidx) {
            not advance (no message was found), and the loop's next call at it is not pinned */
         char id[96];
         p->used = 1;
-        fprintf(stderr, "[stretto-pin] rank %d: applied unflip pidx=%d%s\n", g_rank, p->idx, seen_ident(p, id, sizeof id));
+        pin_say("[stretto-pin] rank %d: applied unflip pidx=%d%s\n", g_rank, p->idx, seen_ident(p, id, sizeof id));
         return 2;
     }
     if (*src == MPI_ANY_SOURCE) {
         int cr = to_comm_rank(comm, p->src);
         if (cr == MPI_UNDEFINED) {
-            fprintf(stderr, "[stretto-pin] rank %d: probe pin pidx=%d names world rank %d, not a member of the communicator: not applied\n", g_rank, p->idx, p->src);
+            pin_say("[stretto-pin] rank %d: probe pin pidx=%d names world rank %d, not a member of the communicator: not applied\n", g_rank, p->idx, p->src);
             return 0;
         }
         *src = cr;
@@ -439,7 +468,7 @@ HIDDEN void stretto_pin_probe_commit(int pidx, MPI_Comm comm, int otag, int src,
         if (p) {
             char id[96];
             p->used = 1;
-            fprintf(stderr, "[stretto-pin] rank %d: applied probe pidx=%d src=%d tag=%d%s\n", g_rank, p->idx, src, tag,
+            pin_say("[stretto-pin] rank %d: applied probe pidx=%d src=%d tag=%d%s\n", g_rank, p->idx, src, tag,
                     seen_ident(p, id, sizeof id));
         }
     }
@@ -478,7 +507,7 @@ static void flip_count_holds(const struct pin *p, int key, int is_test) {
     int n = !is_test && p->has_comm && p->has_otag ? *env_slot(p->seen_comm, p->seen_otag) : g_nprobe;
     pthread_mutex_unlock(&g_pmu);
     if (n == p->nprobe) return;
-    fprintf(stderr, "[stretto-pin] rank %d: flip pin key=%d misapplied: the run's call follows %d wildcard probe(s) that found a message, the trace's %d\n",
+    pin_say("[stretto-pin] rank %d: flip pin key=%d misapplied: the run's call follows %d wildcard probe(s) that found a message, the trace's %d\n",
             g_rank, key, n, p->nprobe);
     fflush(stderr);
     PMPI_Abort(MPI_COMM_WORLD, STRETTO_PIN_MISAPPLIED);
@@ -503,13 +532,13 @@ HIDDEN int stretto_pin_flip(int is_test, int src, int tag, MPI_Comm comm, int *f
         if (p->src == -1) {
             flip_count_holds(p, k, is_test);
             p->used = 1;
-            fprintf(stderr, "[stretto-pin] rank %d: applied flip key=%d flag=0%s\n", g_rank, k, seen_ident(p, id, sizeof id));
+            pin_say("[stretto-pin] rank %d: applied flip key=%d flag=0%s\n", g_rank, k, seen_ident(p, id, sizeof id));
             return -1;
         }
         if (is_test) {
             flip_count_holds(p, k, is_test);
             p->used = 1; g_flip_key = k; g_flip_pin = p;
-            fprintf(stderr, "[stretto-pin] rank %d: applied flip key=%d test%s\n", g_rank, k, seen_ident(p, id, sizeof id));
+            pin_say("[stretto-pin] rank %d: applied flip key=%d test%s\n", g_rank, k, seen_ident(p, id, sizeof id));
             return 1;
         }
         int cr = to_comm_rank(comm, p->src);
@@ -519,7 +548,7 @@ HIDDEN int stretto_pin_flip(int is_test, int src, int tag, MPI_Comm comm, int *f
         flip_count_holds(p, k, is_test);
         p->used = 1; g_flip_key = k; g_flip_pin = p;
         *fsrc = cr; *ftag = t;
-        fprintf(stderr, "[stretto-pin] rank %d: applied flip key=%d src=%d (world %d) tag=%d%s\n", g_rank, k, cr, p->src, t,
+        pin_say("[stretto-pin] rank %d: applied flip key=%d src=%d (world %d) tag=%d%s\n", g_rank, k, cr, p->src, t,
                 seen_ident(p, id, sizeof id));
         return 1;
     }
@@ -529,7 +558,7 @@ HIDDEN int stretto_pin_flip(int is_test, int src, int tag, MPI_Comm comm, int *f
 HIDDEN void stretto_pin_flip_matched(int key, int src, int tag) {
     char id[96] = "";
     if (g_flip_pin && g_flip_key == key) seen_ident(g_flip_pin, id, sizeof id);
-    fprintf(stderr, "[stretto-pin] rank %d: matched flip key=%d src=%d tag=%d%s\n", g_rank, key, src, tag, id);
+    pin_say("[stretto-pin] rank %d: matched flip key=%d src=%d tag=%d%s\n", g_rank, key, src, tag, id);
 }
 
 
@@ -538,21 +567,21 @@ HIDDEN void stretto_pin_finalize(void) {
     chains_finalize();
     for (int i = 0; i < g_npins; i++)
         if (g_pins[i].idx >= g_nwild)
-            fprintf(stderr, "[stretto-pin] rank %d: pin widx=%d unused: the run posted %d wildcard receive(s)\n", g_rank, g_pins[i].idx, g_nwild);
+            pin_say("[stretto-pin] rank %d: pin widx=%d unused: the run posted %d wildcard receive(s)\n", g_rank, g_pins[i].idx, g_nwild);
     for (int i = 0; i < g_nppins; i++)
         if (g_ppins[i].idx >= g_nprobe && !g_ppins[i].used)
-            fprintf(stderr, "[stretto-pin] rank %d: probe pin pidx=%d unused: %d wildcard probe(s) found a message\n", g_rank, g_ppins[i].idx, g_nprobe);
+            pin_say("[stretto-pin] rank %d: probe pin pidx=%d unused: %d wildcard probe(s) found a message\n", g_rank, g_ppins[i].idx, g_nprobe);
     for (int i = 0; i < g_nepins; i++)
         if (!g_epins[i].used) {
             const struct pin *p = &g_epins[i];
             int n = 0;
             for (int j = 0; j < g_nenv; j++) if (g_env[j].comm == p->comm && g_env[j].otag == p->otag) n = g_env[j].n;
-            fprintf(stderr, "[stretto-pin] rank %d: probe pin pidx=%d unused: %d wildcard probe(s) of comm %d tag %d found a message\n",
+            pin_say("[stretto-pin] rank %d: probe pin pidx=%d unused: %d wildcard probe(s) of comm %d tag %d found a message\n",
                     g_rank, p->idx, n, p->comm, p->otag);
         }
     for (int i = 0; i < g_nfpins; i++)
         if (!g_fpins[i].used)
-            fprintf(stderr, "[stretto-pin] rank %d: flip pin key=%d unused: %d call(s) other than failed polls, no call of its identity forced\n", g_rank, g_fpins[i].idx, g_calls);
+            pin_say("[stretto-pin] rank %d: flip pin key=%d unused: %d call(s) other than failed polls, no call of its identity forced\n", g_rank, g_fpins[i].idx, g_calls);
 }
 
 static void delay_at(int is_send, int k) {
@@ -623,7 +652,7 @@ static void threads_abort(int code) {
     PMPI_Abort(MPI_COMM_WORLD, code);
 }
 static void bad_token(const char *name, const char *tok) {
-    fprintf(stderr, "[stretto-pin] rank %d: %s: token '%s' does not parse\n", g_rank, name, tok);
+    pin_say("[stretto-pin] rank %d: %s: token '%s' does not parse\n", g_rank, name, tok);
     PMPI_Abort(MPI_COMM_WORLD, 3);
 }
 
@@ -694,7 +723,7 @@ static void yielded(const char *name, int soft, const struct waiter *w, const ch
     struct timespec now;
     clock_gettime(CLOCK_REALTIME, &now);
     if (soft) g_soft_yields++; else g_yields++;
-    fprintf(stderr, "[stretto-pin] rank %d chain %s: %sgate yielded after %ld ms: %s; %d thread(s) wait at gates\n", g_rank, name,
+    pin_say("[stretto-pin] rank %d chain %s: %sgate yielded after %ld ms: %s; %d thread(s) wait at gates\n", g_rank, name,
             soft ? "soft " : "", ms_between(&w->since, &now), what, nwaiting_locked());
 }
 
@@ -828,7 +857,7 @@ static void locks_init(int rank) {
     g_laddr = calloc(g_laddr_cap, sizeof *g_laddr);
     g_locks_on = g_nlacq > 0;
     if (g_locks_on)
-        fprintf(stderr, "[stretto-pin] rank %d: %d lock gate(s) on %d lock(s) active\n", rank, g_nlacq, g_nlseq);
+        pin_say("[stretto-pin] rank %d: %d lock gate(s) on %d lock(s) active\n", rank, g_nlacq, g_nlseq);
 }
 
 HIDDEN int stretto_pin_locks_on(void) { return g_locks_on; }
@@ -847,7 +876,7 @@ static void tail_dead(struct lseq *L, const char *name, long n, const char *why)
     if (L->dead) return;
     L->dead = 1;
     g_ltails_dead++;
-    fprintf(stderr, "[stretto-pin] rank %d chain %s: lock tail abandoned at a#%ld: %s\n", g_rank, name, n, why);
+    pin_say("[stretto-pin] rank %d chain %s: lock tail abandoned at a#%ld: %s\n", g_rank, name, n, why);
     pthread_cond_broadcast(&g_gcv);
 }
 
@@ -897,7 +926,7 @@ HIDDEN int stretto_pin_lock(long n, const void *key, int is_try, int poll) {
                 gave_way = 1;
             } else if (waited >= g_gate_ms) {
                 LOCK_WHAT(what);
-                fprintf(stderr, "[stretto-pin] rank %d chain %s: gate timed out: %s; %d thread(s) wait at gates\n", g_rank, name, what,
+                pin_say("[stretto-pin] rank %d chain %s: gate timed out: %s; %d thread(s) wait at gates\n", g_rank, name, what,
                         nwaiting_locked() + 1);
                 fflush(stderr);
                 pthread_mutex_unlock(&g_gmu);
@@ -916,7 +945,7 @@ HIDDEN int stretto_pin_lock(long n, const void *key, int is_try, int poll) {
                 LOCK_WHAT(what);
                 if (rc < 0) {
                     waiter_del(&w);
-                    fprintf(stderr, "[stretto-pin] rank %d chain %s: gate timed out: %s; %d thread(s) wait at gates\n", g_rank, name, what,
+                    pin_say("[stretto-pin] rank %d chain %s: gate timed out: %s; %d thread(s) wait at gates\n", g_rank, name, what,
                             nwaiting_locked() + 1);
                     fflush(stderr);
                     pthread_mutex_unlock(&g_gmu);
@@ -946,7 +975,7 @@ HIDDEN int stretto_pin_lock(long n, const void *key, int is_try, int poll) {
             pthread_mutex_unlock(&g_gmu);
             return STRETTO_LOCK_GO;
         }
-        fprintf(stderr, "[stretto-pin] rank %d chain %s: lock pin a#%ld misapplied: it takes another lock than a#%ld of chain %s\n",
+        pin_say("[stretto-pin] rank %d chain %s: lock pin a#%ld misapplied: it takes another lock than a#%ld of chain %s\n",
                 g_rank, name, n, e->pn, e->pchain >= 0 ? g_lname[e->pchain] : "?");
         fflush(stderr);
         pthread_mutex_unlock(&g_gmu);
@@ -969,7 +998,7 @@ HIDDEN void stretto_pin_locked(long n, int ok) {
             g_lseq[e->lock].done++;
             if (!e->soft) g_lseq[e->lock].hdone++;
             if (e->forced)
-                fprintf(stderr, "[stretto-pin] rank %d chain %s: lock a#%ld taken in the forced order\n", g_rank, g_lname[ci], n);
+                pin_say("[stretto-pin] rank %d chain %s: lock a#%ld taken in the forced order\n", g_rank, g_lname[ci], n);
         }
     }
     pthread_cond_broadcast(&g_gcv);
@@ -985,9 +1014,9 @@ static void locks_finalize(void) {
         treached += g_lseq[i].done - g_lseq[i].hdone; tlisted += g_lseq[i].len - g_lseq[i].hard;
     }
     pthread_mutex_unlock(&g_gmu);
-    fprintf(stderr, "[stretto-pin] rank %d: lock gates: %d of %d listed acquisitions reached\n", g_rank, reached, listed);
+    pin_say("[stretto-pin] rank %d: lock gates: %d of %d listed acquisitions reached\n", g_rank, reached, listed);
     if (tlisted)
-        fprintf(stderr, "[stretto-pin] rank %d: lock tails: %d of %d acquisitions beyond the horizon followed, %d tail(s) abandoned\n",
+        pin_say("[stretto-pin] rank %d: lock tails: %d of %d acquisitions beyond the horizon followed, %d tail(s) abandoned\n",
                 g_rank, treached, tlisted, g_ltails_dead);
 }
 
@@ -1024,7 +1053,7 @@ static void tasks_init(int rank) {
     if (g_ntprio) {
         int (*maxp)(void) = (int (*)(void))dlsym(RTLD_DEFAULT, "omp_get_max_task_priority");
         int m = maxp ? maxp() : -1;
-        fprintf(stderr, "[stretto-pin] rank %d: %d task priorities active (OpenMP's maximum %d)\n", rank, g_ntprio, m);
+        pin_say("[stretto-pin] rank %d: %d task priorities active (OpenMP's maximum %d)\n", rank, g_ntprio, m);
     }
 }
 HIDDEN int stretto_pin_task_priority(const char *name) {
@@ -1083,14 +1112,14 @@ static void chains_init(int rank) {
     g_chains_on = g_ncpins > 0 || g_ngates > 0 || g_locks_on || getenv("STRETTO_PIN_CHAIN") || getenv("STRETTO_PIN_ORDER")
                   || getenv("STRETTO_PIN_LOCK");
     if (g_chains_on && !stretto_chain_name()) {
-        fprintf(stderr, "[stretto-pin] rank %d: STRETTO_PIN_CHAIN, STRETTO_PIN_ORDER and STRETTO_PIN_LOCK need the tracer's chain names: "
+        pin_say("[stretto-pin] rank %d: STRETTO_PIN_CHAIN, STRETTO_PIN_ORDER and STRETTO_PIN_LOCK need the tracer's chain names: "
                 "preload libstretto-trace.so, not the replay library\n", rank);
         PMPI_Abort(MPI_COMM_WORLD, 3);
     }
     if (g_ncpins || g_ngates)
-        fprintf(stderr, "[stretto-pin] rank %d: %d chain pin(s), %d gate(s) active\n", rank, g_ncpins, g_ngates);
+        pin_say("[stretto-pin] rank %d: %d chain pin(s), %d gate(s) active\n", rank, g_ncpins, g_ngates);
     if (g_yield_ms > 0 && (g_ngates || g_locks_on))
-        fprintf(stderr, "[stretto-pin] rank %d: gates give way after %ld ms without progress (soft gates after %ld ms)\n", rank,
+        pin_say("[stretto-pin] rank %d: gates give way after %ld ms without progress (soft gates after %ld ms)\n", rank,
                 g_yield_ms, g_soft_ms);
 }
 
@@ -1140,7 +1169,7 @@ HIDDEN int stretto_pin_gate(int kind, int skip) {
                      g->pchain, p->posted[g->pkind]);
             if (rc < 0) {
                 waiter_del(&w);
-                fprintf(stderr, "[stretto-pin] rank %d chain %s: gate timed out: %s; %d thread(s) wait at gates\n", g_rank, name, what,
+                pin_say("[stretto-pin] rank %d chain %s: gate timed out: %s; %d thread(s) wait at gates\n", g_rank, name, what,
                         nwaiting_locked() + 1);
                 fflush(stderr);
                 pthread_mutex_unlock(&g_gmu);
@@ -1214,7 +1243,7 @@ static int chain_pin_recv(int *src, int *tag, MPI_Comm comm, int cord) {
         if (p->has_otag) snprintf(t, sizeof t, "%d", p->otag);
         if (p->has_site) snprintf(s, sizeof s, "%lx", p->site);
         snprintf(want, sizeof want, "%s:%s:%s", c, t, s);
-        fprintf(stderr, "[stretto-pin] rank %d chain %s: pin ridx=%d misapplied: the run's operation has%s, the trace's id=%s\n",
+        pin_say("[stretto-pin] rank %d chain %s: pin ridx=%d misapplied: the run's operation has%s, the trace's id=%s\n",
                 g_rank, name, cord, seen_ident(p, seen, sizeof seen), want);
         fflush(stderr);
         threads_abort(STRETTO_PIN_MISAPPLIED);
@@ -1222,7 +1251,7 @@ static int chain_pin_recv(int *src, int *tag, MPI_Comm comm, int cord) {
     if (*src == MPI_ANY_SOURCE) {
         int cr = to_comm_rank(comm, p->src);
         if (cr == MPI_UNDEFINED) {
-            fprintf(stderr, "[stretto-pin] rank %d chain %s: pin ridx=%d names world rank %d, not a member of the communicator: not applied\n",
+            pin_say("[stretto-pin] rank %d chain %s: pin ridx=%d names world rank %d, not a member of the communicator: not applied\n",
                     g_rank, name, cord, p->src);
             return 0;
         }
@@ -1230,7 +1259,7 @@ static int chain_pin_recv(int *src, int *tag, MPI_Comm comm, int cord) {
     }
     if (*tag == MPI_ANY_TAG && p->tag != MPI_ANY_TAG) *tag = p->tag;
     p->used = 1;
-    fprintf(stderr, "[stretto-pin] rank %d chain %s: applied ridx=%d src=%d (world %d) tag=%d%s\n", g_rank, name, cord, *src, p->src,
+    pin_say("[stretto-pin] rank %d chain %s: applied ridx=%d src=%d (world %d) tag=%d%s\n", g_rank, name, cord, *src, p->src,
             *tag, seen_ident(p, id, sizeof id));
     return -(i + 1);
 }
@@ -1239,7 +1268,7 @@ static void chain_pin_matched(int i, int comm_src) {
     if (i < 0 || i >= g_ncpins) return;
     char id[96];
     struct pin *p = &g_cpins[i];
-    fprintf(stderr, "[stretto-pin] rank %d chain %s: matched ridx=%d src=%d%s\n", g_rank, p->chain, p->idx, comm_src,
+    pin_say("[stretto-pin] rank %d chain %s: matched ridx=%d src=%d%s\n", g_rank, p->chain, p->idx, comm_src,
             seen_ident(p, id, sizeof id));
 }
 
@@ -1248,17 +1277,17 @@ static void chains_finalize(void) {
     pthread_mutex_lock(&g_gmu);
     int hy = g_yields, sy = g_soft_yields;
     pthread_mutex_unlock(&g_gmu);
-    if (hy || sy) fprintf(stderr, "[stretto-pin] rank %d: gates yielded: %d hard, %d soft\n", g_rank, hy, sy);
+    if (hy || sy) pin_say("[stretto-pin] rank %d: gates yielded: %d hard, %d soft\n", g_rank, hy, sy);
     for (int i = 0; i < g_ncpins; i++)
         if (!g_cpins[i].used) {
             pthread_mutex_lock(&g_gmu);
             int n = chain_state(g_cpins[i].chain)->next[STRETTO_OP_RECV];
             pthread_mutex_unlock(&g_gmu);
-            fprintf(stderr, "[stretto-pin] rank %d chain %s: pin ridx=%d unused: the chain posted %d receive(s)\n", g_rank,
+            pin_say("[stretto-pin] rank %d chain %s: pin ridx=%d unused: the chain posted %d receive(s)\n", g_rank,
                     g_cpins[i].chain, g_cpins[i].idx, n);
         }
     for (int i = 0; i < g_ngates; i++)
         if (!g_gates[i].reached)
-            fprintf(stderr, "[stretto-pin] rank %d chain %s: gate %c#%d<%c#%d unused: the operation was not reached\n", g_rank,
+            pin_say("[stretto-pin] rank %d chain %s: gate %c#%d<%c#%d unused: the operation was not reached\n", g_rank,
                     g_gates[i].wchain, KIND[g_gates[i].pkind], g_gates[i].pord, KIND[g_gates[i].wkind], g_gates[i].word);
 }

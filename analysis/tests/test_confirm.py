@@ -448,6 +448,39 @@ class TraceMatches(unittest.TestCase):
             finally:
                 C.MAX_JUDGED_TRACE_BYTES = old
 
+    def test_the_per_rank_report_files_count_over_the_limit(self):
+        """The replay library writes its report lines to pin-<rank>.log in the trace directory
+        as well (replay/pin.c, pin_say): a pin they show taken counts when the trace is too large
+        to read, as on 28 of 30 Nekbone replays of the rerun of 5 Dec 2026, whose merged stderr
+        had lines cut apart. A line of the file that names another identity counts for nothing."""
+        with tempfile.TemporaryDirectory() as d:
+            for rank, recs in {0: [recv(T.ANY, 0, 1, 0, widx=0)], 1: [send(0, 0)]}.items():
+                with open(os.path.join(d, f"rank-{rank}.jsonl"), "w") as fh:
+                    fh.write("".join(json.dumps(r) + "\n" for r in [{"op": "init", "np": 2}] + recs + [{"op": "finalize"}]))
+            with open(os.path.join(d, "pin-0.log"), "w") as fh:
+                fh.write("[stretto-pin] rank 0: applied widx=0 src=1 (world 1) tag=0 id=0:0:10\n"
+                         "[stretto-pin] rank 0: matched widx=0 src=1 id=0:0:10\n")
+            old = C.MAX_JUDGED_TRACE_BYTES
+            try:
+                C.MAX_JUDGED_TRACE_BYTES = 1
+                for pin, taken in (("STRETTO_PIN=0:0:1", True), ("STRETTO_PIN=0:0:1@0:0:10", True), ("STRETTO_PIN=0:0:1@0:0:20", False)):
+                    seen = set()
+                    valid, why = judge_replay(d, "FINISHED", pin, seen)
+                    self.assertEqual(valid, "unknown")
+                    self.assertTrue(why.startswith("trace not judged"), why)
+                    self.assertEqual(all_matched([pin], "", None, seen), taken, pin)
+            finally:
+                C.MAX_JUDGED_TRACE_BYTES = old
+
+    def test_a_report_line_cut_apart(self):
+        """The launcher merged two ranks' report lines into one, the first cut short: the cut one
+        has no identity and counts for nothing; the second is read whole (it was lost before
+        5 Dec 2026, when a line's tail ran on to the end of the merged line)."""
+        err = ("[stretto-pin] rank 4: matched widx=111 src=6 id=2:479[stretto-pin] rank 7: matched widx=27 src=6 id=2:0:638ce\n"
+               "8:638ce\n")
+        pins = ["STRETTO_PIN=4:111:6@2:4798:638ce,7:27:6@2:0:638ce"]
+        self.assertEqual(C._reported(err, pins), {("recv", 7, 27)})
+
 
 def on_a_dup(tag=7, site_offset=0x1234):
     """Rank 0 receives with ANY_SOURCE and tag on a duplicate of MPI_COMM_WORLD (its local id 2),

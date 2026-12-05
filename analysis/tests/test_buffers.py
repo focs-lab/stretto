@@ -272,7 +272,8 @@ class Replays(unittest.TestCase):
     """Idioms 37 and 38 run again under the tracer with the eager limit just below and at the
     message's 4 000 bytes (experiments/guard/thresholds.py): the sums show the message carry the
     write below the limit and not at it (37), and the program's write corrupt the message at it
-    and be overwritten below it (38; both orders, as predicted for some executions)."""
+    and, below it, either (38; both orders, as predicted for some executions; which one the
+    container decides, test_38_openmpi)."""
 
     def _replay(self, n, mpi, B):
         sys.path.insert(0, os.path.join(ROOT, "experiments", "guard"))
@@ -298,7 +299,29 @@ class Replays(unittest.TestCase):
         self.assertEqual((self._replay(37, "mpich", 3999), self._replay(37, "mpich", 4000)), ("changed", "intact"))
 
     def test_38_openmpi(self):
-        self.assertEqual((self._replay(38, "openmpi", 3999), self._replay(38, "openmpi", 4000)), ("intact", "changed"))
+        """Below the limit the outcome is the transport's, and fixed by the container (5 Dec
+        2026; 10 of 10 runs each way on two hosts): Open MPI's rendezvous of 4 000 bytes is a get
+        by the receiver when single copy (CMA) is on, and the get runs inside MPI_Irecv when the
+        message has arrived, so the write lands after it ("changed"); where the container refuses
+        process_vm_readv (Docker's default seccomp profile up to 20.10), the get fails and the
+        message is sent on later, over the write ("intact"). Without single copy at all
+        (btl_vader_single_copy_mechanism none) the first part travels with the rendezvous header
+        and the write lands after it too. Both are executions the finding predicts."""
+        below = "intact" if single_copy_refused() else "changed"
+        self.assertEqual((self._replay(38, "openmpi", 3999), self._replay(38, "openmpi", 4000)), (below, "changed"))
+
+
+def single_copy_refused() -> bool:
+    """Does this container refuse process_vm_readv, Open MPI's single copy (experiments/guard/run.sh,
+    single_copy)?"""
+    import ctypes
+
+    class iov(ctypes.Structure):
+        _fields_ = [("b", ctypes.c_void_p), ("n", ctypes.c_size_t)]
+    libc = ctypes.CDLL(None, use_errno=True)
+    src, dst = ctypes.create_string_buffer(b"stretto", 8), ctypes.create_string_buffer(8)
+    loc, rem = iov(ctypes.addressof(dst), 8), iov(ctypes.addressof(src), 8)
+    return libc.process_vm_readv(os.getpid(), ctypes.byref(loc), 1, ctypes.byref(rem), 1, 0) != 8
 
 
 if __name__ == "__main__":

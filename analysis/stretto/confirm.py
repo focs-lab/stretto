@@ -389,7 +389,7 @@ def _expected(pins) -> Dict[tuple, Optional[Ident]]:
 
 
 _LINE = re.compile(r"\[stretto-pin\] rank (\d+): (matched widx|applied widx|applied probe pidx|applied unflip pidx"
-                   r"|applied flip key|matched flip key)=(\d+)\b([^\n]*)")
+                   r"|applied flip key|matched flip key)=(\d+)\b((?:(?!\[stretto-pin\])[^\n])*)")
 # what each line says, and the pin it shows taken: a receive pin when its receive completed, a
 # probe pin when the probe found its message or returned false as pinned (unflip), a flip pin
 # when the forced call returned true (matched flip) or false as pinned (applied flip ... flag=0)
@@ -400,7 +400,7 @@ _MISAPPLIED = re.compile(r"\[stretto-pin\] rank \d+: (?:probe |flip )?pin (?:wid
                          r"|\[stretto-pin\] rank \d+ chain \S+: (?:pin ridx=\d+ misapplied|lock pin a#\d+ misapplied|gate timed out)[^\n]*")
 # a chain pin's lines (replay/pin.h, STRETTO_PIN_CHAIN): applied when its receive is posted,
 # matched when it completes; which message it took only the replay's own trace says
-_CLINE = re.compile(r"\[stretto-pin\] rank (\d+) chain (\S+): (matched|applied) ridx=(\d+)\b([^\n]*)")
+_CLINE = re.compile(r"\[stretto-pin\] rank (\d+) chain (\S+): (matched|applied) ridx=(\d+)\b((?:(?!\[stretto-pin\])[^\n])*)")
 # an acquisition an L1+L alternative moved (STRETTO_PIN_LOCK, '*'), taken: ("lock", rank, chain, ordinal)
 _FORCED = re.compile(r"\[stretto-pin\] rank (\d+) chain (\S+): lock a#(\d+) taken in the forced order")
 # gates that gave way (docs/threads.md, section 19)
@@ -1799,6 +1799,20 @@ def trace_misapplied(t, pins) -> List[str]:
 MAX_JUDGED_TRACE_BYTES = 200 * 1024 * 1024
 
 
+def pin_log(tracedir: str) -> str:
+    """The report lines the replay library wrote to pin-<rank>.log in the replay's trace
+    directory (replay/pin.c, pin_say), every rank's, or "" if there are none. Unlike the merged
+    stderr, where the launcher can cut a line apart, each line there is whole."""
+    if not os.path.isdir(tracedir):
+        return ""
+    out = []
+    for f in sorted(os.listdir(tracedir)):
+        if f.startswith("pin-") and f.endswith(".log"):
+            with open(os.path.join(tracedir, f), errors="replace") as fh:
+                out.append(fh.read())
+    return "".join(out)
+
+
 def judge_replay(tracedir: str, result: str, pins=None, seen: Optional[set] = None,
                  misapplied: Optional[list] = None, ended: Optional[set] = None,
                  diverged: Optional[list] = None) -> Tuple[str, str]:
@@ -1810,8 +1824,13 @@ def judge_replay(tracedir: str, result: str, pins=None, seen: Optional[set] = No
     ended the pinned receives still pending where their rank stopped (trace_ended), diverged
     the chain pins whose synchronisation differs from the trace's (sync_divergence). A trace of
     more than MAX_JUDGED_TRACE_BYTES is not read: ("unknown", "trace not judged: ..."), and the
-    replay's pins are then judged from its pin log alone (all_matched on its stderr)."""
+    replay's pins are then judged from its report lines alone. seen receives, besides, the pins
+    the library's per-rank report files show taken (pin_log): from 28 Oct to 5 Dec 2026 an
+    oversized replay's pins were judged from its merged stderr, where lines cut apart by the
+    launcher were lost, and 28 of 30 Nekbone replays counted as not matched."""
     from . import trace as trace_mod
+    if seen is not None:
+        seen |= _reported(pin_log(tracedir), pins)
     size = sum(os.path.getsize(os.path.join(tracedir, f)) for f in os.listdir(tracedir)
                if os.path.isfile(os.path.join(tracedir, f))) if os.path.isdir(tracedir) else 0
     if size > MAX_JUDGED_TRACE_BYTES:
