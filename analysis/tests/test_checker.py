@@ -1989,6 +1989,49 @@ class C_LoaderRejectsDamagedTraces(unittest.TestCase):
             t = T.load(d)
             self.assertIn(0, t.truncated)
 
+    def test_lines_are_parsed_together_only_when_each_is_a_record(self):
+        """load parses a rank's lines with one json.loads (trace._parse_all) only when that
+        reads one whole record per line; a record split over two lines, or two on one line,
+        is the damaged line it is when each line is parsed alone."""
+        import json
+        import tempfile
+        one = [{"r": 1, "seq": 0, "op": "init", "np": 2}, {"r": 1, "seq": 1, "op": "finalize"}]
+        split = ['{"r": 0, "seq": 0, "op": "init", "np": 2}, {"r": 0, "seq": 1', '"op": "finalize"}', '{"r": 0, "seq": 2, "op": "abort"}']
+        two = ['{"r": 0, "seq": 0, "op": "init", "np": 2}, {"r": 0, "seq": 1, "op": "abort"}', '{"r": 0, "seq": 2, "op": "finalize"}']
+        for lines in (split, two):
+            self.assertIsNone(T._parse_all(lines))
+            with tempfile.TemporaryDirectory() as d:
+                self.write(d, 0, lines)
+                self.write(d, 1, [json.dumps(x) for x in one])
+                with self.assertRaisesRegex(ValueError, "unparseable record at line 1"):
+                    T.load(d)
+        lines = [json.dumps(x) for x in one] + ["", "  "]
+        self.assertEqual(T._parse_all(lines), one)
+
+    def test_the_golden_traces_parse_the_same_together(self):
+        """Every golden trace, written by the tracer: the records of one json.loads over a rank's
+        lines are those of one per line, and a zero tail (a rank killed by SIGKILL) is dropped."""
+        import glob
+        import json
+        import shutil
+        import tempfile
+        dirs = sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "*", "*")))
+        self.assertTrue(dirs)
+        for d in dirs:
+            for f in sorted(glob.glob(os.path.join(d, "rank-*.jsonl"))):
+                with open(f) as fh:
+                    lines = fh.read().split("\n")
+                self.assertEqual(T._parse_all(lines), [json.loads(x) for x in lines if x.strip()], f)
+        d = dirs[0]
+        with tempfile.TemporaryDirectory() as e:
+            for f in glob.glob(os.path.join(d, "rank-*.jsonl")):
+                shutil.copy(f, e)
+                with open(os.path.join(e, os.path.basename(f)), "a") as fh:
+                    fh.write("\0" * 5000)
+            a, b = T.load(d), T.load(e)
+            self.assertEqual((a.warnings, a.truncated, sorted(a.sends), sorted(a.recvs)),
+                             (b.warnings, b.truncated, sorted(b.sends), sorted(b.recvs)))
+
 
 class C_TracerRecords(unittest.TestCase):
     """Loader behaviour for the records the tracer writes besides point-to-point."""
