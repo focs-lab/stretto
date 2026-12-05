@@ -1160,6 +1160,40 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   the bug's own call site. QE's, NPB MG's and stempy's fixes, and the thread bugs' fixed cells, have
   nothing to replay.
 
+## Theory audit (5 Dec)
+
+Statements and proofs in [docs/theory](theory/README.md); no committed cell changed.
+
+- **Fast check proved equal to the generic check, given the closure** (`fast-check.tex`): on any
+  closed prefix, its obligation test and its two reachability queries in the observed graph decide
+  exactly what the generic check decides. So its acceptances are sound whenever its closure is
+  closed, and its cycle rejections are never "conservative" (the campaign's 1 159 were all
+  confirmed). The closure itself stays tested: 815 608 campaign acceptances with identical
+  horizons. Making the generic check the default would cost about 96 times the campaign's analysis
+  time on the subjects with fast checks (18 CPU-minutes to about 29 CPU-hours). Tests
+  `test_least.FastGraphStepExact`.
+- **Exact check for single-change alternatives** (`single-change-class.tex`, `stretto.least`):
+  the ancestors of the new match in the alternative's graph over the whole trace decide exactly
+  whether some execution of SP(trace) realises the change with every other match as recorded.
+  The check accepts everything the horizon check accepts, and strictly more (the appendix's
+  monotonicity witness). Rule H6 is stronger than necessary; its weak form (deprivation), which
+  the code has used since 26 Oct while the paper says it does not, is proved sound. Tests
+  `test_least.LeastClosure` (dominance on 40 random runs and 20 E6 programs, soundness against
+  the explorer on E6 programs).
+- **All steals of eager messages share one horizon per receive** (`complexity.tex`): decided in
+  total time O(P_w (n + m) log n + W) by one chained closure per rank, against one closure per
+  steal. The NP-hardness of the several-changes problem was not established; the reasons are
+  stated (rule H1 removes the gadgets of the known reductions).
+- **Explorer reduction proved sound** (`explorer-reduction.tex`): the persistent-set reduction
+  reaches every terminal state of the unreduced explorer under four stated premises. Fuzzing:
+  16 491 random programs, no difference. Defect found: `explore()` keeps one outcome per `sig()`,
+  which leaves out the sends issued (`sent`, `ncoll`). So an L2 twin whose sends depend on a
+  `Waitany` index can lose an execution, and with it an L2 "diverges in every execution" claim or
+  dismissal (`SigHidesSent`, an expected failure until fixed).
+- **Thread numbers** (`thread-numbers.md`): 37 of the paper's 45 thread macros were computed after
+  the proof fixes of 6 Nov (1544c79, 56b8a47). 6 come from the atomics CSVs of 1 Nov, and 2 are
+  partly from earlier scans. The HDF5 Subfiling atomics counts were not rechecked.
+
 ## Not yet traced
 
 PFLOTRAN (perturbation inversion, needs three or more process groups) and SPECFEM3D (HDF5 I/O
