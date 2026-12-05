@@ -1,0 +1,219 @@
+% The fast check of a steal at a blocking receive, proved against the generic check.
+% Theory audit of 5 Dec 2026, item 1. A LaTeX fragment in the notation of the paper's proof
+% appendix (sections "Conventions" and "Soundness"); the paper's macros are spelled out here.
+
+\section{The fast check}
+\label{th:fast}
+
+\paragraph{Setting.} As in the proof appendix: a trace $\sigma$ with observed matching $M_0$
+meeting (F1) (every run of an MPI library does), a threshold $B$, and the observed graph
+$\hat G_B=\mathit{Graph}(\sigma,M_0,B,\sigma)$. A \emph{kernel steal} $r\mapsto s$ at a
+blocking receive $r$ on rank $d$ has the matching $M'=M_0[r\mapsto s]$ minus $(r_2,s)$,
+$r_2=M_0^{-1}(s)$, and releases $s_o=M_0(r)$; $r_2$ is posted after $r$ (kernel), and $s_o$ is
+not on the channel of $s$ (by (F1), proof appendix). We assume no receive of $\sigma$ is
+withdrawn by a cancel and there are no read bounds (the fast check leaves both to the generic
+check). For a prefix $X$, $G(X)=\mathit{Graph}(\sigma,M',B,X)$. Let
+\[
+ P(r,s)=\{\mathit{issue}(r)\}\cup\{m(q,M_0(q)) : q \text{ posted before } r \text{ on } d,\ q\ \mathit{acc}\ s\}
+ \cup\{m(M_0^{-1}(s''),s'') : s'' \text{ before } s \text{ on its channel},\ r\ \mathit{acc}\ s''\},
+\]
+the predecessors of the new match node $m(r,s)$ other than $\mathit{issue}(s)$. Write $N$ for
+the node $m(r,s)$, which for a blocking $r$ is the node $\mathit{compl}(r)$, and $e_R$ for the
+edge $\mathit{issue}(r)\to\mathit{issue}(s)$ that \ref{G:ready} draws when $s$ is a ready send.
+
+\paragraph{Rule H6 as implemented.} Since 26 Oct 2026 the implementation (generic and fast)
+applies rule H6 in its weak form H6w (\cref{th:h6w} in \texttt{single-change-class.tex}): a
+pending receive removes the call of a later \emph{blocking} receive or probe that would take or
+report a message it accepts, and \emph{deprives} a later nonblocking one, which stays posted,
+loses its completing record and its pair. The fast check returns ``undecided'' (the generic
+check judges) whenever a deprived receive's observed message is issued in the closure
+(\texttt{Observed.\_orphaned}). Below, ``$X$ is closed'' means closed under H1--H5, H7 and H6 or
+H6w; in the H6w case, with no deprived receive's $M_0$-message issued in $X$.
+
+\begin{theorem}[Fast check = generic check on a given prefix]\label{th:fast-exact}
+Let $\hat G_B$ be acyclic, $r\mapsto s$ a kernel steal at a blocking receive, and $X$ a closed
+prefix for $(M',B)$ that contains the call of $r$ and the call of $s$. Then
+\begin{enumerate}
+\item[(a)] (O1)--(O3) hold for $M'$ on $X$ iff no receive posted before $r$ on $d$, accepting $s$
+  and not cancelled, is left unmatched by $M_0$;
+\item[(b)] $G(X)$ is acyclic iff neither
+  (i) $s$ blocks at $B$, $\mathit{compl}(s)\in X$ and $\mathit{compl}(s)\leadsto_{\hat G_B} u$ for some $u\in P(r,s)$, nor
+  (ii) $s$ is a ready send and $\mathit{issue}(s)\leadsto_{\hat G_B}\mathit{issue}(r)$.
+\end{enumerate}
+Hence \texttt{fast.Observed.check\_alternative}, run with closure $X$, returns the verdict of
+\texttt{feasible.check} on $X$.
+\end{theorem}
+
+The last sentence holds because the fast check accepts iff $r$ and $s$ survive in $X$, the
+receiver-order test of \texttt{\_order} passes, and the two reachability queries (i), (ii) are
+negative; its other tests of \texttt{\_order} (an $r_2$ posted before $r$; a wildcard before $r$
+that takes a later message of $s$'s channel) never fire on a kernel steal (Lemma~\ref{th:F1}),
+and the query of (i) on the class representatives of $P(r,s)$ is equivalent to the query on
+$P(r,s)$ by the chain lemma of the proof appendix (each member of a class reaches the latest
+one in $\hat G_B$).
+
+\begin{lemma}\label{th:F1}
+Under (F1), for a kernel steal $r\mapsto s$: (1) no receive $q$ posted before $r$ that accepts
+$s$ takes in $\sigma$ a later message of $s$'s channel; (2) no probe $p$ posted before $r$
+reports in $\sigma$ a message after $s$ or after $s_o$ on their channels while accepting $s$,
+resp.\ $s_o$; (3) no receive $y$ posted before $r$ takes a later message of $s_o$'s channel while
+accepting $s_o$.
+\end{lemma}
+\begin{proof}
+(1) By (F1) for $(q,s')$ with $s$ before $s'$ and $q$ accepting $s$, $M_0^{-1}(s)=r_2$ is posted
+before $q$, hence before $r$, against the kernel property. (2) For a probe, (O3) of $M_0$ in
+$\sigma$ gives the same: $r_2$, resp.\ $M_0^{-1}(s_o)=r$, is posted before $p$; the first
+contradicts the kernel, the second $p$ before $r$. (3) Likewise $M_0^{-1}(s_o)=r$ is posted
+before $y$.
+\end{proof}
+
+\begin{lemma}[The new match is a near-sink]\label{th:sink}
+If (O1)--(O3) hold on $X$, the only possible successor of $N$ in $G(X)$ is $\mathit{compl}(s)$.
+\end{lemma}
+\begin{proof}
+H1 removes every record of $d$ after $r$, so $N=\mathit{compl}(r)$ has no program-order successor
+and no \ref{G:order} or probe successor on $d$. A \ref{G:fifo} successor $m(q,s')$ has $s'$ after
+$s$ on the channel, $q\ \mathit{acc}\ s$ and $q$ posted in $X$, hence before $r$; by
+Lemma~\ref{th:F1}(1) $q$ took in $\sigma$ no such $s'$, so $M'(q)=M_0(q)\neq s'$. A probe edge
+from $N$ into $\mathit{compl}(p)$ needs $p$ posted before $r$ with $s$ before $s_p$ and
+$p\ \mathit{acc}\ s$, excluded by Lemma~\ref{th:F1}(2).
+\end{proof}
+
+\begin{lemma}[Old edges]\label{th:old}
+Every edge of $G(X)$ that is neither incident to $N$ nor $e_R$ is an edge of $\hat G_B$.
+\end{lemma}
+\begin{proof}
+The pairs of $M'$ other than $(r,s)$ are pairs of $M_0$ (minus deprived ones, which only remove
+nodes). Each edge kind depends only on the pairs at its ends, the order of $\sigma$, acceptance
+and $B$: program order, \ref{G:match} and rendezvous edges of unchanged pairs, \ref{G:fifo} and
+\ref{G:order} between unchanged pairs, \ref{G:ready} of sends other than $s$, \ref{G:coll}, and
+\ref{G:probe} of unchanged probes from unchanged pairs. So each is an edge of $\hat G_B$ (with
+the full relation; the class-indexed edges have the same reachability by the chain lemma).
+\end{proof}
+
+\begin{lemma}[Old paths stay in the horizon]\label{th:back}
+Let $v$ be a node of $G(X)$ other than $N$ and $(u,v)$ an edge of $\hat G_B$. Then $u$ is a node
+of $G(X)$ and $(u,v)$ an edge of $G(X)$, or $(u,v)$ is $(m(r_2,s),\mathit{compl}(s))$ or
+$(\mathit{issue}(r_2),\mathit{issue}(s))$.
+\end{lemma}
+\begin{proof}
+By the kind of $(u,v)$. Program order: $X$ is a prefix. Into a match node $m(y,M_0(y))$ of
+$G(X)$ from the calls of the pair: they are in $X$ since $y$ is judged. Into
+$\mathit{compl}(y)$, $y\neq r$, from $m(y,M_0(y))$: $y\neq r_2$ (posted after $r$), $y$ is not
+deprived (its completion would be removed), so H2 makes $M_0(y)$ issued and $y$ judged.
+Rendezvous into $\mathit{compl}(s')$: for $s'=s$ this is the first exception; for $s'=s_o$,
+$\mathit{compl}(s_o)\notin X$ by H3 ($s_o$ has no $M'$-receive); otherwise H3 makes the
+receive posted, and it is judged. \ref{G:ready} into $\mathit{issue}(s')$: $s'=s$ is the second
+exception; otherwise H7. \ref{G:coll}: H4. \ref{G:probe} from $\mathit{issue}(s_p)$: H5. An order
+edge into $m(y,M_0(y))$ (or into $\mathit{compl}(p)$, $p$ kept) from $m(q,M_0(q))$:
+receiver side, $q$ is posted before $y$ and accepts $M_0(y)$; $q\neq r$ and $q\neq r_2$, since
+$y$ (resp.\ $p$) would lie after $r$ on $d$; if $M_0(q)$ were not issued in $X$, H6 would remove
+$y$ (H6w would deprive it, and $y$ would not be judged). Sender side, $q=M_0^{-1}(s'')$ with
+$s''$ before $M_0(y)$, $y\ \mathit{acc}\ s''$: $q$ is posted before $y$ by (F1), so in $X$, and
+$s''$ is issued with $M_0(y)$; $q=r$ would put $y$ after $r$ (Lemma~\ref{th:F1}(3)), $q=r_2$ too;
+a deprived $q$ has its message $s''$ issued in $X$, which the hypothesis on H6w excludes. Probes
+alike, with (O3) for (F1).
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:fast-exact}]
+(a) (O1) for $(r,s)$ is the kernel property. (O2) for $(r,s)$: a receive before $r$ accepting
+$s$ keeps its $M_0$-pair unless it is $r_2$ (posted after $r$), so (O2) fails iff one is
+unmatched by $M_0$. For every other judged $y$ the pair is unchanged and lies before $r$ on $d$
+or on another rank; its obligations held in $\sigma$ by (F1) and can only fail through the two
+changed sends: $s$ now taken by $r$ (an (O1) failure needs $y$ to accept $s$ and take a later
+message of its channel, excluded by Lemma~\ref{th:F1}(1)), or $s_o$ released (excluded by
+Lemma~\ref{th:F1}(3)); and through $r_2$ unmatched ((O2) for $y$ after $r_2$, which lies after
+$r$). (O3) for kept probes: Lemma~\ref{th:F1}(2) and the same argument.
+
+(b) ($\Leftarrow$) Let $C$ be a cycle of $G(X)$. If $C$ avoids $N$ and $e_R$, it is a cycle of
+$\hat G_B$ by Lemma~\ref{th:old}; impossible. If $N\in C$, its successor on $C$ is
+$\mathit{compl}(s)$ (Lemma~\ref{th:sink}), so $s$ blocks and $\mathit{compl}(s)\in X$. Follow
+$C$ from $\mathit{compl}(s)$ to the first node $w$ that is in $P(r,s)$ or is the source of
+$e_R$ (then $w=\mathit{issue}(r)\in P(r,s)$). Such $w$ exists: the predecessor of $N$ on $C$ is
+in $P(r,s)\cup\{\mathit{issue}(s)\}$, and reaching $\mathit{issue}(s)$ without $e_R$ would give a
+path $\mathit{compl}(s)\leadsto\mathit{issue}(s)$ of $\hat G_B$ (Lemma~\ref{th:old}), a cycle with
+program order. The segment avoids $N$ and $e_R$, so it is a path of $\hat G_B$: (i) holds. If
+$N\notin C\ni e_R$, the rest of $C$ is a path $\mathit{issue}(s)\leadsto\mathit{issue}(r)$ of
+$\hat G_B$: (ii) holds.
+
+($\Rightarrow$) (i): let $\pi$ be a path of $\hat G_B$ from $\mathit{compl}(s)\in X$ to
+$u\in P(r,s)$. Walk $\pi$ backwards from $u$. By Lemma~\ref{th:back} each edge into a node of
+$G(X)$ other than $N$ is an edge of $G(X)$ from a node of $G(X)$, or an exception.
+$(m(r_2,s),\mathit{compl}(s))$ is not on $\pi$, as $\hat G_B$ is acyclic and $\pi$ starts at
+$\mathit{compl}(s)$; $(\mathit{issue}(r_2),\mathit{issue}(s))$ is not either, since
+$\mathit{compl}(s)\leadsto\mathit{issue}(r_2)\to\mathit{issue}(s)\to m(r_2,s)\to\mathit{compl}(s)$
+would be a cycle of $\hat G_B$ ($s$ blocks). And $N=\mathit{compl}(r)$ is not on $\pi$: its
+successors in $\hat G_B$ (the next call of $d$, $\mathit{compl}(s_o)$, the matches of receives
+after $r$ or, by Lemma~\ref{th:F1}(3), of none before it) are not nodes of $G(X)$. So $\pi$ is a
+path of $G(X)$ avoiding $N$, and with $N\to\mathit{compl}(s)$ and $u\to N$ it closes a cycle of
+$G(X)$ (the edges $u\to N$ are those of \ref{G:match}, \ref{G:order}, \ref{G:fifo} for $M'$, whose
+source pairs are judged by (a) and the argument of Lemma~\ref{th:back}). (ii): the same walk
+from $\mathit{issue}(r)$ back to $\mathit{issue}(s)$; if it meets
+$(m(r_2,s),\mathit{compl}(s))$ then $s$ blocks and the part from $\mathit{compl}(s)$ gives the
+cycle of (i); otherwise the path and $e_R$ close a cycle.
+\end{proof}
+
+\begin{corollary}\label{th:fast-cor}
+(1) If the fast closure equals the horizon $H(\sigma,M',B)$, the fast check's verdict on a steal
+at a blocking receive is the generic check's. (2) If the fast closure is any closed prefix (a
+fixpoint of the rules, not necessarily the greatest), an acceptance by the fast check is sound:
+the proof of the soundness theorem uses the rules only as closure properties, so its conclusion
+holds with that prefix. (3) The fast check never rejects by a cycle a steal that the generic
+check accepts on the same prefix: the ``conservative step'' of the proof appendix (item 1 of
+``Where the implementation is more conservative'') does not exist, and the confirmation of
+cycle rejections on traces up to $2\cdot10^5$ records (\texttt{report.CONFIRM\_LIMIT}) can never
+change a verdict once the closures agree.
+\end{corollary}
+
+\paragraph{Probe and completion-order alternatives.} The proof appendix (lemma on alternatives
+that change no match) shows that above $B_0$ such an alternative is feasible iff it survives and,
+for a probe $p$ reporting $s$, (O3) holds at $p$. The fast check \texttt{check\_probe} tests
+survival ($p$ kept, $s$ issued) and (O3): its sender side holds for every candidate
+(\texttt{matching.probe\_candidates} takes the first send of each source that $p$ accepts and no
+receive posted before $p$ consumed), and its receiver side is the test of the unmatched and the
+deprived or cut earlier competitors. Its closure exempts $p$ from H5 and H6; when either would
+target $p$, the generic check cuts $p$ and the fast check rejects by its own tests, and otherwise
+the two closures coincide (the exemption drops only instances that do not fire). So the same
+conclusion holds: with the closure fixed, \texttt{check\_probe} and \texttt{check\_event}
+return the generic verdict.
+
+\paragraph{What remains: the closure.} The only unproved premise of the fast check is that
+\texttt{fast.Observed.closure} computes the greatest fixpoint, and by
+Corollary~\ref{th:fast-cor}(2) soundness needs less: that its result is closed (no rule instance
+targets a kept event). Every lowering the fast closure makes is the target of a rule on the
+current prefix (each line of \texttt{closure} applies H2--H7 to a removed record), so by the
+worklist argument of the proof appendix its result contains the horizon; what is tested, not
+proved, is that it misses no instance (the 22 Oct defects were all of this kind). Evidence: the
+campaign's cross-check (\texttt{experiments/results/generic\_recheck}, commit 954d772) compared
+815\,608 acceptances of the fast check at $B_0$ and $\infty$ on 2\,312 traces with the generic
+check: 0 disagreements, every horizon identical; and the 1\,159 cycle rejections were all
+confirmed, as Corollary~\ref{th:fast-cor}(3) predicts.
+
+\paragraph{Cost of making the generic check the default.} From the same data (CPU seconds summed
+over the campaign's traces, generic seconds counting accepted items only, so a lower bound):
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+subject & traces & analysis (s) & generic on acceptances (s) & factor\\\hline
+deal.II (bug, fix) & 80 & 17.5 & 4\,516 & 259\\
+deal.II 8929 (bug, fix) & 160 & 43.2 & 20\,402 & 473\\
+SuperLU\_DIST 3D (bug, fix) & 640 & 683 & 77\,054 & 114\\
+PETSc (bug, fix) & 160 & 110 & 783 & 8.1\\
+HYPRE, HYPRE 3 (bug, fix) & 320 & 48 & 1\,043 & 23\\
+LAMMPS (bug, fix) & 320 & 44.7 & 699 & 16.6\\
+MFEM 3.3.2 (bug, fix) & 160 & 33.8 & 166 & 5.9\\
+QE ELPA (bug) & 40 & 117 & 224 & 2.9\\\hline
+all with fast checks & 1\,880 & 1\,097 & 104\,887 & 96
+\end{tabular}
+\end{center}
+
+The generic check costs 4--200\,ms per item on these traces (0.8--1.9\,s on QE ELPA and on the
+80\,000-record SuperLU\_DIST traces), against microseconds for the fast check. Making it the
+default would turn the campaign's 18 CPU-minutes of analysis into about 29 CPU-hours.
+
+\paragraph{Recommendation.} Keep the fast check as the default. Replace ``tested, not proved''
+by \cref{th:fast-exact} and \cref{th:fast-cor}: the graph and obligation steps are proved
+exact, and the one tested premise is the closure, with the campaign's 815\,608 agreeing horizons
+as evidence. Drop item 1 of ``Where the implementation is more conservative''. Optionally,
+certify closedness at run time on large traces by evaluating each rule instance once on the
+returned prefix (linear, like one generic closure without its worklist).
