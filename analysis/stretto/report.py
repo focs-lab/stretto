@@ -183,7 +183,7 @@ def deadlock_thresholds(t: Trace, alts, cycle0, bound: Optional[int]):
 def analyze(t: Trace, with_sp: bool = True, max_states: int = 300_000, sp_max_events: int = 2000,
             generic: bool = False, full_profile: bool = False, twin=None, changes: int = 1,
             twin_label: str = "twin", reads=None, cross_check: bool = False, order: bool = True,
-            cross_stats: Optional["CrossCheckStats"] = None) -> Report:
+            cross_stats: Optional["CrossCheckStats"] = None, workers: int = 1) -> Report:
     """Alternatives are judged by the indexed checker (stretto.fast), each profiled at the
     two ends of the B range and bisected between them (exact by theorem T2); full_profile=True
     judges every breakpoint, generic=True uses the generic checker (feasible.check) instead
@@ -423,8 +423,8 @@ def analyze(t: Trace, with_sp: bool = True, max_states: int = 300_000, sp_max_ev
                          + ", ".join(f"{c} {n}" for c, n in sorted(per.items(), key=lambda x: str(x[0]))))
         rep.degrade("order-not-judged", f"{len(waits)} completion-order candidates counted, not judged")
         waits = []
-    pr = _profiles_generic(t, alts, probes, waits, reads) if generic else \
-        _profiles_fast(t, alts, probes, waits, full_profile, reads, ob_inf, cross_check, cross_stats)
+    pr = _profiles_generic(t, alts, probes, waits, reads, workers) if generic else \
+        _profiles_fast(t, alts, probes, waits, full_profile, reads, ob_inf, cross_check, cross_stats, workers)
     rep.notes.extend(pr.notes)
     if any("not confirmed by the generic check" in n for n in pr.notes):
         rep.degrade("unconfirmed-rejections", f"above {CONFIRM_LIMIT} records the generic check does not confirm the fast "
@@ -497,6 +497,45 @@ def analyze(t: Trace, with_sp: bool = True, max_states: int = 300_000, sp_max_ev
             return prof.summary()
         return profile_summary({B: ok for B, ok in prof.items() if B in realisable})
 
+    def held_deadlocks(i: int) -> Tuple[List[Tuple[Optional[int], Dict[int, str]]], bool]:
+        """The deadlocks contained in the horizon of alternative i (theorem T7), by threshold,
+        and whether a read-bounds window kept one. Possible only when a changed rank stops
+        before rule 1 cuts it, i.e. at a nonblocking changed receive, or inside the window that
+        read bounds keep after a changed receive (rule H1'). A changed receive that errs on its
+        new message (1a) ends the window at once (reads.ReadBounds.recv), and the deadlock holds
+        only if its rank stops before completing it: the call that completes it returns the
+        error, where the program aborts or may branch. Depends on the alternative alone, so a
+        pool of workers may find them (below)."""
+        alt = alts[i]
+        minB, at_inf, _ = summarise(pr.alt[i])
+        held: List[Tuple[Optional[int], Dict[int, str]]] = []
+        windowed = False
+        if minB is None and not at_inf:
+            return held, windowed
+        ext = reads is not None and reads.extends(t, alt.changed, alt.M)
+        errs = [t.recvs[k] for k in alt.changed if alt.M.get(k) in t.sends and erroneous(t.recvs[k], t.sends[alt.M[k]])]
+        if any(not t.recvs[k].blocking for k in alt.changed) or ext or t.multi:
+            for B in dict.fromkeys([minB, None] if at_inf else [minB]):
+                v, rule1 = None, None
+                if ext:
+                    v = check(t, alt.M, alt.changed, B, "L1", bounds=reads)
+                    rule1 = reads.rule1(t, alt.changed, alt.M)
+                if v is None or not v.feasible:
+                    v, rule1 = pr.alt_verdicts.get(i, {}).get(B) or check(t, alt.M, alt.changed, B, "L1"), None
+                if v.feasible:
+                    D = (threads.contained_deadlock if t.multi else contained_deadlock)(t, without(alt.M, v.deprived), alt.changed, v.cut, v.issued, B, rule1)
+                    if D and any(x.complete_at()[0] not in D or v.cut[x.complete_at()[0]] > x.complete_at()[1] for x in errs):
+                        D = None
+                    if D:
+                        held.append((B, D))
+                        windowed = windowed or rule1 is not None
+        return held, windowed
+
+    # with workers, the contained deadlocks of the alternatives that can have one are looked
+    # for in the pool first; the loop takes them in order (otherwise it looks for them itself)
+    search = [i for i, a in enumerate(alts) if t.multi or reads is not None or any(not t.recvs[k].blocking for k in a.changed)]
+    contained = dict(zip(search, _pool_map(held_deadlocks, search, workers))) if workers > 1 and len(search) > 1 else {}
+
     for i, alt in enumerate(alts):
         minB, at_inf, brange = summarise(pr.alt[i])
         if minB is None and not at_inf:
@@ -537,42 +576,19 @@ def analyze(t: Trace, with_sp: bool = True, max_states: int = 300_000, sp_max_ev
                                             [why2, f"L1: {r2} and {r} are on threads that no synchronisation orders"],
                                             B=brange, recv=r2.key, send=s2.key,
                                             error="truncate" if why2.startswith("count mismatch") else "type"))
-        # a deadlock contained in the horizon (theorem T7): possible only when a changed rank
-        # stops before rule 1 cuts it, i.e. at a nonblocking changed receive, or inside the
-        # window that read bounds keep after a changed receive (rule H1'). A changed receive
-        # that errs on its new message (1a) ends the window at once (reads.ReadBounds.recv),
-        # and the deadlock holds only if its rank stops before completing it: the call that
-        # completes it returns the error, where the program aborts or may branch
-        errs = [t.recvs[k] for k in alt.changed if alt.M.get(k) in t.sends and erroneous(t.recvs[k], t.sends[alt.M[k]])]
-        if any(not t.recvs[k].blocking for k in alt.changed) or ext or t.multi:
-            held = []
-            windowed = False
-            for B in dict.fromkeys([minB, None] if at_inf else [minB]):
-                v, rule1 = None, None
-                if ext:
-                    v = check(t, alt.M, alt.changed, B, "L1", bounds=reads)
-                    rule1 = reads.rule1(t, alt.changed, alt.M)
-                if v is None or not v.feasible:
-                    v, rule1 = pr.alt_verdicts.get(i, {}).get(B) or check(t, alt.M, alt.changed, B, "L1"), None
-                if v.feasible:
-                    D = (threads.contained_deadlock if t.multi else contained_deadlock)(t, without(alt.M, v.deprived), alt.changed, v.cut, v.issued, B, rule1)
-                    if D and any(x.complete_at()[0] not in D or v.cut[x.complete_at()[0]] > x.complete_at()[1] for x in errs):
-                        D = None
-                    if D:
-                        held.append((B, D))
-                        windowed = windowed or rule1 is not None
-            if held:
-                D = held[-1][1]
-                rep.findings.append(Finding(
-                    "1", "1d", "L1", f"deadlock after {r} takes {s}, contained in the horizon",
-                    ["; ".join(f"rank {R} stops at {op}" for R, op in D.items()),
-                     "every rank that could complete these operations stops too or has terminated, so the deadlock "
-                     "holds for every program consistent with the trace up to them (theorem T7, no single-path assumption)",
-                     "judged at B in " + ",".join(_fmt_B(B) for B, _ in held)]
-                    + (["the horizon keeps the records the changed rank issues before it can read the receive's result "
-                        "(rule H1', read bounds)"] if windowed else []),
-                    B="B in " + ",".join(_fmt_B(B) for B, _ in held), recv=alt.recv, send=alt.send,
-                    pin=pin_spec(r, s), certainty="all"))
+        held, windowed = contained[i] if i in contained else held_deadlocks(i)
+        if held:
+            D = held[-1][1]
+            rep.findings.append(Finding(
+                "1", "1d", "L1", f"deadlock after {r} takes {s}, contained in the horizon",
+                ["; ".join(f"rank {R} stops at {op}" for R, op in D.items()),
+                 "every rank that could complete these operations stops too or has terminated, so the deadlock "
+                 "holds for every program consistent with the trace up to them (theorem T7, no single-path assumption)",
+                 "judged at B in " + ",".join(_fmt_B(B) for B, _ in held)]
+                + (["the horizon keeps the records the changed rank issues before it can read the receive's result "
+                    "(rule H1', read bounds)"] if windowed else []),
+                B="B in " + ",".join(_fmt_B(B) for B, _ in held), recv=alt.recv, send=alt.send,
+                pin=pin_spec(r, s), certainty="all"))
         if alt.kind == "steal" or (alt.recv, alt.send) not in sp_pairs:
             sp_targets.append((alt.recv, alt.send, f))
             sp_pairs.add((alt.recv, alt.send))
@@ -1198,9 +1214,53 @@ class CrossCheckStats:
         self.checks.append((kind, item, B, fv.feasible, None if g is None else g.feasible, same, seconds))
 
 
+_ITEM = None     # the function a forked worker of _pool_map applies (closures do not pickle; forks inherit it)
+
+
+def _pool_item(item):
+    return _ITEM(item)
+
+
+def _pool_worker_init():
+    """A worker ends on SIGTERM and SIGINT whatever handlers it inherited: a program that
+    catches SIGTERM itself (the protocol's scheduler does) would otherwise keep a worker of
+    an interrupted pool alive, and the pool would wait for it forever."""
+    import signal
+    for s in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(s, signal.SIG_DFL)
+
+
+def _pool_map(fn, items, workers: int):
+    """fn over items by a pool of `workers` forked processes, the results in item order. A
+    worker inherits the parent's state as it is at the fork (the trace, its indexes, the
+    observed run's graphs built so far), so fn only needs the item. Items go in runs of
+    consecutive ones, so that a worker keeps what one item leaves for the next (the probes'
+    continued closures); the objects alive at the fork are frozen out of the garbage
+    collector, whose passes would otherwise write to, and so copy, every page a worker sees.
+    Once every result is in, the workers are let finish (close, join); only an error or an
+    abandoned iteration terminates them."""
+    import gc
+    import multiprocessing
+    global _ITEM
+    _ITEM = fn
+    gc.collect()
+    gc.freeze()
+    pool = multiprocessing.get_context("fork").Pool(workers, initializer=_pool_worker_init)
+    try:
+        yield from pool.imap(_pool_item, items, chunksize=max(1, len(items) // (8 * workers)))
+        pool.close()
+    except BaseException:
+        pool.terminate()
+        raise
+    finally:
+        pool.join()
+        gc.unfreeze()
+        _ITEM = None
+
+
 def _profiles_fast(t: Trace, alts, probes, waits, full: bool = False, reads=None,
                    ob_inf: Optional[fast.Observed] = None, cross_check: bool = False,
-                   stats: Optional[CrossCheckStats] = None) -> _Profiles:
+                   stats: Optional[CrossCheckStats] = None, workers: int = 1) -> _Profiles:
     """The indexed checker (stretto.fast). Each item is judged at the two ends of the B range
     and, when the verdicts differ, bisected over the breakpoints between them: theorem T2
     (docs/model.md) makes the feasibility of a single-change alternative monotone in B, so
@@ -1257,7 +1317,7 @@ def _profiles_fast(t: Trace, alts, probes, waits, full: bool = False, reads=None
                + (f"rejects it ({g.reason})" if not g.feasible else "accepts it with another horizon")
                + "; the generic verdict is used (a defect of stretto.fast)")
         (pr.notes if notes is None else notes).append(msg)
-        print(f"stretto: {msg}", file=sys.stderr)
+        errs.append(msg)                  # printed when the item's result is taken (merge)
         return g
 
     def at(B: Optional[int]) -> fast.Observed:
@@ -1283,7 +1343,10 @@ def _profiles_fast(t: Trace, alts, probes, waits, full: bool = False, reads=None
     pr.obs0 = seen[0]
     pr.real = profile(lambda B: at(B).observed_verdict(strong=False), lambda v: v.ok, "the observed run over every edge")[0]
     floor = observed_floor(bps, pr.real)
-    for i, a in enumerate(alts):
+    errs: List[str] = []            # the cross-check's messages for standard error, of the item being judged
+
+    def alt_item(i: int) -> None:
+        a = alts[i]
         if a.kind != "steal" or not t.recvs[a.recv].blocking:
             # the fast check leaves a swap and a steal at a nonblocking receive to the generic
             # one at every threshold (Observed.check_alternative returns None before looking
@@ -1332,6 +1395,7 @@ def _profiles_fast(t: Trace, alts, probes, waits, full: bool = False, reads=None
         exact = a.kind == "steal" and t.recvs[a.recv].blocking and not ext
         pr.alt[i], seen = profile(alt_at, lambda v: v.feasible, a.describe(t), floor, not exact)
         pr.alt_reason[i] = seen[None].reason
+
     def probe_at(B, p, s, notes, j):
         def generic():
             return check(t, t.observed, set(), B, "L1", **probe_kw(p, s))
@@ -1345,20 +1409,69 @@ def _profiles_fast(t: Trace, alts, probes, waits, full: bool = False, reads=None
         return confirmed(fv, generic, f"the completion order of rank {rec.rank} #{rec.idx}", B, kind="order",
                          key=k) if fv is not None else generic()
 
-    # last to first, so that at each threshold the probes of a rank come latest first and each
-    # closure continues the previous one (fast.Observed.probe_closure); notes in list order
     probe_notes: List[List[str]] = [[] for _ in probes]
-    for j in reversed(range(len(probes))):
+
+    def probe_item(j: int) -> None:
         p, s = probes[j]
         pr.probe[j], seen = profile(lambda B, p=p, s=s, n=probe_notes[j], j=j: probe_at(B, p, s, n, j), lambda v: v.feasible,
                                     probe_title(p, s), floor, notes=probe_notes[j])
         pr.probe_reason[j] = seen[None].reason
-    for n in probe_notes:
-        pr.notes.extend(n)
-    for k, (rec, j, r_j, s_j) in enumerate(waits):
+
+    def wait_item(k: int) -> None:
+        rec, j, r_j, s_j = waits[k]
         pr.wait[k], seen = profile(lambda B, rec=rec, j=j, r_j=r_j, s_j=s_j, k=k: wait_at(B, rec, j, r_j, s_j, k),
                                    lambda v: v.feasible, f"completion order of rank {rec.rank} #{rec.idx} index {j}", floor)
         pr.wait_reason[k] = seen[None].reason
+
+    # Every item (an alternative, a probe, a completion order) is judged on its own, given the
+    # trace and the observed run's indexes: run() judges one and returns its profile with what
+    # judging it added to the shared state (notes, the cross-check's messages and counts, the
+    # generic verdicts), which the loop below takes in item order. So the profiles, the notes and their
+    # order are the same whether the items are judged here one after the other or by a pool of
+    # forked workers (_pool_map), which only judges them sooner. The probes go last to first, so
+    # that at each threshold the probes of a rank come latest first and each closure continues
+    # the previous one (fast.Observed.probe_closure); a worker takes them in runs of that order.
+    judge = (alt_item, probe_item, wait_item)
+    items = [(0, i) for i in range(len(alts))] + [(1, j) for j in reversed(range(len(probes)))] \
+        + [(2, k) for k in range(len(waits))]
+    main_notes, wait_notes = pr.notes, []
+
+    def run(item):
+        kind, i = item
+        pr.notes = []
+        del errs[:]
+        unconfirmed[0] = 0
+        n0 = len(stats.checks) if stats is not None else 0
+        judge[kind](i)
+        checks = stats.checks[n0:] if stats is not None else []
+        if stats is not None:
+            del stats.checks[n0:]
+        prof, reason = ((pr.alt, pr.alt_reason), (pr.probe, pr.probe_reason), (pr.wait, pr.wait_reason))[kind]
+        notes = probe_notes[i] if kind == 1 else pr.notes
+        return (kind, i, prof[i], reason[i], notes, list(errs), unconfirmed[0],
+                pr.alt_verdicts.get(i) if kind == 0 else None, checks)
+
+    total_unconfirmed = 0
+    for kind, i, prof, reason, notes, msgs, unc, verdicts, checks in \
+            (_pool_map(run, items, workers) if workers > 1 and len(items) > 1 else map(run, items)):
+        prof_of, reason_of = ((pr.alt, pr.alt_reason), (pr.probe, pr.probe_reason), (pr.wait, pr.wait_reason))[kind]
+        prof_of[i], reason_of[i] = prof, reason
+        if kind == 0 and verdicts is not None:
+            pr.alt_verdicts[i] = verdicts
+        if kind == 1:
+            probe_notes[i] = notes
+        else:
+            (main_notes if kind == 0 else wait_notes).extend(notes)
+        for m in msgs:
+            print(f"stretto: {m}", file=sys.stderr)
+        total_unconfirmed += unc
+        if stats is not None:
+            stats.checks.extend(checks)
+    pr.notes = main_notes
+    for n in probe_notes:
+        pr.notes.extend(n)
+    pr.notes.extend(wait_notes)
+    unconfirmed[0] = total_unconfirmed
     if unconfirmed[0]:
         pr.notes.append(f"{unconfirmed[0]} rejection(s) by the fast check's reachability not confirmed by the generic check "
                         f"(trace above {CONFIRM_LIMIT} records): they may include alternatives the rules accept")
@@ -1382,11 +1495,13 @@ def _from_floor(t: Trace, prof: Dict[Optional[int], bool], B0: Optional[int]) ->
     return {B: ok and (B is None or B >= B0) for B, ok in prof.items()}
 
 
-def _profiles_generic(t: Trace, alts, probes, waits, reads=None) -> _Profiles:
+def _profiles_generic(t: Trace, alts, probes, waits, reads=None, workers: int = 1) -> _Profiles:
     """The generic checker (feasible.check), profiling each item from the observed run's
     threshold B0 to infinity and bisecting between them (T2); swaps in full. With read
     bounds, an alternative's profile is the union of its profiles under rules H1 and H1', the
-    latter judged at every breakpoint (H1' need not be monotone in B)."""
+    latter judged at every breakpoint (H1' need not be monotone in B). The items are
+    independent of one another: workers > 1 judges them in a pool of forked processes
+    (_pool_map), with the same profiles, in the same order."""
     pr = _Profiles(feasible_profile(t, t.observed, set(), mode="SP", full=False, strong_only=True),
                    observed_feasible_at(t, 0), [], [], [], [], [], [],
                    real=feasible_profile(t, t.observed, set(), mode="SP", full=False))
@@ -1396,12 +1511,11 @@ def _profiles_generic(t: Trace, alts, probes, waits, reads=None) -> _Profiles:
     # which hold whatever the horizon, reject most alternatives of a thread pool without a
     # closure or a graph (threads.OrderFilter); the generic check would reject them too
     order = threads.OrderFilter(t) if t.multi else None
-    for a in alts:
+
+    def alt_item(a):
         why = order.violation(a) if order is not None else None
         if why:
-            pr.alt.append({B: False for B in bps})
-            pr.alt_reason.append(why)
-            continue
+            return {B: False for B in bps}, why
         # bisected only where theorem T2 holds: a steal at a blocking receive of a trace whose
         # ranks have one chain. With several chains a receive of another chain of the process
         # may take the released message, and whether an earlier message's receive is in the
@@ -1413,21 +1527,35 @@ def _profiles_generic(t: Trace, alts, probes, waits, reads=None) -> _Profiles:
         if reads is not None and reads.extends(t, a.changed, a.M):
             p2 = feasible_profile(t, a.M, a.changed, mode="L1", full=True, bounds=reads)
             prof = {B: ok or p2.get(B, False) for B, ok in prof.items()}
-        pr.alt.append(prof)
-        pr.alt_reason.append(check(t, a.M, a.changed, None, "L1").reason)
-    for p, s in probes:
+        return prof, check(t, a.M, a.changed, None, "L1").reason
+
+    def probe_item(ps):
+        p, s = ps
         why = order.probe_violation(p, s) if order is not None else None
         if why:
-            pr.probe.append({B: False for B in bps})
-            pr.probe_reason.append(why)
-            continue
+            return {B: False for B in bps}, why
         kw = probe_kw(p, s)
-        pr.probe.append(_from_floor(t, feasible_profile(t, t.observed, set(), mode="L1", full=t.multi, floor=B0, **kw), B0))
-        pr.probe_reason.append(check(t, t.observed, set(), None, "L1", **kw).reason)
-    for rec, j, r_j, s_j in waits:
+        return (_from_floor(t, feasible_profile(t, t.observed, set(), mode="L1", full=t.multi, floor=B0, **kw), B0),
+                check(t, t.observed, set(), None, "L1", **kw).reason)
+
+    def wait_item(w):
+        rec, j, r_j, s_j = w
         kw = wait_kw(rec, j, r_j, s_j)
-        pr.wait.append(_from_floor(t, feasible_profile(t, t.observed, set(), mode="L1", full=t.multi, floor=B0, **kw), B0))
-        pr.wait_reason.append(check(t, t.observed, set(), None, "L1", **kw).reason)
+        return (_from_floor(t, feasible_profile(t, t.observed, set(), mode="L1", full=t.multi, floor=B0, **kw), B0),
+                check(t, t.observed, set(), None, "L1", **kw).reason)
+
+    lists = ((alts, alt_item, pr.alt, pr.alt_reason), (probes, probe_item, pr.probe, pr.probe_reason),
+             (waits, wait_item, pr.wait, pr.wait_reason))
+    items = [(kind, i) for kind, (xs, _, _, _) in enumerate(lists) for i in range(len(xs))]
+
+    def run(item):
+        xs, judge, _, _ = lists[item[0]]
+        return judge(xs[item[1]])
+
+    for (kind, _), (prof, reason) in zip(items, _pool_map(run, items, workers) if workers > 1 and len(items) > 1
+                                         else map(run, items)):
+        lists[kind][2].append(prof)
+        lists[kind][3].append(reason)
     return pr
 
 
