@@ -876,6 +876,16 @@ receives from the probed source with the probed count and stores by source; `sc_
 tag per level and merges sorted lists: harmless by design. No bug. Evidence:
 [experiments/p4est](../experiments/p4est/README.md).
 
+**MUST on the seven buffering deadlocks** (5 Dec, a declared addition;
+[experiments/bufdeadlocks](../experiments/bufdeadlocks/README.md)). MUST 1.11.2 at the default
+eager limits reports the deadlock in 10 of 10 runs of each of Zoltan, Zoltan2, LAMMPS RCB, SPARTA,
+SPPARKS and LIGGGHTS, every report with a call in a file the fix changes; plain runs at a forced
+limit of 0 hang 10 of 10 for each. These six are not beyond MUST from one run: they are what its
+deadlock check, which takes a standard send as blocking, is for. StarPU-MPI's is: under MUST the
+library offers only `MPI_THREAD_FUNNELED` and every run hangs until T without a report, and its
+deadlock (a wait on an envelope's nonblocking send) needs a limit between 12 and 32 bytes (0 of 10
+hang at 0, 10 of 10 at 16).
+
 ## Blind user: the real bugs' codes without knowing the bugs (3 Dec)
 
 A declared addition after the campaign ([experiments/blind](../experiments/blind/README.md)):

@@ -6377,6 +6377,93 @@ LAMMPS_RCB = ("balance-balance", "balance-balance.bond.fast", "balance-balance.n
 SCAN_FIXES = (("ga", "nbtest-progress.patch"), ("smilei", "envelope-gil.patch"), ("starpu", "large-set-dump.patch"))
 
 
+# the seven buffering deadlocks of the blind scans: subject of experiments/bufdeadlocks/cases.tsv ->
+# (label, macro key, the fix patches whose files are the bug's sites)
+BUFDL = (("zoltan", "Zoltan", "Zoltan", ["zoltan/fix-buffering.patch"]),
+         ("zoltan2", "Zoltan2", "ZoltanTwo", ["trilinos/fix-zoltan2-exchange-sizes.patch", "zoltan/fix-buffering.patch"]),
+         ("lammps", "LAMMPS RCB", "Lammps", ["lammps-suite/fix-rcb.patch"]),
+         ("sparta", "SPARTA", "Sparta", ["sparta/fix-irregular-rcb.patch"]),
+         ("spparks", "SPPARKS", "Spparks", ["sparta/fix-spparks-irregular.patch"]),
+         ("liggghts", "LIGGGHTS", "Liggghts", ["sparta/fix-liggghts-irregular.patch"]),
+         ("starpu", "StarPU-MPI", "Starpu", ["starpu/fix-envelope-wait.patch"]))
+
+
+EAGER_WORD = {"0": "Zero", "16": "Sixteen", "default": "Default"}
+
+
+def _patched_files(patches) -> set:
+    """The base names of the files a fix's patches change."""
+    out = set()
+    for p in patches:
+        with open(os.path.join(ROOT, "experiments", p)) as fh:
+            out |= {os.path.basename(line.split()[1]) for line in fh if line.startswith("+++ ")}
+    return out
+
+
+def bufdeadlocks() -> str:
+    """MUST 1.11.2 at the default eager limits and plain runs at forced limits on the blind scans'
+    buffering deadlocks (experiments/bufdeadlocks, a declared addition of 5 Dec 2026): runs.csv
+    and MUST's JSON reports (must/<subject>-must-default-<run>.json). A deadlock report is at the
+    bug's site when one of its calls has a frame in a file that the code's fix changes."""
+    D = os.path.join(ROOT, "experiments", "bufdeadlocks")
+    rs = rows(os.path.join(D, "runs.csv"))
+    if not rs:
+        return "_no results_\n"
+    out = [f"Rows by code commit: {commits(rs)}. N runs per cell; MUST at the default eager limits (*deadlock*: a",
+           "MUST_ERROR_DEADLOCK in its report; *at the fix's files*: one of the deadlock's calls has a frame in a file",
+           "the code's fix changes), plain runs untraced at each forced limit (payload bytes).", "",
+           "| code | MUST runs | MUST: deadlock | at the fix's files | MUST: other ends | plain, limit: hang / runs |",
+           "|---|---|---|---|---|---|"]
+    tot = collections.Counter()
+    for subj, label, key, patches in BUFDL:
+        mine = [r for r in rs if r["subject"] == subj]
+        if not mine:
+            continue
+        files = _patched_files(patches)
+        must = [r for r in mine if r["mode"] == "must"]
+        dead = at = 0
+        for r in must:
+            path = os.path.join(D, "must", f"{subj}-must-default-{r['run']}.json")
+            if not os.path.exists(path):
+                continue
+            try:
+                with open(path) as fh:
+                    d = json.load(fh)
+            except ValueError:
+                continue                      # a report cut off when the run was killed at T
+            ds = [m for m in d.get("messages", []) if "DEADLOCK" in str(m.get("error_id", ""))
+                  and str(m.get("type", "")).lower().startswith("error")]
+            dead += bool(ds)
+            at += any(os.path.basename(f.get("file") or "") in files for m in ds
+                      for e in [m.get("from") or {}] + list(m.get("references") or []) for f in e.get("stacktrace") or [])
+        ends = collections.Counter(r["result"] for r in must if r["result"] != "must-deadlock")
+        plain = collections.OrderedDict()
+        for r in mine:
+            if r["mode"] == "plain":
+                e = plain.setdefault(r["eager"], [0, 0])
+                e[0] += r["result"] == "hang"
+                e[1] += 1
+        num(f"BufDl{key}MustRuns", len(must))
+        num(f"BufDl{key}MustDeadlock", dead)
+        num(f"BufDl{key}MustAtFix", at)
+        for e, (h, n) in plain.items():
+            num(f"BufDl{key}Plain{EAGER_WORD.get(e, e)}Hang", h)
+            num(f"BufDl{key}Plain{EAGER_WORD.get(e, e)}Runs", n)
+        tot["codes"] += 1
+        tot["reported"] += dead == len(must) and len(must) > 0
+        tot["at"] += at == len(must) and len(must) > 0
+        tot["never"] += dead == 0
+        out.append(f"| {label} | {len(must)} | {dead} | {at} | " + (", ".join(f"{k} {v}" for k, v in sorted(ends.items())) or "-")
+                   + " | " + "; ".join(f"{e} B: {h} / {n}" for e, (h, n) in plain.items()) + " |")
+    num("BufDlCodes", tot["codes"])
+    num("BufDlMustEveryRun", tot["reported"])
+    num("BufDlMustEveryRunAtFix", tot["at"])
+    num("BufDlMustNever", tot["never"])
+    out += ["", f"MUST reports the deadlock in every run of {tot['reported']} of the {tot['codes']} codes "
+            f"({tot['at']} with a call in the fix's files in every run), and in no run of {tot['never']}.", ""]
+    return "\n".join(out) + "\n"
+
+
 def scans() -> str:
     """The blind scans (experiments/<project>/scan-*-runs.csv): traced runs of each project's shipped
     tests, Global Arrays' forced replays (replay-*.csv) and the size of the fixes of the hangs found."""
@@ -6663,6 +6750,8 @@ def main():
            "## E13: reading the code with a language model (condition 3)", "", llm_tree(),
            "## E14: synchronisation through atomics recorded (experiments/atomics)", "", atomics(),
            "## E15: the blind scans (Global Arrays, Smilei, Athena++, MADNESS, StarPU-MPI)", "", scans(),
+           "## E15b: MUST and forced eager limits on the blind scans' buffering deadlocks (experiments/bufdeadlocks)", "",
+           bufdeadlocks(),
            "## E16: the blind user (configurations from public material, the triage rule T, replays)", "", blind_user(),
            statistics_section()]
     path = os.path.join(ROOT, "docs", "results.md")

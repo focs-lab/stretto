@@ -4490,6 +4490,25 @@ Global Arrays' forced replays of the steals: 74 of 74 finished with every pin ma
 
 Zoltan's sends that need buffering, untraced: at a forced eager limit of 0 payload bytes 30 of 35 runs hang, at the default limit 35 of 35 pass; with the fix (`zoltan/fix-buffering.patch`, 19 lines added) 70 of 70 pass at both limits.
 
+## E15b: MUST and forced eager limits on the blind scans' buffering deadlocks (experiments/bufdeadlocks)
+
+Rows by code commit: 5d827f1 (150). N runs per cell; MUST at the default eager limits (*deadlock*: a
+MUST_ERROR_DEADLOCK in its report; *at the fix's files*: one of the deadlock's calls has a frame in a file
+the code's fix changes), plain runs untraced at each forced limit (payload bytes).
+
+| code | MUST runs | MUST: deadlock | at the fix's files | MUST: other ends | plain, limit: hang / runs |
+|---|---|---|---|---|---|
+| Zoltan | 10 | 10 | 10 | - | 0 B: 10 / 10 |
+| Zoltan2 | 10 | 10 | 10 | - | 0 B: 10 / 10 |
+| LAMMPS RCB | 10 | 10 | 10 | - | 0 B: 10 / 10 |
+| SPARTA | 10 | 10 | 10 | - | 0 B: 10 / 10 |
+| SPPARKS | 10 | 10 | 10 | - | 0 B: 10 / 10 |
+| LIGGGHTS | 10 | 10 | 10 | - | 0 B: 10 / 10 |
+| StarPU-MPI | 10 | 0 | 0 | hang 10 | 0 B: 0 / 10; 16 B: 10 / 10 |
+
+MUST reports the deadlock in every run of 6 of the 7 codes (6 with a call in the fix's files in every run), and in no run of 1.
+
+
 ## E16: the blind user (configurations from public material, the triage rule T, replays)
 
 Configurations drawn by a rule fixed before any run (experiments/blind/README.md); one traced run per

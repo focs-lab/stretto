@@ -45,4 +45,29 @@ docker run --rm --hostname apollo --cpuset-cpus 12-15,44-47 --memory 24g --user 
 
 ## Result
 
-(below, once the runs have ended)
+5 Dec 2026, apollo (12-15,44-47), commit 5d827f1: [runs.csv](runs.csv) (150 rows) and MUST's
+JSON reports ([must/](must/)); the table and its macros (`BufDl*`) are `experiments/tables.py`'s
+(docs/results.md, E15b), which counts a deadlock report as at the bug's site when one of its calls
+has a frame in a file the code's fix changes (run.py's `at_site` used the narrower expressions of
+cases.tsv: on Zoltan MUST names `Zoltan_RB_reduce` in `par_median.c`, which the fix changes too).
+
+| code | MUST at the default limits: deadlock reported | at the fix's files | plain at 0 bytes: hang | plain at 16 bytes |
+|---|---|---|---|---|
+| Zoltan (`ch_bug`, `zdrive.inp.rcb-ts`, 3 ranks) | 10 / 10 | 10 | 10 / 10 | |
+| Zoltan2 (`chacoGraphMetricsTest`, 4) | 10 / 10 | 10 | 10 / 10 | |
+| LAMMPS RCB (`balance`, 2) | 10 / 10 | 10 | 10 / 10 | |
+| SPARTA (`circle`, 4) | 10 / 10 | 10 | 10 / 10 | |
+| SPPARKS (`ising`, sorted dump, 4) | 10 / 10 | 10 | 10 / 10 | |
+| LIGGGHTS (`cohesion`, sorted dump, 4) | 10 / 10 | 10 | 10 / 10 | |
+| StarPU-MPI (`early_request`, 4) | 0 / 10: every run hangs until T (600 s) | 0 | 0 / 10 | 10 / 10 |
+
+So MUST 1.11.2 reports six of the seven from every run at the default eager limits, where no
+plain run hangs: these are deadlocks of blocking sends that buffering hides, which MUST's
+deadlock check assumes may block. It cannot run StarPU-MPI: under MUST the MPI library offers
+`MPI_THREAD_FUNNELED` only (StarPU warns "MPI only has funneled thread support, not serialized"),
+and every run hangs until T with no report. StarPU's deadlock is not a cycle of blocking sends
+but an `MPI_Wait` on a nonblocking send's envelope, and needs an eager limit between the data's 12
+and the envelope's 32 bytes: at 0 no run hangs, at 16 every run does. A first smoke run of Zoltan
+used `zdrive.inp.rcb`, which does not reach the exchange (it passes at 0 bytes, as in
+experiments/zoltan/eager-openmpi.csv); cases.tsv was corrected to `zdrive.inp.rcb-ts` before the
+counted runs.

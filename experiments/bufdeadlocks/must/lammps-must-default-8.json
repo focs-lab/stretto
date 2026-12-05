@@ -1,0 +1,133 @@
+{
+    "messages": [
+        {
+            "type": "Error",
+            "error_id": "MUST_ERROR_DEADLOCK",
+            "text": "The application issued a set of MPI calls that can cause a deadlock! A graphical representation of this situation is available in the file named \"MUST_Output-files/MUST_Deadlock.dot\". Use the dot tool of the graphviz package to visualize it, e.g. issue \"dot -Tps MUST_Output-files/MUST_Deadlock.dot -o deadlock.ps\". The graph shows the nodes that form the root cause of the deadlock, any other active MPI calls have been removed. A legend is available in the dot format in the file named \"MUST_Output-files/MUST_DeadlockLegend.dot\", further information on these graphs is available in the MUST manual. References 1-2 list the involved calls (limited to the first 5 calls, further calls may be involved). The application still runs, if the deadlock manifested (e.g. caused a hang on this MPI implementation) you can attach to the involved ranks with a debugger or abort the application (if necessary).",
+            "from": {
+                "call": "",
+                "stacktrace": [],
+                "ranks": [],
+                "ranks_strided": true
+            },
+            "references": [
+                {
+                    "no": 1,
+                    "call": "MPI_Send",
+                    "rank": 0,
+                    "threadid": 0,
+                    "stacktrace": [
+                        {
+                            "function": "compute",
+                            "file": "/h/src/lammps/src/rcb.cpp",
+                            "line": 519
+                        },
+                        {
+                            "function": "bisection",
+                            "file": "/h/src/lammps/src/balance.cpp",
+                            "line": 652
+                        },
+                        {
+                            "function": "rebalance",
+                            "file": "/h/src/lammps/src/fix_balance.cpp",
+                            "line": 302
+                        },
+                        {
+                            "function": "setup_pre_exchange",
+                            "file": "/h/src/lammps/src/fix_balance.cpp",
+                            "line": 218
+                        },
+                        {
+                            "function": "setup_pre_exchange",
+                            "file": "/h/src/lammps/src/modify.cpp",
+                            "line": 240
+                        },
+                        {
+                            "function": "operator()",
+                            "file": "/h/src/lammps/src/modify.h",
+                            "line": 187
+                        },
+                        {
+                            "function": "for_each_fix<LAMMPS_NS::Modify::setup_pre_exchange()::<lambda(LAMMPS_NS::Fix*)> >",
+                            "file": "/h/src/lammps/src/modify.cpp",
+                            "line": 239
+                        },
+                        {
+                            "function": "setup",
+                            "file": "/h/src/lammps/src/verlet.cpp",
+                            "line": 116
+                        },
+                        {
+                            "function": "command",
+                            "file": "/h/src/lammps/src/run.cpp",
+                            "line": 173
+                        },
+                        {
+                            "function": "execute_command",
+                            "file": "/h/src/lammps/src/input.cpp",
+                            "line": 876
+                        }
+                    ]
+                },
+                {
+                    "no": 2,
+                    "call": "MPI_Send",
+                    "rank": 1,
+                    "threadid": 0,
+                    "stacktrace": [
+                        {
+                            "function": "compute",
+                            "file": "/h/src/lammps/src/rcb.cpp",
+                            "line": 519
+                        },
+                        {
+                            "function": "bisection",
+                            "file": "/h/src/lammps/src/balance.cpp",
+                            "line": 652
+                        },
+                        {
+                            "function": "rebalance",
+                            "file": "/h/src/lammps/src/fix_balance.cpp",
+                            "line": 302
+                        },
+                        {
+                            "function": "setup_pre_exchange",
+                            "file": "/h/src/lammps/src/fix_balance.cpp",
+                            "line": 218
+                        },
+                        {
+                            "function": "setup_pre_exchange",
+                            "file": "/h/src/lammps/src/modify.cpp",
+                            "line": 240
+                        },
+                        {
+                            "function": "operator()",
+                            "file": "/h/src/lammps/src/modify.h",
+                            "line": 187
+                        },
+                        {
+                            "function": "for_each_fix<LAMMPS_NS::Modify::setup_pre_exchange()::<lambda(LAMMPS_NS::Fix*)> >",
+                            "file": "/h/src/lammps/src/modify.cpp",
+                            "line": 239
+                        },
+                        {
+                            "function": "setup",
+                            "file": "/h/src/lammps/src/verlet.cpp",
+                            "line": 116
+                        },
+                        {
+                            "function": "command",
+                            "file": "/h/src/lammps/src/run.cpp",
+                            "line": 173
+                        },
+                        {
+                            "function": "execute_command",
+                            "file": "/h/src/lammps/src/input.cpp",
+                            "line": 876
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
