@@ -1,0 +1,126 @@
+% Complexity boundary of alternative-matching prediction. Theory audit of 5 Dec 2026, item 3.
+% Notation of the paper's proof appendix.
+
+\section{Complexity}
+\label{th:cx}
+
+\subsection{One change: all steals at once}
+
+The cost theorem bounds one alternative: $O((n+|M'|+\pi)\log n)$ for the closure and the graph.
+Deciding every kernel steal separately costs that per steal, up to $wP$ times. Most of this work
+is shared.
+
+\paragraph{Setting.} Let $\hat G_B$ be acyclic, $r$ a blocking wildcard receive of rank $d$ with
+$s_o=M_0(r)$, and $F_r$ the horizon operator for the matching $M_r=M_0$ minus $(r,s_o)$ with
+$\Changed=\{r\}$, in which $r$ is exempt from H2 (it completes whatever it takes). Let
+$Y_r=\mathrm{gfp}(F_r)$, the \emph{release horizon} of $r$. For a kernel steal $r\mapsto s$ let
+$F_{r,s}$ be the operator of $M'$ and $X_{r,s}=\mathrm{gfp}(F_{r,s})$ its horizon.
+
+\begin{lemma}[Targets]\label{th:tgt}
+For every prefix $X$: $\mathit{tgt}_{r,s}(X)\supseteq\mathit{tgt}_r(X)$, and if $s$ neither blocks
+at $B$ nor is a ready send, $\mathit{tgt}_{r,s}(X)\setminus\mathit{tgt}_r(X)\subseteq
+\{\text{the return of } r\}$, which is a target iff $s$ is not issued in $X$.
+\end{lemma}
+\begin{proof}
+$M'$ and $M_r$ differ in three receives. $r$: in $F_{r,s}$, H2 targets its return iff $s$ is not
+issued; H6 with $r$ as the pending receive targets only records after $r$, which H1 removes in
+both. $r_2=M_0^{-1}(s)$, posted after $r$: its rules target records after $r$ in both. $s$: H3 and
+H7 target its completion or call iff its receive is not posted; in $F_{r,s}$ that receive is $r$,
+in $F_r$ it is $r_2$, never posted in a prefix that H1 has cut. So $F_r$ targets $s$'s completion
+(blocking $s$) or call (ready $s$) where $F_{r,s}$ need not, and otherwise the instances
+coincide.
+\end{proof}
+
+\begin{theorem}[Shared horizons]\label{th:shared}
+(1) For every kernel steal $r\mapsto s$ whose message neither blocks at $B$ nor is a ready send:
+if $\mathit{issue}(s)\in Y_r$ then $X_{r,s}=Y_r$; otherwise $s$ is not issued in $X_{r,s}$ and the
+steal does not survive. Its feasibility is then: $\mathit{issue}(s)\in Y_r$, the call of $r$ in
+$Y_r$, and no receive posted before $r$ that accepts $s$ unmatched by $M_0$ (no graph is needed). As in \cref{th:fast-exact}, under H6w this assumes that no deprived receive's
+observed message is issued in $Y_r$ (otherwise the generic check judges the steal).
+(2) For blocking wildcard receives $r_1$ before $r_2$ on one rank, $Y_{r_1}$ is the greatest
+fixpoint of $F_{r_1}$ below $Y_{r_2}$, so one worklist that visits the rank's blocking wildcard
+receives from last to first computes all their release horizons, lowering each record at most
+once.
+(3) Hence, given $\hat G_B$'s vector clocks, all kernel steals of messages that neither block at
+$B$ nor are ready sends are decided in total time
+$O\big(P_w\,(n+|M_0|+\pi)\log n + W\big)$, where $P_w$ is the number of ranks with blocking
+wildcard receives and $W$ the number of steals; deciding them one by one costs
+$O(W\,(n+|M_0|+\pi)\log n)$.
+\end{theorem}
+
+\begin{proof}
+(1) $X_{r,s}$ is a fixpoint of $F_{r,s}$, and $\mathit{tgt}_r\subseteq\mathit{tgt}_{r,s}$ makes
+it a post-fixpoint of $F_r$, so $X_{r,s}\subseteq Y_r$ (greatest fixpoint). If $\mathit{issue}(s)
+\in Y_r$, \cref{th:tgt} gives $\mathit{tgt}_{r,s}(Y_r)=\mathit{tgt}_r(Y_r)$, so $Y_r$ is a
+fixpoint of $F_{r,s}$ and $Y_r\subseteq X_{r,s}$. Otherwise $s$ is not issued in
+$X_{r,s}\subseteq Y_r$. For feasibility, \cref{th:fast-exact}(a) reduces the obligations to the
+unmatched competitors before $r$, and by Lemma~\ref{th:sink} of \texttt{fast-check.tex} the new
+match node has no successor in $G(X_{r,s})$ when $s$ does not block, and no edge $e_R$ exists
+when $s$ is not ready, so \cref{th:fast-exact}(b) holds vacuously.
+
+(2) Let $Z$ be a fixpoint of $F_{r_1}$. H1 cuts $d$ right after $r_1$, so $r_2$ is not posted in
+$Z$. Compare the instances of $F_{r_2}$ on $Z$ with those of $F_{r_1}$: H1 at $r_2$ targets a
+record outside $Z$; $r_2$'s own H2 and H6 instances target records after $r_1$; the release of
+$M_0(r_2)$ (H3, H7 for it) fires in $F_{r_1}$ too, since its $M_0$-receive $r_2$ is not posted in
+$Z$; $r_1$ keeps $M_0(r_1)$ in $F_{r_2}$, which only removes the release targets of $F_{r_1}$; all
+other instances coincide. So $\mathit{tgt}_{r_2}(Z)\cap Z\subseteq\mathit{tgt}_{r_1}(Z)\cap Z=
+\emptyset$, $Z$ is a fixpoint of $F_{r_2}$, and $Z\subseteq Y_{r_2}$. Thus $Y_{r_1}$ is the
+greatest fixpoint of $F_{r_1}$ below $Y_{r_2}$, and the worklist of the fixpoint lemma started at
+$Y_{r_2}$ with the instances that differ (H1 at $r_1$, the release of $M_0(r_1)$, H6 with $r_1$
+pending) reaches it. Cuts only decrease along the chain, so each record of each rank leaves the
+prefix at most once per chain.
+
+(3) Per rank, the chain costs one closure, $O((n+|M_0|+\pi)\log n)$ by the cost theorem's
+accounting. Per steal: two membership tests in $Y_r$ and the earliest unmatched receive of each
+of the four envelope classes that accept $s$ before $r$, $O(1)$ after an $O(n)$ index.
+\end{proof}
+
+\paragraph{Steals of blocking or ready messages.} For these, $X_{r,s}\supseteq Y_r$ can be larger:
+$F_r$ removes $\mathit{compl}(s)$, $F_{r,s}$ does not. With $Z_r$ the greatest fixpoint of $F_r$
+with every candidate message of $r$ exempt from H3 and H7, $X_{r,s}$ is the greatest fixpoint of
+$F_{r,s}$ below $Z_r$ (\cref{th:tgt} with the exemptions), reached from $Z_r$ in
+$O(|Z_r\setminus X_{r,s}|\log n)$; the graph step is \cref{th:fast-exact}(b), $O(T)$ vector-clock
+queries. The worst case stays $O(n\log n)$ per steal. At $B=\infty$ (or above the largest
+message) only synchronous and ready sends block or need a receive posted first, so
+\cref{th:shared} covers every other steal.
+
+\paragraph{Lower bound.} None is proved. The SETH-based quadratic lower bound for consistency
+checking with reads-from given (\emph{The Complexity of Testing Message-Passing Concurrency},
+POPL 2026, Theorem 1.8) concerns checking a whole execution with given reads-from; under the
+single-path horizon a steal of an eager message needs no graph at all (\cref{th:shared}), so that
+barrier does not apply to it. Whether all steals of rendezvous messages can be decided in
+$\tilde O(nP)$ total is open.
+
+\subsection{Several changes: what is known}
+
+\paragraph{The problem.} MC: given $\sigma$, $B$, a pair $(r,s)$ and $k$, is there a matching
+$M'$ with $M'(r)=s$ that differs from $M_0$ on at most $k$ further receives and is feasible at
+$B$ (survives, (O1)--(O3), acyclic graph over its horizon)? MC is in NP: a certificate is $M'$,
+checked in $O((n+|M'|T)\log n)$ (cost theorem (ii)).
+
+\paragraph{Hardness: not established.} We did not find a correct NP-hardness reduction, and we
+report why the standard ones do not transfer. The hardness proofs for consistency of
+message-passing executions (POPL 2026, Theorems 1.1--1.3, 1.6; reductions from Hamiltonian
+cycle, positive 1-in-3-SAT and VSC-read) and for deadlock prediction of single-path MPI programs
+use a receive whose choice of message enables different later events of its own thread. Rule H1
+removes exactly those events: every changed receive's rank is cut right after it, so a choice
+acts on the rest of the run only through (a) which blocking send it lets complete, (b) which
+receive it leaves without a message (cut at that receive by H2), and (c) the obligations (O1),
+(O2) of other receives. Moreover a choice cannot break a dependency path into a kept event by a
+cut, since the horizon is closed under predecessors. Two facts follow from Lemma~\ref{th:sink}'s
+argument:
+\begin{itemize}
+\item if every changed receive is blocking and every message it may take is eager and not ready
+  at $B$, each new match node is a sink of the graph over the horizon, every other edge is an
+  edge of $\hat G_B$, and acyclicity holds whenever $\hat G_B$ is acyclic: MC restricted so
+  is a problem of survival and obligations only;
+\item cycles in MC therefore need rendezvous messages or nonblocking changed receives, and the
+  choice they encode is the pairing of blocking senders with changed receivers (which
+  receiver's posting a sender's completion waits for), the shape of VSC-read and of the
+  synchronous single-channel case of POPL 2026, Theorem 1.3. Adapting that reduction requires
+  gadgets in which a message's destination rank is fixed while its receiver varies; we have not
+  built them.
+\end{itemize}
+So the complexity of MC (NP-hard or not, and W[1]-hardness in $k$) is open. What the paper can
+state: MC is in NP; it is decided in $O(\binom{c}{k}\,(n+|M'|T)\log n)$ time for $c$ candidate
+pairs by enumeration, polynomial for fixed $k$ (an XP bound); and for $k=0$, \cref{th:shared}.

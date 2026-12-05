@@ -1,0 +1,176 @@
+% The class of single-change alternatives, a check that decides it exactly, and rule H6.
+% Theory audit of 5 Dec 2026, item 4. Notation of the paper's proof appendix.
+
+\section{An exact check for single-change alternatives}
+\label{th:class}
+
+Sync-preserving race prediction defines its class semantically (the races witnessed by a
+correct reordering that keeps the order of critical sections on each lock) and gives an
+algorithm that reports exactly the races of the class. The analogue here keeps every match but
+one and asks for nothing the change does not need.
+
+\paragraph{Setting.} A trace $\sigma$ of one chain per rank with observed matching $M_0$, no
+receive withdrawn by a cancel, a threshold $B$, a receive $r$ on rank $d$ and a send $s$ with
+$r\ \mathit{acc}\ s$. The single-change matching is $M'=M_0[r\mapsto s]$ minus
+$(M_0^{-1}(s),s)$. Executions satisfy (E:po)--(E:probe) of the proof appendix, and nothing
+forces progress. $\Gamma=\mathit{Graph}(\sigma,M',B,\sigma)$ is the constraint graph of $M'$ over
+the whole trace (no horizon), with a match node for every pair of $M'$.
+
+\begin{definition}[Single-change witness]\label{th:witness}
+A \emph{single-change witness} of $r\mapsto s$ at $B$ is an execution $\rho$ of $SP(\sigma)$ at
+$B$ such that
+(W1) the calls and returns of $\rho$ form a per-rank prefix of those of $\sigma$;
+(W2) every return in $\rho$ carries its result in $\sigma$, except that the return completing
+$r$ carries the envelope and payload of $s$;
+(W3) every match of $\rho$ is a pair of $M'$, and $\rho$ contains the match of $r$ with $s$;
+(W4) $\rho$ has no event of $d$ after the completion of $r$ (after its posting, if $r$ does not
+complete in $\sigma$).
+$SC_B(\sigma)$ is the set of pairs $(r,s)$ that have one.
+\end{definition}
+
+(W4) is rule H1 as a condition: the trace says nothing of what $d$ does after it reads $s$.
+Unlike the horizon, the witness need not contain anything the change does not need; a posted
+receive or an issued send may stay unmatched in it.
+
+\paragraph{The least set.} Let $L=L(r,s)$ be the set of ancestors of $m(r,s)$ in $\Gamma$
+(including $m(r,s)$). The \emph{least-closure check} accepts iff
+(L1) $\Gamma[L]$ is acyclic;
+(L2) $L$ has no event of $d$ after the completion of $r$ (after its posting if it never
+completes);
+(L3) every receive whose completion is in $L$ has an $M'$-send, every send that blocks at $B$
+and whose completion is in $L$ has an $M'$-receive, and every ready send issued in $L$ has an
+$M'$-receive;
+(L4) (O1) and (O2) hold for every pair whose match node is in $L$, and (O3) for every probe
+whose completion is in $L$.
+$L$ is a per-rank prefix of $\sigma$'s events plus match nodes, since program order is a set of
+edges of $\Gamma$.
+
+\begin{theorem}[The least-closure check decides the class]\label{th:lc}
+$(r,s)\in SC_B(\sigma)$ iff the least-closure check accepts. When it accepts, a topological order
+of $\Gamma[L]$ is a witness, and every program consistent with $\sigma$ on $L$ (in the sense of
+$\mathit{Cons}$) has an execution at $B$ that contains it.
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) Let $\rho$ be a witness and $E$ its events. Every edge $(u,v)$ of $\Gamma$ with
+$v\in E$ has $u\in E$ before $v$ in $\rho$: program order by (W1) and (E:po); \ref{G:match} by
+(E:match) and, for completions, (E:compl) with (W2)--(W3) (a return carrying the recorded
+message of a receive $y$ needs $y$ matched to $M'(y)=M_0(y)$, and the return of $r$ needs its
+match with $s$); rendezvous edges by (E:compl); \ref{G:fifo} by (E:fifo): if $m(y,a)\in E$ and
+$a'$ precedes $a$ on its channel with $y\ \mathit{acc}\ a'$, then $a'$ is matched in $\rho$
+before, by (W3) to $M'^{-1}(a')$; \ref{G:order} by (E:order): a receive posted before $y$ that
+accepts $a$ is posted in $\rho$ (prefix) and matched first, to its $M'$-send; \ref{G:ready},
+\ref{G:coll} and \ref{G:probe} by (E:compl), (E:coll) and (E:probe). So $L\subseteq E$ and the
+order of $\rho$ is a linear extension of $\Gamma[L]$: (L1). (L2) is (W4). (L3) is (E:compl) and
+(W3): a receive completes only when matched, a blocking send only when its receive took it, and
+a ready send needs its receive posted. (L4) follows from (E:fifo), (E:order) and (E:probe)
+exactly as in the proof of the completeness theorem, with $L$ for the horizon.
+
+($\Leftarrow$) Take a topological order $X$ of $\Gamma[L]$ as a sequence of calls, returns and
+matches, each return carrying its result in $\sigma$ except $r$'s, which carries $s$. We check
+the axioms as in the proof of the soundness theorem, with $L$ for the horizon and ``match node in
+$L$'' for ``judged''. (E:po) and results: $L$ is closed under program-order predecessors, and no
+record of $d$ after $r$ is in $L$ (L2), so every record of $X$ but $r$'s return returned its
+$\sigma$ result before it; a receive's return has its match before it (\ref{G:match}), with
+$M_0$'s message (L3); a wait or test returns requests whose completions precede it; a false test
+or iprobe is always possible; a probe reports $s_p$, issued before it (\ref{G:probe}). (E:match):
+matches are pairs of the injective $M'$ after both calls. (E:fifo), (E:order), (E:probe): by (L4)
+and the order edges into each match node in $L$, as in the soundness proof; a receive posted
+before a matched $y$ and accepting its message is itself matched first, by an edge of $\Gamma$
+into $m(y,\cdot)$, which puts its match in $L$. (E:compl): by (L3) and the edges into
+completions. (E:coll): $\Gamma$ is over the whole trace, so every member a completion needs is in
+it, and the hub edges put its call into $L$. A posted receive or issued send of $L$ whose match is
+not in $L$ stays unmatched, which an execution allows. So $X$ is an execution of $SP(\sigma)$
+with (W1)--(W4). For a program $P\in\mathit{Cons}(\sigma,L)$, the same sequence is an execution
+of $P$: $P$ issues each call of $L$ after the results $X$ returns before it, which are those of
+$\sigma$ on every rank and, on $d$, include no record after $r$.
+\end{proof}
+
+\begin{corollary}\label{th:lc-dom}
+Every alternative that the horizon check (\texttt{feasible.check}) accepts at $B$ is in
+$SC_B(\sigma)$: the execution the soundness proof builds over the horizon is a witness. The
+converse fails: in the proof appendix's first witness of monotonicity (rank 0 posts
+\texttt{Irecv}$(r,\mathit{ANY})$ and \texttt{Irecv}$(r',\text{from }1)$, waits for both, then
+receives; rank 1 sends $s_o$ then $s_1$; rank 2 sends $s$; in $\sigma$, $r\gets s_o$,
+$r'\gets s_1$) the horizon check rejects $r\mapsto s$ at $B=\infty$, because the horizon judges
+$r'$ and (O1) fails for it on the released $s_o$, while $L(r,s)$ holds only the calls of $r$ and
+$s$ and the check accepts; an execution in which rank 2's message arrives first realises it.
+\end{corollary}
+
+The claim of \cref{th:lc} is stronger than the soundness theorem's in two ways: it covers every
+program consistent with $\sigma$ on $L$, a premise weaker than consistency on the horizon
+$H\supseteq L$; and it is exact for a class defined by executions alone. What it does not give is
+the horizon: the contained deadlocks (theorem on deadlocks inside the horizon) and the profile's
+monotonicity are statements about $H$ and keep the horizon check.
+
+\paragraph{Cost.} $L$ is found by one reverse search of $\Gamma$, whose order edges are
+class-indexed as in the chain lemma, so the check costs $O(n+|M'|T)$ per alternative and
+threshold, like the horizon check, without a closure. \texttt{analysis/stretto/least.py} is a
+reference implementation (one graph per call).
+
+\paragraph{Tests.} \texttt{analysis/tests/test\_least.py}: the witness above (accepted, rejected
+by the horizon check, $r'$ not in $L$); dominance over the horizon check on every steal at every
+breakpoint of 40 random runs with probes, Irecvs, any-tag receives and nonblocking collectives
+and of 20 of E6's random programs (no exception); soundness against the explorer: every steal
+the check accepts at $B=\infty$ on E6's random programs (no ready sends) is realised by the
+explorer on $SP(\sigma)$ with every match of $L$ (no exception; run 5 Dec 2026 on a-p13 in
+\texttt{stretto-exp:24.04}).
+
+\section{Rule H6 is stronger than necessary, and its weak form is sound}
+\label{th:h6w}
+
+The paper's H6 removes the \emph{call} of a later receive or probe that a pending receive $r'$
+would deprive of its message. The proof appendix notes that this is necessary for the match of
+such a receive $r''$, not for its posting, gives a steal that H6 makes unsurvivable although an
+execution realises it, and states that Stretto does not use a weaker rule. That statement is out
+of date: since 26 Oct 2026 both the generic and the fast closure apply the weak form
+(\texttt{horizon.compute\_cut}, \texttt{fast.Observed.closure}, ``deprived'' receives,
+\texttt{docs/model.md} \S2b).
+
+\begin{definition}[H6w]
+A receive $r'$ posted in $H$ whose $M'$-send is undefined or not issued in $H$ stays pending. A
+later blocking receive or probe of its rank that would take or report a message $r'$ accepts is
+removed (its call). A later nonblocking receive $x$ of its rank whose $M'$-send $r'$ accepts is
+\emph{deprived}: the record completing $x$ is removed, $x$ stays posted, its pair leaves the
+matching (so H3 and H7 treat its message as one without a receive), and $x$ is pending itself.
+The judged receives are those posted in $H$, not deprived, whose $M'$-send is issued in $H$;
+(O1)--(O3) are evaluated for $M'_d$, $M'$ without the deprived pairs.
+\end{definition}
+
+\begin{proposition}[Soundness with H6w]\label{th:h6w-sound}
+The soundness theorem holds for the horizon $H_w$ computed with H6w in place of H6, with the
+claim on every judged receive (the deprived ones' matches are left open). $H_w\supseteq H$.
+\end{proposition}
+
+\begin{proof}
+\emph{Fixpoint.} A smaller prefix leaves more receives pending, so it deprives more receives and
+removes more pairs; every condition of H2--H7 says that an event is not in the prefix or that a
+pair is absent, so each still holds on a smaller prefix, and the proof of the fixpoint lemma
+goes through with deprivation part of the state (antitone in the prefix). $H_w\supseteq H$:
+H6w targets a subset of H6's events (the completing record of a nonblocking $x$ instead of its
+call), so the H6 operator lies below the H6w operator and its greatest fixpoint below.
+
+\emph{Soundness.} Run the proof of the soundness theorem on $H_w$ with $M'_d$. A deprived $x$ is
+posted and never matched in $X$, and four steps need it: (E:order) for a judged $y$ posted after
+$x$ that accepts $M'(y)$: H6w removed or deprived $y$, so there is none; (E:fifo) for a judged
+$y$ with an earlier send $a'$ of its channel that it accepts: (O1) on $M'_d$ makes $a'$ matched
+to a non-deprived receive posted before $y$; (E:compl) for $x$: its completing record is
+removed, and for $x$'s message $a_x$, issued but unmatched: if it blocks at $B$, H3 removes its
+completion, and if it is a ready send, H7 removes its call; (E:probe) for a probe after $x$
+reporting a message $x$ accepts: H6w removes its call. The records between $x$'s posting and its
+completion return what they returned in $\sigma$, since they do not read $x$'s result. An
+execution may leave a posted receive and an issued send it accepts both unmatched, so $X$ is an
+execution.
+\end{proof}
+
+\paragraph{The open question, settled and bounded.} (1) H6 is strictly stronger than necessary:
+in the proof appendix's example (rank 0 posts \texttt{Irecv}$(q,\text{from }1,\mathit{ANY})$,
+\texttt{Irecv}$(r'',\text{from }1,5)$, then \texttt{Recv}$(r,\mathit{ANY})$, then sends to
+rank 1, which then sends $t$ and $u$), H6 removes $r''$ and with it $r$, so no steal at $r$
+survives; with H6w $r''$ is deprived, $r$ is judged, and the steal of rank 2's message is
+accepted, as it should be. (2) H6w is sound (\cref{th:h6w-sound}). (3) Whether the horizon with
+H6w is the largest prefix over which the alternative is realisable has no single answer, because
+realisability over a prefix is not monotone in the prefix: the monotonicity witness is realisable
+over the prefix $L$ and not over $H_w$. The question that has an exact answer is the one about
+the least set, \cref{th:lc}: the single-change witnesses are decided by $L$, which needs neither
+H6 nor H6w, since a pending receive whose match the change does not need is simply not matched.
