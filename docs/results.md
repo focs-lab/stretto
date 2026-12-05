@@ -2545,7 +2545,7 @@ analysed in one process on a third node under `/usr/bin/time` (`--no-sp`, at mos
 alternatives sampled and replayed with the pins of their horizon and a control. Run times are medians of the runs
 that finished, by the harness's clock (0.1 s), MPI's start included; at 256 ranks two ranks share a core. A
 *judged* replay is one whose own trace was judged a run of the program without the pins (E8c; a trace over
-200 MB is not judged). Rows by code commit: 4eda63f (23), 4a3e383 (4).
+200 MB is not judged). Rows by code commit: 4eda63f (23), 4a3e383 (4), 7069be4 (3), ab9b27f (2).
 
 | application | processes | plain (s) | traced (s) | runs that did not finish | kept trace | records | wildcard receives | probes | findings by class | analysis (s) | peak memory (GB) | replays | pins matched | finished | judged runs | controls finished |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -2566,16 +2566,16 @@ that finished, by the harness's clock (0.1 s), MPI's start included; at 256 rank
 | NPB LU, class A | 256 | 3.6 | 4.0 | APP-ERROR:15 2 | FINISHED | 60994316 | 0 | 0 | none | 2174.32 | 102.3 | - | - | - | - | - |
 | NPB MG 2.4.1, class A | 16 | 0.5 | 0.5 | none | FINISHED | 58544 | 11024 | 0 | 1f 160 | 179.39 | 0.1 | 10 | 10 | 10 | 10 | 10 |
 | NPB MG 2.4.1, class A | 32 | 0.6 | 0.5 | none | FINISHED | 115488 | 21728 | 0 | 1f 320 | 1297.13 | 0.2 | 10 | 10 | 10 | 10 | 10 |
-| NPB MG 2.4.1, class A | 64 | 0.8 | 0.8 | none | FINISHED | 230176 | 43296 | 0 | 1f 480 | 12470.16 | 0.5 | 10 | 10 | 10 | 10 | 10 |
-| NPB MG 2.4.1, class A | 128 | 1.8 | 1.7 | none | FINISHED | 430752 | 80672 | 0 | 1f 1686, 2-buffering 1 | not kept | 1.1 | - | - | - | - | - |
-| NPB MG 2.4.1, class A | 256 | 3.1 | 40.8 | none | FINISHED | 833504 | - | - | - | over 12 h | - | - | - | - | - | - |
+| NPB MG 2.4.1, class A | 64 | 0.8 | 0.8 | none | FINISHED | 230176 | 43296 | 0 | 1f 480 | 141.26 | 1.1 | 10 | 10 | 10 | 10 | 10 |
+| NPB MG 2.4.1, class A | 128 | 1.8 | 1.7 | none | FINISHED | 430752 | 80672 | 0 | 1f 1686, 2-buffering 1 | 844.12 | 1.2 | 10 | 10 | 10 | 10 | 10 |
+| NPB MG 2.4.1, class A | 256 | 3.1 | 40.8 | none | FINISHED | 833504 | 155744 | 0 | 1f 4456 | 5907.62 | 13.7 | 10 | 10 | 10 | 10 | 10 |
 | NPB MG 3.3.1, class A | 16 | 0.5 | 0.5 | none | FINISHED | 58576 | 0 | 0 | none | 1.54 | 0.1 | - | - | - | - | - |
 | NPB MG 3.3.1, class A | 32 | 0.6 | 0.5 | none | FINISHED | 115552 | 0 | 0 | none | 3.37 | 0.2 | - | - | - | - | - |
 | NPB MG 3.3.1, class A | 64 | 0.8 | 0.8 | none | FINISHED | 230304 | 0 | 0 | none | 7.06 | 0.4 | - | - | - | - | - |
 | NPB MG 3.3.1, class A | 128 | 1.8 | 1.8 | none | FINISHED | 431008 | 0 | 0 | none | 14.24 | 0.7 | - | - | - | - | - |
 | NPB MG 3.3.1, class A | 256 | 3.0 | 3.0 | APP-ERROR:15 2 | FINISHED | 834016 | 0 | 0 | none | 28.44 | 1.4 | - | - | - | - | - |
 
-Runs that did not finish: 12 of 250, all at 128 or 256 ranks (MPICH's UCX timing out connections between the nodes, status 15; Open MPI's TCP connections reset, `MPI_ERR_OTHER`; other statuses as the table gives them). Jobs 1225326, 1225327, 1225328, 1225329 re-ran the cells the first series lost, with the first traced run whose every rank wrote its trace kept and a copy of the traces tried again; their rows replace those of jobs 1218795, 1218796, 1218801, 1218802. AMG at 256 ranks kept a trace of a run that ended in MPI-ERROR:MPI_ERR_OTHER. HYPRE 2.10.1, ParaSails at 256 ranks: 1 of its runs that finished took 22 s (traced), the others about 3 s. NPB MG 2.4.1, class A at 256 ranks: 5 of its runs that finished took 41 to 74 s (plain, traced), the others about 3 s. NPB MG 3.3.1, class A at 128 ranks: 2 of its runs that finished took 37 to 71 s (plain), the others about 2 s. AMG's replays at 64 ranks were not judged: each one's trace is over 200 MB. Not measured: HYPRE 2.10.1, ParaSails at 256, 1 of the 10 sampled replays (the forced run died as MPI started); AMG at 256, the analysis ran past 12 h; NPB MG 2.4.1, class A at 128, the analysis's time and its sample (it reported an error class, status 1, which scale.sh then took for a failure); NPB MG 2.4.1, class A at 256, the analysis ran past 12 h. Sampled replays: 119; with every pin matched: 115; finished: 118; controls finished: 118. NPB MG posts every receive as a nonblocking `MPI_ANY_SOURCE`, so each 1f alternative is judged by the generic check at each threshold, and its analysis grows about as the alternatives times the trace.
+Runs that did not finish: 12 of 250, all at 128 or 256 ranks (MPICH's UCX timing out connections between the nodes, status 15; Open MPI's TCP connections reset, `MPI_ERR_OTHER`; other statuses as the table gives them). Jobs 1225326, 1225327, 1225328, 1225329, 1228909, 1228910, 1239676, 1239677, 1239678 re-ran the cells the first series lost, with the first traced run whose every rank wrote its trace kept and a copy of the traces tried again; their rows replace those of jobs 1218795, 1218796, 1218801, 1218802, 1225328, 1225331, 1228909, 1228910, 1228912. AMG at 256 ranks kept a trace of a run that ended in MPI-ERROR:MPI_ERR_OTHER. HYPRE 2.10.1, ParaSails at 256 ranks: 1 of its runs that finished took 22 s (traced), the others about 3 s. NPB MG 2.4.1, class A at 256 ranks: 5 of its runs that finished took 41 to 74 s (plain, traced), the others about 3 s. NPB MG 3.3.1, class A at 128 ranks: 2 of its runs that finished took 37 to 71 s (plain), the others about 2 s. AMG's replays at 64 ranks were not judged: each one's trace is over 200 MB. Not measured: HYPRE 2.10.1, ParaSails at 256, 1 of the 10 sampled replays (the forced run died as MPI started); AMG at 256, the analysis ran past 12 h. Sampled replays: 139; with every pin matched: 135; finished: 138; controls finished: 138. NPB MG posts every receive as a nonblocking `MPI_ANY_SOURCE`, so each 1f alternative is judged by the generic check at each threshold, and its analysis grows about as the alternatives times the trace.
 
 The campaign's protocol on the cluster (`run.py` and `replays.py` as on one machine: 5 runs per
 tool and version, 10 sampled distinct alternatives replayed with controls); a run *observes* the bug
@@ -2980,6 +2980,145 @@ All configurations, version with the bug: 1360 analysed traces (0 not analysed),
 All configurations, version with the fix: 1360 analysed traces (0 not analysed), median 124 findings per trace (at most 6203); 1160 with a finding, 680 with a finding of the bug's class (median 14 per trace) in 6 of 12 subjects, 0 in which the classifier names the bug.
 
 
+### What a user sees, and a triage rule (declared addition, 3 Dec 2026)
+
+Every finding of each traced run's report on the main configurations, the versions with the bug and the fix,
+grouped by the call site whose outcome it changes (`experiments/protocol/triage.py`; a Fortran program's sites
+are the MPI binding's, told apart by tag). *sites*: distinct sites of predicted findings per trace, median
+(range); *bug's site*: traces whose report has a finding at the bug's site; T: sites with a predicted finding
+in at least half of the configuration's traces; T-err: the same over the tool's error classes only.
+
+| bug | configuration | version | traces | findings | sites | bug's site | T: sites | T: bug's site | T-err: sites | T-err: bug's site | replays' s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | np4 | bug | 40 | 58 (57-60) | 7 | 40 | 7 | 2 | 0 | no | 221.2 |
+| HYPRE 3.2.0, PETSc's `ex2` | np4 | fix | 40 | 56 (54-59) | 7 | 40 | 7 | 2 | 0 | no | 221.2 |
+| HYPRE 3.2.0, PETSc's `ex2` | np8 | bug | 40 | 157 (154-161) | 7 | 40 | 7 | 2 | 0 | no | 222.6 |
+| HYPRE 3.2.0, PETSc's `ex2` | np8 | fix | 40 | 152 (149-155) | 7 | 40 | 7 | 2 | 0 | no | 222.6 |
+| HYPRE 3.2.0, hypre's `ex5` | np4 | bug | 40 | 49 (47-50) | 5 | 40 | 5 | 2 | 0 | no | 157.5 |
+| HYPRE 3.2.0, hypre's `ex5` | np4 | fix | 40 | 47 (46-48) | 5 | 40 | 5 | 3 | 0 | no | 157.5 |
+| HYPRE 3.2.0, hypre's `ex5` | np8 | bug | 40 | 126 (124-128) | 5 | 40 | 5 | 2 | 0 | no | 158.5 |
+| HYPRE 3.2.0, hypre's `ex5` | np8 | fix | 40 | 120 (119-122) | 5 | 40 | 5 | 3 | 0 | no | 158.5 |
+| SuperLU_DIST 9.3.1 | blk12x6-mpich | bug | 40 | 262 (210-288) | 3 | 40 | 3 | 3 | 0 | no | 148.5 |
+| SuperLU_DIST 9.3.1 | blk12x6-mpich | fix | 40 | 261 (210-289) | 3 | 40 | 3 | 3 | 0 | no | 148.5 |
+| SuperLU_DIST 9.3.1 | blk12x6-openmpi | bug | 40 | 198 (174-239) | 3 | 40 | 3 | 2 | 0 | no | 95.1 |
+| SuperLU_DIST 9.3.1 | blk12x6-openmpi | fix | 40 | 195 (165-229) | 3 | 40 | 3 | 2 | 0 | no | 95.1 |
+| SuperLU_DIST 9.3.1 | blk8x10-mpich | bug | 40 | 200 (172-241) | 4 | 40 | 4 | 1 | 0 | no | 206.4 |
+| SuperLU_DIST 9.3.1 | blk8x10-mpich | fix | 40 | 175 (143-205) | 4 | 40 | 4 | 2 | 0 | no | 206.4 |
+| SuperLU_DIST 9.3.1 | blk8x10-openmpi | bug | 40 | 197 (170-232) | 4 | 40 | 4 | 1 | 0 | no | 126.8 |
+| SuperLU_DIST 9.3.1 | blk8x10-openmpi | fix | 40 | 183 (154-200) | 4 | 40 | 4 | 3 | 0 | no | 126.8 |
+| SuperLU_DIST 9.3.1 | mhd3200b-mpich | bug | 40 | 5741.5 (4296-6429) | 3 | 40 | 3 | 3 | 0 | no | 175.5 |
+| SuperLU_DIST 9.3.1 | mhd3200b-mpich | fix | 40 | 5488.5 (4258-6203) | 3 | 40 | 3 | 3 | 0 | no | 175.5 |
+| SuperLU_DIST 9.3.1 | mhd3200b-openmpi | bug | 40 | 5278.5 (3446-6046) | 3 | 40 | 3 | 3 | 0 | no | 109.8 |
+| SuperLU_DIST 9.3.1 | mhd3200b-openmpi | fix | 40 | 5144.5 (3487-6108) | 3 | 40 | 3 | 3 | 0 | no | 109.8 |
+| SuperLU_DIST 9.3.1 | nos2-mpich | bug | 40 | 832.5 (741-1034) | 2 | 40 | 2 | 2 | 0 | no | 106.4 |
+| SuperLU_DIST 9.3.1 | nos2-mpich | fix | 40 | 833.5 (728-1066) | 1 | 0 | 1 | no | 0 | no | 53.2 |
+| SuperLU_DIST 9.3.1 | nos2-openmpi | bug | 40 | 632 (269-939) | 2 | 40 | 2 | 2 | 0 | no | 66.2 |
+| SuperLU_DIST 9.3.1 | nos2-openmpi | fix | 40 | 566.5 (278-1001) | 1 | 0 | 1 | no | 0 | no | 33.1 |
+| QE, `elph_prt` | np3 | bug | 40 | 4 (3-5) | 2 | 40 | 2 | 1 | 0 | no | 59.8 |
+| QE, `elph_prt` | np3 | fix | 40 | 0 | 0 | 0 | 0 | no | 0 | no | - |
+| HYPRE 2.10.1 | np4 | bug | 40 | 62 (59-68) | 5 | 40 | 5 | 4 | 0 | no | 247.0 |
+| HYPRE 2.10.1 | np4 | fix | 40 | 62 (59-64) | 5 | 40 | 5 | 4 | 0 | no | 247.0 |
+| HYPRE 2.10.1 | np8 | bug | 40 | 210 (206-215) | 7 | 40 | 7 | 3 | 0 | no | 353.5 |
+| HYPRE 2.10.1 | np8 | fix | 40 | 196 (193-202) | 7 | 40 | 7 | 4 | 0 | no | 353.5 |
+| NPB MG 2.4.1 | np16 | bug | 40 | 160 | 2 | 40 | 2 | 1 | 0 | no | 21.2 |
+| NPB MG 2.4.1 | np16 | fix | 40 | 0 | 0 | 0 | 0 | no | 0 | no | - |
+| NPB MG 2.4.1 | np32 | bug | 40 | 320 | 4 | 40 | 4 | 1 | 0 | no | 49.6 |
+| NPB MG 2.4.1 | np32 | fix | 40 | 0 | 0 | 0 | 0 | no | 0 | no | - |
+| deal.II 9.3.0-rc1 | np4 | bug | 40 | 582 (573-589) | 11 | 40 | 11 | 1 | 0 | no | 110.0 |
+| deal.II 9.3.0-rc1 | np4 | fix | 40 | 510 (499-515) | 11 | 40 | 11 | 2 | 0 | no | 110.0 |
+| deal.II, NBX | np4 | bug | 40 | 109 (96-114) | 1 | 40 | 1 | 1 | 0 | no | 1.3 |
+| deal.II, NBX | np4 | fix | 40 | 72 (72-78) | 1 | 40 | 1 | 1 | 0 | no | 1.3 |
+| deal.II, NBX | np8 | bug | 40 | 845.5 (796-891) | 1 | 40 | 1 | 1 | 0 | no | 2.0 |
+| deal.II, NBX | np8 | fix | 40 | 672 (672-693) | 1 | 40 | 1 | 1 | 0 | no | 2.0 |
+| Cabana | np3 | bug | 40 | 38 (37-38) | 1 | 40 | 1 | 1 | 1 | 1 | 32.6 |
+| Cabana | np3 | fix | 40 | 9 | 1 | 40 | 1 | 1 | 0 | no | 32.6 |
+| Cabana | np4 | bug | 40 | 22 (20-35) | 1 | 40 | 1 | 1 | 1 | 1 | 35.5 |
+| Cabana | np4 | fix | 40 | 12 | 1 | 40 | 1 | 1 | 0 | no | 35.5 |
+| stempy 3.3.5 | np4 | bug | 40 | 6 | 2 | 40 | 2 | 2 | 0 | no | 1.8 |
+| stempy 3.3.5 | np4 | fix | 40 | 0 | 0 | 0 | 0 | no | 0 | no | - |
+| stempy 3.3.5 | np8 | bug | 40 | 42 | 2 | 40 | 2 | 2 | 0 | no | 2.2 |
+| stempy 3.3.5 | np8 | fix | 40 | 0 | 0 | 0 | 0 | no | 0 | no | - |
+| MFEM 3.3.2 | np4 | bug | 40 | 70 (16-75) | 4 (1-4) | 40 | 4 | 1 | 0 | no | 3.6 |
+| MFEM 3.3.2 | np4 | fix | 40 | 67 (64-73) | 4 | 40 | 4 | 4 | 0 | no | 3.6 |
+| MFEM 3.3.2 | np8 | bug | 40 | 70.5 (46-242) | 2 (2-4) | 40 | 2 | 1 | 0 | no | 2.2 |
+| MFEM 3.3.2 | np8 | fix | 40 | 210.5 (192-226) | 4 | 40 | 4 | 4 | 0 | no | 4.4 |
+| LAMMPS | np4 | bug | 40 | 13 | 1 | 40 | 1 | 1 | 0 | no | - |
+| LAMMPS | np4 | fix | 40 | 12 | 1 | 40 | 1 | 1 | 0 | no | - |
+| LAMMPS | np8 | bug | 40 | 169 | 1 | 40 | 1 | 1 | 0 | no | - |
+| LAMMPS | np8 | fix | 40 | 168 | 1 | 40 | 1 | 1 | 0 | no | - |
+
+Bug's version: 28 of 28 configurations have the bug's site among T's sites (14 first), T reports 3 sites per configuration (at most 11); fix: 83 sites over 28 configurations, 5 with none. T-err: bug's site in 2 of 28, 0 sites on the fixes. Every trace analysed again gives its campaign row's findings and classifier count in 2240 of 2240.
+
+Fixes with findings of the bug's class (`fixclass.csv`, every configuration): traces with one at the bug's
+function (the function, by name, of a site the classifier names on the bug's version), with one elsewhere too,
+and with them only elsewhere; the median of such findings and of their sites per trace.
+
+| bug | configuration | traces | with the class | at the bug's function | also elsewhere | only elsewhere | median per trace | sites |
+|---|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | np4 | 40 | 40 | 40 | 40 | 0 | 34.0 | 5.0 |
+| HYPRE 3.2.0, PETSc's `ex2` | np8 | 40 | 40 | 40 | 40 | 0 | 93.5 | 5.0 |
+| HYPRE 3.2.0, hypre's `ex5` | np4 | 40 | 40 | 40 | 40 | 0 | 29.0 | 4.0 |
+| HYPRE 3.2.0, hypre's `ex5` | np8 | 40 | 40 | 40 | 40 | 0 | 78.0 | 4.0 |
+| SuperLU_DIST 9.3.1 | blk12x6-mpich | 40 | 40 | 40 | 40 | 0 | 147.0 | 2.0 |
+| SuperLU_DIST 9.3.1 | blk12x6-openmpi | 40 | 40 | 40 | 40 | 0 | 146.0 | 2.0 |
+| SuperLU_DIST 9.3.1 | blk8x10-mpich | 40 | 40 | 40 | 40 | 0 | 90.0 | 2.0 |
+| SuperLU_DIST 9.3.1 | blk8x10-openmpi | 40 | 40 | 40 | 40 | 0 | 92.0 | 2.0 |
+| SuperLU_DIST 9.3.1 | g20-mpich | 40 | 40 | 40 | 40 | 0 | 106.5 | 2.0 |
+| SuperLU_DIST 9.3.1 | g20-openmpi | 40 | 40 | 40 | 40 | 0 | 106.0 | 2.0 |
+| SuperLU_DIST 9.3.1 | mhd3200b-mpich | 40 | 40 | 40 | 40 | 0 | 2190.5 | 2.0 |
+| SuperLU_DIST 9.3.1 | mhd3200b-openmpi | 40 | 40 | 40 | 40 | 0 | 2206.5 | 2.0 |
+| SuperLU_DIST 9.3.1 | nos2-mpich | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SuperLU_DIST 9.3.1 | nos2-openmpi | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| QE, `elph_prt` | np3 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| HYPRE 2.10.1 | np4 | 40 | 40 | 40 | 40 | 0 | 39.0 | 4.0 |
+| HYPRE 2.10.1 | np8 | 40 | 40 | 40 | 40 | 0 | 142.0 | 5.0 |
+| NPB MG 2.4.1 | np16 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| NPB MG 2.4.1 | np32 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| deal.II 9.3.0-rc1 | np4 | 40 | 40 | 40 | 40 | 0 | 420.0 | 9.0 |
+| deal.II, NBX | np4 | 40 | 40 | 40 | 0 | 0 | 72.0 | 1.0 |
+| deal.II, NBX | np8 | 40 | 40 | 40 | 0 | 0 | 672.0 | 1.0 |
+| Cabana | np3 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cabana | np3-repeat2 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cabana | np4 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cabana | np4-repeat2 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| stempy 3.3.5 | np4 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| stempy 3.3.5 | np8 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| MFEM 3.3.2 | np4 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| MFEM 3.3.2 | np8 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| LAMMPS | np4 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| LAMMPS | np4-eager0 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| LAMMPS | np8 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| LAMMPS | np8-eager0 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Thread bugs (`threads-triage.csv`): T reports the bug's site in 7 of 7 cells where the bug can strike; over the 18 fixed and control cells it reports 7 groups, 7 of them findings without a site (DLA-Future's completion orders).
+
+Forced replays of alternatives that are not the bug, before the campaign (`benign-replays.csv`): 7094 of 7099 ran like their control.
+
+
+### Forced replays on the fixes (declared addition, 3 Dec 2026)
+
+Each fixed version's leads (`experiments/results/fixreplays/`): one alternative per site the triage rule T
+reports, and up to 10 alternatives of the bug's class at the bug's function, replayed with their pins and
+their control on the fixed program; beside them the campaign's replays of the bugs' alternatives.
+
+| bug | fix: alternatives (no pin) | like the control | changed | not realised | inconclusive | bug: replayed | confirmed |
+|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | 34 (0) | 34 | 0 | 0 | 0 | 54 | 54 |
+| HYPRE 3.2.0, hypre's `ex5` | 29 (0) | 29 | 0 | 0 | 0 | 38 | 38 |
+| SuperLU_DIST 9.3.1 | 82 (0) | 81 | 0 | 1 | 0 | 242 | 229 |
+| QE, `elph_prt` | 0 (0) | 0 | 0 | 0 | 0 | 14 | 3 |
+| HYPRE 2.10.1 | 31 (0) | 31 | 0 | 0 | 0 | 48 | 48 |
+| NPB MG 2.4.1 | 0 (0) | 0 | 0 | 0 | 0 | 80 | 64 |
+| deal.II 9.3.0-rc1 | 19 (2) | 19 | 0 | 0 | 0 | 40 | 40 |
+| deal.II, NBX | 22 (0) | 22 | 0 | 0 | 0 | 80 | 66 |
+| Cabana | 2 (0) | 2 | 0 | 0 | 0 | 56 | 50 |
+| stempy 3.3.5 | 0 (0) | 0 | 0 | 0 | 0 | 24 | 22 |
+| MFEM 3.3.2 | 4 (4) | 4 | 0 | 0 | 0 | 56 | 35 |
+| LAMMPS | 2 (0) | 2 | 0 | 0 | 0 | 0 | 0 |
+
+Over the fixes: 224 of 225 replayed alternatives ran like their control, 0 changed the outcome, 1 were not realised, 0 inconclusive (6 leads without a pin); on the bugs' versions the campaign confirmed 649 of 732.
+
+
 ### The thread bugs
 
 Each cell's runs as the committed scripts make them, one run per job (RULE.md amendment 20). Series: untraced
@@ -3323,7 +3462,7 @@ node); the experiment machine runs every rank on one node. The cluster runs a la
 campaign's frozen one: its code differs in the multi-node tooling (the tracer records each rank's node, the
 replay library shares its pin file), in amendments 38, 41, 43 and 44, and in a faster profile check whose
 reports are byte-identical (01be866).
-Rows by code commit: 7b4a552 (9680), ab9b27f (6427), ca5b216 (120), 4eda63f (90).
+Rows by code commit: 7b4a552 (9680), ab9b27f (6427), 7c04da4 (960), ca5b216 (120), 4eda63f (90).
 
 | job | layout | subject | configuration | version | tool | cluster | experiment machine | p | Holm |
 |---|---|---|---|---|---|---|---|---|---|
@@ -3412,19 +3551,19 @@ Rows by code commit: 7b4a552 (9680), ab9b27f (6427), ca5b216 (120), 4eda63f (90)
 | 1228888 | 2 x 2 | stempy | np4 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
 | 1228888 | 2 x 2 | stempy | np4 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
 | 1228889 | 2 x 4 | stempy | np8 | bug | delays D50 | 36/40 | 29/40 (5 failed) | 0.083 | 1 |
-| 1228889 | 2 x 4 | stempy | np8 | bug | plain - | 31/40 | 0/40 | 3.8e-14 | 1.8e-11 |
+| 1228889 | 2 x 4 | stempy | np8 | bug | plain - | 31/40 | 0/40 | 3.8e-14 | 1.9e-11 |
 | 1228889 | 2 x 4 | stempy | np8 | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
 | 1228889 | 2 x 4 | stempy | np8 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
 | 1228889 | 2 x 4 | stempy | np8 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
 | 1228889 | 2 x 4 | stempy | np8 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
 | 1228891 | 2 x 2 | mfem332 | np4 | bug | delays D50 | 20/40 | 14/40 | 0.26 | 1 |
 | 1228891 | 2 x 2 | mfem332 | np4 | bug | plain - | 5/40 | 4/40 | 1 | 1 |
-| 1228891 | 2 x 2 | mfem332 | np4 | bug | stretto traced | 40/40 | 28/40 | 0.00019 | 0.083 |
+| 1228891 | 2 x 2 | mfem332 | np4 | bug | stretto traced | 40/40 | 28/40 | 0.00019 | 0.088 |
 | 1228891 | 2 x 2 | mfem332 | np4 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
 | 1228891 | 2 x 2 | mfem332 | np4 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
 | 1228891 | 2 x 2 | mfem332 | np4 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
 | 1228892 | 2 x 4 | mfem332 | np8 | bug | delays D50 | 37/40 | 37/40 | 1 | 1 |
-| 1228892 | 2 x 4 | mfem332 | np8 | bug | plain - | 40/40 | 21/40 | 2.3e-7 | 0.00010 |
+| 1228892 | 2 x 4 | mfem332 | np8 | bug | plain - | 40/40 | 21/40 | 2.3e-7 | 0.00011 |
 | 1228892 | 2 x 4 | mfem332 | np8 | bug | stretto traced | 40/40 | 39/40 | 1 | 1 |
 | 1228892 | 2 x 4 | mfem332 | np8 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
 | 1228892 | 2 x 4 | mfem332 | np8 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
@@ -3472,10 +3611,10 @@ Rows by code commit: 7b4a552 (9680), ab9b27f (6427), ca5b216 (120), 4eda63f (90)
 | 1228898 | 2 x 2 | cabana | np4 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
 | 1228898 | 2 x 2 | cabana | np4 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
 | 1228898 | 2 x 2 | cabana | np4-repeat2 | bug | delays D50 | 8/9 | 26/40 | 0.24 | 1 |
-| 1228898 | 2 x 2 | cabana | np4-repeat2 | bug | plain - | 9/9 | 3/40 | 1.1e-7 | 0.000049 |
+| 1228898 | 2 x 2 | cabana | np4-repeat2 | bug | plain - | 9/9 | 3/40 | 1.1e-7 | 0.000052 |
 | 1228898 | 2 x 2 | cabana | np4-repeat2 | bug | stretto traced | 7/8 | 40/40 | 0.17 | 1 |
 | 1228900 | 3 x 1 | superlu3d | blk12x6-mpich | bug | delays D50 | 37/40 | 38/40 | 1 | 1 |
-| 1228900 | 3 x 1 | superlu3d | blk12x6-mpich | bug | plain - | 15/40 | 0/40 | 0.000012 | 0.0055 |
+| 1228900 | 3 x 1 | superlu3d | blk12x6-mpich | bug | plain - | 15/40 | 0/40 | 0.000012 | 0.0058 |
 | 1228900 | 3 x 1 | superlu3d | blk12x6-mpich | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
 | 1228900 | 3 x 1 | superlu3d | blk12x6-mpich | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
 | 1228900 | 3 x 1 | superlu3d | blk12x6-mpich | fix | plain - | 0/40 | 0/40 | 1 | 1 |
@@ -3493,13 +3632,13 @@ Rows by code commit: 7b4a552 (9680), ab9b27f (6427), ca5b216 (120), 4eda63f (90)
 | 1228900 | 3 x 1 | superlu3d | mhd3200b-mpich | fix | plain - | 0/40 | 0/40 | 1 | 1 |
 | 1228900 | 3 x 1 | superlu3d | mhd3200b-mpich | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
 | 1228900 | 3 x 1 | superlu3d | nos2-mpich | bug | delays D50 | 15/40 | 17/40 | 0.82 | 1 |
-| 1228900 | 3 x 1 | superlu3d | nos2-mpich | bug | plain - | 21/40 | 0/40 | 2.6e-8 | 0.000012 |
+| 1228900 | 3 x 1 | superlu3d | nos2-mpich | bug | plain - | 21/40 | 0/40 | 2.6e-8 | 0.000013 |
 | 1228900 | 3 x 1 | superlu3d | nos2-mpich | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
 | 1228900 | 3 x 1 | superlu3d | nos2-mpich | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
 | 1228900 | 3 x 1 | superlu3d | nos2-mpich | fix | plain - | 0/40 | 0/40 | 1 | 1 |
 | 1228900 | 3 x 1 | superlu3d | nos2-mpich | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
 | 1228901 | 3 x 1 | superlu3d | blk12x6-openmpi | bug | delays D50 | 37/40 | 40/40 | 0.24 | 1 |
-| 1228901 | 3 x 1 | superlu3d | blk12x6-openmpi | bug | plain - | 14/40 | 0/40 | 0.000031 | 0.014 |
+| 1228901 | 3 x 1 | superlu3d | blk12x6-openmpi | bug | plain - | 14/40 | 0/40 | 0.000031 | 0.015 |
 | 1228901 | 3 x 1 | superlu3d | blk12x6-openmpi | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
 | 1228901 | 3 x 1 | superlu3d | blk12x6-openmpi | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
 | 1228901 | 3 x 1 | superlu3d | blk12x6-openmpi | fix | plain - | 0/40 | 0/40 | 1 | 1 |
@@ -3517,23 +3656,47 @@ Rows by code commit: 7b4a552 (9680), ab9b27f (6427), ca5b216 (120), 4eda63f (90)
 | 1228901 | 3 x 1 | superlu3d | mhd3200b-openmpi | fix | plain - | 0/40 | 0/40 | 1 | 1 |
 | 1228901 | 3 x 1 | superlu3d | mhd3200b-openmpi | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
 | 1228901 | 3 x 1 | superlu3d | nos2-openmpi | bug | delays D50 | 17/40 | 20/40 | 0.65 | 1 |
-| 1228901 | 3 x 1 | superlu3d | nos2-openmpi | bug | plain - | 27/40 | 0/40 | 1.6e-11 | 7.3e-9 |
+| 1228901 | 3 x 1 | superlu3d | nos2-openmpi | bug | plain - | 27/40 | 0/40 | 1.6e-11 | 7.7e-9 |
 | 1228901 | 3 x 1 | superlu3d | nos2-openmpi | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
 | 1228901 | 3 x 1 | superlu3d | nos2-openmpi | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
 | 1228901 | 3 x 1 | superlu3d | nos2-openmpi | fix | plain - | 0/40 | 0/40 | 1 | 1 |
 | 1228901 | 3 x 1 | superlu3d | nos2-openmpi | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
 | 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | bug | delays D50 | 39/40 | 40/40 | 1 | 1 |
-| 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | bug | plain - | 32/40 | 2/40 | 2.8e-12 | 1.3e-9 |
+| 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | bug | plain - | 32/40 | 2/40 | 2.8e-12 | 1.4e-9 |
 | 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
 | 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
 | 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | fix | plain - | 0/40 | 0/40 | 1 | 1 |
 | 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
 | 1228903 | 2 x 3 | superlu3d | blk8x10-openmpi | bug | delays D50 | 40/40 | 40/40 | 1 | 1 |
-| 1228903 | 2 x 3 | superlu3d | blk8x10-openmpi | bug | plain - | 38/40 | 3/40 | 1.5e-16 | 6.9e-14 |
+| 1228903 | 2 x 3 | superlu3d | blk8x10-openmpi | bug | plain - | 38/40 | 3/40 | 1.5e-16 | 7.4e-14 |
 | 1228903 | 2 x 3 | superlu3d | blk8x10-openmpi | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
 | 1228903 | 2 x 3 | superlu3d | blk8x10-openmpi | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
 | 1228903 | 2 x 3 | superlu3d | blk8x10-openmpi | fix | plain - | 0/40 | 0/40 | 1 | 1 |
 | 1228903 | 2 x 3 | superlu3d | blk8x10-openmpi | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1233413 | 3 x 1 | cabana | np3 | bug | delays D50 | 14/40 | 14/40 | 1 | 1 |
+| 1233413 | 3 x 1 | cabana | np3 | bug | plain - | 3/40 | 0/40 | 0.24 | 1 |
+| 1233413 | 3 x 1 | cabana | np3 | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1233413 | 3 x 1 | cabana | np3 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1233413 | 3 x 1 | cabana | np3 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1233413 | 3 x 1 | cabana | np3 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1233413 | 3 x 1 | cabana | np3-repeat2 | bug | delays D50 | 15/40 | 14/40 | 1 | 1 |
+| 1233413 | 3 x 1 | cabana | np3-repeat2 | bug | plain - | 2/40 | 0/40 | 0.49 | 1 |
+| 1233413 | 3 x 1 | cabana | np3-repeat2 | bug | stretto traced | 40/40 | 40/40 | 1 | 1 |
+| 1233413 | 3 x 1 | cabana | np3-repeat2 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1233413 | 3 x 1 | cabana | np3-repeat2 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1233413 | 3 x 1 | cabana | np3-repeat2 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1233414 | 2 x 2 | cabana | np4 | bug | delays D50 | 26/40 | 26/40 | 1 | 1 |
+| 1233414 | 2 x 2 | cabana | np4 | bug | plain - | 10/40 | 2/40 | 0.025 | 1 |
+| 1233414 | 2 x 2 | cabana | np4 | bug | stretto traced | 32/40 | 40/40 | 0.0053 | 1 |
+| 1233414 | 2 x 2 | cabana | np4 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1233414 | 2 x 2 | cabana | np4 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1233414 | 2 x 2 | cabana | np4 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
+| 1233414 | 2 x 2 | cabana | np4-repeat2 | bug | delays D50 | 28/40 | 26/40 | 0.81 | 1 |
+| 1233414 | 2 x 2 | cabana | np4-repeat2 | bug | plain - | 28/40 | 3/40 | 8.0e-9 | 0.0000039 |
+| 1233414 | 2 x 2 | cabana | np4-repeat2 | bug | stretto traced | 35/40 | 40/40 | 0.055 | 1 |
+| 1233414 | 2 x 2 | cabana | np4-repeat2 | fix | delays D50 | 0/40 | 0/40 | 1 | 1 |
+| 1233414 | 2 x 2 | cabana | np4-repeat2 | fix | plain - | 0/40 | 0/40 | 1 | 1 |
+| 1233414 | 2 x 2 | cabana | np4-repeat2 | fix | stretto traced | 0/40 | 0/40 | 1 | 1 |
 | 1233646 | 2 x 11 | npbmg | np16 | bug | must 1.11.2 | **failed** in 40/40, 0 revealed | 0/40 | - | - |
 | 1233646 | 2 x 11 | npbmg | np16 | bug | ninja app | 14/40 | 9/40 | 0.32 | 1 |
 | 1233646 | 2 x 11 | npbmg | np16 | bug | ninja nonoise | 2/10 | 0/10 | 0.47 | 1 |
@@ -3589,7 +3752,7 @@ Rows by code commit: 7b4a552 (9680), ab9b27f (6427), ca5b216 (120), 4eda63f (90)
 | 1233650 | 2 x 3 | hypre3 | np4 | fix | ninja random | 0/40 | 0/40 | 1 | 1 |
 | 1233650 | 2 x 3 | hypre3 | np4 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
 | 1233651 | 2 x 6 | hypre3 | np8 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
-| 1233651 | 2 x 6 | hypre3 | np8 | bug | ninja app | 4/40 | 32/40 | 2.0e-10 | 9.2e-8 |
+| 1233651 | 2 x 6 | hypre3 | np8 | bug | ninja app | 4/40 | 32/40 | 2.0e-10 | 9.8e-8 |
 | 1233651 | 2 x 6 | hypre3 | np8 | bug | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
 | 1233651 | 2 x 6 | hypre3 | np8 | bug | ninja random | 16/40 | 12/40 | 0.48 | 1 |
 | 1233651 | 2 x 6 | hypre3 | np8 | bug | ninja system | 0/40 | 4/40 | 0.12 | 1 |
@@ -3600,9 +3763,9 @@ Rows by code commit: 7b4a552 (9680), ab9b27f (6427), ca5b216 (120), 4eda63f (90)
 | 1233651 | 2 x 6 | hypre3 | np8 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
 | 1233652 | 2 x 3 | stempy | np4 | bug | must 1.11.2 | 40/40 | 39/40 | 1 | 1 |
 | 1233652 | 2 x 3 | stempy | np4 | bug | ninja app | **failed** in 26/40, 14 revealed | 5/40 (13 failed) | - | - |
-| 1233652 | 2 x 3 | stempy | np4 | bug | ninja nonoise | 9/10 | 0/10 | 0.00012 | 0.054 |
-| 1233652 | 2 x 3 | stempy | np4 | bug | ninja random | 30/40 | 9/40 (1 failed) | 0.0000048 | 0.0022 |
-| 1233652 | 2 x 3 | stempy | np4 | bug | ninja system | 34/40 | 3/40 | 8.9e-13 | 4.2e-10 |
+| 1233652 | 2 x 3 | stempy | np4 | bug | ninja nonoise | 9/10 | 0/10 | 0.00012 | 0.057 |
+| 1233652 | 2 x 3 | stempy | np4 | bug | ninja random | 30/40 | 9/40 (1 failed) | 0.0000048 | 0.0024 |
+| 1233652 | 2 x 3 | stempy | np4 | bug | ninja system | 34/40 | 3/40 | 8.9e-13 | 4.4e-10 |
 | 1233652 | 2 x 3 | stempy | np4 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1233652 | 2 x 3 | stempy | np4 | fix | ninja app | **failed** in 40/40, 0 revealed | 0/40 (18 failed) | - | - |
 | 1233652 | 2 x 3 | stempy | np4 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
@@ -3610,8 +3773,8 @@ Rows by code commit: 7b4a552 (9680), ab9b27f (6427), ca5b216 (120), 4eda63f (90)
 | 1233652 | 2 x 3 | stempy | np4 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
 | 1233653 | 2 x 6 | stempy | np8 | bug | must 1.11.2 | 40/40 | 40/40 | 1 | 1 |
 | 1233653 | 2 x 6 | stempy | np8 | bug | ninja app | **failed** in 40/40, 0 revealed | 35/40 (5 failed) | - | - |
-| 1233653 | 2 x 6 | stempy | np8 | bug | ninja nonoise | 9/10 | 1/10 | 0.0011 | 0.49 |
-| 1233653 | 2 x 6 | stempy | np8 | bug | ninja random | 33/40 | 14/40 (4 failed) | 0.000030 | 0.014 |
+| 1233653 | 2 x 6 | stempy | np8 | bug | ninja nonoise | 9/10 | 1/10 | 0.0011 | 0.52 |
+| 1233653 | 2 x 6 | stempy | np8 | bug | ninja random | 33/40 | 14/40 (4 failed) | 0.000030 | 0.015 |
 | 1233653 | 2 x 6 | stempy | np8 | bug | ninja system | 21/40 | 12/40 (1 failed) | 0.069 | 1 |
 | 1233653 | 2 x 6 | stempy | np8 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1233653 | 2 x 6 | stempy | np8 | fix | ninja app | **failed** in 40/40, 0 revealed | **failed** in 40/40, 0 revealed | - | - |
@@ -3680,9 +3843,9 @@ Rows by code commit: 7b4a552 (9680), ab9b27f (6427), ca5b216 (120), 4eda63f (90)
 | 1233657 | 2 x 6 | lammps | np8-eager0 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
 | 1233658 | 3 x 2 | cabana | np3 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1233658 | 3 x 2 | cabana | np3 | bug | ninja app | **failed** in 40/40, 0 revealed | **failed** in 40/40, 0 revealed | - | - |
-| 1233658 | 3 x 2 | cabana | np3 | bug | ninja nonoise | 10/10 | 0/10 | 0.000011 | 0.0049 |
-| 1233658 | 3 x 2 | cabana | np3 | bug | ninja random | 36/40 | 5/40 | 1.2e-12 | 5.4e-10 |
-| 1233658 | 3 x 2 | cabana | np3 | bug | ninja system | 40/40 | 0/40 | 1.9e-23 | 8.8e-21 |
+| 1233658 | 3 x 2 | cabana | np3 | bug | ninja nonoise | 10/10 | 0/10 | 0.000011 | 0.0052 |
+| 1233658 | 3 x 2 | cabana | np3 | bug | ninja random | 36/40 | 5/40 | 1.2e-12 | 5.8e-10 |
+| 1233658 | 3 x 2 | cabana | np3 | bug | ninja system | 40/40 | 0/40 | 1.9e-23 | 9.3e-21 |
 | 1233658 | 3 x 2 | cabana | np3 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1233658 | 3 x 2 | cabana | np3 | fix | ninja app | 0/40 (14 failed) | **failed** in 40/40, 0 revealed | - | - |
 | 1233658 | 3 x 2 | cabana | np3 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
@@ -3690,9 +3853,9 @@ Rows by code commit: 7b4a552 (9680), ab9b27f (6427), ca5b216 (120), 4eda63f (90)
 | 1233658 | 3 x 2 | cabana | np3 | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
 | 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja app | **failed** in 40/40, 0 revealed | **failed** in 40/40, 0 revealed | - | - |
-| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja nonoise | 10/10 | 0/10 | 0.000011 | 0.0049 |
-| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja random | 35/40 | 10/40 | 2.0e-8 | 0.0000093 |
-| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja system | 40/40 | 6/40 | 1.7e-16 | 8.2e-14 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja nonoise | 10/10 | 0/10 | 0.000011 | 0.0052 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja random | 35/40 | 10/40 | 2.0e-8 | 0.0000099 |
+| 1233658 | 3 x 2 | cabana | np3-repeat2 | bug | ninja system | 40/40 | 6/40 | 1.7e-16 | 8.7e-14 |
 | 1233658 | 3 x 2 | cabana | np3-repeat2 | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1233658 | 3 x 2 | cabana | np3-repeat2 | fix | ninja app | 0/40 (14 failed) | **failed** in 40/40, 0 revealed | - | - |
 | 1233658 | 3 x 2 | cabana | np3-repeat2 | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
@@ -3722,7 +3885,7 @@ Rows by code commit: 7b4a552 (9680), ab9b27f (6427), ca5b216 (120), 4eda63f (90)
 | 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | bug | ninja app | **failed** in 40/40, 0 revealed | **failed** in 40/40, 0 revealed | - | - |
 | 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | bug | ninja nonoise | 6/10 | 0/10 | 0.011 | 1 |
 | 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | bug | ninja random | 25/40 | 14/40 | 0.025 | 1 |
-| 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | bug | ninja system | 14/40 | 1/40 | 0.00029 | 0.13 |
+| 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | bug | ninja system | 14/40 | 1/40 | 0.00029 | 0.14 |
 | 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | fix | ninja app | **failed** in 40/40, 0 revealed | **failed** in 40/40, 0 revealed | - | - |
 | 1234324 | 3 x 2 | superlu3d | blk12x6-mpich | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
@@ -3800,9 +3963,9 @@ Rows by code commit: 7b4a552 (9680), ab9b27f (6427), ca5b216 (120), 4eda63f (90)
 | 1234325 | 3 x 2 | superlu3d | nos2-openmpi | fix | ninja system | 0/40 | 0/40 | 1 | 1 |
 | 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | must 1.11.2 | 40/40 | 5/40 | 2.3e-17 | 1.1e-14 |
 | 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja app | **failed** in 40/40, 0 revealed | **failed** in 40/40, 0 revealed | - | - |
-| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja nonoise | 9/10 | 0/10 | 0.00012 | 0.054 |
+| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja nonoise | 9/10 | 0/10 | 0.00012 | 0.057 |
 | 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja random | 39/40 | 33/40 | 0.057 | 1 |
-| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja system | 33/40 | 2/40 | 5.1e-13 | 2.4e-10 |
+| 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | bug | ninja system | 33/40 | 2/40 | 5.1e-13 | 2.5e-10 |
 | 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | fix | must 1.11.2 | 0/40 | 0/40 | 1 | 1 |
 | 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | fix | ninja app | **failed** in 40/40, 0 revealed | **failed** in 40/40, 0 revealed | - | - |
 | 1234326 | 2 x 5 | superlu3d | blk8x10-mpich | fix | ninja nonoise | 0/10 | 0/10 | 1 | 1 |
@@ -3848,24 +4011,28 @@ control), against the campaign's replays of that configuration.
 | 1228901 | 3 x 1 | superlu3d | blk12x6-openmpi | 34/40 | 37/40 | 0.48 | 1 |
 | 1228901 | 3 x 1 | superlu3d | mhd3200b-openmpi | 40/40 | 40/40 | 1 | 1 |
 | 1228901 | 3 x 1 | superlu3d | nos2-openmpi | 1/1 | 1/1 | 1 | 1 |
-| 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | 17/40 | 35/40 | 0.000044 | 0.020 |
+| 1228902 | 2 x 3 | superlu3d | blk8x10-mpich | 17/40 | 35/40 | 0.000044 | 0.021 |
 | 1228903 | 2 x 3 | superlu3d | blk8x10-openmpi | 38/40 | 35/40 | 0.43 | 1 |
+| 1233413 | 3 x 1 | cabana | np3 | 27/27 | 27/27 | 1 | 1 |
+| 1233413 | 3 x 1 | cabana | np3-repeat2 | 21/24 | 21/21 | 0.24 | 1 |
+| 1233414 | 2 x 2 | cabana | np4 | 13/17 | 23/29 | 1 | 1 |
+| 1233414 | 2 x 2 | cabana | np4-repeat2 | 10/17 | 19/19 | 0.0023 | 1 |
 
-Compared: 491 cells and 26 replay rows of 8 subjects in 41 jobs, 43 of the cells not tested (mostly tool failures on one machine or both); differing after Holm's correction: 23.
+Compared: 515 cells and 30 replay rows of 8 subjects in 43 jobs, 43 of the cells not tested (mostly tool failures on one machine or both); differing after Holm's correction: 24.
 
 | tool | bug runs revealing it, cluster | tool failures | experiment machine | tool failures | cells higher on the cluster | lower |
 |---|---|---|---|---|---|---|
-| delays D50 | 498/1124 | 0 | 523/1400 | 6 | 0 | 0 |
+| delays D50 | 581/1284 | 0 | 603/1560 | 6 | 0 | 0 |
 | must 1.11.2 | 280/1120 | 160 | 248/1120 | 80 | 1 | 0 |
 | ninja app | 103/1120 | 746 | 142/1120 | 700 | 0 | 1 |
 | ninja nonoise | 98/280 | 0 | 37/280 | 0 | 2 | 0 |
 | ninja random | 534/1120 | 0 | 372/1120 | 9 | 4 | 0 |
 | ninja random-1.2s | 12/80 | 0 | 19/80 | 0 | 0 | 0 |
 | ninja system | 351/1120 | 0 | 202/1120 | 3 | 4 | 0 |
-| plain - | 373/1124 | 0 | 118/1400 | 3 | 10 | 0 |
-| stretto traced | 954/1123 | 0 | 1220/1400 | 0 | 0 | 0 |
+| plain - | 416/1284 | 0 | 123/1560 | 3 | 11 | 0 |
+| stretto traced | 1101/1283 | 0 | 1380/1560 | 0 | 0 | 0 |
 
-## E12c: the exhaustive verifiers on MBI (ISP, CIVL, MPI-SV)
+## E12c: the exhaustive verifiers and the closest competitors on MBI (ISP, CIVL, MPI-SV; MOPPER, Hermes, SIMIAN, DAMPI)
 
 ISP, CIVL and MPI-SV on the campaign's 115 MBI programs, each run once through MBI's own driver and tool script
 (MBI c065725, `MBI.py -c run`, its default timeout of 300 s per program, compilation included) and classified by
@@ -3876,13 +4043,22 @@ false reports and F1 over all 115 programs as the campaign scores every tool (E1
 found for any reason counting as missed. *Conclusive*: MBI's scoring, over the programs with a TP, TN, FP or FN
 verdict, with Stretto (one traced run, and with L2 by re-execution) on the same programs from the campaign's first
 pass, whose MBI verdicts are the same in every pass. Aislinn and McSimGrid were not run (README).
-Rows by code commit: cbb7bcf (345).
+MOPPER, Hermes, SIMIAN and DAMPI ran after the campaign, on the same programs in the same way, with tool scripts of
+our own where MBI has none (experiments/competitors/README.md, 3 Dec 2026); Hermes ran twice, as MBI builds it
+(Debian 12) and on Ubuntu 16.04. MOPPER's *predicted* deadlocks are those of its SAT encoding of the first
+interleaving; its other reports are the interleaving's own.
+Rows by code commit: e498fccfe9919fb98c11339600b4ddb58e7905cc (575), cbb7bcf (345).
 
 | tool | version | found | false reports | F1, campaign | conclusive | unsupported | timeouts | errors | F1, conclusive | Stretto there | Stretto with L2 there |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | ISP | 0.3.1 | 62 | 5 | 0.94 | 108 | 0 | 1 | 6 | 0.96 | 0.97 | 1.00 |
 | CIVL | 1.21_5476 | 5 | 0 | 0.14 | 13 | 102 | 0 | 0 | 0.77 | 0.93 | 1.00 |
 | MPI-SV | 1.0 | 34 | 12 | 0.61 | 111 | 4 | 0 | 0 | 0.62 | 0.97 | 1.00 |
+| MOPPER |  | 61 | 10 | 0.90 | 114 | 0 | 1 | 0 | 0.90 | 0.97 | 1.00 |
+| Hermes |  | 54 | 6 | 0.86 | 60 | 0 | 0 | 55 | 0.95 | 1.00 | 1.00 |
+| Hermes, Ubuntu 16.04 | Hermes | 57 | 9 | 0.87 | 113 | 0 | 0 | 2 | 0.88 | 0.97 | 1.00 |
+| SIMIAN |  | 59 | 9 | 0.89 | 99 | 14 | 0 | 2 | 0.90 | 0.97 | 1.00 |
+| DAMPI |  | 52 | 5 | 0.85 | 115 | 0 | 0 | 0 | 0.85 | 0.97 | 1.00 |
 
 Stretto over the same 115 programs: 61 found, 0 false reports, F1 0.97; with L2 1.00; MUST 1.11.2's first pass 0.85.
 
@@ -3895,13 +4071,13 @@ Of the 4 labelled errors Stretto's traced run misses, ISP finds 4 and Stretto wi
 
 The classes by MBI's label:
 
-| label | programs | ISP | CIVL | MPI-SV |
-|---|---|---|---|---|
-| BufferingHazard | 12 | TP 12 | unsupported 9, FN 3 | TP 6, FN 6 |
-| CallMatching | 4 | TP 4 | unsupported 4 | FN 4 |
-| MessageRace | 34 | TP 34 | unsupported 30, TP 4 | TP 22, FN 10, unsupported 2 |
-| TagMatching | 15 | TP 12, error 3 | unsupported 14, TP 1 | FN 9, TP 6 |
-| OK | 50 | TN 41, FP 5, error 3, timeout 1 | unsupported 45, TN 5 | TN 36, FP 12, unsupported 2 |
+| label | programs | ISP | CIVL | MPI-SV | MOPPER | Hermes | Hermes, Ubuntu 16.04 | SIMIAN | DAMPI |
+|---|---|---|---|---|---|---|---|---|---|
+| BufferingHazard | 12 | TP 12 | unsupported 9, FN 3 | TP 6, FN 6 | TP 12 | TP 12 | TP 12 | TP 12 | FN 8, TP 4 |
+| CallMatching | 4 | TP 4 | unsupported 4 | FN 4 | TP 4 | TP 4 | TP 4 | TP 4 | TP 4 |
+| MessageRace | 34 | TP 34 | unsupported 30, TP 4 | TP 22, FN 10, unsupported 2 | TP 30, FN 4 | TP 26, error 8 | TP 26, FN 7, error 1 | TP 28, FN 4, error 2 | TP 29, FN 5 |
+| TagMatching | 15 | TP 12, error 3 | unsupported 14, TP 1 | FN 9, TP 6 | TP 15 | TP 12, error 3 | TP 15 | TP 15 | TP 15 |
+| OK | 50 | TN 41, FP 5, error 3, timeout 1 | unsupported 45, TN 5 | TN 36, FP 12, unsupported 2 | TN 39, FP 10, timeout 1 | error 44, FP 6 | TN 40, FP 9, error 1 | TN 27, unsupported 14, FP 9 | TN 45, FP 5 |
 
 Conclusive verdicts that differ from Stretto's traced run (its first pass), with Stretto with L2 and MUST 1.11.2's
 first pass on the same programs (*reports*: an error):
@@ -3920,8 +4096,88 @@ first pass on the same programs (*reports*: an error):
 | MPI-SV | MessageRace | FN | OK | reports | reports | reports | 4: `MessageRace_Scan_Isend_Irecv_nok`, `MessageRace_Scan_Send_Irecv_nok`, `MessageRace_Scatter_Isend_Irecv_nok`, `MessageRace_Scatter_Send_Irecv_nok` |
 | MPI-SV | BufferingHazard | FN | OK | reports | reports | reports | 6: `P2PBuffering_Circular_Send_Irecv_nok`, `P2PBuffering_Circular_Send_Recv_nok`, `P2PBuffering_SameProcess_Send_Irecv_nok`, `P2PBuffering_SameProcess_Send_Recv_nok`, `P2PBuffering_Send_Irecv_Send_Irecv_nok`, `P2PBuffering_Send_Recv_Send_Recv_nok` |
 | MPI-SV | TagMatching | FN | OK | reports | reports | reports | 9: `ParamMatching_Tag_Bsend_Irecv_nok`, `ParamMatching_Tag_Bsend_Recv_init_nok`, `ParamMatching_Tag_Bsend_Recv_nok`, `ParamMatching_Tag_Isend_Recv_init_nok`, `ParamMatching_Tag_Send_Recv_init_nok`, `ParamMatching_Tag_Send_init_Irecv_nok`, `ParamMatching_Tag_Send_init_Recv_init_nok`, `ParamMatching_Tag_Send_init_Recv_nok`, `ParamMatching_Tag_Ssend_Recv_init_nok` |
+| MOPPER | OK | FP | deadlock (predicted) | - | - | - | 4: `MessageRace_Loop_Isend_Irecv_ok`, `MessageRace_Loop_Isend_Recv_ok`, `MessageRace_Loop_Send_Irecv_ok`, `MessageRace_Loop_Send_Recv_ok` |
+| MOPPER | OK | FP | deadlock | - | - | - | 3: `ParamMatching_Tag_Bsend_Irecv_ok`, `ParamMatching_Tag_Bsend_Recv_init_ok`, `ParamMatching_Tag_Bsend_Recv_ok` |
+| MOPPER | OK | FP | invalid argument | - | - | - | 3: `ParamMatching_Tag_Send_init_Irecv_ok`, `ParamMatching_Tag_Send_init_Recv_init_ok`, `ParamMatching_Tag_Send_init_Recv_ok` |
+| Hermes | OK | FP | deadlock | - | - | - | 6: `ParamMatching_Tag_Bsend_Irecv_ok`, `ParamMatching_Tag_Bsend_Recv_init_ok`, `ParamMatching_Tag_Bsend_Recv_ok`, `ParamMatching_Tag_Ssend_Irecv_ok`, `ParamMatching_Tag_Ssend_Recv_init_ok`, `ParamMatching_Tag_Ssend_Recv_ok` |
+| Hermes, Ubuntu 16.04 | MessageRace | FN | OK | reports | reports | - | 3: `MessageRace_Loop_Isend_Irecv_nok`, `MessageRace_Loop_Isend_Recv_nok`, `MessageRace_Loop_Send_Recv_nok` |
+| Hermes, Ubuntu 16.04 | OK | FP | deadlock | - | - | - | 6: `ParamMatching_Tag_Bsend_Irecv_ok`, `ParamMatching_Tag_Bsend_Recv_init_ok`, `ParamMatching_Tag_Bsend_Recv_ok`, `ParamMatching_Tag_Ssend_Irecv_ok`, `ParamMatching_Tag_Ssend_Recv_init_ok`, `ParamMatching_Tag_Ssend_Recv_ok` |
+| Hermes, Ubuntu 16.04 | OK | FP | invalid argument | - | - | - | 3: `ParamMatching_Tag_Send_init_Irecv_ok`, `ParamMatching_Tag_Send_init_Recv_init_ok`, `ParamMatching_Tag_Send_init_Recv_ok` |
+| SIMIAN | OK | FP | deadlock | - | - | - | 6: `ParamMatching_Tag_Bsend_Irecv_ok`, `ParamMatching_Tag_Bsend_Recv_init_ok`, `ParamMatching_Tag_Bsend_Recv_ok`, `ParamMatching_Tag_Ssend_Irecv_ok`, `ParamMatching_Tag_Ssend_Recv_init_ok`, `ParamMatching_Tag_Ssend_Recv_ok` |
+| SIMIAN | OK | FP | invalid argument | - | - | - | 3: `ParamMatching_Tag_Send_init_Irecv_ok`, `ParamMatching_Tag_Send_init_Recv_init_ok`, `ParamMatching_Tag_Send_init_Recv_ok` |
+| DAMPI | MessageRace | FN | OK | reports | reports | reports | 3: `MessageRace_Allgatherv_Send_Irecv_nok`, `MessageRace_Exscan_Isend_Irecv_nok`, `MessageRace_Reduce_Send_Irecv_nok` |
+| DAMPI | MessageRace | FN | OK | reports | reports | - | 2: `MessageRace_Gather_Isend_Irecv_nok`, `MessageRace_Gather_Send_Irecv_nok` |
+| DAMPI | MessageRace | TP | MBI_MSG_RACE | - | reports | - | 4: `MessageRace_Irecv_Isend_nok`, `MessageRace_Irecv_Send_nok`, `MessageRace_Recv_Isend_nok`, `MessageRace_Recv_Send_nok` |
+| DAMPI | BufferingHazard | FN | OK | reports | reports | reports | 8: `P2PBuffering_Circular_Isend_Irecv_nok`, `P2PBuffering_Circular_Isend_Recv_nok`, `P2PBuffering_Circular_Send_Irecv_nok`, `P2PBuffering_Circular_Send_Recv_nok`, `P2PBuffering_Isend_Irecv_Isend_Irecv_nok`, `P2PBuffering_Isend_Recv_Isend_Recv_nok`, `P2PBuffering_Send_Irecv_Send_Irecv_nok`, `P2PBuffering_Send_Recv_Send_Recv_nok` |
+| DAMPI | OK | FP | mpierr | - | - | - | 4: `ParamMatching_Tag_Bsend_Recv_init_ok`, `ParamMatching_Tag_Isend_Recv_init_ok`, `ParamMatching_Tag_Send_Recv_init_ok`, `ParamMatching_Tag_Ssend_Recv_init_ok` |
+| DAMPI | OK | FP | abort | - | - | - | 1: `ParamMatching_Tag_Send_init_Recv_init_ok` |
 
-Median seconds per program, timeouts left out (twelve batches at once, one physical core each; no timed leg): ISP 0.6, CIVL 7.5, MPI-SV 7.7.
+Median seconds per program, timeouts left out (twelve batches at once, one physical core each; no timed leg): ISP 0.6, CIVL 7.5, MPI-SV 7.7, MOPPER 0.2, Hermes 1.7, Hermes, Ubuntu 16.04 0.8, SIMIAN 1.4, DAMPI 0.1.
+
+## E12e: MBI's other point-to-point categories (after the campaign)
+
+MBI's programs with point-to-point calls and no one-sided ones that the campaign's selection leaves out
+(220 programs, 207 labelled erroneous; `experiments/mbi-p2p/select.py`), run as the
+campaign runs MBI (RULE.md Section 5: Open MPI 4.1.6, T = 30 s, R = 10 passes of one run per program),
+on a second machine (README there). Each cell: programs found per pass, the mean with the range; on
+correct programs, false reports. Every MBI program that names a wildcard or a probe is among the campaign's
+115. Code commits of the rows: 9b5cce2c65f8.
+
+| scope | MBI label | programs | Stretto | MUST 1.11.2 | delays D50 | what decides it |
+|---|---|---|---|---|---|---|
+| campaign | BufferingHazard | 12 | 12 | 12 | 0 | matching under bounded buffering (the threshold) |
+| campaign | CallMatching | 4 | 4 | 0 | 4 | matching: an order of calls whose matches block each other |
+| campaign | MessageRace | 34 | 30 | 24.7 (21-29) | 19 (15-23) | matching: which send a wildcard receive takes |
+| campaign | TagMatching | 15 | 15 | 15 | 15 | matching: a tag that no send carries |
+| campaign | correct (false reports) | 50 | 0 | 6 | 0 | correct programs (false reports) |
+| p2p | CallMatching | 72 | 56 | 72 | 44 | matching: an order of calls whose matches block each other |
+| p2p | CommunicatorMatching | 9 | 9 | 9 | 9 | matching: a communicator that no send uses |
+| p2p | DatatypeMatching | 15 | 0 | 15 | 0 | type signature: the match is right, its datatypes differ |
+| p2p | IHCallMatching | 4 | 0 | 0 | 0 | input: the calls depend on the program's argument |
+| p2p | InvalidBuffer | 1 | 0 | 1 | 0 | argument: a local check of one call |
+| p2p | InvalidCommunicator | 27 | 0 | 27 | 27 | argument: a local check of one call |
+| p2p | InvalidDatatype | 30 | 0 | 30 | 30 | argument: a local check of one call |
+| p2p | InvalidSrcDest | 18 | 9 | 17.2 (16-18) | 18 | argument: a local check of one call |
+| p2p | InvalidTag | 15 | 0 | 15 | 15 | argument: a local check of one call |
+| p2p | LocalConcurrency | 8 | 0 | 0 | 0 | local buffer access before completion (the buffer guard's cell) |
+| p2p | MissingStart | 2 | 2 | 2 | 2 | request lifecycle |
+| p2p | MissingWait | 4 | 0 | 0 | 0 | request lifecycle |
+| p2p | RequestLeak | 2 | 0 | 2 | 0 | request lifecycle |
+| p2p | correct (false reports) | 13 | 4 | 4 | 0 | correct programs (false reports) |
+
+Stretto: 76 to 76 of 207 labelled errors per pass over 10 passes, 65 to 65 of the 81 decided by the matching, 4 to 4 false reports of 13.
+MUST 1.11.2: 189 to 191 of 207 labelled errors per pass over 10 passes, 81 to 81 of the 81 decided by the matching, 4 to 4 false reports of 13.
+delays D50: 145 to 145 of 207 labelled errors per pass over 10 passes, 53 to 53 of the 81 decided by the matching, 0 to 0 false reports of 13.
+
+## E12d: the fast check's verdicts rechecked by the generic check
+
+| subject | version | traces finished | unfinished | accepted | confirmed | disagreeing |
+|---|---|---|---|---|---|---|
+| cabana | bug | 160 | 0 | 0 | 0 | 0 |
+| dealii | bug | 40 | 0 | 23279 | 23279 | 0 |
+| dealii | fix | 40 | 0 | 20403 | 20403 | 0 |
+| dealii8929 | bug | 80 | 0 | 38161 | 38161 | 0 |
+| dealii8929 | fix | 80 | 0 | 29949 | 29949 | 0 |
+| hypre | bug | 80 | 0 | 10889 | 10889 | 0 |
+| hypre | fix | 80 | 0 | 10331 | 10331 | 0 |
+| hypre3 | bug | 80 | 0 | 7017 | 7017 | 0 |
+| hypre3 | fix | 80 | 0 | 6689 | 6689 | 0 |
+| lammps | bug | 160 | 0 | 7200 | 7200 | 0 |
+| lammps | fix | 160 | 0 | 14400 | 14400 | 0 |
+| mfem332 | bug | 80 | 0 | 7681 | 7681 | 0 |
+| mfem332 | fix | 80 | 0 | 11132 | 11132 | 0 |
+| npbmg | bug | 80 | 0 | 0 | 0 | 0 |
+| npbmg | fix | 80 | 0 | 0 | 0 | 0 |
+| petsc | bug | 80 | 0 | 7668 | 7668 | 0 |
+| petsc | fix | 80 | 0 | 7358 | 7358 | 0 |
+| qeelph | bug | 40 | 0 | 138 | 138 | 0 |
+| qeelph | fix | 40 | 0 | 0 | 0 | 0 |
+| stempy | bug | 80 | 0 | 1920 | 1920 | 0 |
+| stempy | fix | 80 | 0 | 0 | 0 | 0 |
+| superlu3d | bug | 320 | 8 | 102693 | 102693 | 0 |
+| superlu3d | fix | 320 | 0 | 100270 | 100270 | 0 |
+
+Fast rejections judged by the generic check: 1159 on 1132 bug traces, of which it accepts 0. On the traces of SuperLU_DIST's `mhd3200b`, too large to finish in 2 h, the steals counted as the bug alone (`--bug-only`): 81 of 81 confirmed on 80 traces.
 
 ## E13: reading the code with a language model (condition 3)
 
@@ -3956,7 +4212,18 @@ Uintah's nightly tests (12 concurrent collective pairs per trace before, 0 after
 | DOLFINx | 120 | 120 | 104 |
 | AMReX | 954 | 954 | 936 |
 | Zoltan | 293 | 293 | 292 |
-| all | 4078 | 4075 | 3788 |
+| MUMPS | 54 | 54 | 54 |
+| KaHIP/ParHIP | 86 | 86 | 86 |
+| hypre | 862 | 862 | 861 |
+| SuperLU_DIST | 147 | 147 | 145 |
+| LAMMPS | 303 | 303 | 280 |
+| SPARTA, SPPARKS, LIGGGHTS | 89 | 89 | 70 |
+| PETSc | 639 | 639 | 283 |
+| Tpetra, Zoltan2 | 292 | 292 | 243 |
+| ParMETIS | 14 | 14 | 14 |
+| gslib | 60 | 60 | 27 |
+| p4est | 210 | 210 | 207 |
+| all | 6834 | 6831 | 6058 |
 
 *with a trace*: the runs but the calls killed before their trace was complete (Athena++'s three over 1.5 GB);
 *analysed*: complete or degraded analyses.
@@ -3964,6 +4231,33 @@ Uintah's nightly tests (12 concurrent collective pairs per trace before, 0 after
 Global Arrays' forced replays of the steals: 74 of 74 finished with every pin matched beside a finished control, none misapplied or diverged. Lines added by the fixes of the hangs the observed findings located: `ga/nbtest-progress.patch` 15, `smilei/envelope-gil.patch` 3, `starpu/large-set-dump.patch` 2.
 
 Zoltan's sends that need buffering, untraced: at a forced eager limit of 0 payload bytes 30 of 35 runs hang, at the default limit 35 of 35 pass; with the fix (`zoltan/fix-buffering.patch`, 19 lines added) 70 of 70 pass at both limits.
+
+## E16: the blind user (configurations from public material, the triage rule T, replays)
+
+Configurations drawn by a rule fixed before any run (experiments/blind/README.md); one traced run per
+configuration (two for NPB MG's 15); T and one replay with its control per reported site. *reached*:
+configurations whose run executes the bug's call site; *named*: the campaign's classifier finds the bug's
+alternative (diagnostic); *false leads*: reported sites other than the bug's, and how many a replay
+"confirms" (output differs from the control's).
+
+| bug | configurations | traced runs | reached | named | T: sites | T: bug's site | false leads (changed, holds) | replays | found blind: rule (recheck) | hours |
+|---|---|---|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0 ParaSails levels | 40 | 40 | 3 | 0 | 91 | 1 | 90 (3, 0) | 91 | no (no) | 0.1 |
+| SuperLU_DIST 9.3.1 3D solve | 40 | 40 | 5 | 0 | 93 | 4 | 89 (8, 0) | 93 | yes (no) | 2.9 |
+| QE elph_prt spins | 40 | 40 | 0 | 0 | 0 | 0 | 0 (0, 0) | 0 | no (no) | 0.3 |
+| NPB MG 2.4.1 | 15 | 30 | 15 | 0 | 0 | 0 | 0 (0, 0) | 0 | no (no) | 0.2 |
+| HYPRE 2.10.1 ParaSails | 40 | 40 | 3 | 0 | 89 | 2 | 87 (8, 0) | 89 | yes (no) | 0.5 |
+| Cabana (PR 835) | 40 | 40 | 3 | 0 | 42 | 0 | 42 (0, 0) | 0 | no (no) | 1.5 |
+
+Supplementary probes (configurations chosen with knowledge of the bugs, some outside the spaces;
+experiments/blind/README.md; not blind):
+
+| bug | configurations | traced runs | reached | named | T: bug's site | found: rule (recheck) |
+|---|---|---|---|---|---|---|
+| Cabana (PR 835) | 1 | 1 | 1 | 0 | 1 | yes (no) |
+| HYPRE 2.10.1 ParaSails | 2 | 6 | 2 | 0 | 2 | no (no) |
+| HYPRE 3.2.0 ParaSails levels | 3 | 9 | 3 | 2 | 3 | yes (yes) |
+| QE elph_prt spins | 4 | 12 | 0 | 0 | 0 | no (no) |
 
 ## Statistics
 

@@ -1,0 +1,292 @@
+=== driver-zoltanGraphAdapter (4 ranks)
+== rank.0
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#8  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#9  Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+#10 Zoltan_PHG_Build_Hypergraph at /h/src/Trilinos/packages/zoltan/src/phg/phg_build.c:90
+== rank.1
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#8  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#9  Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+#10 Zoltan_PHG_Build_Hypergraph at /h/src/Trilinos/packages/zoltan/src/phg/phg_build.c:90
+== rank.2
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#8  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#9  Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+#10 Zoltan_PHG_Build_Hypergraph at /h/src/Trilinos/packages/zoltan/src/phg/phg_build.c:90
+== rank.3
+#0  ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#4  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#7  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#8  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#9  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#10 Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+=== driver-zoltanGraphAdapterEwgt (4 ranks)
+== rank.0
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#8  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#9  Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+#10 Zoltan_PHG_Build_Hypergraph at /h/src/Trilinos/packages/zoltan/src/phg/phg_build.c:90
+== rank.1
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#8  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#9  Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+#10 Zoltan_PHG_Build_Hypergraph at /h/src/Trilinos/packages/zoltan/src/phg/phg_build.c:90
+== rank.2
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#8  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#9  Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+#10 Zoltan_PHG_Build_Hypergraph at /h/src/Trilinos/packages/zoltan/src/phg/phg_build.c:90
+== rank.3
+#0  ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#4  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#7  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#8  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#9  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#10 Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+=== driver-zoltanGraphAdapterVwgt (4 ranks)
+== rank.0
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#8  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#9  Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+#10 Zoltan_PHG_Build_Hypergraph at /h/src/Trilinos/packages/zoltan/src/phg/phg_build.c:90
+== rank.1
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#8  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#9  Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+#10 Zoltan_PHG_Build_Hypergraph at /h/src/Trilinos/packages/zoltan/src/phg/phg_build.c:90
+== rank.2
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#8  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#9  Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+#10 Zoltan_PHG_Build_Hypergraph at /h/src/Trilinos/packages/zoltan/src/phg/phg_build.c:90
+== rank.3
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#8  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#9  Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+#10 Zoltan_PHG_Build_Hypergraph at /h/src/Trilinos/packages/zoltan/src/phg/phg_build.c:90
+=== driver-chacoGraphMetricsTest (4 ranks)
+== rank.0
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#8  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+== rank.1
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#8  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+#9  Zoltan2::Zoltan2_Directory_Comm::resize at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1499
+#10 Zoltan2::Zoltan2_Directory<int, int, std::vector<Zoltan2::globalWeightedByPart<Zoltan2::XpetraCrsGraphAdapter<Xpetra::CrsGraph<int, long long, Tpetra::KokkosCompat::KokkosDevic
+== rank.2
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#8  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+== rank.3
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#8  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+#9  Zoltan2::Zoltan2_Directory_Comm::resize at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1499
+#10 Zoltan2::Zoltan2_Directory<int, int, std::vector<Zoltan2::globalWeightedByPart<Zoltan2::XpetraCrsGraphAdapter<Xpetra::CrsGraph<int, long long, Tpetra::KokkosCompat::KokkosDevic
+=== TaskMappingTest (4 ranks)
+== rank.0
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#8  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+#9  Zoltan2::Zoltan2_Directory_Comm::resize at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1499
+#10 Zoltan2::Zoltan2_Directory<int, int, std::vector<Zoltan2::globalWeightedByPart<Zoltan2::XpetraCrsGraphAdapter<Tpetra::CrsGraph<int, long long, Tpetra::KokkosCompat::KokkosDevic
+== rank.1
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#8  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+#9  Zoltan2::Zoltan2_Directory_Comm::resize at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1499
+#10 Zoltan2::Zoltan2_Directory<int, int, std::vector<Zoltan2::globalWeightedByPart<Zoltan2::XpetraCrsGraphAdapter<Tpetra::CrsGraph<int, long long, Tpetra::KokkosCompat::KokkosDevic
+== rank.2
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#8  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+#9  Zoltan2::Zoltan2_Directory_Comm::resize at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1499
+#10 Zoltan2::Zoltan2_Directory<int, int, std::vector<Zoltan2::globalWeightedByPart<Zoltan2::XpetraCrsGraphAdapter<Tpetra::CrsGraph<int, long long, Tpetra::KokkosCompat::KokkosDevic
+== rank.3
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#8  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+#9  Zoltan2::Zoltan2_Directory_Comm::resize at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1499
+#10 Zoltan2::Zoltan2_Directory<int, int, std::vector<Zoltan2::globalWeightedByPart<Zoltan2::XpetraCrsGraphAdapter<Tpetra::CrsGraph<int, long long, Tpetra::KokkosCompat::KokkosDevic
+=== TaskMappingProblemTest (4 ranks)
+== rank.0
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#8  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+#9  Zoltan2::Zoltan2_Directory_Comm::resize at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1499
+#10 Zoltan2::Zoltan2_Directory<int, int, std::vector<Zoltan2::getCoarsenedPartGraph<Zoltan2::XpetraCrsGraphAdapter<Tpetra::CrsGraph<int, long long, Tpetra::KokkosCompat::KokkosDevi
+== rank.1
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#8  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+#9  Zoltan2::Zoltan2_Directory_Comm::resize at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1499
+#10 Zoltan2::Zoltan2_Directory<int, int, std::vector<Zoltan2::getCoarsenedPartGraph<Zoltan2::XpetraCrsGraphAdapter<Tpetra::CrsGraph<int, long long, Tpetra::KokkosCompat::KokkosDevi
+== rank.2
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#8  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+#9  Zoltan2::Zoltan2_Directory_Comm::resize at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1499
+#10 Zoltan2::Zoltan2_Directory<int, int, std::vector<Zoltan2::getCoarsenedPartGraph<Zoltan2::XpetraCrsGraphAdapter<Tpetra::CrsGraph<int, long long, Tpetra::KokkosCompat::KokkosDevi
+== rank.3
+#0  ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#4  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#7  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#8  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#9  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+#10 Zoltan2::Zoltan2_Directory_Comm::resize at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1499
+=== Metric (4 ranks)
+== rank.0
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#8  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+#9  Zoltan2::Zoltan2_Directory_Comm::resize at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1499
+#10 Zoltan2::Zoltan2_Directory<int, int, std::vector<Zoltan2::globalWeightedByPart<Zoltan2::XpetraCrsGraphAdapter<Tpetra::CrsGraph<int, long long, Tpetra::KokkosCompat::KokkosDevic
+== rank.1
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#8  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+#9  Zoltan2::Zoltan2_Directory_Comm::resize at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1499
+#10 Zoltan2::Zoltan2_Directory<int, int, std::vector<Zoltan2::globalWeightedByPart<Zoltan2::XpetraCrsGraphAdapter<Tpetra::CrsGraph<int, long long, Tpetra::KokkosCompat::KokkosDevic
+== rank.2
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#8  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+#9  Zoltan2::Zoltan2_Directory_Comm::resize at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1499
+#10 Zoltan2::Zoltan2_Directory<int, int, std::vector<Zoltan2::globalWeightedByPart<Zoltan2::XpetraCrsGraphAdapter<Tpetra::CrsGraph<int, long long, Tpetra::KokkosCompat::KokkosDevic
+== rank.3
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  sendImpl<int> at /h/src/Trilinos/packages/teuchos/comm/src/Teuchos_CommHelpers.cpp:769
+#8  Zoltan2::Zoltan2_Directory_Comm::exchange_sizes at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1602
+#9  Zoltan2::Zoltan2_Directory_Comm::resize at /h/src/Trilinos/packages/zoltan2/core/src/directory/Zoltan2_Directory_Comm.cpp:1499
+#10 Zoltan2::Zoltan2_Directory<int, int, std::vector<Zoltan2::globalWeightedByPart<Zoltan2::XpetraCrsGraphAdapter<Tpetra::CrsGraph<int, long long, Tpetra::KokkosCompat::KokkosDevic
+=== PartitioningTree-simple (4 ranks)
+== rank.0
+#0  ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#4  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#7  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#8  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#9  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#10 Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+== rank.1
+#0  ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#4  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#7  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#8  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#9  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#10 Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+== rank.2
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#8  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#9  Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+#10 Zoltan_PHG_Build_Hypergraph at /h/src/Trilinos/packages/zoltan/src/phg/phg_build.c:90
+== rank.3
+#1  ?? () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#2  event_base_loop () from /lib/x86_64-linux-gnu/libevent_core-2.1.so.7
+#3  ?? () from /lib/x86_64-linux-gnu/libopen-pal.so.40
+#6  PMPI_Send () from /lib/x86_64-linux-gnu/libmpi.so.40
+#7  Zoltan_Comm_Exchange_Sizes at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_exchange_sizes.c:47
+#8  Zoltan_Comm_Resize at /h/src/Trilinos/packages/zoltan/src/Utilities/Communication/comm_resize.c:241
+#9  Zoltan_Get_Hypergraph_From_Queries at /h/src/Trilinos/packages/zoltan/src/phg/phg_build_calls.c:441
+#10 Zoltan_PHG_Build_Hypergraph at /h/src/Trilinos/packages/zoltan/src/phg/phg_build.c:90

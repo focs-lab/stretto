@@ -1,0 +1,42 @@
+--- a/src/irregular.cpp
++++ b/src/irregular.cpp
+@@ -374,8 +374,9 @@
+   // sendmax = largest # of doubles I send in a single message
+ 
+   int sendmax = 0;
++  MPI_Request *creq = new MPI_Request[nsend];   // nonblocking: a destination may send to me too
+   for (i = 0; i < nsend; i++) {
+-    MPI_Send(&length_send[i],1,MPI_INT,proc_send[i],0,world);
++    MPI_Isend(&length_send[i],1,MPI_INT,proc_send[i],0,world,&creq[i]);
+     sendmax = MAX(sendmax,length_send[i]);
+   }
+ 
+@@ -390,6 +391,8 @@
+     proc_recv[i] = status->MPI_SOURCE;
+     nrecvsize += length_recv[i];
+   }
++  MPI_Waitall(nsend,creq,MPI_STATUSES_IGNORE);
++  delete [] creq;
+ 
+   // barrier to insure all MPI_ANY_SOURCE messages are received
+   // else another proc could proceed to exchange_atom() and send to me
+@@ -595,8 +598,9 @@
+   // sendmax = largest # of datums I send in a single message
+ 
+   int sendmax = 0;
++  MPI_Request *creq = new MPI_Request[nsend];   // nonblocking: a destination may send to me too
+   for (i = 0; i < nsend; i++) {
+-    MPI_Send(&num_send[i],1,MPI_INT,proc_send[i],0,world);
++    MPI_Isend(&num_send[i],1,MPI_INT,proc_send[i],0,world,&creq[i]);
+     sendmax = MAX(sendmax,num_send[i]);
+   }
+ 
+@@ -611,6 +615,8 @@
+     proc_recv[i] = status->MPI_SOURCE;
+     nrecvsize += num_recv[i];
+   }
++  MPI_Waitall(nsend,creq,MPI_STATUSES_IGNORE);
++  delete [] creq;
+   nrecvsize += num_self;
+ 
+   // barrier to insure all MPI_ANY_SOURCE messages are received

@@ -1,0 +1,61 @@
+run,np,rc,trace_mb,report_rc,status,summary,findings,alternatives,buffering,commit
+comm_test-np2-1,2,0,1,0,complete,"trace: 2 ranks, 3 sends, 3 receives, 0 wildcard receives, 0 probes, 6 collective records, 4 communicators",,0,,6dc71fc-dirty
+comm_test-np3-1,3,0,1,0,complete,"trace: 3 ranks, 6 sends, 6 receives, 0 wildcard receives, 0 probes, 9 collective records, 5 communicators",,0,,6dc71fc-dirty
+comm_test-np4-1,4,0,1,0,complete,"trace: 4 ranks, 9 sends, 9 receives, 0 wildcard receives, 0 probes, 12 collective records, 6 communicators",,0,,6dc71fc-dirty
+crystal_test-np2-1,2,0,1,0,complete,"trace: 2 ranks, 4 sends, 4 receives, 0 wildcard receives, 0 probes, 8 collective records, 5 communicators",,0,,6dc71fc-dirty
+crystal_test-np3-1,3,0,1,0,complete,"trace: 3 ranks, 10 sends, 10 receives, 0 wildcard receives, 0 probes, 12 collective records, 6 communicators",,0,,6dc71fc-dirty
+crystal_test-np4-1,4,0,1,0,complete,"trace: 4 ranks, 16 sends, 16 receives, 0 wildcard receives, 0 probes, 16 collective records, 7 communicators",,0,,6dc71fc-dirty
+findpts_el_2_test-np2-1,2,0,1,single,,,,0,,6dc71fc-dirty
+findpts_el_2_test-np3-1,3,0,1,single,,,,0,,6dc71fc-dirty
+findpts_el_2_test-np4-1,4,0,1,single,,,,0,,6dc71fc-dirty
+findpts_el_2_test2-np2-1,2,0,1,single,,,,0,,6dc71fc-dirty
+findpts_el_2_test2-np3-1,3,0,1,single,,,,0,,6dc71fc-dirty
+findpts_el_2_test2-np4-1,4,0,1,single,,,,0,,6dc71fc-dirty
+findpts_el_3_test-np2-1,2,0,1,single,,,,0,,6dc71fc-dirty
+findpts_el_3_test-np3-1,3,0,1,single,,,,0,,6dc71fc-dirty
+findpts_el_3_test-np4-1,4,0,1,single,,,,0,,6dc71fc-dirty
+findpts_el_3_test2-np2-1,2,0,1,single,,,,0,,6dc71fc-dirty
+findpts_el_3_test2-np3-1,3,0,1,single,,,,0,,6dc71fc-dirty
+findpts_el_3_test2-np4-1,4,0,1,single,,,,0,,6dc71fc-dirty
+findpts_local_test-np2-1,2,0,1,single,,,,0,,6dc71fc-dirty
+findpts_local_test-np3-1,3,0,1,single,,,,0,,6dc71fc-dirty
+findpts_local_test-np4-1,4,0,2,single,,,,0,,6dc71fc-dirty
+findpts_test-np2-1,2,0,1,0,complete,"trace: 2 ranks, 36 sends, 36 receives, 0 wildcard receives, 0 probes, 26 collective records, 6 communicators",,0,,6dc71fc-dirty
+findpts_test-np3-1,3,0,1,0,complete,"trace: 3 ranks, 90 sends, 90 receives, 0 wildcard receives, 0 probes, 39 collective records, 7 communicators",,0,,6dc71fc-dirty
+findpts_test-np4-1,4,0,1,0,complete,"trace: 4 ranks, 144 sends, 144 receives, 0 wildcard receives, 0 probes, 52 collective records, 8 communicators",,0,,6dc71fc-dirty
+findpts_test_ms-np2-1,2,0,1,0,complete,"trace: 2 ranks, 56 sends, 56 receives, 0 wildcard receives, 0 probes, 40 collective records, 12 communicators",,0,,6dc71fc-dirty
+findpts_test_ms-np3-1,3,0,1,0,complete,"trace: 3 ranks, 144 sends, 144 receives, 0 wildcard receives, 0 probes, 60 collective records, 13 communicators",,0,,6dc71fc-dirty
+findpts_test_ms-np4-1,4,0,1,0,complete,"trace: 4 ranks, 232 sends, 232 receives, 0 wildcard receives, 0 probes, 80 collective records, 14 communicators",,0,,6dc71fc-dirty
+gs_test-np2-1,2,0,1,0,complete,"trace: 2 ranks, 56 sends, 56 receives, 0 wildcard receives, 0 probes, 60 collective records, 12 communicators",,0,,6dc71fc-dirty
+gs_test-np3-1,3,0,1,0,complete,"trace: 3 ranks, 140 sends, 140 receives, 0 wildcard receives, 0 probes, 90 collective records, 13 communicators",,0,,6dc71fc-dirty
+gs_test-np4-1,4,0,1,0,complete,"trace: 4 ranks, 232 sends, 232 receives, 0 wildcard receives, 0 probes, 120 collective records, 14 communicators",,0,,6dc71fc-dirty
+gs_test_gop_blocking-np2-1,2,0,1,0,complete,"trace: 2 ranks, 67 sends, 67 receives, 0 wildcard receives, 0 probes, 66 collective records, 6 communicators",,0,,6dc71fc-dirty
+gs_test_gop_blocking-np3-1,3,0,1,0,complete,"trace: 3 ranks, 178 sends, 178 receives, 0 wildcard receives, 0 probes, 99 collective records, 7 communicators",,0,,6dc71fc-dirty
+gs_test_gop_blocking-np4-1,4,0,1,0,complete,"trace: 4 ranks, 313 sends, 313 receives, 0 wildcard receives, 0 probes, 132 collective records, 8 communicators",,0,,6dc71fc-dirty
+gs_test_gop_nonblocking-np2-1,2,0,1,0,complete,"trace: 2 ranks, 19 sends, 19 receives, 0 wildcard receives, 0 probes, 12 collective records, 6 communicators",,0,,6dc71fc-dirty
+gs_test_gop_nonblocking-np3-1,3,0,1,0,complete,"trace: 3 ranks, 50 sends, 50 receives, 0 wildcard receives, 0 probes, 18 collective records, 7 communicators",,0,,6dc71fc-dirty
+gs_test_gop_nonblocking-np4-1,4,0,1,0,complete,"trace: 4 ranks, 89 sends, 89 receives, 0 wildcard receives, 0 probes, 24 collective records, 8 communicators",,0,,6dc71fc-dirty
+gs_unique_test-np2-1,2,0,1,0,complete,"trace: 2 ranks, 89 sends, 89 receives, 0 wildcard receives, 0 probes, 88 collective records, 9 communicators",,0,,6dc71fc-dirty
+gs_unique_test-np3-1,3,0,1,0,complete,"trace: 3 ranks, 230 sends, 230 receives, 0 wildcard receives, 0 probes, 132 collective records, 10 communicators",,0,,6dc71fc-dirty
+gs_unique_test-np4-1,4,0,1,0,complete,"trace: 4 ranks, 395 sends, 395 receives, 0 wildcard receives, 0 probes, 176 collective records, 11 communicators",,0,,6dc71fc-dirty
+lob_bnd_test-np2-1,2,0,1,single,,,,0,,6dc71fc-dirty
+lob_bnd_test-np3-1,3,0,1,single,,,,0,,6dc71fc-dirty
+lob_bnd_test-np4-1,4,0,1,single,,,,0,,6dc71fc-dirty
+obbox_test-np2-1,2,0,1,single,,,,0,,6dc71fc-dirty
+obbox_test-np3-1,3,0,1,single,,,,0,,6dc71fc-dirty
+obbox_test-np4-1,4,0,1,single,,,,0,,6dc71fc-dirty
+poly_test-np2-1,2,0,1,single,,,,0,,6dc71fc-dirty
+poly_test-np3-1,3,0,1,single,,,,0,,6dc71fc-dirty
+poly_test-np4-1,4,0,1,single,,,,0,,6dc71fc-dirty
+sarray_sort_test-np2-1,2,0,1,single,,,,0,,6dc71fc-dirty
+sarray_sort_test-np3-1,3,0,1,single,,,,0,,6dc71fc-dirty
+sarray_sort_test-np4-1,4,0,1,single,,,,0,,6dc71fc-dirty
+sarray_transfer_test-np2-1,2,0,1,0,complete,"trace: 2 ranks, 8 sends, 8 receives, 0 wildcard receives, 0 probes, 10 collective records, 5 communicators",,0,,6dc71fc-dirty
+sarray_transfer_test-np3-1,3,0,1,0,complete,"trace: 3 ranks, 20 sends, 20 receives, 0 wildcard receives, 0 probes, 15 collective records, 6 communicators",,0,,6dc71fc-dirty
+sarray_transfer_test-np4-1,4,0,1,0,complete,"trace: 4 ranks, 32 sends, 32 receives, 0 wildcard receives, 0 probes, 20 collective records, 7 communicators",,0,,6dc71fc-dirty
+sort_test-np2-1,2,0,1,single,,,,0,,6dc71fc-dirty
+sort_test-np3-1,3,0,1,single,,,,0,,6dc71fc-dirty
+sort_test-np4-1,4,0,1,single,,,,0,,6dc71fc-dirty
+sort_test2-np2-1,2,0,1,single,,,,0,,6dc71fc-dirty
+sort_test2-np3-1,3,0,1,single,,,,0,,6dc71fc-dirty
+sort_test2-np4-1,4,0,1,single,,,,0,,6dc71fc-dirty

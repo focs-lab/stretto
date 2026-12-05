@@ -8,7 +8,7 @@ image; outcome (the script's parse: OK, deadlock, MBI_MSG_RACE, UNIMPLEMENTED, t
 failure, other, ...), category (MBI's: TRUE_POS, TRUE_NEG, FALSE_POS, FALSE_NEG, timeout,
 unimplemented, failure, other), class (TP, TN, FP, FN, timeout, unsupported, error; README.md),
 seconds (MBI's elapsed time, compilation included), timeout, cpus, host, mbi (MBI's commit),
-commit (the code commit that ran, from run.env). VERIFIERS_HOST names the host in the table
+commit (the code commit that ran, from run.env). VERIFIERS_TOOLS names the tools (default "isp civl mpisv"). VERIFIERS_HOST names the host in the table
 instead of run.env's, the name the machine reports, which is not the one it goes by.
 MBI_DIR is MBI's checkout (default study/apps/MBI), whose scripts classify.
 
@@ -16,6 +16,7 @@ usage: collect.py [WORK [OUT]]   (default: experiments/results/mbi/verifiers, an
 import csv
 import glob
 import importlib
+import importlib.util
 import os
 import re
 import sys
@@ -23,7 +24,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 MBI_DIR = os.environ.get("MBI_DIR", os.path.join(ROOT, "study", "apps", "MBI"))
-TOOLS = ("isp", "civl", "mpisv")
+TOOLS = tuple(os.environ.get("VERIFIERS_TOOLS", "isp civl mpisv").split())   # mopper: experiments/competitors
 CLASS = {"TRUE_POS": "TP", "TRUE_NEG": "TN", "FALSE_POS": "FP", "FALSE_NEG": "FN", "timeout": "timeout",
          "unimplemented": "unsupported", "failure": "error", "other": "error"}
 KEYS = ["name", "expect", "detail", "np", "calls", "tool", "version", "image", "outcome", "category", "class", "seconds",
@@ -54,7 +55,14 @@ def main(work, out):
             print(f"collect.py: no run of {tool} in {tdir}", file=sys.stderr)
             continue
         env, cpus = run_env(os.path.join(tdir, "run.env"))
-        script = importlib.import_module(f"tools.{tool}").Tool()
+        if os.path.exists(os.path.join(HERE, "tools", tool + ".py")):
+            # a tool MBI does not wrap: its script is ours (run.sh copies it into MBI's scripts)
+            spec = importlib.util.spec_from_file_location(f"tools.{tool}", os.path.join(HERE, "tools", tool + ".py"))
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            script = mod.Tool()
+        else:
+            script = importlib.import_module(f"tools.{tool}").Tool()
         for bdir in sorted(glob.glob(os.path.join(tdir, "b*"))):
             batch = os.path.basename(bdir)
             here = os.getcwd()

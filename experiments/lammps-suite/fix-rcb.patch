@@ -1,0 +1,88 @@
+--- a/src/rcb.cpp
++++ b/src/rcb.cpp
+@@ -120,6 +120,7 @@
+   double tolerance;
+   MPI_Comm comm,comm_half;
+   MPI_Request request,request2;
++  MPI_Request sendreq[2];
+   Median med,medme;
+ 
+   // create list of my Dots
+@@ -516,7 +517,9 @@
+ 
+     // alert partner how many dots I'll send, read how many I'll recv
+ 
+-    MPI_Send(&outgoing,1,MPI_INT,procpartner,0,world);
++    // nonblocking send: the partner sends its count to me at the same time
++
++    MPI_Isend(&outgoing,1,MPI_INT,procpartner,0,world,&sendreq[0]);
+     incoming = 0;
+     if (readnumber) {
+       MPI_Recv(&incoming,1,MPI_INT,procpartner,0,world,MPI_STATUS_IGNORE);
+@@ -525,6 +528,7 @@
+         incoming += incoming2;
+       }
+     }
++    MPI_Wait(&sendreq[0],MPI_STATUS_IGNORE);
+ 
+     // check if need to alloc more space
+ 
+@@ -573,11 +577,13 @@
+ 
+     // handshake before sending dots to ensure recvs have been posted
+ 
++    int nsendreq = 0;
+     if (readnumber > 0) {
+-      MPI_Send(nullptr,0,MPI_INT,procpartner,0,world);
+-      if (readnumber == 2) MPI_Send(nullptr,0,MPI_INT,procpartner2,0,world);
++      MPI_Isend(nullptr,0,MPI_INT,procpartner,0,world,&sendreq[nsendreq++]);
++      if (readnumber == 2) MPI_Isend(nullptr,0,MPI_INT,procpartner2,0,world,&sendreq[nsendreq++]);
+     }
+     MPI_Recv(nullptr,0,MPI_INT,procpartner,0,world,MPI_STATUS_IGNORE);
++    MPI_Waitall(nsendreq,sendreq,MPI_STATUSES_IGNORE);
+ 
+     // send dots to partner
+ 
+@@ -657,6 +663,7 @@
+   double tolerance;
+   MPI_Comm comm,comm_half;
+   MPI_Request request,request2;
++  MPI_Request sendreq[2];
+   Median med,medme;
+ 
+   // create list of my Dots
+@@ -1008,7 +1015,9 @@
+ 
+     // alert partner how many dots I'll send, read how many I'll recv
+ 
+-    MPI_Send(&outgoing,1,MPI_INT,procpartner,0,world);
++    // nonblocking send: the partner sends its count to me at the same time
++
++    MPI_Isend(&outgoing,1,MPI_INT,procpartner,0,world,&sendreq[0]);
+     incoming = 0;
+     if (readnumber) {
+       MPI_Recv(&incoming,1,MPI_INT,procpartner,0,world,MPI_STATUS_IGNORE);
+@@ -1017,6 +1026,7 @@
+         incoming += incoming2;
+       }
+     }
++    MPI_Wait(&sendreq[0],MPI_STATUS_IGNORE);
+ 
+     // check if need to alloc more space
+ 
+@@ -1065,11 +1075,13 @@
+ 
+     // handshake before sending dots to ensure recvs have been posted
+ 
++    int nsendreq = 0;
+     if (readnumber > 0) {
+-      MPI_Send(nullptr,0,MPI_INT,procpartner,0,world);
+-      if (readnumber == 2) MPI_Send(nullptr,0,MPI_INT,procpartner2,0,world);
++      MPI_Isend(nullptr,0,MPI_INT,procpartner,0,world,&sendreq[nsendreq++]);
++      if (readnumber == 2) MPI_Isend(nullptr,0,MPI_INT,procpartner2,0,world,&sendreq[nsendreq++]);
+     }
+     MPI_Recv(nullptr,0,MPI_INT,procpartner,0,world,MPI_STATUS_IGNORE);
++    MPI_Waitall(nsendreq,sendreq,MPI_STATUSES_IGNORE);
+ 
+     // send dots to partner
+ 

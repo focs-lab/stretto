@@ -1,0 +1,43 @@
+# SIMIAN (ASE 2022), Hermes' successor, for MBI.py with the script tools/simian.py, built as its
+# README says: Ubuntu 20.04 (where it was tested), MPICH and Z3 from the archive, LLVM 3.8.0's
+# Debian 8 binaries inside clangTool, BLISS 0.73 inside scheduler/simian-core, then autoreconf,
+# configure and make. The repository is github.com/rishabh-ranjan/simian (last commit
+# 13 Apr 2023). BLISS 0.73 comes from its old page at tcs.hut.fi (the Aalto mirror no longer has
+# it); both archives are checked against the digests below. MBI.py runs under the standalone
+# CPython of Dockerfile.mpisv.
+# Build: experiments/mbi/verifiers/run.sh build simian
+FROM ubuntu:20.04
+ARG SIMIAN_COMMIT=7a67abb
+ARG LLVM_URL=https://releases.llvm.org/3.8.0/clang+llvm-3.8.0-x86_64-linux-gnu-debian8.tar.xz
+ARG LLVM_SHA256=9fa8badee6ee681f85d2a6506e157294d39c3f96c5716c01002c8a23b4d89dcc
+ARG BLISS_URL=http://www.tcs.hut.fi/Software/bliss/bliss-0.73.zip
+ARG BLISS_SHA256=f57bf32804140cad58b1240b804e0dbd68f7e6bf67eba8e0c0fa3a62fd7f0f84
+ARG PYTHON_ARCHIVE=cpython-3.11.10+20241016-x86_64-unknown-linux-gnu-install_only.tar.gz
+ARG JOBS=8
+ENV DEBIAN_FRONTEND=noninteractive
+COPY ${PYTHON_ARCHIVE} /tmp/
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends build-essential mpich libmpich-dev libz3-dev autoconf automake libtool \
+        git ca-certificates curl xz-utils unzip lsof procps psmisc libtinfo5 zlib1g-dev libncurses-dev \
+ && tar xzf /tmp/${PYTHON_ARCHIVE} -C /opt && rm /tmp/${PYTHON_ARCHIVE} \
+ && ln -s /opt/python/bin/python3.11 /usr/local/bin/python3 \
+ && git clone -q https://github.com/rishabh-ranjan/simian /MBI-builds/simian-src && cd /MBI-builds/simian-src \
+ && git checkout -q "$SIMIAN_COMMIT" \
+ && curl -sSfL -o /tmp/llvm.tar.xz "$LLVM_URL" && { [ -z "$LLVM_SHA256" ] || echo "$LLVM_SHA256  /tmp/llvm.tar.xz" | sha256sum -c -; } \
+ && sha256sum /tmp/llvm.tar.xz \
+ && tar xJf /tmp/llvm.tar.xz -C clangTool && rm /tmp/llvm.tar.xz \
+ && curl -sSfL -o /tmp/bliss.zip "$BLISS_URL" && { [ -z "$BLISS_SHA256" ] || echo "$BLISS_SHA256  /tmp/bliss.zip" | sha256sum -c -; } \
+ && sha256sum /tmp/bliss.zip \
+ && unzip -q /tmp/bliss.zip -d scheduler/simian-core && rm /tmp/bliss.zip \
+ && make -C scheduler/simian-core/bliss-0.73 -j"$JOBS" lib \
+ && (cd clangTool && make -j"$JOBS" clangTool) \
+ && autoreconf --force --install \
+ && ./configure --prefix=/MBI-builds/simian --disable-gui --enable-optional-ample-set-fix \
+        --with-mpi-inc-dir=/usr/include/x86_64-linux-gnu/mpich \
+ && make -j"$JOBS" && make install \
+ && L=clangTool/clang+llvm-3.8.0-x86_64-linux-gnu-debian8 \
+ && find "$L" -mindepth 1 -maxdepth 1 ! -name lib -exec rm -rf {} + \
+ && find "$L/lib" -mindepth 1 -maxdepth 1 ! -name clang -exec rm -rf {} + \
+ && rm -rf .git benchmarks \
+ && echo "SIMIAN (github.com/rishabh-ranjan/simian $SIMIAN_COMMIT), $(mpichversion | head -1 | tr -s ' '), Z3 $(dpkg-query -W -f '${Version}' libz3-dev), LLVM 3.8.0, BLISS 0.73" > /MBI-builds/VERSION \
+ && apt-get clean && rm -rf /var/lib/apt/lists/*

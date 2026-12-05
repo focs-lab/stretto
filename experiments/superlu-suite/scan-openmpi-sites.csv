@@ -1,0 +1,173 @@
+run,site,where,cls,level,tag,count,commit
+ci_d_2d_2x2_modes-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_2d_2x3_modes-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_2d_2x3_modes-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1b,L1,ANY/1,414,07216fc
+ci_d_2d_2x3_modes-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1b,L1,ANY/2,976,07216fc
+ci_d_2d_2x3_modes-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1f,L1,ANY/2,463,07216fc
+ci_d_2d_2x3_modes-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1b,L1,ANY/3,773,07216fc
+ci_d_2d_2x3_modes-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1b,L1,ANY/4,478,07216fc
+ci_d_2d_2x3_modes-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1f,L1,ANY/4,976,07216fc
+ci_d_2d_3x1_modes-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_2d_3x1_modes-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1f,L1,ANY/1,1083,07216fc
+ci_d_2d_3x1_modes-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1f,L1,ANY/3,575,07216fc
+ci_d_2d_big-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_2d_big-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1b,L1,ANY/1,1709,07216fc
+ci_d_2d_big-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1b,L1,ANY/2,3111,07216fc
+ci_d_2d_big-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1f,L1,ANY/1,4360,07216fc
+ci_d_2d_big-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1b,L1,ANY/3,4096,07216fc
+ci_d_2d_big-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1b,L1,ANY/4,2057,07216fc
+ci_d_2d_big-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1f,L1,ANY/3,1853,07216fc
+ci_d_2d_colperm1-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_2d_colperm2-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_2d_gmres-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_2d_ilu0-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_2d_ilu0_mmd-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_2d_ilu0_usersup-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_2d_invalid_input-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_2d_mc64-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_2d_norowperm-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_2d_refine-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_1x2x2_modes_v0-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_1x2x2_modes_v1-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_2x1x2_modes_v0-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_2x1x2_modes_v1-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_2x2x1_modes_v0-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_2x2x1_modes_v1-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_big-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_colperm2-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_ilu0-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_ilu0_usersup-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_ilu0_usersup_v1-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_invalid_input-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_mc64-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_rankorder_xy-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_refine-1,-,,2-buffering,observed,-,1,07216fc
+ci_d_3d_solveonly-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_2d_2x2_modes-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_2d_2x3_modes-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_2d_2x3_modes-1,libsuperlu_dist.so.9+0xe96f4,psgstrs at /h/src/superlu_dist/SRC/single/psgstrs.c:1884,1b,L1,ANY/1,441,07216fc
+ci_s_2d_2x3_modes-1,libsuperlu_dist.so.9+0xe96f4,psgstrs at /h/src/superlu_dist/SRC/single/psgstrs.c:1884,1b,L1,ANY/2,761,07216fc
+ci_s_2d_2x3_modes-1,libsuperlu_dist.so.9+0xe96f4,psgstrs at /h/src/superlu_dist/SRC/single/psgstrs.c:1884,1f,L1,ANY/2,414,07216fc
+ci_s_2d_2x3_modes-1,libsuperlu_dist.so.9+0xea62a,psgstrs at /h/src/superlu_dist/SRC/single/psgstrs.c:2577,1b,L1,ANY/3,629,07216fc
+ci_s_2d_2x3_modes-1,libsuperlu_dist.so.9+0xea62a,psgstrs at /h/src/superlu_dist/SRC/single/psgstrs.c:2577,1b,L1,ANY/4,434,07216fc
+ci_s_2d_2x3_modes-1,libsuperlu_dist.so.9+0xea62a,psgstrs at /h/src/superlu_dist/SRC/single/psgstrs.c:2577,1f,L1,ANY/4,893,07216fc
+ci_s_2d_3x1_modes-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_2d_3x1_modes-1,libsuperlu_dist.so.9+0xe96f4,psgstrs at /h/src/superlu_dist/SRC/single/psgstrs.c:1884,1f,L1,ANY/1,1118,07216fc
+ci_s_2d_3x1_modes-1,libsuperlu_dist.so.9+0xea62a,psgstrs at /h/src/superlu_dist/SRC/single/psgstrs.c:2577,1f,L1,ANY/3,587,07216fc
+ci_s_2d_big-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_2d_ilu0-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_2d_ilu0_mmd-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_2d_ilu0_usersup-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_2d_invalid_input-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_3d_1x2x2_modes_v0-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_3d_1x2x2_modes_v1-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_3d_2x1x2_modes_v0-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_3d_2x1x2_modes_v1-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_3d_2x2x1_modes_v0-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_3d_2x2x1_modes_v1-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_3d_ilu0-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_3d_ilu0_usersup-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_3d_ilu0_usersup_v1-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_3d_invalid_input-1,-,,2-buffering,observed,-,1,07216fc
+ci_s_3d_solveonly-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_2d_2x2_modes-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_2d_2x3_modes-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_2d_2x3_modes-1,libsuperlu_dist.so.9+0x15894a,pzgstrs at /h/src/superlu_dist/SRC/complex16/pzgstrs.c:1807,1b,L1,ANY/1,406,07216fc
+ci_z_2d_2x3_modes-1,libsuperlu_dist.so.9+0x15894a,pzgstrs at /h/src/superlu_dist/SRC/complex16/pzgstrs.c:1807,1b,L1,ANY/2,799,07216fc
+ci_z_2d_2x3_modes-1,libsuperlu_dist.so.9+0x15894a,pzgstrs at /h/src/superlu_dist/SRC/complex16/pzgstrs.c:1807,1f,L1,ANY/2,414,07216fc
+ci_z_2d_2x3_modes-1,libsuperlu_dist.so.9+0x1598ca,pzgstrs at /h/src/superlu_dist/SRC/complex16/pzgstrs.c:2508,1b,L1,ANY/3,717,07216fc
+ci_z_2d_2x3_modes-1,libsuperlu_dist.so.9+0x1598ca,pzgstrs at /h/src/superlu_dist/SRC/complex16/pzgstrs.c:2508,1b,L1,ANY/4,446,07216fc
+ci_z_2d_2x3_modes-1,libsuperlu_dist.so.9+0x1598ca,pzgstrs at /h/src/superlu_dist/SRC/complex16/pzgstrs.c:2508,1f,L1,ANY/4,885,07216fc
+ci_z_2d_3x1_modes-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_2d_3x1_modes-1,libsuperlu_dist.so.9+0x15894a,pzgstrs at /h/src/superlu_dist/SRC/complex16/pzgstrs.c:1807,1f,L1,ANY/1,1063,07216fc
+ci_z_2d_3x1_modes-1,libsuperlu_dist.so.9+0x1598ca,pzgstrs at /h/src/superlu_dist/SRC/complex16/pzgstrs.c:2508,1f,L1,ANY/3,545,07216fc
+ci_z_2d_cg20-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_2d_cg20-1,libsuperlu_dist.so.9+0x15894a,pzgstrs at /h/src/superlu_dist/SRC/complex16/pzgstrs.c:1807,1b,L1,ANY/1,97,07216fc
+ci_z_2d_cg20-1,libsuperlu_dist.so.9+0x15894a,pzgstrs at /h/src/superlu_dist/SRC/complex16/pzgstrs.c:1807,1b,L1,ANY/2,168,07216fc
+ci_z_2d_cg20-1,libsuperlu_dist.so.9+0x15894a,pzgstrs at /h/src/superlu_dist/SRC/complex16/pzgstrs.c:1807,1f,L1,ANY/1,251,07216fc
+ci_z_2d_cg20-1,libsuperlu_dist.so.9+0x1598ca,pzgstrs at /h/src/superlu_dist/SRC/complex16/pzgstrs.c:2508,1b,L1,ANY/3,166,07216fc
+ci_z_2d_cg20-1,libsuperlu_dist.so.9+0x1598ca,pzgstrs at /h/src/superlu_dist/SRC/complex16/pzgstrs.c:2508,1b,L1,ANY/4,155,07216fc
+ci_z_2d_cg20-1,libsuperlu_dist.so.9+0x1598ca,pzgstrs at /h/src/superlu_dist/SRC/complex16/pzgstrs.c:2508,1f,L1,ANY/3,99,07216fc
+ci_z_2d_ilu0-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_2d_ilu0_mmd-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_2d_ilu0_usersup-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_2d_invalid_input-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_2d_mc64-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_3d_1x2x2_modes_v0-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_3d_1x2x2_modes_v1-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_3d_2x1x2_modes_v0-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_3d_2x1x2_modes_v1-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_3d_2x2x1_modes_v0-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_3d_2x2x1_modes_v1-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_3d_cg20-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_3d_ilu0-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_3d_ilu0_usersup-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_3d_ilu0_usersup_v1-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_3d_invalid_input-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_3d_mc64-1,-,,2-buffering,observed,-,1,07216fc
+ci_z_3d_solveonly-1,-,,2-buffering,observed,-,1,07216fc
+pddrive-1,-,,2-buffering,observed,-,1,07216fc
+pddrive1-1,-,,2-buffering,observed,-,1,07216fc
+pddrive2-1,-,,2-buffering,observed,-,1,07216fc
+pddrive3-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_1x2_1_2_8_20_SP-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_1x2_3_2_8_20_SP-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_1x3_1_2_8_20_SP-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_1x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1f,L1,ANY/2,2839,07216fc
+pdtest_1x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1f,L1,ANY/4,5468,07216fc
+pdtest_1x3_3_2_8_20_SP-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_1x3_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1f,L1,ANY/2,6042,07216fc
+pdtest_1x3_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1f,L1,ANY/4,11890,07216fc
+pdtest_2x1_1_2_8_20_SP-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_2x1_3_2_8_20_SP-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_2x2_1_2_8_20_SP-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_2x2_3_2_8_20_SP-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_2x3_1_2_8_20_SP-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_2x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1b,L1,ANY/1,2164,07216fc
+pdtest_2x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1b,L1,ANY/2,4988,07216fc
+pdtest_2x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1f,L1,ANY/2,2292,07216fc
+pdtest_2x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1b,L1,ANY/3,4558,07216fc
+pdtest_2x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1b,L1,ANY/4,2370,07216fc
+pdtest_2x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1f,L1,ANY/4,5116,07216fc
+pdtest_2x3_3_2_8_20_SP-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_2x3_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1b,L1,ANY/1,4538,07216fc
+pdtest_2x3_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1b,L1,ANY/2,9925,07216fc
+pdtest_2x3_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1f,L1,ANY/2,4713,07216fc
+pdtest_2x3_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1b,L1,ANY/3,8876,07216fc
+pdtest_2x3_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1b,L1,ANY/4,4059,07216fc
+pdtest_2x3_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1f,L1,ANY/4,9669,07216fc
+pdtest_5x1_1_2_8_20_SP-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_5x1_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1f,L1,ANY/1,20862,07216fc
+pdtest_5x1_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1f,L1,ANY/3,8524,07216fc
+pdtest_5x1_3_2_8_20_SP-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_5x1_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1f,L1,ANY/1,39807,07216fc
+pdtest_5x1_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1f,L1,ANY/3,16561,07216fc
+pdtest_5x2_1_2_8_20_SP-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_5x2_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1b,L1,ANY/1,2269,07216fc
+pdtest_5x2_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1b,L1,ANY/2,4324,07216fc
+pdtest_5x2_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1f,L1,ANY/1,14689,07216fc
+pdtest_5x2_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1b,L1,ANY/3,4878,07216fc
+pdtest_5x2_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1b,L1,ANY/4,3087,07216fc
+pdtest_5x2_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1f,L1,ANY/3,5004,07216fc
+pdtest_5x2_3_2_8_20_SP-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_5x2_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1b,L1,ANY/1,4863,07216fc
+pdtest_5x2_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1b,L1,ANY/2,10583,07216fc
+pdtest_5x2_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1f,L1,ANY/1,33390,07216fc
+pdtest_5x2_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1b,L1,ANY/3,11152,07216fc
+pdtest_5x2_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1b,L1,ANY/4,7260,07216fc
+pdtest_5x2_3_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1f,L1,ANY/3,11091,07216fc
+pdtest_5x3_1_2_8_20_SP-1,-,,2-buffering,observed,-,1,07216fc
+pdtest_5x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1b,L1,ANY/1,4647,07216fc
+pdtest_5x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1b,L1,ANY/2,8101,07216fc
+pdtest_5x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1f,L1,ANY/1,13179,07216fc
+pdtest_5x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7ee71,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:2328,1f,L1,ANY/2,1766,07216fc
+pdtest_5x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1b,L1,ANY/3,8535,07216fc
+pdtest_5x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1b,L1,ANY/4,5361,07216fc
+pdtest_5x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1f,L1,ANY/3,4302,07216fc
+pdtest_5x3_1_2_8_20_SP-1,libsuperlu_dist.so.9+0x7fda7,pdgstrs at /h/src/superlu_dist/SRC/double/pdgstrs.c:3021,1f,L1,ANY/4,3791,07216fc
+psdrive1-1,-,,2-buffering,observed,-,1,07216fc
+psdrive2-1,-,,2-buffering,observed,-,1,07216fc
+psdrive3-1,-,,2-buffering,observed,-,1,07216fc
+pzdrive1-1,-,,2-buffering,observed,-,1,07216fc
+pzdrive2-1,-,,2-buffering,observed,-,1,07216fc
+pzdrive3-1,-,,2-buffering,observed,-,1,07216fc

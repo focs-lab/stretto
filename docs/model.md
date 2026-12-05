@@ -811,6 +811,36 @@ E2 replays such programs with the implementation's eager limit forced down (`exp
 b_impl.py` measures the effective sizes); a bound below the smallest eager size the transport
 accepts (256 bytes on Open MPI 4.1.6) cannot be tested that way.
 
+The deadlock claim rests on guaranteed edges only (`strong_only`). Since 3 Dec 2026 these leave
+out the edge from a match into a completion recorded at a successful poll (`MPI_Test`,
+`Testall`, `Testany`, `Testsome`, `MPI_Request_get_status`), as they leave out a probe's report:
+where the operation cannot complete, the poll returns false instead of blocking, and what the
+rank does then is not in the trace. A cycle through such a node shows that the run is not
+realisable as recorded below the bound, which the report states as a note (the threshold from
+which it is realisable), not that it deadlocks. Before, polling progress loops (StarPU-MPI,
+MUMPS's buffer module, SuperLU_DIST's communication trees) were reported as observed
+deadlocks that untraced runs at 0 eager bytes do not have. A loop that polls one request until
+it succeeds would hang there, but that is a claim about the program's branch, which the trace
+does not record.
+
+*Cycles through a wildcard receive* (since 4 Dec 2026, `report.deadlock_thresholds`). The cycle
+is one of the observed matching. Where it runs through the match of a wildcard receive, another
+message may match that receive and release the chain: PETSc's `MatGetRowMaxAbs_MPISBAIJ` sends
+up the ranks with blocking sends and receives from any source, and the recorded run, where rank 2
+took rank 0's message first, is not realisable at B=0, but the run in which it takes rank 1's
+first is (10 of 10 untraced runs at 0 eager bytes pass). When the cycle at B=0 has such a
+receive, each breakpoint below the bound is judged: the claim holds at B if the observed run's
+cycle there is broken by no alternative at a wildcard receive on it that is feasible at B (L1,
+§2). By theorem T1 a feasible alternative is realised by an execution at B, so the run need not
+deadlock there; the report says so in a note and claims only the remaining thresholds ("B in
+…", or "B < X" as before when none is freed). A cycle whose wildcard receives are never posted
+(head to head, as in SPARTA's and SPPARKS's `Irregular` count exchange) stays: an alternative
+there needs the receive posted, which the blocked send before it prevents. The check is one-step
+(one changed receive) and looks only at the cycle the checker returns, so it may keep a claim
+that a pair of changes would refute (a false alarm, as before) and may drop one that another
+cycle at the same threshold would show (a missed deadlock); MADNESS's shape, a cycle through two
+wildcard receives that only change together, is of the first kind if it occurs.
+
 ## 4b. Errors are not terminal
 
 The explorer records a count overflow or a collective name mismatch as an error on the path

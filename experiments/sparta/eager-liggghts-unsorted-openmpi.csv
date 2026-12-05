@@ -1,0 +1,10 @@
+case,np,variant,eager,run,result,rc,seconds,commit
+cohesion-cohesion,4,plain,0,1,pass,0,12.659171824,6dc71fc-dirty
+hysteresis-hysteresis,4,plain,0,1,pass,0,4.663969494,6dc71fc-dirty
+meshGran-meshGran,4,plain,0,1,pass,0,9.118667161,6dc71fc-dirty
+cohesion-cohesion,4,plain,0,2,pass,0,11.847189656,6dc71fc-dirty
+hysteresis-hysteresis,4,plain,0,2,pass,0,4.288860465,6dc71fc-dirty
+meshGran-meshGran,4,plain,0,2,pass,0,9.060818845,6dc71fc-dirty
+cohesion-cohesion,4,plain,0,3,pass,0,9.573382169,6dc71fc-dirty
+hysteresis-hysteresis,4,plain,0,3,pass,0,8.148876700,6dc71fc-dirty
+meshGran-meshGran,4,plain,0,3,pass,0,6.352827652,6dc71fc-dirty

@@ -1,0 +1,55 @@
+work,run,base_2buffering,new_2buffering,others_equal,note,error,commit
+scan-mumps2,c_example-np3-1,B < 4,,True,yes,,poll-fix
+scan-mumps2,c_example-np3-2,B < 4,,True,yes,,poll-fix
+scan-mumps2,c_example-np3-3,B < 4,,True,yes,,poll-fix
+scan-mumps2,csimpletest-shipped-np2-1,,,True,no,,poll-fix
+scan-mumps2,csimpletest-shipped-np2-2,,,True,no,,poll-fix
+scan-mumps2,csimpletest-shipped-np2-3,,,True,no,,poll-fix
+scan-mumps2,dsimpletest-grid20-np2-1,,,True,no,,poll-fix
+scan-mumps2,dsimpletest-grid20-np2-2,,,True,no,,poll-fix
+scan-mumps2,dsimpletest-grid20-np2-3,,,True,no,,poll-fix
+scan-mumps2,dsimpletest-grid20-np3-1,,,True,no,,poll-fix
+scan-mumps2,dsimpletest-grid20-np3-2,,,True,no,,poll-fix
+scan-mumps2,dsimpletest-grid20-np3-3,,,True,no,,poll-fix
+scan-mumps2,dsimpletest-grid20-np4-1,B < 4,,True,yes,,poll-fix
+scan-mumps2,dsimpletest-grid20-np4-2,B < 4,,True,yes,,poll-fix
+scan-mumps2,dsimpletest-grid20-np4-3,B < 4,,True,yes,,poll-fix
+scan-mumps2,dsimpletest-grid40-np2-1,,,True,no,,poll-fix
+scan-mumps2,dsimpletest-grid40-np2-2,,,True,no,,poll-fix
+scan-mumps2,dsimpletest-grid40-np2-3,,,True,no,,poll-fix
+scan-mumps2,dsimpletest-grid40-np3-1,B < 4,,True,yes,,poll-fix
+scan-mumps2,dsimpletest-grid40-np3-2,B < 4,,True,yes,,poll-fix
+scan-mumps2,dsimpletest-grid40-np3-3,B < 4,,True,yes,,poll-fix
+scan-mumps2,dsimpletest-grid40-np4-1,B < 4,,True,yes,,poll-fix
+scan-mumps2,dsimpletest-grid40-np4-2,B < 4,,True,yes,,poll-fix
+scan-mumps2,dsimpletest-grid40-np4-3,B < 4,,True,yes,,poll-fix
+scan-mumps2,dsimpletest-shipped-np2-1,,,True,no,,poll-fix
+scan-mumps2,dsimpletest-shipped-np2-2,,,True,no,,poll-fix
+scan-mumps2,dsimpletest-shipped-np2-3,,,True,no,,poll-fix
+scan-mumps2,multiple_arithmetics_example-np3-1,,,True,no,,poll-fix
+scan-mumps2,multiple_arithmetics_example-np3-2,,,True,no,,poll-fix
+scan-mumps2,multiple_arithmetics_example-np3-3,,,True,no,,poll-fix
+scan-mumps2,ssimpletest-shipped-np2-1,,,True,no,,poll-fix
+scan-mumps2,ssimpletest-shipped-np2-2,,,True,no,,poll-fix
+scan-mumps2,ssimpletest-shipped-np2-3,,,True,no,,poll-fix
+scan-mumps2,zsimpletest-grid20-np2-1,,,True,no,,poll-fix
+scan-mumps2,zsimpletest-grid20-np2-2,,,True,no,,poll-fix
+scan-mumps2,zsimpletest-grid20-np2-3,,,True,no,,poll-fix
+scan-mumps2,zsimpletest-grid20-np3-1,,,True,no,,poll-fix
+scan-mumps2,zsimpletest-grid20-np3-2,B < 4,,True,yes,,poll-fix
+scan-mumps2,zsimpletest-grid20-np3-3,,,True,no,,poll-fix
+scan-mumps2,zsimpletest-grid20-np4-1,B < 332,,True,yes,,poll-fix
+scan-mumps2,zsimpletest-grid20-np4-2,B < 4,,True,yes,,poll-fix
+scan-mumps2,zsimpletest-grid20-np4-3,B < 332,,True,yes,,poll-fix
+scan-mumps2,zsimpletest-grid40-np2-1,,,True,no,,poll-fix
+scan-mumps2,zsimpletest-grid40-np2-2,,,True,no,,poll-fix
+scan-mumps2,zsimpletest-grid40-np2-3,,,True,no,,poll-fix
+scan-mumps2,zsimpletest-grid40-np3-1,B < 4,,True,yes,,poll-fix
+scan-mumps2,zsimpletest-grid40-np3-2,B < 4,,True,yes,,poll-fix
+scan-mumps2,zsimpletest-grid40-np3-3,B < 4,,True,yes,,poll-fix
+scan-mumps2,zsimpletest-grid40-np4-1,B < 4,,True,yes,,poll-fix
+scan-mumps2,zsimpletest-grid40-np4-2,B < 4,,True,yes,,poll-fix
+scan-mumps2,zsimpletest-grid40-np4-3,B < 4,,True,yes,,poll-fix
+scan-mumps2,zsimpletest-shipped-np2-1,,,True,no,,poll-fix
+scan-mumps2,zsimpletest-shipped-np2-2,,,True,no,,poll-fix
+scan-mumps2,zsimpletest-shipped-np2-3,,,True,no,,poll-fix

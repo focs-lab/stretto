@@ -1,0 +1,24 @@
+== rank.0
+Thread 5 (Thread 0x7fb56b7fe6c0 (LWP 77) "MPI"):
+#7  PMPI_Wait () from /lib/x86_64-linux-gnu/libmpi.so.40
+#8  _starpu_mpi_mpi_handle_request_termination () at /h/build/spu-openmpi-plain-src/mpi/src/mpi/starpu_mpi_mpi.c:952
+#9  _starpu_mpi_test_detached_requests () at /h/build/spu-openmpi-plain-src/mpi/src/mpi/starpu_mpi_mpi.c:1158
+#10 _starpu_mpi_progress_thread_func () at /h/build/spu-openmpi-plain-src/mpi/src/mpi/starpu_mpi_mpi.c:1491
+== rank.1
+Thread 5 (Thread 0x7f512629f6c0 (LWP 81) "MPI"):
+#7  PMPI_Wait () from /lib/x86_64-linux-gnu/libmpi.so.40
+#8  _starpu_mpi_mpi_handle_request_termination () at /h/build/spu-openmpi-plain-src/mpi/src/mpi/starpu_mpi_mpi.c:952
+#9  _starpu_mpi_test_detached_requests () at /h/build/spu-openmpi-plain-src/mpi/src/mpi/starpu_mpi_mpi.c:1158
+#10 _starpu_mpi_progress_thread_func () at /h/build/spu-openmpi-plain-src/mpi/src/mpi/starpu_mpi_mpi.c:1491
+== rank.2
+Thread 5 (Thread 0x7f12da29f6c0 (LWP 78) "MPI"):
+#7  PMPI_Wait () from /lib/x86_64-linux-gnu/libmpi.so.40
+#8  _starpu_mpi_mpi_handle_request_termination () at /h/build/spu-openmpi-plain-src/mpi/src/mpi/starpu_mpi_mpi.c:952
+#9  _starpu_mpi_test_detached_requests () at /h/build/spu-openmpi-plain-src/mpi/src/mpi/starpu_mpi_mpi.c:1158
+#10 _starpu_mpi_progress_thread_func () at /h/build/spu-openmpi-plain-src/mpi/src/mpi/starpu_mpi_mpi.c:1491
+== rank.3
+Thread 5 (Thread 0x7f1abe29f6c0 (LWP 79) "MPI"):
+#7  PMPI_Wait () from /lib/x86_64-linux-gnu/libmpi.so.40
+#8  _starpu_mpi_mpi_handle_request_termination () at /h/build/spu-openmpi-plain-src/mpi/src/mpi/starpu_mpi_mpi.c:952
+#9  _starpu_mpi_test_detached_requests () at /h/build/spu-openmpi-plain-src/mpi/src/mpi/starpu_mpi_mpi.c:1158
+#10 _starpu_mpi_progress_thread_func () at /h/build/spu-openmpi-plain-src/mpi/src/mpi/starpu_mpi_mpi.c:1491

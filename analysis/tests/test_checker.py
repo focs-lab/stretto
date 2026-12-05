@@ -135,6 +135,95 @@ class C1_PostingIndex(unittest.TestCase):
             self.assertFalse(v.feasible, v.reason)
 
 
+class C_PollCompletions(unittest.TestCase):
+    """A send completed at a successful MPI_Test is the test's report, not a wait: below the
+    message's size the test returns false and the rank goes on, so a cycle through it is no
+    deadlock claim (docs/model.md section 4; MUMPS's buffer module and SuperLU_DIST's
+    communication trees, 3 Dec 2026). Two ranks each Isend 4 bytes to the other, complete the
+    send with KIND, then receive the other's message."""
+
+    def exchange(self, kind):
+        return mk({0: [send(1, 1, mode="isend", req=5), wait((5, 0, 0), kind=kind), recv(1, 1, 1, 1)],
+                   1: [send(0, 1, mode="isend", req=5), wait((5, 0, 0), kind=kind), recv(0, 1, 0, 1)]})
+
+    def test_wait_is_a_deadlock(self):
+        t = self.exchange("wait")
+        self.assertFalse(observed_feasible_at(t, 0).feasible)
+        for generic in (False, True):
+            rep = analyze(t, with_sp=False, generic=generic)
+            self.assertEqual([f.B for f in rep.by_class("2-buffering")], ["B < 4"])
+
+    def test_successful_test_is_not(self):
+        for kind in ("test", "testall", "testany", "testsome"):
+            t = self.exchange(kind)
+            self.assertTrue(observed_feasible_at(t, 0).feasible, kind)
+            self.assertFalse(observed_feasible_at(t, 0, strong_only=False).feasible, kind)
+            for generic in (False, True):
+                rep = analyze(t, with_sp=False, generic=generic)
+                self.assertEqual(rep.by_class("2-buffering"), [], kind)
+                self.assertTrue(any("realisable only from B=4" in n and "successful tests" in n for n in rep.notes),
+                                rep.notes)
+
+    def test_one_blocking_side_is_enough_to_stay_a_test(self):
+        """Rank 0 waits, rank 1 tests: rank 1's test would return false and rank 1 would
+        receive, which releases rank 0, so no deadlock is claimed either."""
+        t = mk({0: [send(1, 1, mode="isend", req=5), wait((5, 0, 0)), recv(1, 1, 1, 1)],
+                1: [send(0, 1, mode="isend", req=5), wait((5, 0, 0), kind="test"), recv(0, 1, 0, 1)]})
+        self.assertTrue(observed_feasible_at(t, 0).feasible)
+        self.assertEqual(analyze(t, with_sp=False).by_class("2-buffering"), [])
+
+    def test_blocking_sends_stay(self):
+        """The cycle of LAMMPS's RCB::compute and Zoltan's Zoltan_RB_reduce: blocking sends,
+        then receives, head to head. Unchanged."""
+        t = mk({0: [send(1, 1), recv(1, 1, 1, 1)], 1: [send(0, 1), recv(0, 1, 0, 1)]})
+        for generic in (False, True):
+            self.assertEqual([f.B for f in analyze(t, with_sp=False, generic=generic).by_class("2-buffering")],
+                             ["B < 4"])
+
+    def test_ring_of_blocking_sends_stays(self):
+        """Zoltan_Comm_Exchange_Sizes' cycle: each rank sends to the next with a blocking send
+        before it receives from the previous one. Unchanged."""
+        t = mk({0: [send(1, 1), recv(2, 1, 2, 1)], 1: [send(2, 1), recv(0, 1, 0, 1)],
+                2: [send(0, 1), recv(1, 1, 1, 1)]})
+        self.assertEqual([f.B for f in analyze(t, with_sp=False).by_class("2-buffering")], ["B < 4"])
+
+    def test_a_test_elsewhere_leaves_a_blocking_cycle(self):
+        """A successful test on rank 2 does not hide the blocking cycle of ranks 0 and 1."""
+        t = mk({0: [send(1, 1), recv(1, 1, 1, 1)], 1: [send(0, 1), recv(0, 1, 0, 1)],
+                2: [send(3, 2, mode="isend", req=7), wait((7, 0, 0), kind="test")], 3: [recv(2, 2, 2, 2)]})
+        self.assertEqual([f.B for f in analyze(t, with_sp=False).by_class("2-buffering")], ["B < 4"])
+
+
+class C_WildcardCycles(unittest.TestCase):
+    """An observed 2-buffering cycle through a wildcard receive that another message can match
+    at B=0 is no deadlock claim (PETSc's MatGetRowMaxAbs_MPISBAIJ, 4 Dec 2026); one in which the
+    wildcard receives are never posted stays (SPARTA's and SPPARKS's Irregular, LAMMPS before 2017)."""
+
+    def test_sends_up_the_ranks_need_not_deadlock(self):
+        """Rank 0 sends to 1 then to 2, rank 1 sends to 2 then receives from any source, rank 2
+        receives twice from any source and took rank 0's message first. Below 4 bytes that
+        matching is not realisable, but rank 2 taking rank 1's message first is."""
+        t = mk({0: [send(1, 0), send(2, 0)],
+                1: [send(2, 1), recv(T.ANY, T.ANY, 0, 0)],
+                2: [recv(T.ANY, T.ANY, 0, 0), recv(T.ANY, T.ANY, 1, 1)]})
+        self.assertFalse(observed_feasible_at(t, 0).feasible)
+        for generic in (False, True):
+            rep = analyze(t, with_sp=False, generic=generic)
+            self.assertEqual(rep.by_class("2-buffering"), [])
+            self.assertTrue(any("need not deadlock" in n for n in rep.notes), rep.notes)
+
+    def test_head_to_head_with_wildcard_receives_stays(self):
+        t = mk({0: [send(1, 0), recv(T.ANY, 0, 1, 0)], 1: [send(0, 0), recv(T.ANY, 0, 0, 0)]})
+        for generic in (False, True):
+            self.assertEqual([f.B for f in analyze(t, with_sp=False, generic=generic).by_class("2-buffering")],
+                             ["B < 4"])
+
+    def test_ring_with_wildcard_receives_stays(self):
+        t = mk({0: [send(1, 0), recv(T.ANY, 0, 2, 0)], 1: [send(2, 0), recv(T.ANY, 0, 0, 0)],
+                2: [send(0, 0), recv(T.ANY, 0, 1, 0)]})
+        self.assertEqual([f.B for f in analyze(t, with_sp=False).by_class("2-buffering")], ["B < 4"])
+
+
 class C3_CollectiveShapes(unittest.TestCase):
     def test_bcast_root_does_not_wait(self):
         # rank 0: Send(->1, 1000B); Bcast(root=1).  rank 1: Bcast(root=1); Recv(0).
@@ -1420,7 +1509,8 @@ class C_MatchNodes(unittest.TestCase):
         """At B = 0 sC completes only once matched, and it is matched while r1 is still
         pending (sB needs x, which needs sC complete), so r1 would take it: the recorded run
         is realisable only for B >= 4000. Before the fix the order edge ended at the Waitall
-        and B = 0 was accepted."""
+        and B = 0 was accepted. Since 4 Dec 2026 that is a note, not a 2-buffering claim: below
+        4000 r1 takes sC, which the alternative at r1 shows feasible, and nothing deadlocks."""
         t = self.rendezvous_order_trace()
         self.assertFalse(observed_feasible_at(t, 0).feasible)
         self.assertFalse(observed_feasible_at(t, 3999).feasible)
@@ -1429,7 +1519,9 @@ class C_MatchNodes(unittest.TestCase):
         ob = fast.Observed(t, 0)
         self.assertFalse(ob.observed_verdict().feasible)
         rep = analyze(t, with_sp=False)
-        self.assertEqual([f.B for f in rep.by_class("2-buffering")], ["B < 4000"])
+        self.assertEqual(rep.by_class("2-buffering"), [])
+        self.assertTrue(any("realisable only from B=4000" in n and "need not deadlock" in n for n in rep.notes),
+                        rep.notes)
 
     def test_both_in_the_fast_equals_generic_set(self):
         for t in (self.stale_order_trace(), self.rendezvous_order_trace()):
@@ -1529,6 +1621,22 @@ class C_CrossCheck(unittest.TestCase):
         finally:
             report.CROSS_CHECK_LIMIT = limit
         self.assertEqual(*[report.to_json(t, r) for r in reps])
+
+    def test_stats_record_and_change_nothing(self):
+        """CrossCheckStats (experiments/generic_recheck.py) records every fast verdict and the
+        generic one on it, rejections included when asked, and leaves the report as it is."""
+        from stretto import report
+        t = random_probe_trace(__import__("random").Random(23), 4, rounds=2, shapes=True)   # one fast rejection
+        stats = report.CrossCheckStats(rejections=True)
+        plain = analyze(t, with_sp=False, cross_check=True)
+        rep = analyze(t, with_sp=False, cross_check=True, cross_stats=stats)
+        self.assertEqual(report.to_json(t, plain), report.to_json(t, rep))
+        self.assertTrue(any(c[3] for c in stats.checks) and any(not c[3] for c in stats.checks))
+        self.assertTrue(all(c[4] is not None for c in stats.checks))
+        self.assertTrue(all(c[5] for c in stats.checks if c[3]), stats.checks)
+        wrong = report.CrossCheckStats()
+        rep, _ = self.analyze_with_a_wrong_fast_check(C_RematchedCompetitor.trace(self), cross_stats=wrong)
+        self.assertTrue([c for c in wrong.checks if c[0] == "steal" and c[3] and not c[4]], wrong.checks)
 
 
 class C_CollectiveRule(unittest.TestCase):

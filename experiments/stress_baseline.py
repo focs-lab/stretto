@@ -55,6 +55,18 @@ def delays(rng: random.Random, np: int) -> dict:
     return {"STRETTO_SEND_DELAY_MS": send, "STRETTO_RECV_DELAY_MS": recv}
 
 
+def program_args(row: dict) -> list:
+    """The arguments MBI's header gives the program (run_mbi.parse_header, of its first command), when
+    the corpus table names its source (suites.py build); none otherwise. Only MBI's
+    InputHazardCallOrdering programs have any."""
+    src = row.get("source") or ""
+    if not src.endswith(".c") or not os.path.exists(src):
+        return []
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "mbi"))
+    from run_mbi import parse_header
+    return parse_header(src)["args"]
+
+
 def stress(row: dict, exe: str, args) -> dict:
     rng = random.Random(f"{args.seed}:{row['name']}")
     np = int(row["np"])
@@ -66,7 +78,7 @@ def stress(row: dict, exe: str, args) -> dict:
     if args.out:
         out["seed"] = args.seed
     for i in range(1, args.runs + 1):
-        r = run_pinned(np, exe, [], None, timeout=args.timeout, mpi=args.mpi, mpirun_args=args.mpirun_args,
+        r = run_pinned(np, exe, program_args(row), None, timeout=args.timeout, mpi=args.mpi, mpirun_args=args.mpirun_args,
                        extra_env=delays(rng, np), failed_unannounced=True)
         res = classify_rc(r.returncode, r.stderr, r.elapsed, args.timeout)
         out["runs"] = i

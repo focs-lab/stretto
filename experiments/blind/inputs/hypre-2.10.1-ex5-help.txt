@@ -1,0 +1,13 @@
+
+Usage: /w/third_party/blind/hypre-2.10.1/examples/ex5 [<options>]
+
+  -n <n>              : problem size in each direction (default: 33)
+  -solver <ID>        : solver ID
+                        0  - AMG (default) 
+                        1  - AMG-PCG
+                        8  - ParaSails-PCG
+                        50 - PCG
+                        61 - AMG-FlexGMRES
+  -vis                : save the solution for GLVis visualization
+  -print_system       : print the matrix and rhs
+

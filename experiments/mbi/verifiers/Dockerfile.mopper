@@ -1,0 +1,31 @@
+# MOPPER (the FM 2014 / TOPLAS 2017 predictive deadlock analysis) for MBI.py, with the script
+# tools/mopper.py. The tool is the one its TOPLAS paper names, github.com/subodhvsharma/mopper-spo
+# (last commit 30 Jun 2016): ISP 0.2.0 with MiniSat 2.2.0, Lingeling and the CPROVER solver
+# library. Ubuntu 16.04 (gcc 5, MPICH 3.2) builds it as its INSTALL says; two steps are needed
+# that INSTALL does not name: autoreconf (the tree ships no configure), and removing the stale
+# libopts.la the repository carries, without which libopts is never built and the link fails.
+# MBI.py needs Python 3.6 or later; the standalone CPython of Dockerfile.mpisv runs it (run.sh
+# fetches the archive into the build context and checks its digest).
+# Build: experiments/mbi/verifiers/run.sh build mopper
+FROM ubuntu:16.04
+ARG MOPPER_COMMIT=a11617c0254f974969e14669465e729dd0a55698
+ARG PYTHON_ARCHIVE=cpython-3.11.10+20241016-x86_64-unknown-linux-gnu-install_only.tar.gz
+ARG JOBS=8
+COPY ${PYTHON_ARCHIVE} /tmp/
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends build-essential mpich libmpich-dev autoconf automake libtool \
+        git ca-certificates lsof procps psmisc \
+ && tar xzf /tmp/${PYTHON_ARCHIVE} -C /opt && rm /tmp/${PYTHON_ARCHIVE} \
+ && ln -s /opt/python/bin/python3.11 /usr/local/bin/python3 \
+ && git clone -q https://github.com/subodhvsharma/mopper-spo /tmp/m && cd /tmp/m && git checkout -q "$MOPPER_COMMIT" \
+ && (cd lingeling-ats-57807c8-131016 && ./configure.sh && make -j"$JOBS") \
+ && (cd minisat-2.2.0/core && MROOT=/tmp/m/minisat-2.2.0 make -j"$JOBS" Solver.o) \
+ && (cd minisat-2.2.0/simp && MROOT=/tmp/m/minisat-2.2.0 make -j"$JOBS" SimpSolver.o) \
+ && make -C solver -j"$JOBS" \
+ && rm -f libopts/libopts.la libopts/*.lo libopts/*.o \
+ && autoreconf --force --install \
+ && ./configure --prefix=/MBI-builds/MOPPER --disable-gui --enable-optional-ample-set-fix --with-mpi-inc-dir=/usr/include/mpich \
+ && make -j"$JOBS" && make install \
+ && echo "MOPPER (github.com/subodhvsharma/mopper-spo $MOPPER_COMMIT, ISP 0.2.0, SPO encoding, MiniSat 2.2.0), $(mpichversion | head -1 | tr -s ' ')" > /MBI-builds/VERSION \
+ && cd / && rm -rf /tmp/m \
+ && apt-get purge -y git autoconf automake && apt-get autoremove -y && apt-get clean && rm -rf /var/lib/apt/lists/*

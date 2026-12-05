@@ -2,6 +2,7 @@
 from __future__ import annotations
 import json
 import sys
+import time
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple
@@ -133,15 +134,64 @@ def classify(r: Recv, s: Send, s_obs: Optional[Send]) -> Tuple[str, str]:
     return "1f", "same shape as the observed message"
 
 
+def rematch_breaks(t: Trace, alts, cycle, B: Optional[int]) -> Optional["Alternative"]:
+    """An alternative that breaks the observed run's cycle at threshold B, or None: one at a
+    wildcard receive matched on the cycle, feasible at B (theorem T1: an execution at B realises
+    it, so the run need not deadlock there)."""
+    by_idx = {(r.rank, r.idx): r for r in t.recvs.values()}
+    on = set()
+    for n in cycle:
+        r = by_idx.get((n[0], n[1]))
+        if r is not None and n[2] in ("m", "c") and (r.src == ANY or r.tag == ANY):
+            on.add(r.key)
+    for a in alts:
+        if a.recv in on and check(t, a.M, a.changed, B, "L1").feasible:
+            return a
+    return None
+
+
+def deadlock_thresholds(t: Trace, alts, cycle0, bound: Optional[int]):
+    """(dead, freed) for an observed run whose matching is not realisable below bound. The
+    2-buffering finding's cycle is one of the observed matching; where it runs through the match
+    of a wildcard receive, another message may match that receive and release the chain (PETSc's
+    MatGetRowMaxAbs_MPISBAIJ: sends up the ranks, receives from any source). When the cycle at
+    B=0 has such a receive, each breakpoint below the bound is judged: a deadlock claim at B
+    needs a cycle over guaranteed edges there that no alternative at its wildcard receives
+    breaks. dead is the thresholds that keep the claim (None: no wildcard receive on the cycle at
+    B=0, the claim stands as before, for every B below the bound); freed maps the others to the
+    alternative that breaks their cycle. A feasible alternative shows only that the run need not
+    deadlock at B (it may still deadlock later, which family 1 judges); dropping the claim is
+    sound, and may lose a deadlock that another cycle at the same threshold would show."""
+    by_idx = {(r.rank, r.idx): r for r in t.recvs.values()}
+    if not any(n[2] in ("m", "c") and (n[0], n[1]) in by_idx
+               and (by_idx[(n[0], n[1])].src == ANY or by_idx[(n[0], n[1])].tag == ANY) for n in (cycle0 or [])):
+        return None, {}
+    dead, freed = [], {}
+    for B in breakpoints(t):
+        if bound is not None and B >= bound:
+            break
+        v = observed_feasible_at(t, B)
+        if v.feasible:
+            continue
+        a = rematch_breaks(t, alts, v.cycle, B) if v.cycle else None
+        if a is None:
+            dead.append(B)
+        else:
+            freed[B] = a.describe(t)
+    return dead, freed
+
 def analyze(t: Trace, with_sp: bool = True, max_states: int = 300_000, sp_max_events: int = 2000,
             generic: bool = False, full_profile: bool = False, twin=None, changes: int = 1,
-            twin_label: str = "twin", reads=None, cross_check: bool = False, order: bool = True) -> Report:
+            twin_label: str = "twin", reads=None, cross_check: bool = False, order: bool = True,
+            cross_stats: Optional["CrossCheckStats"] = None) -> Report:
     """Alternatives are judged by the indexed checker (stretto.fast), each profiled at the
     two ends of the B range and bisected between them (exact by theorem T2); full_profile=True
     judges every breakpoint, generic=True uses the generic checker (feasible.check) instead
     of the indexed one. Both exist for differential testing and are slower. cross_check=True
     confirms every acceptance of the indexed checker with the generic one, which it does by
-    itself on traces of up to CROSS_CHECK_LIMIT records (_profiles_fast). twin: a DSL
+    itself on traces of up to CROSS_CHECK_LIMIT records (_profiles_fast); cross_stats, if
+    given, records every verdict of the fast check and the generic check's on it, without
+    changing the report (CrossCheckStats). twin: a DSL
     program (level L2) that encodes the program's metadata dependencies, written by hand or
     built by re-executing the ranks (stretto.rerun, twin_label "re-execution"); its
     exploration under each L1 alternative yields the L2 findings (1e, abort, deadlock), and an
@@ -374,7 +424,7 @@ def analyze(t: Trace, with_sp: bool = True, max_states: int = 300_000, sp_max_ev
         rep.degrade("order-not-judged", f"{len(waits)} completion-order candidates counted, not judged")
         waits = []
     pr = _profiles_generic(t, alts, probes, waits, reads) if generic else \
-        _profiles_fast(t, alts, probes, waits, full_profile, reads, ob_inf, cross_check)
+        _profiles_fast(t, alts, probes, waits, full_profile, reads, ob_inf, cross_check, cross_stats)
     rep.notes.extend(pr.notes)
     if any("not confirmed by the generic check" in n for n in pr.notes):
         rep.degrade("unconfirmed-rejections", f"above {CONFIRM_LIMIT} records the generic check does not confirm the fast "
@@ -397,11 +447,12 @@ def analyze(t: Trace, with_sp: bool = True, max_states: int = 300_000, sp_max_ev
     ordered = [B for B in unrealisable if prof_obs.get(B, False)]
     if ordered:
         rep.notes.append("the observed run is realisable only from B=" + _fmt_B(min(realisable, key=lambda B: (B is None, B)))
-                         + " when its probes report what they reported and collectives of unknown shape synchronise: "
+                         + " when its probes and successful tests report what they reported and collectives of unknown shape "
+                         "synchronise: "
                          "below that it need not deadlock, and no interval is stated at B in "
                          + ",".join(_fmt_B(B) for B in ordered))
     elif not any(pr.real.values()) and any(prof_obs.values()):
-        rep.notes.append("the observed run is realisable at no B when its probes report what they reported and "
+        rep.notes.append("the observed run is realisable at no B when its probes and successful tests report what they reported and "
                          "collectives of unknown shape synchronise: intervals are stated without theorem T2's hypothesis")
     if not at_inf:
         rep.findings.append(Finding("2", "2-buffering", "observed",
@@ -410,10 +461,28 @@ def analyze(t: Trace, with_sp: bool = True, max_states: int = 300_000, sp_max_ev
         v = pr.obs0
         cyc = " -> ".join(f"r{n[0]}#{n[1]}{n[2]}" for n in (v.cycle or []))
         bound = minB_obs if minB_obs is not None else "the largest message"
-        rep.findings.append(Finding("2", "2-buffering", "observed",
-                                    f"observed run deadlocks on any implementation with eager threshold < {bound} bytes",
-                                    [f"cycle at B=0: {cyc}" if cyc else f"infeasible at B=0: {v.reason}"],
-                                    B=f"B < {bound}"))
+        dead, freed = deadlock_thresholds(t, alts, v.cycle, minB_obs)
+        if freed:
+            # a cycle runs through a wildcard receive that another message can match there
+            # (docs/model.md section 4): the observed matching is not realisable at those
+            # thresholds, but the program need not deadlock at them
+            rep.notes.append(f"the observed matching is realisable only from B={bound}; at B in "
+                             + ",".join(_fmt_B(B) for B in sorted(freed)) + " an alternative at a wildcard receive "
+                             "on the cycle is realisable (" + "; ".join(sorted(set(freed.values()))[:2]) + "), so the run "
+                             "need not deadlock there")
+        if dead is None or (dead and not freed):
+            rep.findings.append(Finding("2", "2-buffering", "observed",
+                                        f"observed run deadlocks on any implementation with eager threshold < {bound} bytes",
+                                        [f"cycle at B=0: {cyc}" if cyc else f"infeasible at B=0: {v.reason}"],
+                                        B=f"B < {bound}"))
+        elif dead:
+            Bs = ",".join(_fmt_B(B) for B in dead)
+            rep.findings.append(Finding("2", "2-buffering", "observed",
+                                        f"observed run deadlocks on any implementation with eager threshold in {Bs} "
+                                        f"(of those below {bound} bytes)",
+                                        [f"cycle at B={_fmt_B(dead[0])}: " + " -> ".join(
+                                            f"r{n[0]}#{n[1]}{n[2]}" for n in (observed_feasible_at(t, dead[0]).cycle or []))],
+                                        B=f"B in {Bs}"))
 
     # ---- family 1: alternatives at wildcard receives
     sp_targets: List[Tuple[Key, Key, Finding]] = []
@@ -1109,8 +1178,29 @@ CONFIRM_LIMIT = 200_000     # records up to which the generic check confirms the
 CROSS_CHECK_LIMIT = 1_000   # records up to which the generic check confirms the fast check's acceptances
 
 
+@dataclass
+class CrossCheckStats:
+    """Every verdict of the fast check in _profiles_fast, with the generic check's on the same
+    item and threshold where that was computed: what experiments/generic_recheck.py counts.
+    One entry per check, (kind, item, B, fast, generic, same_cut, seconds): kind "steal" (a
+    steal at a blocking receive), "probe" or "order" (a completion order); item "#<index of
+    the item among its kind> <its description>"; fast and generic
+    the two verdicts' feasibility (generic None when not computed); same_cut whether both
+    accept with the same horizon; seconds the generic check's. With rejections=True the
+    generic check also judges each rejection of the fast check that the report does not
+    confirm already, for the count only: the report keeps the fast verdict. Recording
+    changes no verdict, so a report is the same with and without it."""
+    rejections: bool = False
+    checks: List[Tuple[str, str, Optional[int], bool, Optional[bool], bool, float]] = field(default_factory=list)
+
+    def add(self, kind: str, item: str, B: Optional[int], fv: Verdict, g: Optional[Verdict], seconds: float) -> None:
+        same = g is not None and fv.feasible and g.feasible and g.cut == fv.cut
+        self.checks.append((kind, item, B, fv.feasible, None if g is None else g.feasible, same, seconds))
+
+
 def _profiles_fast(t: Trace, alts, probes, waits, full: bool = False, reads=None,
-                   ob_inf: Optional[fast.Observed] = None, cross_check: bool = False) -> _Profiles:
+                   ob_inf: Optional[fast.Observed] = None, cross_check: bool = False,
+                   stats: Optional[CrossCheckStats] = None) -> _Profiles:
     """The indexed checker (stretto.fast). Each item is judged at the two ends of the B range
     and, when the verdicts differ, bisected over the breakpoints between them: theorem T2
     (docs/model.md) makes the feasibility of a single-change alternative monotone in B, so
@@ -1131,7 +1221,8 @@ def _profiles_fast(t: Trace, alts, probes, waits, full: bool = False, reads=None
     that the tests compare with it; before 22 Oct 2026 it accepted alternatives the generic check
     rejects (docs/model.md, section 2, cost). On traces of up to CROSS_CHECK_LIMIT records, and
     on any trace with cross_check, the generic check confirms every acceptance: a disagreement
-    is reported in a note and on standard error, and the generic verdict is used."""
+    is reported in a note and on standard error, and the generic verdict is used. stats
+    records each fast verdict and the generic one on it (CrossCheckStats)."""
     bps = breakpoints(t) + [None]
     ix = t.fast_indexes()
     obs: Dict[Optional[int], fast.Observed] = {} if ob_inf is None or ob_inf.ix is not ix else {None: ob_inf}
@@ -1144,12 +1235,22 @@ def _profiles_fast(t: Trace, alts, probes, waits, full: bool = False, reads=None
     confirm_acceptances = cross_check or nrec <= CROSS_CHECK_LIMIT
     unconfirmed = [0]
 
-    def confirmed(fv: Optional[Verdict], generic, what: str, B: Optional[int], notes: Optional[List[str]] = None):
+    def timed(generic):
+        t0 = time.perf_counter()
+        g = generic()
+        return g, time.perf_counter() - t0
+
+    def confirmed(fv: Optional[Verdict], generic, what: str, B: Optional[int], notes: Optional[List[str]] = None,
+                  kind: str = "", key: Optional[int] = None):
         """fv, the fast check's verdict, or, if it accepts and the generic check generic()
         rejects or keeps another horizon, the generic verdict, with the disagreement reported."""
+        if stats is not None and fv is not None and not (fv.feasible and confirm_acceptances):
+            stats.add(kind, f"#{key} {what}", B, fv, *(timed(generic) if not fv.feasible and stats.rejections else (None, 0.0)))
         if fv is None or not fv.feasible or not confirm_acceptances:
             return fv
-        g = generic()
+        g, seconds = timed(generic)
+        if stats is not None:
+            stats.add(kind, f"#{key} {what}", B, fv, g, seconds)
         if g.feasible and g.cut == fv.cut:
             return fv
         msg = (f"cross-check: the fast check accepts {what} at B={_fmt_B(B)}, the generic check "
@@ -1201,18 +1302,20 @@ def _profiles_fast(t: Trace, alts, probes, waits, full: bool = False, reads=None
         else:
             alt_h1 = None
 
-        def alt_h1_fast(B, a=a):
+        def alt_h1_fast(B, a=a, i=i):
             fv = at(B).check_alternative(a)
             if fv is None:
                 return check(t, a.M, a.changed, B, "L1")   # a swap, a nonblocking receive, a cyclic observed graph
             if not fv.feasible and fv.reason == "constraint cycle":
                 if confirm_rejections:
-                    g = check(t, a.M, a.changed, B, "L1")
+                    g, seconds = timed(lambda: check(t, a.M, a.changed, B, "L1"))
+                    if stats is not None:
+                        stats.add("steal", f"#{i} {a.describe(t)}", B, fv, g, seconds)
                     if g.feasible:
                         pr.notes.append(f"{a.describe(t)} at B={'inf' if B is None else B}: the fast check's cycle lies outside the horizon; the generic check accepts")
                     return g
                 unconfirmed[0] += 1
-            return confirmed(fv, lambda: check(t, a.M, a.changed, B, "L1"), a.describe(t), B)
+            return confirmed(fv, lambda: check(t, a.M, a.changed, B, "L1"), a.describe(t), B, kind="steal", key=i)
 
         ext = reads is not None and reads.extends(t, a.changed, a.M)
 
@@ -1229,30 +1332,31 @@ def _profiles_fast(t: Trace, alts, probes, waits, full: bool = False, reads=None
         exact = a.kind == "steal" and t.recvs[a.recv].blocking and not ext
         pr.alt[i], seen = profile(alt_at, lambda v: v.feasible, a.describe(t), floor, not exact)
         pr.alt_reason[i] = seen[None].reason
-    def probe_at(B, p, s, notes):
+    def probe_at(B, p, s, notes, j):
         def generic():
             return check(t, t.observed, set(), B, "L1", **probe_kw(p, s))
         fv = at(B).check_probe(p, s)
-        return confirmed(fv, generic, probe_title(p, s), B, notes) if fv is not None else generic()
+        return confirmed(fv, generic, probe_title(p, s), B, notes, "probe", j) if fv is not None else generic()
 
-    def wait_at(B, rec, j, r_j, s_j):
+    def wait_at(B, rec, j, r_j, s_j, k):
         def generic():
             return check(t, t.observed, set(), B, "L1", **wait_kw(rec, j, r_j, s_j))
         fv = at(B).check_event(rec.rank, rec.idx, s_j, r_j)
-        return confirmed(fv, generic, f"the completion order of rank {rec.rank} #{rec.idx}", B) if fv is not None else generic()
+        return confirmed(fv, generic, f"the completion order of rank {rec.rank} #{rec.idx}", B, kind="order",
+                         key=k) if fv is not None else generic()
 
     # last to first, so that at each threshold the probes of a rank come latest first and each
     # closure continues the previous one (fast.Observed.probe_closure); notes in list order
     probe_notes: List[List[str]] = [[] for _ in probes]
     for j in reversed(range(len(probes))):
         p, s = probes[j]
-        pr.probe[j], seen = profile(lambda B, p=p, s=s, n=probe_notes[j]: probe_at(B, p, s, n), lambda v: v.feasible,
+        pr.probe[j], seen = profile(lambda B, p=p, s=s, n=probe_notes[j], j=j: probe_at(B, p, s, n, j), lambda v: v.feasible,
                                     probe_title(p, s), floor, notes=probe_notes[j])
         pr.probe_reason[j] = seen[None].reason
     for n in probe_notes:
         pr.notes.extend(n)
     for k, (rec, j, r_j, s_j) in enumerate(waits):
-        pr.wait[k], seen = profile(lambda B, rec=rec, j=j, r_j=r_j, s_j=s_j: wait_at(B, rec, j, r_j, s_j),
+        pr.wait[k], seen = profile(lambda B, rec=rec, j=j, r_j=r_j, s_j=s_j, k=k: wait_at(B, rec, j, r_j, s_j, k),
                                    lambda v: v.feasible, f"completion order of rank {rec.rank} #{rec.idx} index {j}", floor)
         pr.wait_reason[k] = seen[None].reason
     if unconfirmed[0]:

@@ -136,6 +136,45 @@ directory: 3 of 3 plain runs hung (exit 124), 3 of 3 runs with the patch applied
 (blame of the file); StarPU's issue tracker was not searched (no access from here). Report drafted, not
 sent.
 
+## Correction of 4 Dec: `early_request` deadlocks between the data's size and the envelope's
+
+The verdict of O2 above called every 2-buffering report outside `large_set` a false alarm of the
+polling loop. That holds for `insert_task`, `insert_task_seq` and most of `load_balancer`, not for
+`early_request`. After the fix of 3 Dec (successful polls left out of the deadlock edges,
+[experiments/poll-recheck](../poll-recheck/README.md)), the re-traced runs (a-p13, 3-4 Dec,
+Open MPI, three modes) keep a cycle in 9 of 9 runs of `early_request` (`B < 32`) and 2 of 9 of
+`load_balancer`, and every one runs through the communication thread's blocking `MPI_Wait` on an
+envelope send (`_starpu_mpi_mpi_handle_request_termination`, `starpu_mpi_mpi.c:952`).
+
+**Why.** A detached send posts its 32-byte envelope (`MPI_Isend`, `:494-521`) and its data. When
+the communication thread finds the data request complete (`MPI_Test`,
+`_starpu_mpi_test_detached_requests`, `:1137`), it waits for the envelope with `MPI_Wait`
+(`:952`). The envelope is received only by the destination's communication thread, through its
+wildcard envelope receive. If the data is small enough for the MPI to buffer and the envelope is
+not (an eager limit between the data's size and 32 bytes), the data test succeeds before the
+envelope is received, and two communication threads that each wait for an envelope to the other
+never post the receive the other needs. The 2 Nov reading took the data's completion to imply the
+envelope's reception ("the data's receive is posted only after its envelope is received"), which
+is true only when the data, too, is not buffered; and the untraced runs then forced the limit to
+0, where both are unbuffered and nothing hangs.
+
+**Shown.** Untraced runs (`eager.sh`, [eager-confirm-openmpi.csv](eager-confirm-openmpi.csv),
+a-p13, 4 Dec), Open MPI's eager limit forced to 16 and 24 payload bytes (`early_request`'s data
+messages are 12 bytes), at 0 and at the defaults, as shipped (`ser`) and with
+`MPI_THREAD_MULTIPLE` and the workers' own sends (`1`), 5 runs per cell, 60-second limit, plain
+and fixed builds (`build.sh` with `VARIANT=fix PATCH=fix-envelope-wait.patch`). Plain
+`early_request`: 20 of 20 runs hang at 16 and 24 bytes, 20 of 20 pass at 0 and at the defaults.
+Plain `load_balancer`: 1 of 20 hangs at 16 and 24 bytes, 20 of 20 pass at 0 and the defaults.
+Fixed: 80 of 80 runs of the two tests pass, at every limit. gdb stacks of a hanging run at 16 bytes
+([backtrace-early-request.txt](backtrace-early-request.txt)): the communication thread of each of
+the four ranks waits in `MPI_Wait` at `starpu_mpi_mpi.c:952`. The same `MPI_Wait` is in StarPU's
+master of 2 Dec (105c052, `:954`).
+
+**Fix** ([fix-envelope-wait.patch](fix-envelope-wait.patch), 12 lines): the communication thread
+tests the envelope after the data and keeps the request in its list until both are complete, so
+the `MPI_Wait` of the termination never blocks. A report is drafted (outside this repository),
+not sent.
+
 ## What the tool did here
 
 No race in StarPU-MPI's shipped tests, with or without workers posting their own sends. Every
@@ -155,7 +194,8 @@ loop, whose successful tests the class takes for waits.
 `Dockerfile`, `build.sh` (StarPU with its MPI layer, clang with the atomics instrumented, both
 MPIs, `VARIANT`/`PATCH` for patched trees), `mtinit.c` (the `MPI_THREAD_MULTIPLE` shim),
 `scan.sh` and `scan_csv.py` (the scan and its tables `scan-{openmpi,mpich}-{runs,sites}.csv`),
-`summary.py`, `targeted.py`, `targeted.sh` and `targeted_summary.py`
+`summary.py`, `targeted.py`, `targeted.sh` and `targeted_summary.py`, `fix-envelope-wait.patch`,
+`backtrace.sh` (`backtrace-early-request.txt`), `eager-confirm-openmpi.csv`
 (`targeted-{openmpi,mpich}.csv`), `eager.sh` (`eager-openmpi.csv`), `replay.sh`
 (`replay-openmpi.csv`), `large-set-dump.patch`, `series.sh` (`series-openmpi.csv`),
 `clean-room.sh`.

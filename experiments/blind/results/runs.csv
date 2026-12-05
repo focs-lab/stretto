@@ -1,0 +1,231 @@
+subject,config,run,stratum,driver,np,choice,result,seconds,prep_seconds,trace_mb,status,analyse_seconds,records,findings,sites,bug_site_reported,reached,named,host,commit
+cabana,t01,1,tests,Cabana_Grid_Test_GlobalGrid_MPI_SERIAL,2,Cabana_Grid_Test_GlobalGrid_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,complete,0.1,48,,0,False,False,0,a-p13,77b4e58
+cabana,t02,1,tests,Cabana_Grid_Test_Interpolation2d_MPI_SERIAL,4,Cabana_Grid_Test_Interpolation2d_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.5,1224,waitany-order/L1=1120,2,False,False,0,a-p13,77b4e58
+cabana,t03,1,tests,Cabana_Grid_Test_SparseHalo_MPI_SERIAL,2,Cabana_Grid_Test_SparseHalo_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,complete,0.1,114,1c/observed=6;2-buffering/observed=1,0,False,False,0,a-p13,77b4e58
+cabana,t04,1,tests,Cabana_Core_Test_Distributor_MPI_SERIAL,2,Cabana_Core_Test_Distributor_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,complete,0.1,378,,0,False,True,0,a-p13,77b4e58
+cabana,t05,1,tests,Cabana_Grid_Test_LocalMesh2d_MPI_SERIAL,2,Cabana_Grid_Test_LocalMesh2d_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,complete,0.1,48,,0,False,False,0,a-p13,77b4e58
+cabana,t06,1,tests,Cabana_Grid_Test_GlobalParticleComm_MPI_SERIAL,2,Cabana_Grid_Test_GlobalParticleComm_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,complete,0.1,68,,0,False,True,0,a-p13,77b4e58
+cabana,t07,1,tests,Cabana_Grid_Test_Halo3d_MPI_SERIAL,4,Cabana_Grid_Test_Halo3d_MPI_SERIAL_np_4,FINISHED,1.0,0.0,2,complete,31.5,10608,waitany-order/L1=31824,7,False,False,0,a-p13,77b4e58
+cabana,t08,1,tests,Cabana_Grid_Test_ParticleInit_MPI_SERIAL,4,Cabana_Grid_Test_ParticleInit_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.1,112,,0,False,False,0,a-p13,77b4e58
+cabana,t09,1,tests,Cabana_Core_Test_Halo_MPI_SERIAL,2,Cabana_Core_Test_Halo_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,analysis unfinished,1800.1,,,0,False,,,a-p13,77b4e58
+cabana,t10,1,tests,Cabana_Grid_Test_Halo2d_MPI_SERIAL,2,Cabana_Grid_Test_Halo2d_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,complete,0.6,1848,waitany-order/L1=1380,7,False,False,0,a-p13,77b4e58
+cabana,t11,1,tests,Cabana_Grid_Test_LocalGrid_MPI_SERIAL,4,Cabana_Grid_Test_LocalGrid_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.1,200,,0,False,False,0,a-p13,77b4e58
+cabana,t12,1,tests,Cabana_Grid_Test_SparseHalo_MPI_SERIAL,4,Cabana_Grid_Test_SparseHalo_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.2,324,1c/observed=36;2-buffering/observed=1;waitany-order/L1=24,2,False,False,0,a-p13,77b4e58
+cabana,t13,1,tests,Cabana_Grid_Test_GlobalParticleComm_MPI_SERIAL,4,Cabana_Grid_Test_GlobalParticleComm_MPI_SERIAL_np_4,FINISHED,2.0,0.0,0,analysis unfinished,1800.0,,,0,False,,,a-p13,77b4e58
+cabana,t14,1,tests,Cabana_Grid_Test_SparseDimPartitioner_MPI_SERIAL,4,Cabana_Grid_Test_SparseDimPartitioner_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.2,148,,0,False,False,0,a-p13,77b4e58
+cabana,t15,1,tests,Cabana_Grid_Test_Halo2d_MPI_SERIAL,4,Cabana_Grid_Test_Halo2d_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.8,2312,waitany-order/L1=1560,7,False,False,0,a-p13,77b4e58
+cabana,t16,1,tests,Cabana_Core_Test_CommunicationPlan_MPI_SERIAL,4,Cabana_Core_Test_CommunicationPlan_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,analysis unfinished,1800.1,,,0,False,,,a-p13,77b4e58
+cabana,t17,1,tests,Cabana_Grid_Test_Halo3d_MPI_SERIAL,2,Cabana_Grid_Test_Halo3d_MPI_SERIAL_np_2,FINISHED,1.0,0.0,1,complete,19.0,7340,waitany-order/L1=23568,7,False,False,0,a-p13,77b4e58
+cabana,t18,1,tests,Cabana_Grid_Test_ParticleDistributor3d_MPI_SERIAL,2,Cabana_Grid_Test_ParticleDistributor3d_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,complete,0.1,476,,0,False,False,0,a-p13,77b4e58
+cabana,t19,1,tests,Cabana_Grid_Test_SplineEvaluation3d_MPI_SERIAL,4,Cabana_Grid_Test_SplineEvaluation3d_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.1,32,,0,False,False,0,a-p13,77b4e58
+cabana,t20,1,tests,Cabana_Grid_Test_LocalGrid_MPI_SERIAL,2,Cabana_Grid_Test_LocalGrid_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,complete,0.1,100,,0,False,False,0,a-p13,77b4e58
+cabana,t21,1,tests,Cabana_Grid_Test_SplineEvaluation3d_MPI_SERIAL,2,Cabana_Grid_Test_SplineEvaluation3d_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,complete,0.1,16,,0,False,False,0,a-p13,77b4e58
+cabana,t22,1,tests,Cabana_Grid_Test_LocalMesh2d_MPI_SERIAL,4,Cabana_Grid_Test_LocalMesh2d_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.2,56,,0,False,False,0,a-p13,77b4e58
+cabana,t23,1,tests,Cabana_Grid_Test_SparseLocalGrid_MPI_SERIAL,4,Cabana_Grid_Test_SparseLocalGrid_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.2,56,,0,False,False,0,a-p13,77b4e58
+cabana,t24,1,tests,Cabana_Grid_Test_ParticleDistributor2d_MPI_SERIAL,2,Cabana_Grid_Test_ParticleDistributor2d_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,complete,0.2,452,,0,False,False,0,a-p13,77b4e58
+cabana,t25,1,tests,Cabana_Grid_Test_Array3d_MPI_SERIAL,4,Cabana_Grid_Test_Array3d_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.2,184,,0,False,False,0,a-p13,77b4e58
+cabana,t26,1,tests,Cabana_Grid_Test_SparseArray_MPI_SERIAL,2,Cabana_Grid_Test_SparseArray_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,complete,0.2,104,,0,False,False,0,a-p13,77b4e58
+cabana,t27,1,tests,Cabana_Grid_Test_ParticleDistributor3d_MPI_SERIAL,4,Cabana_Grid_Test_ParticleDistributor3d_MPI_SERIAL_np_4,FINISHED,2.0,0.0,0,complete,0.2,1416,,0,False,False,0,a-p13,77b4e58
+cabana,t28,1,tests,Cabana_Grid_Test_SplineEvaluation2d_MPI_SERIAL,4,Cabana_Grid_Test_SplineEvaluation2d_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.1,32,,0,False,False,0,a-p13,77b4e58
+cabana,t29,1,tests,Cabana_Grid_Test_Array2d_MPI_SERIAL,4,Cabana_Grid_Test_Array2d_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.1,120,,0,False,False,0,a-p13,77b4e58
+cabana,t30,1,tests,Cabana_Grid_Test_ParticleList_MPI_SERIAL,4,Cabana_Grid_Test_ParticleList_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.1,28,,0,False,False,0,a-p13,77b4e58
+cabana,t31,1,tests,Cabana_Grid_Test_BovWriter_MPI_SERIAL,4,Cabana_Grid_Test_BovWriter_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,degraded: unmodelled,0.1,384,,0,False,False,0,a-p13,77b4e58
+cabana,t32,1,tests,Cabana_Grid_Test_Parallel_MPI_SERIAL,2,Cabana_Grid_Test_Parallel_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,complete,0.1,12,,0,False,False,0,a-p13,77b4e58
+cabana,t33,1,tests,Cabana_Grid_Test_Partitioner_MPI_SERIAL,2,Cabana_Grid_Test_Partitioner_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,complete,0.1,28,,0,False,False,0,a-p13,77b4e58
+cabana,t34,1,tests,Cabana_Grid_Test_Interpolation3d_MPI_SERIAL,4,Cabana_Grid_Test_Interpolation3d_MPI_SERIAL_np_4,FINISHED,2.0,0.0,0,complete,7.4,3744,waitany-order/L1=13000,2,False,False,0,a-p13,77b4e58
+cabana,t35,1,tests,Cabana_Grid_Test_SparseLocalGrid_MPI_SERIAL,2,Cabana_Grid_Test_SparseLocalGrid_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,complete,0.1,28,,0,False,False,0,a-p13,77b4e58
+cabana,t36,1,tests,Cabana_Grid_Test_SparseArray_MPI_SERIAL,4,Cabana_Grid_Test_SparseArray_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.1,208,,0,False,False,0,a-p13,77b4e58
+cabana,t37,1,tests,Cabana_Grid_Test_GlobalGrid_MPI_SERIAL,4,Cabana_Grid_Test_GlobalGrid_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.1,96,,0,False,False,0,a-p13,77b4e58
+cabana,t38,1,tests,Cabana_Grid_Test_LocalMesh3d_MPI_SERIAL,4,Cabana_Grid_Test_LocalMesh3d_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,0.1,96,,0,False,False,0,a-p13,77b4e58
+cabana,t39,1,tests,Cabana_Core_Test_CommunicationPlan_MPI_SERIAL,2,Cabana_Core_Test_CommunicationPlan_MPI_SERIAL_np_2,FINISHED,1.0,0.0,0,complete,0.1,512,,0,False,True,0,a-p13,77b4e58
+cabana,t40,1,tests,Cabana_Grid_Test_IndexConversion_MPI_SERIAL,4,Cabana_Grid_Test_IndexConversion_MPI_SERIAL_np_4,FINISHED,1.0,0.0,0,complete,6.1,3712,waitany-order/L1=10992,8,False,False,0,a-p13,77b4e58
+hypre,o01,1,options,ex5,4,-solver=0,FINISHED,5.0,0.0,1,complete,1.1,10666,probe-alt/L1=97;probe-flip/L1=118;probe-unflip/L1=112;test-flip/L1=36,2,False,False,0,a-p13,77b4e58
+hypre,o02,1,options,ex5,8,-solver=8,FINISHED,5.0,0.0,1,complete,0.6,5923,probe-alt/L1=36;probe-flip/L1=30;probe-unflip/L1=28;test-flip/L1=14,5,True,True,0,a-p13,77b4e58
+hypre,o03,1,options,ij,8,-solver=0,FINISHED,5.0,0.0,9,complete,9.0,60641,1f/L1=8;probe-alt/L1=1774;probe-flip/L1=913;probe-unflip/L1=666;test-flip/L1=112,3,False,False,0,a-p13,77b4e58
+hypre,o04,1,options,ij,8,-solver=10; coarsening=-cljp,FINISHED,5.0,0.0,0,complete,0.4,2857,1f/L1=1;probe-alt/L1=37;probe-flip/L1=35;probe-unflip/L1=39;test-flip/L1=14,3,False,False,0,a-p13,77b4e58
+hypre,o05,1,options,ij,2,-solver=0,FINISHED,5.0,0.0,0,complete,0.4,4403,probe-alt/L1=5;probe-flip/L1=32;probe-unflip/L1=37;test-flip/L1=15,2,False,False,0,a-p13,77b4e58
+hypre,o06,1,options,ex5,8,-solver=0,FINISHED,5.0,0.0,5,complete,3.6,37484,1f/L1=3;probe-alt/L1=640;probe-flip/L1=416;probe-unflip/L1=347;test-flip/L1=98,3,False,False,0,a-p13,77b4e58
+hypre,o07,1,options,ij,4,-solver=14,APP-ERROR:6,5.0,0.0,0,complete,0.3,1101,1c/observed=3;2-buffering/observed=1;abort/observed=4;probe-alt/L1=14;probe-flip/L1=14;probe-unflip/L1=17;test-flip/L1=6,2,False,False,0,a-p13,77b4e58
+hypre,o08,1,options,ij,4,-solver=10; -rlx=0,FINISHED,5.0,0.0,0,complete,0.3,1243,probe-alt/L1=14;probe-flip/L1=14;probe-unflip/L1=17;test-flip/L1=5,2,False,False,0,a-p13,77b4e58
+hypre,o09,1,options,ex5,2,-solver=61,FINISHED,5.0,0.0,0,complete,0.4,3642,probe-alt/L1=2;probe-flip/L1=24;probe-unflip/L1=26;test-flip/L1=10,2,False,False,0,a-p13,77b4e58
+hypre,o10,1,options,ex5,2,-solver=0,FINISHED,5.0,0.0,0,complete,0.4,2950,probe-alt/L1=2;probe-flip/L1=24;probe-unflip/L1=26;test-flip/L1=11,2,False,False,0,a-p13,77b4e58
+hypre,o11,1,options,ex5,2,-solver=50,FINISHED,5.0,0.0,0,complete,0.3,810,probe-flip/L1=4;probe-unflip/L1=4;test-flip/L1=1,2,False,False,0,a-p13,77b4e58
+hypre,o12,1,options,ij,2,-solver=18; rhs=-rhszero,FINISHED,5.0,0.0,0,complete,0.3,1064,probe-flip/L1=4;probe-unflip/L1=4;test-flip/L1=1,2,False,True,0,a-p13,77b4e58
+hypre,o13,1,options,ij,2,-solver=14; -rlx=1; coarsening=-ruge2b,APP-ERROR:6,5.0,0.0,0,complete,0.2,236,1c/observed=1;2-buffering/observed=1;abort/observed=2;probe-flip/L1=4;probe-unflip/L1=4;test-flip/L1=2,2,False,False,0,a-p13,77b4e58
+hypre,o14,1,options,ij,4,-solver=5; -interptype=2,TRACE-LIMIT,20.0,0.0,1636,trace above 400 MB,,,,0,False,,,a-p13,77b4e58
+hypre,o15,1,options,ex5,4,-solver=8,FINISHED,6.0,0.0,2,complete,1.5,23977,probe-alt/L1=12;probe-flip/L1=9;probe-unflip/L1=12;test-flip/L1=6,5,True,True,0,a-p13,77b4e58
+hypre,o16,1,options,ex5,8,-solver=61,FINISHED,9.0,0.0,69,complete,50.3,698488,1f/L1=3;probe-alt/L1=640;probe-flip/L1=410;probe-unflip/L1=347;test-flip/L1=98,3,False,False,0,a-p13,77b4e58
+hypre,o17,1,options,ij,2,-solver=11; -rlx=3,FINISHED,5.0,0.0,0,complete,0.3,762,probe-flip/L1=4;probe-unflip/L1=4;test-flip/L1=1,2,False,False,0,a-p13,77b4e58
+hypre,o18,1,options,ij,4,-solver=9; -interptype=7,FINISHED,9.0,0.0,43,complete,24.0,439198,probe-alt/L1=335;probe-flip/L1=402;probe-unflip/L1=376;test-flip/L1=148,2,False,False,0,a-p13,77b4e58
+hypre,o19,1,options,ij,2,-solver=20; rhs=-xisone; coarsening=-ruge2b,FINISHED,5.0,0.0,0,complete,0.2,384,probe-flip/L1=4;probe-unflip/L1=4;test-flip/L1=1,2,False,False,0,a-p13,77b4e58
+hypre,o20,1,options,ij,4,-solver=3,FINISHED,5.0,0.0,2,complete,2.7,15558,1f/L1=2;probe-alt/L1=146;probe-flip/L1=155;probe-unflip/L1=157;test-flip/L1=47,3,False,False,0,a-p13,77b4e58
+hypre,t01,1,tests,struct,4,struct/pfmgbase3d.jobs line 33,FINISHED,5.0,0.0,0,complete,0.5,4924,probe-alt/L1=36;probe-flip/L1=27;probe-unflip/L1=32;test-flip/L1=8,2,False,False,0,a-p13,77b4e58
+hypre,t02,1,tests,sstruct,2,sstruct/emptyProc.jobs line 119,FINISHED,5.0,0.0,0,complete,0.3,663,probe-flip/L1=2;probe-unflip/L1=4;test-flip/L1=15,2,False,False,0,a-p13,77b4e58
+hypre,t03,1,tests,struct,4,struct/pfmgbase3d.jobs line 37,FINISHED,5.0,0.0,0,complete,0.3,3008,probe-alt/L1=60;probe-flip/L1=41;probe-unflip/L1=44;test-flip/L1=7,2,False,False,0,a-p13,77b4e58
+hypre,t04,1,tests,struct,3,struct/vcpfmgRedBlackGS.jobs line 25,FINISHED,5.0,0.0,0,complete,0.3,2086,probe-alt/L1=15;probe-flip/L1=16;probe-unflip/L1=21;test-flip/L1=4,2,False,False,0,a-p13,77b4e58
+hypre,t05,1,tests,sstruct,2,sstruct/emptyProc.jobs line 87,FINISHED,5.0,0.0,0,complete,0.5,874,probe-flip/L1=2;probe-unflip/L1=16;test-flip/L1=24,2,False,False,0,a-p13,77b4e58
+hypre,t06,1,tests,sstruct,2,sstruct/addtovalues.jobs line 16,FINISHED,5.0,0.0,0,complete,0.3,1304,probe-alt/L1=2;probe-flip/L1=8;probe-unflip/L1=14;test-flip/L1=7,2,False,False,0,a-p13,77b4e58
+hypre,t07,1,tests,struct,7,struct/emptyproc.jobs line 79,FINISHED,5.0,0.0,3,complete,1.7,24409,probe-alt/L1=306;probe-flip/L1=227;probe-unflip/L1=277;test-flip/L1=268,2,False,False,0,a-p13,77b4e58
+hypre,t08,1,tests,struct,4,struct/emptyproc.jobs line 78,FINISHED,5.0,0.0,1,complete,0.7,10476,probe-alt/L1=36;probe-flip/L1=28;probe-unflip/L1=32;test-flip/L1=8,2,False,False,0,a-p13,77b4e58
+hypre,t09,1,tests,struct,3,struct/pfmgbase2d.jobs line 31,FINISHED,5.0,0.0,0,complete,0.3,3038,probe-alt/L1=12;probe-flip/L1=12;probe-unflip/L1=18;test-flip/L1=5,2,False,False,0,a-p13,77b4e58
+hypre,t10,1,tests,sstruct,2,sstruct/emptyProc.jobs line 20,FINISHED,5.0,0.0,0,complete,0.3,660,probe-flip/L1=2;probe-unflip/L1=4;test-flip/L1=17,2,False,False,0,a-p13,77b4e58
+hypre,t11,1,tests,struct,6,struct/emptyproc.jobs line 25,FINISHED,5.0,0.0,3,complete,2.2,26628,probe-alt/L1=340;probe-flip/L1=265;probe-unflip/L1=306;test-flip/L1=251,2,False,False,0,a-p13,77b4e58
+hypre,t12,1,tests,sstruct,2,sstruct/emptyProc.jobs line 131,FINISHED,5.0,0.0,1,complete,1.0,13038,probe-flip/L1=2;probe-unflip/L1=290;test-flip/L1=427,2,False,False,0,a-p13,77b4e58
+hypre,t13,1,tests,struct,4,struct/periodic.jobs line 36,FINISHED,5.0,0.0,1,complete,0.8,12214,probe-alt/L1=60;probe-flip/L1=41;probe-unflip/L1=44;test-flip/L1=7,2,False,False,0,a-p13,77b4e58
+hypre,t14,1,tests,sstruct,2,sstruct/periodic.jobs line 50,FINISHED,5.0,0.0,0,complete,0.8,6456,probe-alt/L1=12;probe-flip/L1=18;probe-unflip/L1=30;test-flip/L1=10,2,False,False,0,a-p13,77b4e58
+hypre,t15,1,tests,ij,2,ij/options.jobs line 34,FINISHED,5.0,0.0,0,complete,0.2,333,probe-alt/L1=1;probe-flip/L1=4;probe-unflip/L1=5;test-flip/L1=1,2,False,False,0,a-p13,77b4e58
+hypre,t16,1,tests,sstruct,2,sstruct/solvers.jobs line 62,FINISHED,6.0,0.0,46,complete,24.3,236124,probe-alt/L1=8;probe-flip/L1=36;probe-unflip/L1=68;test-flip/L1=28,2,False,False,0,a-p13,77b4e58
+hypre,t17,1,tests,ij,2,ij/solvers.jobs line 63,FINISHED,5.0,0.0,0,complete,0.5,4397,probe-alt/L1=5;probe-flip/L1=32;probe-unflip/L1=37;test-flip/L1=13,2,False,False,0,a-p13,77b4e58
+hypre,t18,1,tests,sstruct,3,sstruct/sharedpart.jobs line 32,FINISHED,5.0,0.0,1,complete,1.3,14316,probe-alt/L1=76;probe-flip/L1=126;probe-unflip/L1=134;test-flip/L1=90,2,False,False,0,a-p13,77b4e58
+hypre,t19,1,tests,sstruct,2,sstruct/emptyProc.jobs line 137,FINISHED,5.0,0.0,0,complete,0.3,404,probe-flip/L1=2;probe-unflip/L1=4;test-flip/L1=6,2,False,False,0,a-p13,77b4e58
+hypre,t20,1,tests,struct,4,struct/smgbase2d.jobs line 35,FINISHED,5.0,0.0,2,complete,1.3,16066,probe-alt/L1=50;probe-flip/L1=37;probe-unflip/L1=40;test-flip/L1=8,2,False,False,0,a-p13,77b4e58
+hypre3,o01,1,options,petsc-ex2,8,-pc_hypre_type=ilu; -pc_hypre_ilu_local_reordering=TRUE,FINISHED,1.0,0.0,1,complete,1.4,8276,1f/L1=18;probe-alt/L1=12;probe-flip/L1=33;probe-unflip/L1=28;test-flip/L1=12,3,False,False,0,a-p13,77b4e58
+hypre3,o02,1,options,petsc-ex2,2,-pc_hypre_type=euclid,FINISHED,1.0,0.0,0,complete,0.7,563,probe-flip/L1=4;probe-unflip/L1=4;test-flip/L1=1,2,False,False,0,a-p13,77b4e58
+hypre3,o03,1,options,ij,8,-solver=43,FINISHED,1.0,0.0,0,complete,0.4,2954,1f/L1=1;probe-alt/L1=37;probe-flip/L1=33;probe-unflip/L1=39;test-flip/L1=14,3,False,False,0,a-p13,77b4e58
+hypre3,o04,1,options,ij,8,-solver=50; -gm=on; problem=-9pt,FINISHED,1.0,0.0,0,complete,0.4,4526,1f/L1=1;probe-alt/L1=35;probe-flip/L1=39;probe-unflip/L1=38;test-flip/L1=14,3,False,False,0,a-p13,77b4e58
+hypre3,o05,1,options,petsc-ex2,4,-pc_hypre_type=parasails; -pc_hypre_parasails_filter=0.001,FINISHED,1.0,0.0,0,complete,0.7,1490,1f/L1=6;probe-alt/L1=22;probe-flip/L1=13;probe-unflip/L1=12;test-flip/L1=5,7,True,True,0,a-p13,77b4e58
+hypre3,o06,1,options,ij,4,-solver=90,FINISHED,1.0,0.0,1,complete,0.9,12294,probe-alt/L1=212;probe-flip/L1=224;probe-unflip/L1=224;test-flip/L1=78,2,False,False,0,a-p13,77b4e58
+hypre3,o07,1,options,ex5,8,-solver=1,FINISHED,1.0,0.0,4,complete,3.0,31258,1f/L1=2;probe-alt/L1=763;probe-flip/L1=430;probe-unflip/L1=376;test-flip/L1=83,3,False,False,0,a-p13,77b4e58
+hypre3,o08,1,options,petsc-ex2,2,-pc_hypre_type=euclid; -pc_hypre_euclid_bj=TRUE,FINISHED,1.0,0.0,0,complete,0.6,458,probe-flip/L1=4;probe-unflip/L1=4;test-flip/L1=1,2,False,False,0,a-p13,77b4e58
+hypre3,o09,1,options,ex5,4,-solver=1,FINISHED,1.0,0.0,1,complete,0.7,9480,probe-alt/L1=97;probe-flip/L1=108;probe-unflip/L1=112;test-flip/L1=35,2,False,False,0,a-p13,77b4e58
+hypre3,o10,1,options,petsc-ex2,2,-pc_hypre_type=ilu,FINISHED,1.0,0.0,0,complete,0.7,1260,probe-flip/L1=4;probe-unflip/L1=4;test-flip/L1=1,2,False,False,0,a-p13,77b4e58
+hypre3,o11,1,options,ij,2,-solver=14,FINISHED,1.0,0.0,0,complete,0.3,2550,probe-alt/L1=4;probe-flip/L1=35;probe-unflip/L1=40;test-flip/L1=18,2,False,False,0,a-p13,77b4e58
+hypre3,o12,1,options,petsc-ex2,2,-pc_hypre_type=parasails,FINISHED,1.0,0.0,0,complete,0.7,638,probe-flip/L1=4;probe-unflip/L1=4;test-flip/L1=1,2,False,True,0,a-p13,77b4e58
+hypre3,o13,1,options,ex5,4,-solver=61,FINISHED,1.0,0.0,1,complete,0.8,12114,probe-alt/L1=97;probe-flip/L1=116;probe-unflip/L1=112;test-flip/L1=36,2,False,False,0,a-p13,77b4e58
+hypre3,o14,1,options,ij,4,-solver=82; -lobpcg=on,FINISHED,1.0,0.0,1,complete,0.4,5549,probe-alt/L1=14;probe-flip/L1=15;probe-unflip/L1=17;test-flip/L1=6,2,False,False,0,a-p13,77b4e58
+hypre3,o15,1,options,ij,2,-solver=70; -nodal_diag=2; -gm=on,FINISHED,1.0,0.0,0,complete,0.4,4530,probe-alt/L1=4;probe-flip/L1=32;probe-unflip/L1=36;test-flip/L1=15,2,False,False,0,a-p13,77b4e58
+hypre3,o16,1,options,ex5,8,-solver=50,FINISHED,1.0,0.0,0,complete,0.4,5556,probe-alt/L1=12;probe-flip/L1=35;probe-unflip/L1=28;test-flip/L1=14,2,False,False,0,a-p13,77b4e58
+hypre3,o17,1,options,ex5,2,-solver=1,FINISHED,1.0,0.0,0,complete,0.3,2800,probe-alt/L1=2;probe-flip/L1=24;probe-unflip/L1=26;test-flip/L1=11,2,False,False,0,a-p13,77b4e58
+hypre3,o18,1,options,petsc-ex2,8,-pc_hypre_type=ilu; -pc_hypre_ilu_type=ddPQ-GMRES-ILUk,FINISHED,1.0,0.0,2,complete,2.0,13910,1f/L1=18;probe-alt/L1=24;probe-flip/L1=62;probe-unflip/L1=56;test-flip/L1=26,3,False,False,0,a-p13,77b4e58
+hypre3,o19,1,options,ij,4,-solver=9; problem=-9pt,FINISHED,1.0,0.0,1,complete,0.6,7273,probe-alt/L1=78;probe-flip/L1=122;probe-unflip/L1=111;test-flip/L1=35,2,False,False,0,a-p13,77b4e58
+hypre3,o20,1,options,ij,8,-solver=7; -test_scaling=1; -nodal_diag=1,FINISHED,1.0,0.0,0,complete,0.5,4215,1f/L1=1;probe-alt/L1=37;probe-flip/L1=34;probe-unflip/L1=39;test-flip/L1=14,3,False,False,0,a-p13,77b4e58
+hypre3,t01,1,tests,sstruct,2,sstruct/emptyProc.jobs line 67,FINISHED,1.0,0.0,0,complete,0.3,454,probe-unflip/L1=2;test-flip/L1=5,2,False,False,0,a-p13,77b4e58
+hypre3,t02,1,tests,sstruct,2,sstruct/amr3d.jobs line 19,FINISHED,1.0,0.0,0,complete,0.4,3022,probe-alt/L1=7;probe-flip/L1=38;probe-unflip/L1=52;test-flip/L1=30,2,False,False,0,a-p13,77b4e58
+hypre3,t03,1,tests,structmat,4,structmat/structmat.jobs line 263,FINISHED,1.0,0.0,0,complete,0.5,538,probe-alt/L1=36;probe-flip/L1=28;probe-unflip/L1=32;test-flip/L1=8,2,False,False,0,a-p13,77b4e58
+hypre3,t04,1,tests,sstructmat,2,sstructmat/sstructmat.jobs line 32,FINISHED,1.0,0.0,0,complete,0.3,1606,probe-flip/L1=34;probe-unflip/L1=40;test-flip/L1=38,2,False,False,0,a-p13,77b4e58
+hypre3,t05,1,tests,ij,4,ij/vector.jobs line 51,FINISHED,1.0,0.0,0,complete,0.4,952,probe-alt/L1=4;probe-flip/L1=14;probe-unflip/L1=12;test-flip/L1=5,2,False,False,0,a-p13,77b4e58
+hypre3,t06,1,tests,sstruct,2,sstruct/miller.jobs line 31,FINISHED,1.0,0.0,0,complete,0.4,3339,probe-alt/L1=9;probe-flip/L1=40;probe-unflip/L1=57;test-flip/L1=23,2,False,False,0,a-p13,77b4e58
+hypre3,t07,1,tests,ij,2,ij/ilu.jobs line 40,FINISHED,1.0,0.0,0,complete,0.3,1492,probe-flip/L1=8;probe-unflip/L1=8;test-flip/L1=3,2,False,False,0,a-p13,77b4e58
+hypre3,t08,1,tests,sstruct,2,sstruct/neighborpart.jobs line 9,FINISHED,1.0,0.0,0,complete,0.4,2342,probe-flip/L1=14;probe-unflip/L1=20;test-flip/L1=21,2,False,False,0,a-p13,77b4e58
+hypre3,t09,1,tests,structmat,4,structmat/structmat.jobs line 31,FINISHED,1.0,0.0,0,complete,0.6,756,probe-alt/L1=36;probe-flip/L1=30;probe-unflip/L1=32;test-flip/L1=9,2,False,False,0,a-p13,77b4e58
+hypre3,t10,1,tests,ij,2,ij/nonmixedint.jobs line 16,FINISHED,1.0,0.0,0,complete,0.3,839,probe-flip/L1=4;probe-unflip/L1=4;test-flip/L1=1,2,False,True,0,a-p13,77b4e58
+hypre3,t11,1,tests,ij,2,ij/ilu.jobs line 29,FINISHED,1.0,0.0,0,complete,0.2,1020,probe-flip/L1=4;probe-unflip/L1=4;test-flip/L1=1,2,False,False,0,a-p13,77b4e58
+hypre3,t12,1,tests,struct,2,lobpcg/struct.jobs line 17,FINISHED,1.0,0.0,7,complete,2.7,45966,probe-alt/L1=2;probe-flip/L1=4;probe-unflip/L1=8;test-flip/L1=2,2,False,False,0,a-p13,77b4e58
+hypre3,t13,1,tests,ij,8,ij/agg_interp.jobs line 125,FINISHED,1.0,0.0,9,complete,9.6,68429,1f/L1=6;probe-alt/L1=4137;probe-flip/L1=2042;probe-unflip/L1=1736;test-flip/L1=306,3,False,False,0,a-p13,77b4e58
+hypre3,t14,1,tests,ij,4,ij/smoother.jobs line 96,FINISHED,1.0,0.0,3,complete,2.6,26758,1f/L1=4;probe-alt/L1=370;probe-flip/L1=388;probe-unflip/L1=352;test-flip/L1=95,3,False,False,0,a-p13,77b4e58
+hypre3,t15,1,tests,sstruct,4,sstruct/solvers.jobs line 42,FINISHED,1.0,0.0,3,complete,2.4,24552,probe-alt/L1=88;probe-flip/L1=232;probe-unflip/L1=208;test-flip/L1=306,2,False,False,0,a-p13,77b4e58
+hypre3,t16,1,tests,sstruct,2,sstruct/miller.jobs line 29,FINISHED,1.0,0.0,0,complete,0.4,4610,probe-alt/L1=8;probe-flip/L1=16;probe-unflip/L1=32;test-flip/L1=13,2,False,False,0,a-p13,77b4e58
+hypre3,t17,1,tests,ij,2,ij/elast.jobs line 34,FINISHED,1.0,0.0,0,complete,0.6,6421,probe-alt/L1=51;probe-flip/L1=78;probe-unflip/L1=129;test-flip/L1=60,2,False,False,0,a-p13,77b4e58
+hypre3,t18,1,tests,sstruct,2,sstruct/emptyProc.jobs line 71,FINISHED,1.0,0.0,0,complete,0.3,560,probe-unflip/L1=8;test-flip/L1=12,2,False,False,0,a-p13,77b4e58
+hypre3,t19,1,tests,structmat,4,structmat/structmat.jobs line 119,FINISHED,1.0,0.0,0,complete,0.5,546,probe-alt/L1=36;probe-flip/L1=26;probe-unflip/L1=32;test-flip/L1=8,2,False,False,0,a-p13,77b4e58
+hypre3,t20,1,tests,ij,8,ij/io.jobs line 81,SIGNAL:11,2.0,0.0,0,complete,0.2,47,2-blocked/observed=7;abort/observed=1,0,False,False,0,a-p13,77b4e58
+npbmg,c01,1,options,mg,2,CLASS=S,FINISHED,5.0,0.0,0,complete,0.3,2874,,0,False,True,0,a-p13,77b4e58
+npbmg,c01,2,options,mg,2,CLASS=S,FINISHED,5.0,0.0,0,complete,0.3,2874,,0,False,True,0,a-p13,77b4e58
+npbmg,c02,1,options,mg,4,CLASS=S,FINISHED,5.0,0.0,1,complete,0.4,5748,,0,False,True,0,a-p13,77b4e58
+npbmg,c02,2,options,mg,4,CLASS=S,FINISHED,5.0,0.0,1,complete,0.4,5748,,0,False,True,0,a-p13,77b4e58
+npbmg,c03,1,options,mg,8,CLASS=S,FINISHED,5.0,0.0,2,complete,0.7,11496,,0,False,True,0,a-p13,77b4e58
+npbmg,c03,2,options,mg,8,CLASS=S,FINISHED,5.0,0.0,2,complete,0.7,11496,,0,False,True,0,a-p13,77b4e58
+npbmg,c04,1,options,mg,2,CLASS=W,FINISHED,5.0,0.0,5,complete,7.7,25446,,0,False,True,0,a-p13,77b4e58
+npbmg,c04,2,options,mg,2,CLASS=W,FINISHED,5.0,0.0,5,complete,7.7,25446,,0,False,True,0,a-p13,77b4e58
+npbmg,c05,1,options,mg,4,CLASS=W,FINISHED,5.0,0.0,10,complete,18.1,50892,,0,False,True,0,a-p13,77b4e58
+npbmg,c05,2,options,mg,4,CLASS=W,FINISHED,5.0,0.0,10,complete,18.4,50892,,0,False,True,0,a-p13,77b4e58
+npbmg,c06,1,options,mg,8,CLASS=W,FINISHED,5.0,0.0,20,complete,37.0,101784,,0,False,True,0,a-p13,77b4e58
+npbmg,c06,2,options,mg,8,CLASS=W,FINISHED,5.0,0.0,20,complete,37.1,101784,,0,False,True,0,a-p13,77b4e58
+npbmg,c07,1,options,mg,2,CLASS=A,FINISHED,6.0,0.0,0,complete,0.4,4494,,0,False,True,0,a-p13,77b4e58
+npbmg,c07,2,options,mg,2,CLASS=A,FINISHED,6.0,0.0,0,complete,0.4,4494,,0,False,True,0,a-p13,77b4e58
+npbmg,c08,1,options,mg,4,CLASS=A,FINISHED,6.0,0.0,1,complete,0.8,8988,,0,False,True,0,a-p13,77b4e58
+npbmg,c08,2,options,mg,4,CLASS=A,FINISHED,6.0,0.0,1,complete,0.7,8988,,0,False,True,0,a-p13,77b4e58
+npbmg,c09,1,options,mg,8,CLASS=A,FINISHED,5.0,0.0,3,complete,1.3,17976,,0,False,True,0,a-p13,77b4e58
+npbmg,c09,2,options,mg,8,CLASS=A,FINISHED,5.0,0.0,3,complete,1.3,17976,,0,False,True,0,a-p13,77b4e58
+npbmg,c10,1,options,mg,2,CLASS=B,FINISHED,10.0,0.0,3,complete,3.7,17742,,0,False,True,0,a-p13,77b4e58
+npbmg,c10,2,options,mg,2,CLASS=B,FINISHED,10.0,0.0,3,complete,3.7,17742,,0,False,True,0,a-p13,77b4e58
+npbmg,c11,1,options,mg,4,CLASS=B,FINISHED,8.0,0.0,7,complete,8.4,35484,,0,False,True,0,a-p13,77b4e58
+npbmg,c11,2,options,mg,4,CLASS=B,FINISHED,8.0,0.0,7,complete,8.4,35484,,0,False,True,0,a-p13,77b4e58
+npbmg,c12,1,options,mg,8,CLASS=B,FINISHED,7.0,0.0,14,complete,17.6,70968,,0,False,True,0,a-p13,77b4e58
+npbmg,c12,2,options,mg,8,CLASS=B,FINISHED,7.0,0.0,14,complete,22.1,70968,,0,False,True,0,a-p13,77b4e58
+npbmg,c13,1,options,mg,2,CLASS=C,FINISHED,48.0,0.0,4,complete,4.8,20010,,0,False,True,0,a-p13,77b4e58
+npbmg,c13,2,options,mg,2,CLASS=C,FINISHED,44.0,0.0,4,complete,4.8,20010,,0,False,True,0,a-p13,77b4e58
+npbmg,c14,1,options,mg,4,CLASS=C,FINISHED,28.0,0.0,8,complete,11.3,40020,,0,False,True,0,a-p13,77b4e58
+npbmg,c14,2,options,mg,4,CLASS=C,FINISHED,29.0,0.0,8,complete,11.4,40020,,0,False,True,0,a-p13,77b4e58
+npbmg,c15,1,options,mg,8,CLASS=C,FINISHED,19.0,0.0,16,complete,23.2,80040,,0,False,True,0,a-p13,77b4e58
+npbmg,c15,2,options,mg,8,CLASS=C,FINISHED,19.0,0.0,16,complete,23.5,80040,,0,False,True,0,a-p13,77b4e58
+qeelph,o01,1,options,ph.x,8,input=ph_2d/ph.in; layout=-ni 4 -nk 2; fpol=.true.; nogg=.true.,APP-ERROR:1,5.0,6.0,0,complete,0.2,1856,abort/observed=8,0,False,False,0,a-p13,77b4e58
+qeelph,o02,1,options,ph.x,2,input=ph_ahc_diam/diam.ph.in; layout=-nk 2; read_dns_bare=.true.; lrpa=.true.,APP-ERROR:1,5.0,4.5,0,complete,0.1,448,abort/observed=2,0,False,False,0,a-p13,77b4e58
+qeelph,o03,1,options,ph.x,4,input=ph_base/ni.phX.in; layout=-ni 4; do_charge_neutral=.true.,APP-ERROR:1,6.0,5.4,6,complete,1.1,24620,abort/observed=4,0,False,False,0,a-p13,77b4e58
+qeelph,o04,1,options,ph.x,4,input=ph_base/ni.phX.in; layout=-ni 2 -nk 2; zue=.true.,APP-ERROR:1,5.0,5.5,0,complete,0.1,944,abort/observed=4,0,False,False,0,a-p13,77b4e58
+qeelph,o05,1,options,ph.x,8,input=ph_base/ni.phX.in; epsil=.true.; electron_phonon='simple',APP-ERROR:1,5.0,5.2,0,complete,0.2,1920,abort/observed=8,0,False,False,0,a-p13,77b4e58
+qeelph,o06,1,options,ph.x,8,input=ph_ahc_diam/diam.ph.in; layout=-nk 8; lnoloc=.true.; search_sym=.false.,APP-ERROR:1,6.0,4.5,0,complete,0.2,1840,abort/observed=8,0,False,False,0,a-p13,77b4e58
+qeelph,o07,1,options,ph.x,2,input=ph_ahc_diam/diam.ph.in; elop=.true.,FINISHED,31.0,4.5,524,trace above 400 MB,,,,0,False,,,a-p13,77b4e58
+qeelph,o08,1,options,ph.x,8,input=ph_ahc_diam/diam.ph.in; layout=-ni 4; ldvscf_interpolate=.true.,APP-ERROR:1,5.0,4.5,0,complete,0.2,1840,abort/observed=8,0,False,False,0,a-p13,77b4e58
+qeelph,o09,1,options,ph.x,4,input=ph_ahc_diam/diam.ph.in; layout=-ni 2 -nk 2; read_dns_bare=.true.,FINISHED,13.0,4.5,15,complete,3.1,61829,,0,False,False,0,a-p13,77b4e58
+qeelph,o10,1,options,ph.x,8,input=ph_2d/ph.in; layout=-ni 2,FINISHED,25.0,5.5,153,complete,30.2,602534,,0,False,False,0,a-p13,77b4e58
+qeelph,o11,1,options,ph.x,8,input=ph_2d/ph.in; layout=-ni 2 -nk 2,FINISHED,26.0,5.9,97,complete,21.0,381984,,0,False,False,0,a-p13,77b4e58
+qeelph,o12,1,options,ph.x,4,input=ph_base/ni.phX.in; layout=-nk 4,FINISHED,11.0,5.8,9,complete,1.5,37823,,0,False,False,0,a-p13,77b4e58
+qeelph,o13,1,options,ph.x,4,input=ph_base/ni.phX.in; layout=-nk 2; qplot=.true.; ldiag=.true.,APP-ERROR:1,5.0,5.6,0,complete,0.1,920,abort/observed=4,0,False,False,0,a-p13,77b4e58
+qeelph,o14,1,options,ph.x,4,input=ph_2d/ph.in; layout=-ni 2; asr=.true.; zeu=.false.,FINISHED,37.0,6.4,81,complete,17.6,319038,,0,False,False,0,a-p13,77b4e58
+qeelph,o15,1,options,ph.x,4,input=ph_base/ni.phX.in; layout=-ni 2 -nk 2; elop=.true.,APP-ERROR:1,5.0,5.5,0,complete,0.2,944,abort/observed=4,0,False,False,0,a-p13,77b4e58
+qeelph,o16,1,options,ph.x,2,input=ph_base/ni.phX.in; layout=-ni 2; do_charge_neutral=.true.,FINISHED,15.0,6.0,6,complete,1.2,25841,,0,False,False,0,a-p13,77b4e58
+qeelph,o17,1,options,ph.x,8,input=ph_base/ni.phX.in; layout=-ni 4 -nk 2; do_charge_neutral=.true.; fpol=.true.,APP-ERROR:1,5.0,5.1,0,complete,0.2,1920,abort/observed=8,0,False,False,0,a-p13,77b4e58
+qeelph,o18,1,options,ph.x,2,input=ph_base/ni.phX.in; layout=-nk 2; skip_upper=.true.; qplot=.true.,APP-ERROR:1,5.0,6.3,0,complete,0.1,456,abort/observed=2,0,False,False,0,a-p13,77b4e58
+qeelph,o19,1,options,ph.x,8,input=ph_base/ni.phX.in; layout=-nk 4; lraman=.true.,APP-ERROR:1,5.0,5.3,0,complete,0.2,1920,abort/observed=8,0,False,False,0,a-p13,77b4e58
+qeelph,o20,1,options,ph.x,8,input=ph_2d/ph.in; layout=-nk 2; ldiag=.true.; ldvscf_interpolate=.true.,APP-ERROR:1,5.0,6.0,0,complete,0.2,1840,abort/observed=8,0,False,False,0,a-p13,77b4e58
+qeelph,o21,1,options,ph.x,8,input=ph_ahc_diam/diam.ph.in; layout=-ni 8,APP-ERROR:1,5.0,4.5,11,complete,2.1,42432,abort/observed=8,0,False,False,0,a-p13,77b4e58
+qeelph,o22,1,options,ph.x,4,input=ph_ahc_diam/diam.ph.in; layout=-nk 4; do_long_range=.true.; only_init=.true.,APP-ERROR:1,5.0,4.5,0,complete,0.1,904,abort/observed=4,0,False,False,0,a-p13,77b4e58
+qeelph,o23,1,options,ph.x,2,input=ph_2d/ph.in; electron_phonon='simple',APP-ERROR:1,5.0,8.0,1,complete,0.3,7004,abort/observed=2,0,False,False,0,a-p13,77b4e58
+qeelph,o24,1,options,ph.x,2,input=ph_2d/ph.in; layout=-ni 2,FINISHED,59.0,7.9,13,complete,2.6,46973,,0,False,False,0,a-p13,77b4e58
+qeelph,o25,1,options,ph.x,8,input=ph_2d/ph.in; layout=-nk 8,FINISHED,39.0,8.4,91,complete,19.5,345908,,0,False,False,0,a-p13,77b4e58
+qeelph,o26,1,options,ph.x,4,input=ph_2d/ph.in; lrpa=.true.; fpol=.true.,APP-ERROR:1,5.0,6.4,0,complete,0.2,904,abort/observed=4,0,False,False,0,a-p13,77b4e58
+qeelph,o27,1,options,ph.x,8,input=ph_ahc_diam/diam.ph.in; layout=-nk 4; diagonalization='direct',FINISHED,13.0,4.5,484,trace above 400 MB,,,,0,False,,,a-p13,77b4e58
+qeelph,o28,1,options,ph.x,4,input=ph_base/ni.phX.in; layout=-ni 2; lmultipole=.true.,APP-ERROR:1,5.0,5.4,6,complete,1.1,27652,abort/observed=4,0,False,False,0,a-p13,77b4e58
+qeelph,o29,1,options,ph.x,4,input=ph_2d/ph.in; lraman=.true.,APP-ERROR:1,5.0,6.4,3,complete,0.6,15104,abort/observed=4,0,False,False,0,a-p13,77b4e58
+qeelph,o30,1,options,ph.x,4,input=ph_base/ni.phX.in; layout=-nk 4; do_charge_neutral=.true.,FINISHED,11.0,5.9,9,complete,1.5,37823,,0,False,False,0,a-p13,77b4e58
+qeelph,o31,1,options,ph.x,8,input=ph_2d/ph.in; layout=-ni 4; electron_phonon='epa'; lshift_q=.true.,APP-ERROR:1,5.0,5.5,7,complete,1.1,28064,abort/observed=8,0,False,False,0,a-p13,77b4e58
+qeelph,o32,1,options,ph.x,8,input=ph_ahc_diam/diam.ph.in; layout=-ni 8; asr=.true.,APP-ERROR:1,5.0,4.5,11,complete,2.1,42872,abort/observed=8,0,False,False,0,a-p13,77b4e58
+qeelph,o33,1,options,ph.x,4,input=ph_2d/ph.in; layout=-ni 2 -nk 2; read_dns_bare=.true.,FINISHED,38.0,7.0,25,complete,5.5,94506,,0,False,False,0,a-p13,77b4e58
+qeelph,o34,1,options,ph.x,8,input=ph_base/ni.phX.in; layout=-nk 8,FINISHED,11.0,5.8,17,complete,3.0,68639,,0,False,False,0,a-p13,77b4e58
+qeelph,o35,1,options,ph.x,8,input=ph_ahc_diam/diam.ph.in; layout=-ni 4 -nk 2,FINISHED,10.0,4.5,20,complete,4.4,82977,,0,False,False,0,a-p13,77b4e58
+qeelph,o36,1,options,ph.x,4,input=ph_base/ni.phX.in; layout=-ni 2,FINISHED,13.0,5.4,126,complete,27.4,497290,,0,False,False,0,a-p13,77b4e58
+qeelph,o37,1,options,ph.x,8,input=ph_base/ni.phX.in; layout=-ni 2 -nk 4; lshift_q=.true.; search_sym=.false.,FINISHED,10.0,5.3,16,complete,2.9,65630,,0,False,False,0,a-p13,77b4e58
+qeelph,t01,1,tests,ph.x,4,ph_2d/ph.in,FINISHED,43.0,6.4,149,complete,29.8,587582,,0,False,False,0,a-p13,77b4e58
+qeelph,t02,1,tests,ph.x,4,ph_base/ni.phX.in,FINISHED,12.0,5.4,195,complete,37.8,770566,,0,False,False,0,a-p13,77b4e58
+qeelph,t03,1,tests,ph.x,4,ph_ahc_diam/diam.ph.in,FINISHED,24.0,4.5,932,trace above 400 MB,,,,0,False,,,a-p13,77b4e58
+superlu3d,o01,1,options,pzdrive4,8,matrix=cg20.cua,SIGNAL:127,1.0,0.0,0,complete,0.1,24,abort/observed=8,0,False,False,0,a-p13,77b4e58
+superlu3d,o02,1,options,pddrive3d,4,matrix=big.rua; grid=-r 1 -c 1 -d 4,FINISHED,1.0,0.0,1,complete,0.4,5458,,0,False,False,0,a-p13,77b4e58
+superlu3d,o03,1,options,pzdrive_ABglobal,2,matrix=cg20.cua; grid=-r 1 -c 2,FINISHED,1.0,0.0,0,complete,0.3,1642,test-flip/L1=66,2,False,False,0,a-p13,77b4e58
+superlu3d,o04,1,options,pddrive3_ABglobal,8,matrix=big.rua; grid=-r 4 -c 2,FINISHED,31.0,0.0,25,complete,801.8,173184,1b/L1=4655;1f/L1=4026;test-flip/L1=24062,6,False,False,0,a-p13,77b4e58
+superlu3d,o05,1,options,pddrive3_ABglobal,8,matrix=big.rua; grid=-r 8 -c 1,FINISHED,1.0,0.0,27,analysis unfinished,1800.1,,,0,False,,,a-p13,77b4e58
+superlu3d,o06,1,options,pddrive3d2,8,matrix=g20.rua; grid=-r 1 -c 4 -d 2,FINISHED,1.0,0.0,2,complete,1.9,10936,1f/L1=683;test-flip/L1=34,3,True,True,0,a-p13,77b4e58
+superlu3d,o07,1,options,pzdrive3,8,matrix=cg20.cua; grid=-r 4 -c 2,FINISHED,4.0,0.0,3,complete,5.0,20463,1b/L1=480;1f/L1=659;test-flip/L1=853,4,False,False,0,a-p13,77b4e58
+superlu3d,o08,1,options,psdrive3,8,matrix=g20.rua; grid=-r 8 -c 1,FINISHED,1.0,0.0,3,complete,5.3,18819,1f/L1=2832,2,False,False,0,a-p13,77b4e58
+superlu3d,o09,1,options,pddrive4,8,matrix=big.rua,SIGNAL:127,1.0,0.0,0,complete,0.2,12,abort/observed=4,0,False,False,0,a-p13,77b4e58
+superlu3d,o10,1,options,psdrive,8,matrix=big.rua; grid=-r 1 -c 8; -s=1,SIGNAL:11,4.0,0.0,0,complete,0.2,288,abort/observed=8,0,False,False,0,a-p13,77b4e58
+superlu3d,o11,1,options,psdrive2,4,matrix=big.rua; grid=-r 1 -c 4,FINISHED,30.0,0.0,14,complete,35.6,78128,1f/L1=11208;test-flip/L1=5842,4,False,False,0,a-p13,77b4e58
+superlu3d,o12,1,options,pzdrive4_ABglobal,8,matrix=cg20.cua,SIGNAL:127,1.0,0.0,0,complete,0.1,24,abort/observed=8,0,False,False,0,a-p13,77b4e58
+superlu3d,o13,1,options,pzdrive3d3,8,matrix=cg20.cua; grid=-r 2 -c 2 -d 2,SIGNAL:6,2.0,0.0,1,complete,1.0,9148,abort/observed=8;test-flip/L1=30,2,False,True,0,a-p13,77b4e58
+superlu3d,o14,1,options,pzdrive3d3,4,matrix=cg20.cua; grid=-r 1 -c 4 -d 1,SIGNAL:6,1.0,0.0,1,complete,1.1,5789,1f/L1=654;2-blocked/observed=2;2-collective/observed=2;abort/observed=2;test-flip/L1=34,3,True,True,0,a-p13,77b4e58
+superlu3d,o15,1,options,pddrive_ABglobal,8,matrix=big.rua; grid=-r 4 -c 2,FINISHED,20.0,0.0,14,complete,177.5,94166,1b/L1=2313;1f/L1=1997;test-flip/L1=12201,6,False,False,0,a-p13,77b4e58
+superlu3d,o16,1,options,pzdrive3d,4,matrix=cg20.cua; grid=-r 1 -c 4 -d 1,FINISHED,2.0,0.0,0,complete,0.7,3909,1f/L1=234;test-flip/L1=36,3,True,True,0,a-p13,77b4e58
+superlu3d,o17,1,options,pzdrive4_ABglobal,2,matrix=cg20.cua,SIGNAL:127,3.0,0.0,0,complete,0.1,6,abort/observed=2,0,False,False,0,a-p13,77b4e58
+superlu3d,o18,1,options,pddrive3d3,8,matrix=big.rua; grid=-r 4 -c 2 -d 1,SIGNAL:6,1.0,0.0,16,complete,28.3,92542,1b/L1=2664;1f/L1=2696;2-blocked/observed=5;2-collective/observed=2;abort/observed=3;test-flip/L1=2880,4,True,True,0,a-p13,77b4e58
+superlu3d,o19,1,options,pddrive4_ABglobal,2,matrix=big.rua,SIGNAL:127,3.0,0.0,0,complete,0.1,6,abort/observed=2,0,False,False,0,a-p13,77b4e58
+superlu3d,o20,1,options,psdrive3,8,matrix=g20.rua; grid=-r 2 -c 4,FINISHED,1.0,0.0,2,complete,4.2,17153,1b/L1=235;1f/L1=721;test-flip/L1=1181,4,False,False,0,a-p13,77b4e58
+superlu3d,t01,1,tests,pdtest,2,pdtest_2x1_3_2_8_20_SP,FINISHED,1.0,0.0,18,complete,40.0,99256,,0,False,False,0,a-p13,77b4e58
+superlu3d,t02,1,tests,pdtest,3,pdtest_1x3_1_2_8_20_SP,FINISHED,1.0,0.0,22,complete,89.6,133820,1f/L1=9373;test-flip/L1=17064,4,False,False,0,a-p13,77b4e58
+superlu3d,t03,1,tests,pdtest,6,pdtest_2x3_1_2_8_20_SP,FINISHED,1.0,0.0,44,complete,165.0,265722,1b/L1=14700;1f/L1=7610;test-flip/L1=15902,4,False,False,0,a-p13,77b4e58
+superlu3d,t04,1,tests,pzdrive1,4,pzdrive1,FINISHED,1.0,0.0,2,complete,1.7,13275,test-flip/L1=175,2,False,False,0,a-p13,77b4e58
+superlu3d,t05,1,tests,pddrive1,4,pddrive1,FINISHED,1.0,0.0,14,complete,28.5,81951,test-flip/L1=1533,2,False,False,0,a-p13,77b4e58
+superlu3d,t06,1,tests,pdtest,4,pdtest_2x2_3_2_8_20_SP,FINISHED,1.0,0.0,38,complete,111.5,223544,test-flip/L1=4700,2,False,False,0,a-p13,77b4e58
+superlu3d,t07,1,tests,pzdrive3,4,pzdrive3,FINISHED,1.0,0.0,1,complete,1.1,8959,test-flip/L1=472,2,False,False,0,a-p13,77b4e58
+superlu3d,t08,1,tests,pdtest,6,pdtest_2x3_3_2_8_20_SP,FINISHED,1.0,0.0,58,complete,416.7,350044,1b/L1=29456;1f/L1=15433;test-flip/L1=15100,4,False,False,0,a-p13,77b4e58
+superlu3d,t09,1,tests,pdtest,10,pdtest_5x2_1_2_8_20_SP,FINISHED,1.0,0.0,78,complete,342.4,475694,1b/L1=18203;1f/L1=22448;test-flip/L1=12426,4,False,False,0,a-p13,77b4e58
+superlu3d,t10,1,tests,pdtest,3,pdtest_1x3_3_2_8_20_SP,FINISHED,1.0,0.0,31,complete,222.6,183798,1f/L1=19107;test-flip/L1=17484,4,False,False,0,a-p13,77b4e58
+superlu3d,t11,1,tests,pdtest,15,pdtest_5x3_3_2_8_20_SP,FINISHED,39.0,0.0,145,analysis unfinished,1800.1,,,0,False,,,a-p13,77b4e58
+superlu3d,t12,1,tests,psdrive3,4,psdrive3,FINISHED,1.0,0.0,13,complete,19.6,77466,test-flip/L1=3064,2,False,False,0,a-p13,77b4e58
+superlu3d,t13,1,tests,pddrive2,4,pddrive2,FINISHED,1.0,0.0,15,complete,23.3,89240,test-flip/L1=3253,2,False,False,0,a-p13,77b4e58
+superlu3d,t14,1,tests,pdtest,5,pdtest_5x1_3_2_8_20_SP,FINISHED,1.0,0.0,54,complete,464.6,306574,1f/L1=58365,2,False,False,0,a-p13,77b4e58
+superlu3d,t15,1,tests,pdtest,10,pdtest_5x2_3_2_8_20_SP,FINISHED,37.0,0.0,102,complete,1018.2,622354,1b/L1=35517;1f/L1=44554;test-flip/L1=24126,4,False,False,0,a-p13,77b4e58
+superlu3d,t16,1,tests,psdrive1,4,psdrive1,FINISHED,1.0,0.0,14,complete,29.4,81828,test-flip/L1=1406,2,False,False,0,a-p13,77b4e58
+superlu3d,t17,1,tests,pdtest,2,pdtest_1x2_1_2_8_20_SP,FINISHED,1.0,0.0,12,complete,20.2,69887,test-flip/L1=1417,2,False,False,0,a-p13,77b4e58
+superlu3d,t18,1,tests,pddrive3,4,pddrive3,FINISHED,1.0,0.0,13,complete,20.3,77636,test-flip/L1=3246,2,False,False,0,a-p13,77b4e58
+superlu3d,t19,1,tests,pdtest,5,pdtest_5x1_1_2_8_20_SP,FINISHED,1.0,0.0,41,complete,149.7,229686,1f/L1=29240,2,False,False,0,a-p13,77b4e58
+superlu3d,t20,1,tests,pdtest,15,pdtest_5x3_1_2_8_20_SP,FINISHED,2.0,0.0,112,complete,971.7,710002,1b/L1=32917;1f/L1=26148;test-flip/L1=58904,4,False,False,0,a-p13,77b4e58

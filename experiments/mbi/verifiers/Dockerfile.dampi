@@ -1,0 +1,60 @@
+# DAMPI (SC 2010) for MBI.py, with the script tools/dampi.py and the driver dampi-run. The code is
+# the release on DOE CODE (id 76533, LGPL 2.1), gitlab.osti.gov/osti-public/the-dynamic-analyzer-
+# for-mpi-the-first-dynamic-analyzer-of-mpi at 8dec12a (one commit, uploaded 21 Mar 2022): P^nMPI
+# 1.3, DAMPI's P^nMPI modules and its scheduler. It has no README and no build script for itself;
+# the steps below are P^nMPI's README and the module Makefiles, with what an attempt on Ubuntu
+# 16.04 showed they need:
+#   - MPICH2 1.4.1p1, built here with Fortran: P^nMPI generates its wrappers from the MPI
+#     header's prototypes and cannot parse MPI-3's const ones (MPICH 3.2: "int errorcode, *string
+#     char"); its Fortran library needs mpif77 and the PMPI Fortran symbols;
+#   - P^nMPI's patch tool uses libiberty's VPARAMS/VA_OPEN macros, gone from binutils since; a
+#     header defines them (vparams.h);
+#   - P^nMPI's and DAMPI's C++ sources rely on headers older compilers included implicitly
+#     (stdio.h, stdlib.h, string.h, unistd.h): Makefile.base gets a hook for extra flags;
+#   - DAMPI's module Makefiles link with an option "-ma" that no gcc knows: it is removed;
+#   - the scripts lost their execute bits in the upload: they are set again;
+#   - MPICH2 1.4's hydra launcher crashes in a container unless it forks (HYDRA_LAUNCHER=fork).
+# dampi-run runs the program once under P^nMPI with DAMPI's modules (status, comm-mapping,
+# dampi_driver, dampi_piggyback, requests: P^nMPI's testpnmpi.conf as shipped), then DAMPI's
+# scheduler, which replays every alternative match it recorded; every run is bounded by
+# DAMPI_RUN_TIMEOUT seconds (a run past it is a hang) and logged as a "DAMPI-RUN" line.
+# MBI.py runs under the standalone CPython of Dockerfile.mpisv.
+# Build: experiments/mbi/verifiers/run.sh build dampi
+FROM ubuntu:16.04
+ARG DAMPI_URL=https://gitlab.osti.gov/osti-public/the-dynamic-analyzer-for-mpi-the-first-dynamic-analyzer-of-mpi
+ARG DAMPI_COMMIT=8dec12ad3c4842f0f799a8b62714fedf2daf6be6
+ARG MPICH2_URL=https://www.mpich.org/static/downloads/1.4.1p1/mpich2-1.4.1p1.tar.gz
+ARG MPICH2_SHA256=a20f798ceaad6b0161ddecac98623b65d6a4033072f39ced13b9043916e3d1ee
+ARG PYTHON_ARCHIVE=cpython-3.11.10+20241016-x86_64-unknown-linux-gnu-install_only.tar.gz
+ARG JOBS=8
+COPY ${PYTHON_ARCHIVE} dampi-run vparams.h /tmp/
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends build-essential gfortran tcsh python binutils-dev libiberty-dev zlib1g-dev \
+        gawk git ca-certificates curl lsof procps psmisc \
+ && tar xzf /tmp/${PYTHON_ARCHIVE} -C /opt && rm /tmp/${PYTHON_ARCHIVE} \
+ && ln -s /opt/python/bin/python3.11 /usr/local/bin/python3 \
+ && curl -sSfL -o /tmp/mpich2.tar.gz "$MPICH2_URL" && echo "$MPICH2_SHA256  /tmp/mpich2.tar.gz" | sha256sum -c - \
+ && tar xzf /tmp/mpich2.tar.gz -C /tmp && cd /tmp/mpich2-1.4.1p1 \
+ && ./configure --prefix=/opt/mpich2 --enable-shared > /tmp/mpich2-configure.log \
+ && { make -j"$JOBS" > /tmp/mpich2-make.log 2>&1 || make -j1 >> /tmp/mpich2-make.log 2>&1; } && make install > /dev/null \
+ && cd / && rm -rf /tmp/mpich2-1.4.1p1 /tmp/mpich2.tar.gz \
+ && git clone -q "$DAMPI_URL" /MBI-builds/dampi && cd /MBI-builds/dampi && git checkout -q "$DAMPI_COMMIT" && rm -rf .git \
+ && find . -name "*.sh" -exec chmod +x {} + \
+ && cp /tmp/vparams.h pnmpi/patch/ && sed -i '1i #include "vparams.h"' pnmpi/patch/patch.c \
+ && sed -i '3s/^CCFLAGS = -Wall$/CCFLAGS = -Wall $(EXTRA_CCFLAGS)/' pnmpi/common/Makefile.base \
+ && sed -i 's/ -ma$//' pnmpidev/modules/*/Makefile \
+ && export PATH=/opt/mpich2/bin:$PATH LD_LIBRARY_PATH=/opt/mpich2/lib \
+        C_INCLUDE_PATH=/usr/include/libiberty CPLUS_INCLUDE_PATH=/usr/include/libiberty \
+        PROJECTS=/MBI-builds/dampi/pnmpi PNMPIBASE=/MBI-builds/dampi/pnmpi SYS_TYPE=linux64_ubuntu \
+ && export PNMPI_LIB_PATH=$PNMPIBASE/lib/$SYS_TYPE PNMPI_INC_PATH=$PNMPIBASE/include \
+ && (cd pnmpi && make prep d_patch d_wrappergen d_wrapper d_src d_modules > /tmp/pnmpi.log 2>&1) \
+ && export C_INCLUDE_PATH=/usr/include/libiberty:/MBI-builds/dampi/pnmpidev/modules/comm-mapping \
+        EXTRA_CCFLAGS="-include stdio.h -include stdlib.h -include string.h -include unistd.h -I/MBI-builds/dampi/pnmpidev/modules/comm-mapping" \
+ && for m in comm-mapping piggyback dampi; do make -C pnmpidev/modules/$m > /tmp/$m.log 2>&1 || exit 1; done \
+ && make -C scheduler CXXFLAGS="-g -include cstdio -include cstdlib -include cstring" scheduler.exe > /tmp/scheduler.log \
+ && test -e "$PNMPI_LIB_PATH/dampi_driver.so" && test -e "$PNMPI_LIB_PATH/libpnmpi.so" && test -x scheduler/scheduler.exe \
+ && mkdir -p bin wrap && cp /tmp/dampi-run bin/ && chmod +x bin/dampi-run \
+ && printf '#!/bin/bash\n# every run DAMPI starts, bounded and logged (dampi-run)\ntimeout -k 2 "${DAMPI_RUN_TIMEOUT:-20}" /opt/mpich2/bin/mpiexec "$@"\nrc=$?\necho "DAMPI-RUN rc=$rc"\nexit $rc\n' > wrap/mpiexec \
+ && chmod +x wrap/mpiexec \
+ && echo "DAMPI (DOE CODE 76533, $DAMPI_COMMIT), P^nMPI 1.3, MPICH2 1.4.1p1" > /MBI-builds/VERSION \
+ && apt-get clean && rm -rf /var/lib/apt/lists/*

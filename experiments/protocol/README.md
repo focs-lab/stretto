@@ -539,6 +539,161 @@ work directory: all 20 jobs wrote their rows. The traced block finds 61 of the 6
 in every pass, as the superseded rows did. L2 by re-execution finds 65 in every pass, with no false
 report.
 
+## After the campaign: what a user sees, and a triage rule (declared addition, 3 Dec 2026)
+
+The campaign counts a traced run as revealing its bug when the subject's classifier finds a
+finding of the bug's class at the bug's site (Section 3 of RULE.md), which presupposes the bug.
+This addition asks what the reports say to someone who does not know it, on the versions with the
+bug and with the fix. It is new analysis of data the campaign already had: no rule or committed
+cell changes, and the triage rule below is post hoc, written down before its result was computed
+but after the data existed.
+
+[`triage.py`](triage.py) analyses every kept trace of the counted Stretto rows again, as run.py
+did (each subject's explorer setting and classifier; the code of main at 07216fc, whose analysis
+gives the frozen commit's reports), in a process of its own on focs (processors 28-43), and checks
+that the findings and the classifier's count equal the row's. For each finding it records the call
+site whose outcome the finding changes (the probe, the test, the receive, or the Waitany named
+in a completion order) and the site of the send it would take, and names them with addr2line from
+the campaign's builds (`experiments/results/triage/site-names.csv`; the objects are those of the
+campaign's repository copy, identical across its copies). A Fortran program's sites are inside the
+MPI library's binding (NPB MG, QE), so there a site is told apart by its tag. The thread campaigns
+kept no traces but kept their reports, which name each finding's site (`triage.py threads`).
+[`../evidence.py`](../evidence.py) puts every bug in one table from the committed tables.
+
+```bash
+# the kept traces, copied from the campaign's state (traces/protocol/...), and the objects the sites name
+python3 experiments/protocol/triage.py run --traces TRACES --out pass.jsonl --jobs 16
+python3 experiments/protocol/triage.py symbolize pass.jsonl --map /w=OBJECTS/w --map /lib=OBJECTS/lib --out names.csv
+python3 experiments/protocol/triage.py summary pass.jsonl --sites names.csv --outdir experiments/results/triage
+python3 experiments/protocol/triage.py threads --reports STATE/threads --outdir experiments/results/triage
+python3 experiments/evidence.py                  # experiments/results/evidence/
+python3 experiments/tables.py                    # docs/results.md, E12, "What a user sees"
+```
+
+**The bug's site.** On the bug's version: a site of a finding the classifier names. On the fix,
+another build: the same object and offset (a library both load), or a site that addr2line puts in
+a function, by name, holding such a site.
+
+**The triage rule T** (declared 3 Dec 2026 before it was computed). With the n traced runs of one
+configuration: keep the predicted findings (every level but "observed"); group them by the site
+whose outcome changes, as the report's own one-line-per-site summary does; report a site with a
+finding in at least ceil(n/2) traces; inspect the reported sites, most traces first, and confirm
+each with one forced replay of one of its alternatives. Cost: the reported sites, so many replays,
+at the median replay-plus-control seconds of the configuration's campaign replays. Declared with
+it as a sensitivity row, **T-err**: the same rule over the tool's error classes only (those that
+make the command line exit with status 1); the warnings 1b, 1f, probe alternatives, flag flips and
+completion orders are left out.
+
+**What a user sees** (main configurations, 1 120 traces of each version; every trace's findings and
+classifier count equal its row's). The bug's site is among the sites of every bug trace. A trace
+has a median of 3 sites with predicted findings on either version (at most 11, deal.II); 920 of
+the 1 120 fix traces have findings, and 840 have one in the bug's function. The findings that name
+a bug are warnings for nine of the eleven bugs (probe alternatives, flag flips, 1b and 1f); only
+Cabana's (1d at L1+SP) is an error class at a predicted level, and LAMMPS's is an observed
+`2-buffering`. So the exit status, which only error classes set, is 1 on 528 of the 1 120 bug
+traces (Cabana, LAMMPS and SuperLU_DIST in every trace, QE in 23 of 40, MFEM in 25 of 80, mostly
+runs where the bug struck) and on 320 fix traces, all of SuperLU_DIST's, whose observed buffering
+dependence is in both versions.
+
+**The 680 fix traces with alternatives of the bug's class** (the `CampRawFixClass` of 1 360, six
+subjects): all 680 have them in the bug's own function, at the site the bug used, where the fix
+changed the tags, the order or the barrier but not the call; 600 also have them at other sites;
+deal.II NBX's 80 only in the bug's function. The supplementary g20 contrast of SuperLU_DIST gives
+80 of them; on the main configurations they are 600 of 1 120.
+
+**T** reports the bug's site in 28 of the 28 main configurations of the bug's versions, first in
+14, with a median of 3 reported sites (at most 11); on the fixes it reports 83 sites over the 28
+configurations, a site in the bug's function in 21, and nothing in 5 (QE, NPB MG at 16 and 32 ranks,
+stempy at 4 and 8). The number of sites does not tell a bug from its fix: only QE, NPB MG, stempy and
+SuperLU_DIST on nos2 report fewer on the fix. One replay per reported site costs 45 minutes over
+the 28 bug configurations. One replay per site is not enough, though: at the bug's site the bug's
+alternatives are a share of all, from 40 of 19 393 (SuperLU_DIST, mhd3200b) to all (NPB MG,
+stempy, QE), and replaying every alternative at the reported sites of one trace takes from a few
+seconds (stempy) to days (mhd3200b, 5 393 alternatives a trace) (`triage.csv`:
+`alternatives_per_trace`, `replay_s_all`, `bug_share_at_site`). **T-err** reports only Cabana's
+bug (2 configurations) and nothing on any fix.
+
+**The confirmation step on false leads** was not run in the campaign, which replays only the
+bug's alternatives. Before the campaign the subjects' scripts replayed 7 099 alternatives that are
+not the bug, on both versions of HYPRE 2.10.1, HYPRE 3.2.0 (ex5 and PETSc's ex2), deal.II and
+SuperLU_DIST with its barrier: 7 094 ran like their control (`../results/evidence/benign-replays.csv`;
+the 5 others are deal.II 9.3.0-rc1 runs whose output differs from the control's). No such replays
+exist for Cabana's, MFEM's, LAMMPS's or deal.II NBX's fixes.
+
+**Thread bugs.** In the cells where the bug can strike, every report has the receive
+alternatives at one or two sites (SLATE `permuteRows`, DLA-Future's copy, PaRSEC's reshape); no
+fixed or control cell has a receive finding, so T reports the bug's site in 7 of 7 cells and no
+site in the 18 others. DLA-Future's reports also carry completion-order warnings without a site
+in every cell, fixed and control ones included (medians of 75 to 1 303 per trace).
+
+**One table of all bugs** (`../results/evidence/evidence.csv`, `evidence.py`): how each was found
+(docs/findings.md), the class and level of the finding that names it, the traced runs that reveal
+it on the bug and the fix, and the forced replays' verdicts with the reason of each replay that did
+not confirm. The new MPI bugs' entries say only "new, Oct 2026"; how they were first seen is not
+recorded in the repository.
+
+## Forced replays on the fixes (declared addition, 3 Dec 2026; stated before any replay ran)
+
+The campaign replays only the alternatives its classifiers name on the versions with the bug
+(Section 6), so it does not show that a forced replay tells a bug from its fix. This addition
+replays the fixed versions' own leads with the campaign's harness. Everything in this paragraph
+and in [`fixreplays.py`](fixreplays.py)'s docstring was committed before the first replay.
+
+- **Which alternatives.** For every main configuration of a fixed version (the eleven MPI bugs):
+  for each site the triage rule T reports on the fix (`results/triage/sites.csv`), the first
+  alternative with pins at that site, in run order and then in the report's order; and up to 10
+  distinct alternatives (by their pins) of the bug's class at the bug's function over the
+  configuration's 40 fix traces: the findings shuffled by `random.Random("20261203:<subject>:<config>")`,
+  their pins computed in that order until 10 distinct sets are found. (Amended the same day before
+  any replay: the first version drew from the distinct pin sets of every such finding, and computing
+  them did not end in 50 minutes on SuperLU_DIST's mhd3200b, about 88 000 findings.)
+  A site with no alternative that has pins is listed as "no pin" and not replayed. QE, NPB MG and
+  stempy have no finding on their fixes, so nothing there. The thread bugs' fixed and control cells
+  have no receive finding (SLATE, PaRSEC) and only completion orders without a pin (DLA-Future), so
+  nothing there either.
+- **How.** Each alternative once with its pins and once with its control's, under the tracer, on
+  the fixed program, with the configuration's calibrated T, judged by the fixed version's
+  committed judge, on a-p13 in `stretto-exp:24.04` with the campaign's subject builds (repo43),
+  one job at a time per container, each rank on a hardware thread of its own.
+- **Verdict.** *like-control*: every required pin matched, none misapplied, replay and control
+  both finished correctly. *changed*: pins matched, the control correct, the replay not (a hang
+  past T, an abort, a wrong result): on a fix, a lead that a replay would wrongly confirm.
+  *not-realised*: some required pin not matched, none misapplied, the control correct.
+  *inconclusive*: a pin misapplied, a run killed, or the control not correct.
+- **The versions with the bug** are not replayed again: the campaign's replay rows are their side
+  of the comparison (`results/<subject>/replay.csv`), except LAMMPS, whose finding has no pin.
+
+Two changes were made before any replay ran: the sample's pins are computed in the shuffled order
+(above), and a completion-order warning gets no pin (660bfdb; `replays.pins_of` would have lent it
+the pin of another finding without a receive). One harness failure: the first pass at 3 and 4
+ranks (134 alternatives, 3 Dec 04:30 to 04:40 UTC+8, CPUs 18-19,58-59) ran without `MACHINE`, so
+its rows' `host` is "unset". It was run again with it, and its rows are kept with `superseded` set
+(`results/fixreplays/replays-first.csv`; same verdicts, 133 like-control and 1 not-realised).
+
+```bash
+# focs: the alternatives, from the kept traces (as for triage.py)
+python3 experiments/protocol/fixreplays.py pick --traces TRACES --out experiments/results/fixreplays/alternatives.csv --jobs 16
+# a-p13, in a copy whose third_party/apps is repo43's (hard links) and whose tracer and replay library are built
+docker run --rm --log-driver none --hostname a-p13 --ipc host --cpuset-cpus 18-19,58-59 --memory 16g \
+  -e MACHINE=a-p13 -e STRETTO_COMMIT=<commit> -v $PWD:/w -w /w stretto-exp:24.04 \
+  python3 experiments/protocol/fixreplays.py replay --alts ALTS.csv --out replays-np3-4.csv --max-np 4
+# likewise on 0-3,40-43 and 4-7,44-47 with --min-np 5 and a split of the subjects (replays-np5-8-{a,b}.csv)
+python3 experiments/protocol/fixreplays.py summary experiments/results/fixreplays/replays-*.csv \
+  --alts experiments/results/fixreplays/alternatives.csv --out experiments/results/fixreplays/summary.csv
+```
+
+**Result** (3 Dec, a-p13, `results/fixreplays/summary.csv`). Eight of the eleven bugs' fixes have
+leads: 231 alternatives, 225 with pins (6 without: completion orders of deal.II and MFEM). All 225
+were replayed, each with its control. 224 ran like their control: every pin matched, and replay
+and control finished correctly. One was not realised: a SuperLU_DIST nos2 test flip under MPICH
+whose pins did not all match. None changed the outcome, and none was inconclusive. That covers
+the alternatives of the bug's class at the bug's own call on the fixes too: HYPRE 2.10.1's and
+3.2.0's ReceiveRequest probes, deal.II's RemotePointEvaluation probes and NBX flips, and
+SuperLU_DIST's forward-solve receives. On the versions with the bug the campaign confirmed 649 of
+732 replayed alternatives (`results/<subject>/replay.csv`, main configurations). The fixes of QE,
+NPB MG and stempy have no finding to replay, and neither do the thread bugs' fixed cells (no
+receive finding in SLATE's or PaRSEC's; DLA-Future's completion orders have no pin).
+
 ## Smoke test
 
 Every path ran with 2 runs (2 passes, a suite's first 4 programs) on a-p13 on 24 Nov 2026, into

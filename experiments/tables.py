@@ -2513,7 +2513,8 @@ def write_paper_numbers():
         body.pop()
     open(os.path.join(gen, "rq2.tex"), "w").write("% Written by experiments/tables.py. Do not edit.\n" + "\n".join(body) + "\n")
     write_campaign_tex(gen)
-    print("wrote", os.path.join(gen, "numbers.tex"), "rq2.tex", "campcost.tex and camprq2.tex")
+    write_evidence_tex(gen)
+    print("wrote", os.path.join(gen, "numbers.tex"), "rq2.tex", "campcost.tex, camprq2.tex and evidence.tex")
 
 
 # fallbacks, printed as provisional, for numbers whose source is missing or predates its macro
@@ -3865,9 +3866,10 @@ def cluster():
            "| wildcard receives | probes | findings by class | analysis (s) | peak memory (GB) | replays | pins matched "
            "| finished | judged runs | controls finished |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
-    an = {}
+    an, hist = {}, collections.defaultdict(list)
     for r in rs:                                 # rs in job order: the newest analysis of a cell wins
         k = (r["app"], int(r["np"]))
+        hist[k].append(r)
         if k in an:
             superseded[k].add(int(an[k]["analysis_job"]))
             replacing.add(int(r["analysis_job"]))
@@ -3913,6 +3915,15 @@ def cluster():
                     k = f"Cluster{key}{NP_WORD[np_]}"
                     num(k + "Time", round(float(r["analysis_s"])))
                     num(k + "GB", f"{int(r['peak_kb']) * 1024 / 1e9:.1f}")
+                    # the same cell analysed by an older commit: its time, or the longest limit it ran past
+                    olds = [o for o in hist[app, np_][:-1] if o["commit"] != r["commit"]]
+                    took = [float(o["analysis_s"]) for o in olds if o["analysis_s"] and not o["analysis_s"].startswith("rc=")]
+                    past = [int(o.get("analysis_limit_s") or 0) or float(limit(o)[:-2]) * 3600
+                            for o in olds if o["analysis_s"] == "rc=124"]
+                    if took:
+                        num(k + "TimeBefore", round(max(took)))
+                    if past:
+                        num(k + "LimitBefore", f"{max(past) / 3600:g}")
             out.append(f"| {label} | {np_} | {med(t['plain'])} | {med(t['traced'])} | "
                        + (", ".join(f"{k} {v}" for k, v in sorted(failed.items())) or "none") + " | " + " | ".join(cells)
                        + f" | {len(s) or '-'} | {some(s, lambda s: sum(x.get('matched') == 'True' for x in s))} "
@@ -4342,6 +4353,155 @@ def _camp_raw(C) -> list:
     return out
 
 
+def _camp_triage(C) -> list:
+    """What a user sees in the campaign's reports and the triage rule T of
+    experiments/protocol/triage.py (a declared addition of 3 Dec 2026, after the campaign), from
+    experiments/results/triage/ and experiments/results/evidence/; the main configurations only."""
+    T = os.path.join(ROOT, "experiments", "results", "triage")
+    if not os.path.exists(os.path.join(T, "traces.csv")):
+        return ["### What a user sees, and a triage rule", "", "_no results_", ""]
+    tr = [r for r in rows(os.path.join(T, "traces.csv")) if r["table"] == "main"]
+    tri = [r for r in rows(os.path.join(T, "triage.csv")) if r["table"] == "main"]
+    fx = rows(os.path.join(T, "fixclass.csv"))
+    yes = lambda r, k: r[k] == "True"   # noqa: E731
+    out = ["### What a user sees, and a triage rule (declared addition, 3 Dec 2026)", "",
+           "Every finding of each traced run's report on the main configurations, the versions with the bug and the fix,",
+           "grouped by the call site whose outcome it changes (`experiments/protocol/triage.py`; a Fortran program's sites",
+           "are the MPI binding's, told apart by tag). *sites*: distinct sites of predicted findings per trace, median",
+           "(range); *bug's site*: traces whose report has a finding at the bug's site; T: sites with a predicted finding",
+           "in at least half of the configuration's traces; T-err: the same over the tool's error classes only.", "",
+           "| bug | configuration | version | traces | findings | sites | bug's site | T: sites | T: bug's site | T-err: sites | T-err: bug's site | replays' s |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for t in tri:
+        mine = [r for r in tr if (r["subject"], r["config"], r["version"]) == (t["subject"], t["config"], t["version"])]
+        fs = [int(r["findings"]) for r in mine if r["findings"]]
+        ss = [int(r["predicted_sites"]) for r in mine]
+        rng = lambda xs: f"{_median_text(xs)} ({min(xs)}-{max(xs)})" if xs and min(xs) != max(xs) else _median_text(xs)  # noqa: E731
+        out.append(f"| {t['label']} | {t['config']} | {t['version']} | {t['traces']} | {rng(fs)} | {rng(ss)} | "
+                   f"{sum(yes(r, 'bug_site_reported') for r in mine)} | {t['reported_sites']} | "
+                   f"{t['bug_site_rank'] or 'no'} | {t['reported_sites_err']} | {t['bug_site_rank_err'] or 'no'} | "
+                   f"{t['replay_s_total'] or '-'} |")
+    bug = [r for r in tr if r["version"] == "bug"]
+    fix = [r for r in tr if r["version"] == "fix"]
+    tb = [t for t in tri if t["version"] == "bug"]
+    tf = [t for t in tri if t["version"] == "fix"]
+    num("TriageTraces", len(tr))
+    num("TriageSame", sum(yes(r, "same") for r in tr))
+    num("TriageBugTraces", len(bug))
+    num("TriageFixTraces", len(fix))
+    num("TriageBugSitesMedian", _median_text([int(r["predicted_sites"]) for r in bug]))
+    num("TriageBugSitesMax", max(int(r["predicted_sites"]) for r in bug))
+    num("TriageFixSitesMedian", _median_text([int(r["predicted_sites"]) for r in fix]))
+    num("TriageFixSitesMax", max(int(r["predicted_sites"]) for r in fix))
+    num("TriageFixWithFinding", sum(1 for r in fix if int(r["findings"] or 0)))
+    num("TriageBugSiteSeen", sum(yes(r, "bug_site_reported") for r in bug))
+    num("TriageFixBugSiteSeen", sum(yes(r, "bug_site_reported") for r in fix))
+    num("TriageConfigs", len(tb))
+    num("TriageBugSiteReported", sum(yes(t, "bug_site_reported") for t in tb))
+    num("TriageBugSiteFirst", sum(t["bug_site_rank"] == "1" for t in tb))
+    num("TriageBugReportedMedian", _median_text([int(t["reported_sites"]) for t in tb]))
+    num("TriageBugReportedMax", max(int(t["reported_sites"]) for t in tb))
+    num("TriageFixReportedMedian", _median_text([int(t["reported_sites"]) for t in tf]))
+    num("TriageFixReportedMax", max(int(t["reported_sites"]) for t in tf))
+    num("TriageFixReportedTotal", sum(int(t["reported_sites"]) for t in tf))
+    num("TriageFixConfigsClean", sum(1 for t in tf if t["reported_sites"] == "0"))
+    num("TriageFixBugSiteReported", sum(yes(t, "bug_site_reported") for t in tf))
+    num("TriageBugErrorTraces", sum(1 for r in bug if int(r["error_class"])))
+    num("TriageFixErrorTraces", sum(1 for r in fix if int(r["error_class"])))
+    num("TriageBugErrorSubjects", len({r["subject"] for r in bug if int(r["error_class"])}))
+    num("TriageFixErrorSubjects", len({r["subject"] for r in fix if int(r["error_class"])}))
+    num("TriageFixConfigs", len(tf))
+    num("TriageErrBugSiteReported", sum(yes(t, "bug_site_reported_err") for t in tb))
+    num("TriageErrFixReportedTotal", sum(int(t["reported_sites_err"]) for t in tf))
+    num("TriageErrFixConfigsClean", sum(1 for t in tf if t["reported_sites_err"] == "0"))
+    secs = [float(t["replay_s_total"]) for t in tb if t["replay_s_total"]]
+    num("TriageBugReplayMinutes", f"{sum(secs) / 60:.0f}")
+    out += ["", f"Bug's version: {sum(yes(t, 'bug_site_reported') for t in tb)} of {len(tb)} configurations have the bug's site "
+            f"among T's sites ({sum(t['bug_site_rank'] == '1' for t in tb)} first), T reports "
+            f"{_median_text([int(t['reported_sites']) for t in tb])} sites per configuration (at most "
+            f"{max(int(t['reported_sites']) for t in tb)}); fix: {sum(int(t['reported_sites']) for t in tf)} sites over "
+            f"{len(tf)} configurations, {sum(1 for t in tf if t['reported_sites'] == '0')} with none. T-err: bug's site in "
+            f"{sum(yes(t, 'bug_site_reported_err') for t in tb)} of {len(tb)}, "
+            f"{sum(int(t['reported_sites_err']) for t in tf)} sites on the fixes. Every trace analysed again gives its "
+            f"campaign row's findings and classifier count in {sum(yes(r, 'same') for r in tr)} of {len(tr)}.", ""]
+    # the caption of tab:cost: fixes with findings of the bug's class
+    out += ["Fixes with findings of the bug's class (`fixclass.csv`, every configuration): traces with one at the bug's",
+            "function (the function, by name, of a site the classifier names on the bug's version), with one elsewhere too,",
+            "and with them only elsewhere; the median of such findings and of their sites per trace.", "",
+            "| bug | configuration | traces | with the class | at the bug's function | also elsewhere | only elsewhere | median per trace | sites |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    for r in fx:
+        out.append(f"| {r['label']} | {r['config']} | {r['traces']} | {r['with_bug_class']} | {r['at_bug_function']} | "
+                   f"{r['also_elsewhere']} | {r['elsewhere_only']} | {r['bug_class_median']} | {r['bug_class_sites_median']} |")
+    num("TriageFixClass", sum(int(r["with_bug_class"]) for r in fx))
+    num("TriageFixClassTraces", sum(int(r["traces"]) for r in fx))
+    num("TriageFixClassAtBugFunction", sum(int(r["at_bug_function"]) for r in fx))
+    num("TriageFixClassElsewhereOnly", sum(int(r["elsewhere_only"]) for r in fx))
+    num("TriageFixClassAlsoElsewhere", sum(int(r["also_elsewhere"]) for r in fx))
+    num("TriageFixClassSubjects", len({r["subject"] for r in fx if int(r["with_bug_class"])}))
+    # the thread bugs
+    th = rows(os.path.join(T, "threads-triage.csv"))
+    if th:
+        tb = [t for t in th if t["version"] == "plain" and t["control"] == "False"]
+        tf = [t for t in th if not (t["version"] == "plain" and t["control"] == "False")]
+        num("TriageThreadConfigs", len(tb))
+        num("TriageThreadBugSiteReported", sum(yes(t, "bug_site_reported") for t in tb))
+        num("TriageThreadFixReportedTotal", sum(int(t["reported_sites"]) for t in tf))
+        num("TriageThreadFixReportedNoSite", sum(int(t["reported_without_site"]) for t in tf))
+        num("TriageThreadFixConfigs", len(tf))
+        out += ["", f"Thread bugs (`threads-triage.csv`): T reports the bug's site in {sum(yes(t, 'bug_site_reported') for t in tb)} "
+                f"of {len(tb)} cells where the bug can strike; over the {len(tf)} fixed and control cells it reports "
+                f"{sum(int(t['reported_sites']) for t in tf)} groups, {sum(int(t['reported_without_site']) for t in tf)} of them "
+                "findings without a site (DLA-Future's completion orders).", ""]
+    ev = rows(os.path.join(ROOT, "experiments", "results", "evidence", "benign-replays.csv"))
+    if ev:
+        num("BenignReplays", sum(int(r["replays"]) for r in ev))
+        num("BenignLikeControl", sum(int(r["like_control"]) for r in ev))
+        out += [f"Forced replays of alternatives that are not the bug, before the campaign (`benign-replays.csv`): "
+                f"{sum(int(r['like_control']) for r in ev)} of {sum(int(r['replays']) for r in ev)} ran like their control.", ""]
+    return out
+
+
+def _camp_fixreplays(C) -> list:
+    """The forced replays of the fixes' leads (experiments/protocol/fixreplays.py, a declared
+    addition of 3 Dec 2026) beside the campaign's replays of the bugs' alternatives."""
+    F = os.path.join(ROOT, "experiments", "results", "fixreplays")
+    sm = rows(os.path.join(F, "summary.csv"))
+    if not sm:
+        return []
+    key = {s: k for s, k, _ in C.BUGS}
+    out = ["### Forced replays on the fixes (declared addition, 3 Dec 2026)", "",
+           "Each fixed version's leads (`experiments/results/fixreplays/`): one alternative per site the triage rule T",
+           "reports, and up to 10 alternatives of the bug's class at the bug's function, replayed with their pins and",
+           "their control on the fixed program; beside them the campaign's replays of the bugs' alternatives.", "",
+           "| bug | fix: alternatives (no pin) | like the control | changed | not realised | inconclusive | bug: replayed | confirmed |",
+           "|---|---|---|---|---|---|---|---|"]
+    tot = collections.Counter()
+    for r in sm:
+        out.append(f"| {r['label']} | {r['fix_alternatives']} ({r['fix_no_pin']}) | {r['fix_like_control']} | "
+                   f"{r['fix_changed']} | {r['fix_not_realised']} | {r['fix_inconclusive']} | {r['bug_replayed']} | "
+                   f"{r['bug_confirmed']} |")
+        k = f"Camp{key[r['subject']]}FixReplay"
+        for col, name in (("fix_replayed", "Replayed"), ("fix_like_control", "LikeControl"), ("fix_changed", "Changed"),
+                          ("fix_not_realised", "NotRealised"), ("fix_inconclusive", "Inconclusive")):
+            num(k + name, int(r[col]))
+            tot[name] += int(r[col])
+        tot["NoPin"] += int(r["fix_no_pin"])
+        tot["BugReplayed"] += int(r["bug_replayed"])
+        tot["BugConfirmed"] += int(r["bug_confirmed"])
+        tot["Subjects"] += int(r["fix_replayed"]) > 0
+    # bugs, not subjects: PETSc's ex2 and hypre's ex5 are one bug, HYPRE 3.2.0's
+    tot["Bugs"] = len({"hypre3" if r["subject"] == "petsc" else r["subject"] for r in sm if int(r["fix_replayed"])})
+    tot["BugsNoLead"] = len({"hypre3" if r["subject"] == "petsc" else r["subject"] for r in sm}) - tot["Bugs"]
+    for name, v in tot.items():
+        num("FixReplay" + name, v)
+    out += ["", f"Over the fixes: {tot['LikeControl']} of {tot['Replayed']} replayed alternatives ran like their control, "
+            f"{tot['Changed']} changed the outcome, {tot['NotRealised']} were not realised, {tot['Inconclusive']} inconclusive "
+            f"({tot['NoPin']} leads without a pin); on the bugs' versions the campaign confirmed {tot['BugConfirmed']} of "
+            f"{tot['BugReplayed']}.", ""]
+    return out
+
+
 def _camp_threads(C) -> list:
     R = C.RESULTS
     out = ["### The thread bugs", "",
@@ -4594,6 +4754,8 @@ def campaign() -> str:
            "with status 0; two NPB MG runs whose glibc message is malloc's own, during the run, are not among them.", ""]
     out += _camp_applications(C, kept)
     out += [""] + _camp_raw(C)
+    out += [""] + _camp_triage(C)
+    out += [""] + _camp_fixreplays(C)
     out += [""] + _camp_threads(C)
     out += [""] + _camp_suites(C)
     out += [""] + _camp_overhead(C)
@@ -4762,6 +4924,9 @@ def cluster_vs_campaign() -> str:
 
 
 VERIFIERS = (("isp", "Isp", "ISP"), ("civl", "Civl", "CIVL"), ("mpisv", "Mpisv", "MPI-SV"))
+# run after the campaign on the same programs (experiments/competitors; results/mbi/verifiers-competitors.csv)
+COMPETITORS = (("mopper", "Mopper", "MOPPER"), ("hermes", "Hermes", "Hermes"), ("hermes16", "HermesU", "Hermes, Ubuntu 16.04"),
+               ("simian", "Simian", "SIMIAN"), ("dampi", "Dampi", "DAMPI"))
 # the MPI calls whose ISP 0.3.1 wrappers lose the operation (E12c)
 ISP_LOST = {"MPI_Bsend", "MPI_Send_init", "MPI_Recv_init", "MPI_Ssend_init", "MPI_Bsend_init", "MPI_Rsend_init",
             "MPI_Start", "MPI_Startall"}
@@ -4781,9 +4946,10 @@ def verifiers() -> str:
     Macros, with T in Isp, Civl, Mpisv: Ver<T>{Programs,Found,FP,FOne,Conclusive,Unsupported,Timeout,
     Error,FOneConclusive,StrettoFOneConclusive,StrettoLtwoFOneConclusive}."""
     import campaign as C
-    rs = rows(os.path.join(RES, "mbi", "verifiers.csv"))
+    rs = rows(os.path.join(RES, "mbi", "verifiers.csv")) + rows(os.path.join(RES, "mbi", "verifiers-competitors.csv"))
     if not rs:
         return "## E12c: the exhaustive verifiers on MBI\n\n_no results_\n"
+    tools = [v for v in VERIFIERS + COMPETITORS if any(r["tool"] == v[0] for r in rs)]
 
     def first_pass(block):
         return {C.program(r): r["outcome"] in C.REVEALED for r in C.passes(C.suite_rows("mbi", "openmpi", block, "stretto" if block.startswith("stretto") else "")).get(1, [])}
@@ -4796,7 +4962,7 @@ def verifiers() -> str:
         fp = sum(1 for n in names if not label[n] and found.get(n))
         return tp, fp, sum(1 for n in names if label[n]) - tp
 
-    out = ["## E12c: the exhaustive verifiers on MBI (ISP, CIVL, MPI-SV)", "",
+    out = ["## E12c: the exhaustive verifiers and the closest competitors on MBI (ISP, CIVL, MPI-SV; MOPPER, Hermes, SIMIAN, DAMPI)", "",
            "ISP, CIVL and MPI-SV on the campaign's 115 MBI programs, each run once through MBI's own driver and tool script",
            "(MBI c065725, `MBI.py -c run`, its default timeout of 300 s per program, compilation included) and classified by",
            "MBI's code (`MBIutils.categorize`; `experiments/mbi/verifiers/`, whose README gives the images and where they",
@@ -4806,12 +4972,16 @@ def verifiers() -> str:
            "found for any reason counting as missed. *Conclusive*: MBI's scoring, over the programs with a TP, TN, FP or FN",
            "verdict, with Stretto (one traced run, and with L2 by re-execution) on the same programs from the campaign's first",
            "pass, whose MBI verdicts are the same in every pass. Aislinn and McSimGrid were not run (README).",
+           "MOPPER, Hermes, SIMIAN and DAMPI ran after the campaign, on the same programs in the same way, with tool scripts of",
+           "our own where MBI has none (experiments/competitors/README.md, 3 Dec 2026); Hermes ran twice, as MBI builds it",
+           "(Debian 12) and on Ubuntu 16.04. MOPPER's *predicted* deadlocks are those of its SAT encoding of the first",
+           "interleaving; its other reports are the interleaving's own.",
            f"Rows by code commit: {commits(rs)}.", "",
            "| tool | version | found | false reports | F1, campaign | conclusive | unsupported | timeouts | errors | F1, conclusive | Stretto there | Stretto with L2 there |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     tp_s, fp_s, fn_s = on(st, list(label))
     out_disagree = []
-    for tool, key, name in VERIFIERS:
+    for tool, key, name in tools:
         t = [r for r in rs if r["tool"] == tool]
         if not t:
             continue
@@ -4825,6 +4995,9 @@ def verifiers() -> str:
         version = re.split(r" \(|,", t[0]["version"])[0].removeprefix(name).strip()
         out.append(f"| {name} | {version} | {tp} | {fp} | {f1:.2f} | {len(conc)} | {cls['unsupported']} | {cls['timeout']} | "
                    f"{cls['error']} | {f1c:.2f} | {s:.2f} | {s2:.2f} |")
+        if tool == "mopper":
+            num("VerMopperPredicted", sum(1 for r in t if r["class"] == "TP" and r["outcome"] == "deadlock (predicted)"))
+            num("VerMopperPredictedFP", sum(1 for r in t if r["class"] == "FP" and r["outcome"] == "deadlock (predicted)"))
         for suffix, v in (("Programs", len(t)), ("Found", tp), ("FP", fp), ("FOne", f1), ("Conclusive", len(conc)),
                           ("Unsupported", cls["unsupported"]), ("Timeout", cls["timeout"]), ("Error", cls["error"]),
                           ("FOneConclusive", f1c), ("StrettoFOneConclusive", s), ("StrettoLtwoFOneConclusive", s2)):
@@ -4865,11 +5038,11 @@ def verifiers() -> str:
                 f"{sum(1 for n in missed if l2.get(n))}.", ""]
     # the classes by MBI's error kind
     kinds = sorted({(r["expect"], r["detail"]) for r in rs}, key=lambda k: (k[0] != "ERROR", k[1]))
-    out += ["The classes by MBI's label:", "", "| label | programs | " + " | ".join(n for _, _, n in VERIFIERS) + " |",
-            "|---|---|" + "---|" * len(VERIFIERS)]
+    out += ["The classes by MBI's label:", "", "| label | programs | " + " | ".join(n for _, _, n in tools) + " |",
+            "|---|---|" + "---|" * len(tools)]
     for e, d in kinds:
         cells = []
-        for tool, _, _ in VERIFIERS:
+        for tool, _, _ in tools:
             c = collections.Counter(r["class"] for r in rs if r["tool"] == tool and (r["expect"], r["detail"]) == (e, d))
             cells.append(", ".join(f"{k} {v}" for k, v in sorted(c.items(), key=lambda kv: -kv[1])))
         n = len({r["name"] for r in rs if (r["expect"], r["detail"]) == (e, d)})
@@ -4880,9 +5053,91 @@ def verifiers() -> str:
                 "| tool | label | class | tool's verdict | Stretto | Stretto with L2 | MUST | programs |", "|---|---|---|---|---|---|---|---|"]
         out += [f"| {' | '.join(x)} |" for x in out_disagree]
     t_med = {name: statistics.median(float(r["seconds"]) for r in rs if r["tool"] == tool and r["class"] != "timeout")
-             for tool, _, name in VERIFIERS if any(r["tool"] == tool for r in rs)}
+             for tool, _, name in tools}
     out += ["", "Median seconds per program, timeouts left out (twelve batches at once, one physical core each; no timed leg): "
             + ", ".join(f"{k} {v:.1f}" for k, v in t_med.items()) + "."]
+    return "\n".join(out) + "\n"
+
+
+EVIDENCE_ORIGIN = {"from the project's history": "history", "by reading first": "reading",
+                   "by Stretto's observed class, no report": "\\tool, observed", "suite label": "labels"}
+
+
+def write_evidence_tex(gen: str) -> None:
+    """experiments/generated/evidence.tex: per bug, where it came from, the finding that names it
+    (class at level, and how many such findings over its traced runs) and its forced replays,
+    confirmed / not confirmed / inconclusive (experiments/evidence.py: results/evidence/evidence.csv)."""
+    path = os.path.join(RES, "evidence", "evidence.csv")
+    if not os.path.exists(path):
+        return
+    body = []
+    for r in rows(path):
+        origin = EVIDENCE_ORIGIN.get(r["found"], "scouting current code" if r["found"].startswith("new") else r["found"])
+        if r["bug"].startswith("MBI"):
+            naming = "every error class"
+        else:
+            naming = "; ".join("\\cls{%s} at %s" % tuple(f.split(" ")[0].split("@")) for f in r["naming_findings"].split("; ") if "@" in f)
+            naming = naming.replace("at L1+SP", "at \\LoneSP").replace("at L1", "at \\Lone").replace("at observed", "observed")
+        rep = "--" if r["replayed"] in ("", "-") else f"{r['confirmed']} / {r['not_confirmed']} / {r['inconclusive']}"
+        label = r["bug"].replace("_", "\\_").replace("&", "\\&")
+        body.append(f"{label} & {origin} & {naming} & {rep} \\\\")
+    open(os.path.join(gen, "evidence.tex"), "w").write(
+        "% Written by experiments/tables.py from experiments/results/evidence/evidence.csv. Do not edit.\n"
+        "% columns: bug, origin, the finding that names it, forced replays confirmed / not confirmed / inconclusive\n"
+        + "\n".join(body) + "\n")
+
+
+# MBI's error labels by the paper's scope (experiments/mbi-p2p/README.md): decided by the matching
+P2P_MATCHING = ("CallMatching", "CommunicatorMatching")
+P2P_TOOLS = (("Stretto", "Stretto"), ("MUST 1.11.2", "Must"), ("delays D50", "Delays"))
+
+
+def mbi_p2p() -> str:
+    """E12e: the campaign's MBI pass over MBI's point-to-point programs outside the 115 (a declared
+    addition after the campaign, experiments/mbi-p2p), per MBI error label, beside the campaign's
+    115. Macros: MbiPtp{Programs,Errors,Correct,MatchingErrors}; with T in Stretto, Must, Delays:
+    MbiPtp<T>Found{Mean,Min,Max}, MbiPtp<T>FP{Min,Max}, MbiPtp<T>MatchingFound{Min,Max}, MbiPtp<T>Fail."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("p2p_summary", os.path.join(ROOT, "experiments", "mbi-p2p", "summary.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    rows_ = m.per_category()
+    p2p = [r for r in rows_ if r["scope"] == "p2p"]
+    if not p2p:
+        return "## E12e: MBI's other point-to-point categories\n\n_no results_\n"
+    sizes = {r["label"]: r["programs"] for r in p2p}
+    nerr = sum(v for k, v in sizes.items() if k != "OK")
+    num("MbiPtpPrograms", sum(sizes.values()))
+    num("MbiPtpErrors", nerr)
+    num("MbiPtpCorrect", sizes.get("OK", 0))
+    num("MbiPtpMatchingErrors", sum(sizes.get(k, 0) for k in P2P_MATCHING))
+    out = ["## E12e: MBI's other point-to-point categories (after the campaign)", "",
+           "MBI's programs with point-to-point calls and no one-sided ones that the campaign's selection leaves out",
+           f"({sum(sizes.values())} programs, {nerr} labelled erroneous; `experiments/mbi-p2p/select.py`), run as the",
+           "campaign runs MBI (RULE.md Section 5: Open MPI 4.1.6, T = 30 s, R = 10 passes of one run per program),",
+           "on a second machine (README there). Each cell: programs found per pass, the mean with the range; on",
+           "correct programs, false reports. Every MBI program that names a wildcard or a probe is among the campaign's",
+           f"115. Code commits of the rows: {', '.join(sorted({c for r in p2p for c in r['commit'].split()}))}.", "",
+           m.markdown(rows_), ""]
+    for tool, key in P2P_TOOLS:
+        t = [r for r in p2p if r["tool"] == tool]
+        if not t:
+            continue
+        npass = len(t[0]["per"])
+        found = [sum(r["per"][i] for r in t if r["label"] != "OK") for i in range(npass)]
+        fp = next((r["per"] for r in t if r["label"] == "OK"), [0] * npass)
+        match = [sum(r["per"][i] for r in t if r["label"] in P2P_MATCHING) for i in range(npass)]
+        num(f"MbiPtp{key}FoundMean", f"{sum(found) / npass:.1f}")
+        num(f"MbiPtp{key}FoundMin", min(found))
+        num(f"MbiPtp{key}FoundMax", max(found))
+        num(f"MbiPtp{key}FPMin", min(fp))
+        num(f"MbiPtp{key}FPMax", max(fp))
+        num(f"MbiPtp{key}MatchingFoundMin", min(match))
+        num(f"MbiPtp{key}MatchingFoundMax", max(match))
+        num(f"MbiPtp{key}Fail", sum(r["tool_failures"] for r in t))
+        out.append(f"{tool}: {min(found)} to {max(found)} of {nerr} labelled errors per pass over {npass} passes, "
+                   f"{min(match)} to {max(match)} of the {sum(sizes.get(k, 0) for k in P2P_MATCHING)} decided by the matching, "
+                   f"{min(fp)} to {max(fp)} false reports of {sizes.get('OK', 0)}.")
     return "\n".join(out) + "\n"
 
 
@@ -5777,7 +6032,12 @@ def atomics() -> str:
 
 
 SCANS = (("ga", "Global Arrays"), ("smilei", "Smilei"), ("athena", "Athena++"), ("madness", "MADNESS"), ("starpu", "StarPU-MPI"),
-         ("dolfinx", "DOLFINx"), ("amrex", "AMReX"), ("zoltan", "Zoltan"))
+         ("dolfinx", "DOLFINx"), ("amrex", "AMReX"), ("zoltan", "Zoltan"), ("mumps", "MUMPS"), ("parhip", "KaHIP/ParHIP"),
+         ("hypre-suite", "hypre"), ("superlu-suite", "SuperLU_DIST"), ("lammps-suite", "LAMMPS"),
+         ("sparta", "SPARTA, SPPARKS, LIGGGHTS"), ("petsc-suite", "PETSc"), ("trilinos", "Tpetra, Zoltan2"),
+         ("parmetis", "ParMETIS"), ("gslib", "gslib"), ("p4est", "p4est"))
+# LAMMPS's shipped examples that balance by RCB (the others are the controls of experiments/lammps-suite/eager.sh)
+LAMMPS_RCB = ("balance-balance", "balance-balance.bond.fast", "balance-balance.neigh.rcb", "grid-grid.2d", "grid-grid.3d")
 # the fixes of the deterministic hangs the scans' observed findings located (each case's README)
 SCAN_FIXES = (("ga", "nbtest-progress.patch"), ("smilei", "envelope-gil.patch"), ("starpu", "large-set-dump.patch"))
 
@@ -5796,6 +6056,7 @@ def scans() -> str:
         out.append(f"| {label} | {len(rs)} | {len(traced)} | {len(analysed)} |")
         tot["runs"] += len(rs); tot["traces"] += len(traced); tot["analysed"] += len(analysed)
     out.append(f"| all | {tot['runs']} | {tot['traces']} | {tot['analysed']} |")
+    num("nScanProjects", sum(len(lab.split(", ")) for d, lab in SCANS if glob.glob(os.path.join(ROOT, "experiments", d, "scan-*-runs.csv"))))
     num("nScanRuns", tot["runs"])
     num("nScanTraces", tot["traces"])
     num("nScanAnalysed", tot["analysed"])
@@ -5825,6 +6086,57 @@ def scans() -> str:
     zs = rows(os.path.join(ROOT, "experiments", "zoltan", "scan-openmpi-runs.csv"))
     num("nScanZoltanBuffering", sum(1 for r in zs if "2-buffering" in (r.get("classes") or "")))
     num("nScanZoltanCalls", len(zs))
+    # LAMMPS's RCB sends that need buffering, the same way (experiments/lammps-suite/eager.sh)
+    lr = rows(os.path.join(ROOT, "experiments", "lammps-suite", "eager-openmpi.csv"))
+    def lc(variant, eager, rcb, result=None):
+        return sum(1 for r in lr if r["variant"] == variant and r["eager"] == eager and (r["case"] in LAMMPS_RCB) == rcb
+                   and (result is None or r["result"] == result))
+    num("nScanLammpsZeroHang", lc("plain", "0", True, "hang")); num("nScanLammpsZeroRuns", lc("plain", "0", True))
+    num("nScanLammpsOtherPass", lc("plain", "0", False, "pass")); num("nScanLammpsOtherRuns", lc("plain", "0", False))
+    num("nScanLammpsFixPass", lc("fix", "0", True, "pass")); num("nScanLammpsFixRuns", lc("fix", "0", True))
+    num("nScanLammpsRcbExamples", len({r["case"] for r in lr if r["case"] in LAMMPS_RCB}))
+    same = rows(os.path.join(ROOT, "experiments", "lammps-suite", "same-answers-openmpi.csv"))
+    num("nScanLammpsSame", sum(1 for r in same if r["identical"] == "yes")); num("nScanLammpsSameRuns", len(same))
+    with open(os.path.join(ROOT, "experiments", "lammps-suite", "fix-rcb.patch")) as fh:
+        num("nScanLammpsFixLines", sum(1 for line in fh if line.startswith("+") and not line.startswith("+++")))
+    ls_ = rows(os.path.join(ROOT, "experiments", "lammps-suite", "scan-openmpi-runs.csv"))
+    # the RCB cycle needs buffering below 4 bytes; the other runs with the class were cut by the time limit (README, L4)
+    num("nScanLammpsBuffering", sum(1 for r in ls_ if "2-buffering" in r["findings"] and r["buffering"] == "B < 4"))
+    num("nScanLammpsRuns", len(ls_))
+    # SPARTA's irregular count exchanges (experiments/sparta/eager.sh): every example traced is a case
+    sr = rows(os.path.join(ROOT, "experiments", "sparta", "eager-openmpi.csv"))
+    def sc(variant, eager, result=None):
+        return sum(1 for r in sr if r["variant"] == variant and r["eager"] == eager and (result is None or r["result"] == result))
+    num("nScanSpartaZeroHang", sc("plain", "0", "hang")); num("nScanSpartaZeroRuns", sc("plain", "0"))
+    num("nScanSpartaFixPass", sc("fix", "0", "pass")); num("nScanSpartaFixRuns", sc("fix", "0"))
+    same = rows(os.path.join(ROOT, "experiments", "sparta", "same-answers-openmpi.csv"))
+    num("nScanSpartaSame", sum(1 for r in same if r["identical"] == "yes")); num("nScanSpartaSameRuns", len(same))
+    with open(os.path.join(ROOT, "experiments", "sparta", "fix-irregular-rcb.patch")) as fh:
+        num("nScanSpartaFixLines", sum(1 for line in fh if line.startswith("+") and not line.startswith("+++")))
+    sp = rows(os.path.join(ROOT, "experiments", "sparta", "scan-openmpi-runs.csv"))
+    num("nScanSpartaBuffering", sum(1 for r in sp if "2-buffering" in r["findings"])); num("nScanSpartaRuns", len(sp))
+    # the same eager series for SPPARKS and LIGGGHTS (their sorted dumps; unsorted: the controls) and Zoltan2
+    def eager_counts(key, path, unsorted=None):
+        er_ = rows(os.path.join(ROOT, "experiments", path))
+        def c(variant, eager, result=None):
+            return sum(1 for r in er_ if r["variant"] == variant and r["eager"] == eager and (result is None or r["result"] == result))
+        num(f"nScan{key}ZeroHang", c("plain", "0", "hang")); num(f"nScan{key}ZeroRuns", c("plain", "0"))
+        num(f"nScan{key}FixPass", c("fix", "0", "pass") + c("fix", "default", "pass"))
+        num(f"nScan{key}FixRuns", c("fix", "0") + c("fix", "default"))
+        if unsorted:
+            ur = rows(os.path.join(ROOT, "experiments", unsorted))
+            num(f"nScan{key}OtherPass", sum(1 for r in ur if r["result"] == "pass")); num(f"nScan{key}OtherRuns", len(ur))
+    eager_counts("Spparks", "sparta/eager-spparks-openmpi.csv", "sparta/eager-spparks-unsorted-openmpi.csv")
+    eager_counts("Liggghts", "sparta/eager-liggghts-openmpi.csv", "sparta/eager-liggghts-unsorted-openmpi.csv")
+    eager_counts("ZoltanTwo", "trilinos/eager-openmpi.csv")
+    # StarPU-MPI's envelope wait: untraced, the data eager but not the envelope (experiments/starpu/eager.sh)
+    er = rows(os.path.join(ROOT, "experiments", "starpu", "eager-confirm-openmpi.csv"))
+    mid = [r for r in er if r["test"] == "early_request" and r["variant"] == "plain" and r["eager"] in ("16", "24")]
+    num("nScanStarpuEnvHang", sum(1 for r in mid if r["result"] == "hang")); num("nScanStarpuEnvRuns", len(mid))
+    fx = [r for r in er if r["variant"] == "fix"]
+    num("nScanStarpuEnvFixPass", sum(1 for r in fx if r["result"] == "pass")); num("nScanStarpuEnvFixRuns", len(fx))
+    with open(os.path.join(ROOT, "experiments", "starpu", "fix-envelope-wait.patch")) as fh:
+        num("nScanStarpuEnvFixLines", sum(1 for line in fh if line.startswith("+") and not line.startswith("+++")))
     out += ["", "*with a trace*: the runs but the calls killed before their trace was complete (Athena++'s three over 1.5 GB);",
             "*analysed*: complete or degraded analyses.", "",
             f"Global Arrays' forced replays of the steals: {len(passed)} of {len(ga)} finished with every pin matched beside a "
@@ -5834,6 +6146,36 @@ def scans() -> str:
             f"{zc('plain', '0', 'hang')} of {zc('plain', '0')} runs hang, at the default limit {zc('plain', 'default', 'pass')} "
             f"of {zc('plain', 'default')} pass; with the fix (`zoltan/fix-buffering.patch`, {zlines} lines added) "
             f"{sum(1 for r in fixed if r['result'] == 'pass')} of {len(fixed)} pass at both limits."]
+    return "\n".join(out) + "\n"
+
+
+def generic_recheck() -> str:
+    """The fast check's verdicts on the campaign's traces judged again by the generic check
+    (experiments/generic_recheck.py; experiments/results/generic_recheck/): acceptances confirmed
+    with the same horizon, rejections the generic check accepts, and the bug's steals alone on
+    the traces too large for the rest."""
+    d = os.path.join(ROOT, "experiments", "results", "generic_recheck")
+    acc = rows(os.path.join(d, "acceptances.csv"))
+    rej = rows(os.path.join(d, "rejections.csv"))
+    bug = rows(os.path.join(d, "bug-only.csv"))
+    def tot(rs, col, version=None):
+        return sum(int(r[col] or 0) for r in rs if version is None or r["version"] == version)
+    for v, mac in (("bug", "Bug"), ("fix", "Fix")):
+        num(f"nRecheck{mac}Traces", tot(acc, "finished", v)); num(f"nRecheck{mac}Accepted", tot(acc, "accepted", v))
+        num(f"nRecheck{mac}Confirmed", tot(acc, "confirmed", v))
+    num("nRecheckDisagree", tot(acc, "disagree") + tot(rej, "disagree") + tot(bug, "disagree"))
+    num("nRecheckRejected", tot(rej, "rejected")); num("nRecheckRejectedAccepts", tot(rej, "rejected_generic_accepts"))
+    num("nRecheckRejectedTraces", tot(rej, "rejection_traces"))
+    num("nRecheckBugOnly", tot(bug, "confirmed")); num("nRecheckBugOnlyTraces", tot(bug, "finished"))
+    out = ["| subject | version | traces finished | unfinished | accepted | confirmed | disagreeing |",
+           "|---|---|---|---|---|---|---|"]
+    for r in acc:
+        out.append(f"| {r['subject']} | {r['version']} | {r['finished']} | {r['unfinished']} | {r['accepted']} | "
+                   f"{r['confirmed']} | {r['disagree']} |")
+    out += ["", f"Fast rejections judged by the generic check: {tot(rej, 'rejected')} on {tot(rej, 'rejection_traces')} "
+            f"bug traces, of which it accepts {tot(rej, 'rejected_generic_accepts')}. On the traces of SuperLU_DIST's "
+            f"`mhd3200b`, too large to finish in 2 h, the steals counted as the bug alone (`--bug-only`): "
+            f"{tot(bug, 'confirmed')} of {tot(bug, 'accepted')} confirmed on {tot(bug, 'finished')} traces."]
     return "\n".join(out) + "\n"
 
 
@@ -5855,6 +6197,75 @@ def statistics_section() -> str:
 def leg_commits():
     cs = sorted({r["commit"] for r in rows(os.path.join(RES, "e4", "e4.csv")) if r.get("commit")})
     return ", ".join(cs) or "unknown"
+
+
+BLIND = (("hypre3", "HYPRE 3.2.0 ParaSails levels"), ("superlu3d", "SuperLU_DIST 9.3.1 3D solve"),
+         ("qeelph", "QE elph_prt spins"), ("npbmg", "NPB MG 2.4.1"), ("hypre", "HYPRE 2.10.1 ParaSails"),
+         ("cabana", "Cabana (PR 835)"))
+
+
+def blind_user() -> str:
+    """The blind-user experiment (experiments/blind): per bug, the pre-registered sample of
+    configurations derived from public material, T's sites, the replays, and whether the bug was
+    found blind; then the supplementary probes chosen with knowledge of the bugs."""
+    path = os.path.join(ROOT, "experiments", "blind", "results", "summary.csv")
+    if not os.path.exists(path):
+        return "_no results_\n"
+    yes = lambda r, k: r.get(k) == "True"   # noqa: E731
+    summ = {r["subject"]: r for r in rows(path)}
+    out = ["Configurations drawn by a rule fixed before any run (experiments/blind/README.md); one traced run per",
+           "configuration (two for NPB MG's 15); T and one replay with its control per reported site. *reached*:",
+           "configurations whose run executes the bug's call site; *named*: the campaign's classifier finds the bug's",
+           "alternative (diagnostic); *false leads*: reported sites other than the bug's, and how many a replay",
+           "\"confirms\" (output differs from the control's).", "",
+           "| bug | configurations | traced runs | reached | named | T: sites | T: bug's site | false leads (changed, holds) | replays | found blind: rule (recheck) | hours |",
+           "|---|---|---|---|---|---|---|---|---|---|---|"]
+    tot = collections.Counter()
+    for subj, label in BLIND:
+        r = summ.get(subj)
+        if not r:
+            continue
+        h = float(r["traced_hours"]) + float(r["analysis_hours"]) + float(r["replay_hours"])
+        out.append(f"| {label} | {r['configs']} | {r['traced_runs']} | {r['reached_configs']} | {r['named_configs']} | "
+                   f"{r['T_sites']} | {r['T_bug_site_configs']} | {r['false_leads']} ({r['false_leads_changed']}, "
+                   f"{r['false_leads_changed_holding']}) | {r['replays']} | {'yes' if yes(r, 'found_blind') else 'no'} "
+                   f"({'yes' if yes(r, 'found_after_recheck') else 'no'}) | {h:.1f} |")
+        for k in ("configs", "traced_runs", "T_sites", "false_leads", "false_leads_changed", "false_leads_changed_holding",
+                  "replays", "named_configs", "T_bug_site_configs"):
+            tot[k] += int(r[k])
+        tot["reached"] += int(r["reached_configs"]) > 0
+        tot["found"] += yes(r, "found_blind")
+        tot["found_recheck"] += yes(r, "found_after_recheck")
+        tot["bugs"] += 1
+        tot["hours"] += h
+    num("BlindBugs", tot["bugs"])
+    num("BlindConfigs", tot["configs"])
+    num("BlindTracedRuns", tot["traced_runs"])
+    num("BlindReachedBugs", tot["reached"])
+    num("BlindFoundBugs", tot["found"])
+    num("BlindFoundBugsRecheck", tot["found_recheck"])
+    num("BlindNamedConfigs", tot["named_configs"])
+    num("BlindBugSiteConfigs", tot["T_bug_site_configs"])
+    num("BlindFalseLeadsHolding", tot["false_leads_changed_holding"])
+    num("BlindTSites", tot["T_sites"])
+    num("BlindFalseLeads", tot["false_leads"])
+    num("BlindFalseLeadsConfirmed", tot["false_leads_changed"])
+    num("BlindReplays", tot["replays"])
+    num("BlindHours", f"{tot['hours']:.1f}")
+    ppath = os.path.join(ROOT, "experiments", "blind", "results", "probes", "summary.csv")
+    if os.path.exists(ppath):
+        out += ["", "Supplementary probes (configurations chosen with knowledge of the bugs, some outside the spaces;",
+                "experiments/blind/README.md; not blind):", "",
+                "| bug | configurations | traced runs | reached | named | T: bug's site | found: rule (recheck) |", "|---|---|---|---|---|---|---|"]
+        pf = 0
+        for r in rows(ppath):
+            label = dict(BLIND).get(r["subject"], r["subject"])
+            out.append(f"| {label} | {r['configs']} | {r['traced_runs']} | {r['reached_configs']} | {r['named_configs']} | "
+                       f"{r['T_bug_site_configs']} | {'yes' if yes(r, 'found_blind') else 'no'} "
+                       f"({'yes' if yes(r, 'found_after_recheck') else 'no'}) |")
+            pf += yes(r, "found_after_recheck")
+        num("BlindProbeFoundBugs", pf)
+    return "\n".join(out) + "\n"
 
 
 def main():
@@ -5912,9 +6323,12 @@ def main():
            campaign(),
            cluster_vs_campaign(),
            verifiers(),
+           mbi_p2p(),
+           "## E12d: the fast check's verdicts rechecked by the generic check", "", generic_recheck(),
            "## E13: reading the code with a language model (condition 3)", "", llm_tree(),
            "## E14: synchronisation through atomics recorded (experiments/atomics)", "", atomics(),
            "## E15: the blind scans (Global Arrays, Smilei, Athena++, MADNESS, StarPU-MPI)", "", scans(),
+           "## E16: the blind user (configurations from public material, the triage rule T, replays)", "", blind_user(),
            statistics_section()]
     path = os.path.join(ROOT, "docs", "results.md")
     open(path, "w").write("\n".join(doc))

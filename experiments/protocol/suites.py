@@ -53,6 +53,8 @@ CORRBENCH_URL = "https://github.com/tudasc/MPI-Corrbench.git"
 CORRBENCH = os.path.join(ROOT, "third_party", "corrbench")
 SOURCES = {"mbi": os.path.join(ROOT, "study", "apps", "MBI", "gencodes"),
            "mbb": os.path.join(ROOT, "third_party", "mpi-bugbench", "scripts", "gencodes"),
+           # MBI's point-to-point programs outside the campaign's 115 (experiments/mbi-p2p, after the campaign)
+           "mbi-p2p": os.path.join(ROOT, "study", "apps", "MBI", "gencodes"),
            "corrbench": os.path.join(CORRBENCH, "micro-benches", "0-level"),
            "corrbench-openmp": os.path.join(CORRBENCH, "micro-benches", "0-level", "openmp")}
 FIELDS = ["name", "np", "expect", "build", "source"]
@@ -64,13 +66,15 @@ def programs(suite, select=".", limit=0, correct=False):
     the suite labels correct, expect OK)."""
     src = SOURCES[suite]
     out = []
-    if suite in ("mbi", "mbb"):
+    if suite in ("mbi", "mbb", "mbi-p2p"):
         # the programs of the committed corpus table (Section 5: MBI's 115 of tab:rq2, MPI-BugBench's
-        # 388 that build), out of the generators' whole output
+        # 388 that build), out of the generators' whole output; mbi-p2p: experiments/mbi-p2p/select.py's
         sys.path.insert(0, os.path.join(ROOT, "experiments", "mbi"))
         from run_mbi import parse_header
-        with open(os.path.join(ROOT, "experiments", "results", suite, suite + ".csv"), newline="") as fh:
-            names = [r["name"] for r in csv.DictReader(fh) if r.get("build") == "ok"]
+        table = os.path.join(ROOT, "experiments", "mbi-p2p", "programs.csv") if suite == "mbi-p2p" else \
+            os.path.join(ROOT, "experiments", "results", suite, suite + ".csv")
+        with open(table, newline="") as fh:
+            names = [r["name"] for r in csv.DictReader(fh) if r.get("build", "ok") == "ok"]
         for name in names:
             path = os.path.join(src, name.replace("__", "/") + ".c")
             h = parse_header(path)
@@ -107,7 +111,7 @@ def labels(suite):
     for name, src, _, expect in programs(suite):
         if expect == "OK":
             out[name] = (False, False)
-        elif suite in ("mbi", "mbb"):
+        elif suite in ("mbi", "mbb", "mbi-p2p"):
             head = []
             with open(src, errors="replace") as fh:
                 for line in fh:
@@ -175,6 +179,8 @@ def must(a):
             env["OMPI_MCA_btl"] = "self,tcp"
     column = "must1112tsan" if a.tsan else "must1112"
     commit = os.environ.get("STRETTO_COMMIT", "")
+    sys.path.insert(0, os.path.join(ROOT, "experiments", "mbi"))
+    from run_mbi import parse_header
 
     def one(r, timeout=None):
         w = tempfile.mkdtemp(prefix="suite-must-")
@@ -187,7 +193,9 @@ def must(a):
             shutil.copy(src, os.path.join(w, "src", "prog.c"))
             e = dict(env, STRETTO_MUST_CFLAGS=" ".join(cflags(a.suite, src)))
             t0 = time.monotonic()
-            p = subprocess.run([os.path.join(ROOT, "scripts", "must_once.sh"), str(r["np"]), str(timeout or a.timeout)],
+            # the arguments of MBI's header (its InputHazardCallOrdering programs), as run_mbi.py passes them
+            argv = parse_header(src)["args"] if a.suite.startswith("mbi") else []
+            p = subprocess.run([os.path.join(ROOT, "scripts", "must_once.sh"), str(r["np"]), str(timeout or a.timeout), *argv],
                                cwd=os.path.join(w, "src"), env=e, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                universal_newlines=True)
             v = (p.stdout.strip().splitlines() or ["HARNESS-ERROR:must_once.sh printed nothing"])[-1]
@@ -232,7 +240,7 @@ def regex(a):
     """A regular expression that selects exactly the programs --select and --limit choose: by name
     (run_mbi.py --select, stress_baseline.py, ninja/run.py corpus) or by path relative to the
     suite's directory (corrbench/run.py --select, stretto_bench.sh ONLY)."""
-    if a.select == "." and not a.limit and not a.correct and a.suite not in ("mbi", "mbb"):
+    if a.select == "." and not a.limit and not a.correct and a.suite not in ("mbi", "mbb", "mbi-p2p"):
         print(".")       # every program; MBI's and MPI-BugBench's are the committed tables' programs, named
         return 0
     ps = programs(a.suite, a.select, a.limit, a.correct)

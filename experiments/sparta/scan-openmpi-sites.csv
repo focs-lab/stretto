@@ -1,0 +1,132 @@
+run,site,where,cls,level,tag,count,commit
+ablation-ablation.2d-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+ablation-ablation.2d-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,8720,5a3b040-dirty
+ablation-ablation.2d-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,174,5a3b040-dirty
+ablation-ablation.2d-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,108,5a3b040-dirty
+ablation-ablation.2d-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,131,5a3b040-dirty
+ablation-ablation.3d-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+ablation-ablation.3d-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,3960,5a3b040-dirty
+ablation-ablation.3d-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,332,5a3b040-dirty
+ablation-ablation.3d-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,156,5a3b040-dirty
+ablation-ablation.3d-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,288,5a3b040-dirty
+ablation-ablation.multi.inner.3d-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+ablation-ablation.multi.inner.3d-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,1212,5a3b040-dirty
+ablation-ablation.multi.inner.3d-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,853,5a3b040-dirty
+ablation-ablation.multi.inner.3d-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,416,5a3b040-dirty
+ablation-ablation.multi.inner.3d-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,428,5a3b040-dirty
+adjust_temp-circle.adjust-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+adjust_temp-circle.adjust-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,1762,5a3b040-dirty
+adjust_temp-circle.adjust-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,120,5a3b040-dirty
+adjust_temp-circle.constant-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+adjust_temp-circle.constant-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,1823,5a3b040-dirty
+adjust_temp-circle.constant-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,120,5a3b040-dirty
+adjust_temp-sphere.adjust-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+adjust_temp-sphere.adjust-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,24024,5a3b040-dirty
+adjust_temp-sphere.adjust-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,134,5a3b040-dirty
+adjust_temp-sphere.adjust-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,120,5a3b040-dirty
+adjust_temp-sphere.adjust-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,120,5a3b040-dirty
+adjust_temp-sphere.constant-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+adjust_temp-sphere.constant-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,24024,5a3b040-dirty
+adjust_temp-sphere.constant-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,134,5a3b040-dirty
+adjust_temp-sphere.constant-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,120,5a3b040-dirty
+adjust_temp-sphere.constant-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,120,5a3b040-dirty
+ambi-ambi.group-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+ambi-ambi.group-np4-1,exe+0x19a7da,,1f,L1,-,3600,5a3b040-dirty
+ambi-ambi.group-np4-1,exe+0x19acf8,,1f,L1,-,36,5a3b040-dirty
+ambi-ambi.group-np4-1,exe+0x19b664,,1f,L1,-,12,5a3b040-dirty
+ambi-ambi.group-np4-1,exe+0x19c18e,,1f,L1,-,24,5a3b040-dirty
+ambi_3body-ambi_3body-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+ambi_3body-ambi_3body-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,16176,5a3b040-dirty
+ambi_3body-ambi_3body-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,36,5a3b040-dirty
+ambi_3body-ambi_3body-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,12,5a3b040-dirty
+ambi_3body-ambi_3body-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,24,5a3b040-dirty
+bfield-bfield-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+bfield-bfield-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,12000,5a3b040-dirty
+bfield-bfield-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,36,5a3b040-dirty
+bfield-bfield-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,12,5a3b040-dirty
+bfield-bfield-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,24,5a3b040-dirty
+chem-chem-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+chem-chem-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,35892,5a3b040-dirty
+chem-chem-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,36,5a3b040-dirty
+chem-chem-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,12,5a3b040-dirty
+chem-chem-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,24,5a3b040-dirty
+chem_rates-chem_rates-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+chem_rates-chem_rates-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,35952,5a3b040-dirty
+chem_rates-chem_rates-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,36,5a3b040-dirty
+chem_rates-chem_rates-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,12,5a3b040-dirty
+chem_rates-chem_rates-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,24,5a3b040-dirty
+circle-circle-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+circle-circle-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,23964,5a3b040-dirty
+circle-circle-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,64,5a3b040-dirty
+circle-circle-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,24,5a3b040-dirty
+circle-circle-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,36,5a3b040-dirty
+collide-collide.group-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+collide-collide.group-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,12000,5a3b040-dirty
+collide-collide.group-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,36,5a3b040-dirty
+collide-collide.group-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,12,5a3b040-dirty
+collide-collide.group-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,24,5a3b040-dirty
+custom-custom.circle.file-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+custom-custom.circle.file-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,27228,5a3b040-dirty
+custom-custom.circle.file-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,64,5a3b040-dirty
+custom-custom.circle.file-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,24,5a3b040-dirty
+custom-custom.circle.file-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,36,5a3b040-dirty
+emit-emit.face-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+emit-emit.face-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,5569,5a3b040-dirty
+emit-emit.face-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,409,5a3b040-dirty
+emit-emit.face-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,310,5a3b040-dirty
+emit-emit.face-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,350,5a3b040-dirty
+explicit2implicit-exp2imp.axi.circle-np4-1,-,,2-blocked,observed,-,3,5a3b040-dirty
+explicit2implicit-exp2imp.axi.circle-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+explicit2implicit-exp2imp.axi.circle-np4-1,-,,abort,observed,-,1,5a3b040-dirty
+explicit2implicit-exp2imp.axi.circle-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,26,5a3b040-dirty
+explicit2implicit-exp2imp.axi.circle-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,2,5a3b040-dirty
+explicit2implicit-exp2imp.axi.circle-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,14,5a3b040-dirty
+flowfile-flowfile-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+flowfile-flowfile-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,23488,5a3b040-dirty
+flowfile-flowfile-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,172,5a3b040-dirty
+flowfile-flowfile-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,130,5a3b040-dirty
+flowfile-flowfile-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,149,5a3b040-dirty
+free-free-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+free-free-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,12000,5a3b040-dirty
+free-free-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,36,5a3b040-dirty
+free-free-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,12,5a3b040-dirty
+free-free-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,24,5a3b040-dirty
+mfp_mct-mfp_mct-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+mfp_mct-mfp_mct-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,12204,5a3b040-dirty
+mfp_mct-mfp_mct-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,36,5a3b040-dirty
+mfp_mct-mfp_mct-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,12,5a3b040-dirty
+mfp_mct-mfp_mct-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,24,5a3b040-dirty
+optmove-optmove-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+optmove-optmove-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,24120,5a3b040-dirty
+optmove-optmove-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,36,5a3b040-dirty
+optmove-optmove-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,12,5a3b040-dirty
+optmove-optmove-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,24,5a3b040-dirty
+python-circle.pyvar-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+python-circle.pyvar-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,64,5a3b040-dirty
+python-circle.pyvar-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,24,5a3b040-dirty
+python-circle.pyvar-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,36,5a3b040-dirty
+qk-qk-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+qk-qk-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,14376,5a3b040-dirty
+qk-qk-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,36,5a3b040-dirty
+qk-qk-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,12,5a3b040-dirty
+qk-qk-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,24,5a3b040-dirty
+regions-regions-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+regions-regions-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,2712,5a3b040-dirty
+regions-regions-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,36,5a3b040-dirty
+regions-regions-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,12,5a3b040-dirty
+regions-regions-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,24,5a3b040-dirty
+relax_const-relax_const-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+relax_const-relax_const-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,2400,5a3b040-dirty
+relax_const-relax_const-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,36,5a3b040-dirty
+relax_const-relax_const-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,12,5a3b040-dirty
+relax_const-relax_const-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,24,5a3b040-dirty
+relax_variable-relax_variable-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+relax_variable-relax_variable-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,2400,5a3b040-dirty
+relax_variable-relax_variable-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,36,5a3b040-dirty
+relax_variable-relax_variable-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,12,5a3b040-dirty
+relax_variable-relax_variable-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,24,5a3b040-dirty
+sphere-sphere-np4-1,-,,2-buffering,observed,-,1,5a3b040-dirty
+sphere-sphere-np4-1,exe+0x19a7da,"SPARTA_NS::Irregular::augment_data_uniform(int, int*) at /h/build/sparta-plain/src/irregular.cpp:764",1f,L1,-,12000,5a3b040-dirty
+sphere-sphere-np4-1,exe+0x19acf8,"SPARTA_NS::Irregular::create_data_uniform(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:341",1f,L1,-,64,5a3b040-dirty
+sphere-sphere-np4-1,exe+0x19b664,"SPARTA_NS::Irregular::create_procs(int, int*, int) at /h/build/sparta-plain/src/irregular.cpp:180",1f,L1,-,24,5a3b040-dirty
+sphere-sphere-np4-1,exe+0x19c18e,"SPARTA_NS::Irregular::create_data_variable(int, int*, int*, long&, int) at /h/build/sparta-plain/src/irregular.cpp:675",1f,L1,-,36,5a3b040-dirty

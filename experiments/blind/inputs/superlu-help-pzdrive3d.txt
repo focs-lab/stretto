@@ -1,0 +1,5 @@
+Options:
+	-r <int>: process rows    (default 1)
+	-c <int>: process columns (default 1)
+	-d <int>: process Z-dimension (default 1)
+	-g <int>: gpu-resident solve? (default 0)

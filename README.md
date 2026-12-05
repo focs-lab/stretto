@@ -214,21 +214,22 @@ takes 1.6 ms at 16 processes and 0.7 ms at 64 (69 µs per record plus 0.32 ms pe
 analysis grows from 1 to 21 s; LU's, with no wildcards, 6.6-fold with its
 4.7-fold trace. All 60 sampled replays matched their pins and all but two finished: each of those left takes a request probe of HYPRE's ParaSails, the race above; every control finished.
 
-**Across nodes.** On two nodes of a cluster, up to 256 ranks, 115 of 119 sampled replays
-matched their pins and 118 finished, as did 118 controls. With NPB MG's ranks spread over
+**Across nodes.** On two nodes of a cluster, up to 256 ranks, 135 of 139 sampled replays
+matched their pins and 138 finished, as did 138 controls. With NPB MG's ranks spread over
 four nodes, 1 of 5 plain runs showed its bug, every traced run predicted it, and
 9 of 10 replays confirmed it. MG's analysis took 12 470 s at 64 ranks and did not end
-within 12 h at 256: each of its receives is a nonblocking wildcard, which the generic check judges at every
-threshold; since 1 Dec the same analysis takes 45 s at 64 ranks on one host, with the same reports
-(`experiments/RUNBOOK.md`). AMG's took 7 423 s at 128 ranks. 12 of 250 runs did not finish, all at 128 or 256 ranks.
+within 36 h at 256: each of its receives is a nonblocking wildcard, which the generic check judged
+at every threshold. Since 1 Dec it takes 141 s at 64 ranks, 844 s at 128 and
+5 908 s (13.7 GB) at 256 on the same nodes, with the same findings at 64 and 128, and 45 s at 64 on one
+host (`experiments/RUNBOOK.md`); every sampled replay at 128 and 256 matched its pins, as did its control. AMG's took 7 423 s at 128 ranks. 12 of 250 runs did not finish, all at 128 or 256 ranks.
 
-The campaign on 2 or 3 nodes, every tool: 22 of 491 cells and 1 of 26 replay rows differ from one
+The campaign on 2 or 3 nodes, every tool: 23 of 515 cells and 1 of 30 replay rows differ from one
 machine's after Holm's correction (43 cells, in which the tool failed in most runs on either machine, are not
-tested), and no fixed version reveals anything. Stretto's traced runs predicted 954 of 1 123 bug
-runs there against 1 220 of 1 400, no cell differing, and the random delays none either. The
-difference is the nodes themselves: uninstrumented runs revealed 373 of 1 124 bug runs there against
-118 of 1 400 on one machine, higher in 10 cells (stempy, MFEM, Cabana, and SuperLU_DIST's
-new 3D-solve race in 14 to 38 of 40 runs), and NINJA's random noise 534 of 1 120 against
+tested), and no fixed version reveals anything. Stretto's traced runs predicted 1 101 of 1 283 bug
+runs there against 1 380 of 1 560, no cell differing, and the random delays none either. The
+difference is the nodes themselves: uninstrumented runs revealed 416 of 1 284 bug runs there against
+123 of 1 560 on one machine, higher in 11 cells (stempy, MFEM and Cabana, documented bugs users hit, and
+SuperLU_DIST's new 3D-solve race in 14 to 38 of 40 runs, all in configurations chosen to trigger them), and NINJA's random noise 534 of 1 120 against
 372, higher in Cabana's cells, where the plain runs did not rise, and in stempy's, where they did. The one replay row lower on the nodes is SuperLU_DIST's
 blk8x10 under MPICH, whose controls hang there as its plain runs do ([docs/results.md](docs/results.md), E12b).
 
@@ -387,6 +388,48 @@ artifact/reproduce.sh inputs rq1 rq3          # for example
 the results section of this README from the tables in `experiments/results/`; every row of
 those tables names the code commit that produced it. [`experiments/RUNBOOK.md`](experiments/RUNBOOK.md)
 describes how the runs were made.
+
+### The fast check's acceptances, confirmed by the generic check
+
+The theorems are proved for the generic check. Steals at blocking receives, probe alternatives
+and completion-order alternatives are decided by the fast check, which the report confirms with
+the generic check only on traces of up to 1 000 records; of the uniform campaign's application
+traces only stempy's and Cabana's are that small. [`experiments/generic_recheck.py`](experiments/generic_recheck.py) analyses
+each kept trace of the campaign's counted Stretto rows as the campaign did, with the generic
+check judging every acceptance of the fast check (`analyze(cross_check=True)`, recorded by
+`report.CrossCheckStats`), and with `--rejections` every rejection too. Results:
+[`experiments/results/generic_recheck/`](experiments/results/generic_recheck/), one row per
+subject and version (`acceptances.csv`, `rejections.csv`, `bug-only.csv`) and per trace
+(`*-traces.csv`).
+
+On the 1 360 traces of the bugs' versions (1 Dec 2026, apollo, a cap of 2 h per trace), the
+generic check confirms all 206 646 items the fast check accepted on the 1 280 traces it
+finished, each with the same horizon, in 414 139 checks and 54 422 s; none disagrees, and every
+report and classifier count equals the campaign row's. On the fixes' 1 120 traces (Cabana's
+and `mhd3200b`'s left out) it confirms all 200 532. The fast check rejected 1 159 items on the
+1 132 bug traces judged with `--rejections` (all but 148 of Cabana's): the generic check accepts
+none of them.
+
+| bug | traces | accepted | confirmed | disagreeing | generic check |
+|---|---:|---:|---:|---:|---:|
+| HYPRE 2.10.1 | 80 | 10 889 | 10 889 | 0 | 293 s |
+| HYPRE 3.2.0 | 80 | 7 017 | 7 017 | 0 | 251 s |
+| PETSc on HYPRE 3.2.0 | 80 | 7 668 | 7 668 | 0 | 380 s |
+| deal.II 9.3.0-rc1 | 40 | 23 279 | 23 279 | 0 | 2 406 s |
+| deal.II NBX (8929) | 80 | 38 161 | 38 161 | 0 | 14 082 s |
+| SuperLU_DIST | 320 | 102 693 | 102 693 | 0 | 36 494 s |
+| MFEM 3.3.2 | 80 | 7 681 | 7 681 | 0 | 57 s |
+| LAMMPS | 160 | 7 200 | 7 200 | 0 | 232 s |
+| stempy | 80 | 1 920 | 1 920 | 0 | 2 s |
+| Quantum ESPRESSO | 40 | 138 | 138 | 0 | 224 s |
+| NPB MG, Cabana | 80, 160 | 0 | | | |
+
+The fast check decides none of NPB MG's and Cabana's alternatives: the report judges them with
+the generic check already. SuperLU_DIST's 80 `mhd3200b` traces (82 000 records) do not finish
+within the cap. On 8 of them, 4 per MPI library, the generic check confirmed 1 814 to 1 991
+acceptances each before it, none disagreeing, at about 1.9 s a check; all of them would take 4
+to 7 h a trace. With `--bug-only` it confirms, on all 80, the 81 steals the classifier counts as
+the bug (the fast check accepts each, the generic check with the same horizon).
 
 ## What Stretto reports
 

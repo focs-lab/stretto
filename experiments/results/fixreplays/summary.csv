@@ -1,0 +1,13 @@
+subject,label,fix_alternatives,fix_no_pin,fix_replayed,fix_like_control,fix_changed,fix_not_realised,fix_inconclusive,fix_by_source,bug_replayed,bug_confirmed,bug_not_confirmed,bug_inconclusive,commit
+petsc,"HYPRE 3.2.0, PETSc's `ex2`",34,0,34,34,0,0,0,T:like-control=14;class:like-control=20,54,54,0,0,85b75281a320
+hypre3,"HYPRE 3.2.0, hypre's `ex5`",29,0,29,29,0,0,0,T+class:like-control=1;T:like-control=9;class:like-control=19,38,38,0,0,85b75281a320
+superlu3d,SuperLU_DIST 9.3.1,82,0,82,81,0,1,0,T:like-control=21;T:not-realised=1;class:like-control=60,242,229,0,13,85b75281a320
+qeelph,"QE, `elph_prt`",0,0,0,0,0,0,0,,14,3,2,9,85b75281a320
+hypre,HYPRE 2.10.1,31,0,31,31,0,0,0,T+class:like-control=1;T:like-control=11;class:like-control=19,48,48,0,0,85b75281a320
+npbmg,NPB MG 2.4.1,0,0,0,0,0,0,0,,80,64,15,1,85b75281a320
+dealii,deal.II 9.3.0-rc1,19,2,19,19,0,0,0,T:like-control=9;class:like-control=10,40,40,0,0,85b75281a320
+dealii8929,"deal.II, NBX",22,0,22,22,0,0,0,T:like-control=2;class:like-control=20,80,66,0,14,85b75281a320
+cabana,Cabana,2,0,2,2,0,0,0,T:like-control=2,56,50,0,6,85b75281a320
+stempy,stempy 3.3.5,0,0,0,0,0,0,0,,24,22,2,0,85b75281a320
+mfem332,MFEM 3.3.2,4,4,4,4,0,0,0,T:like-control=4,56,35,1,20,85b75281a320
+lammps,LAMMPS,2,0,2,2,0,0,0,T:like-control=2,0,0,0,0,85b75281a320

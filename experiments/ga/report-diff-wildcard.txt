@@ -1,0 +1,19 @@
+same json exit=0 base=1.14s new=0.93s /h/ga-traces/scan-mpich/mtest-mpich-ppn1-1/trace
+same json exit=0 base=1.11s new=0.85s /h/ga-traces/scan-mpich/mtest-mpich-ppn1-2/trace
+same json exit=0 base=1.03s new=1.07s /h/ga-traces/scan-mpich/mtest-mpich-ppn1-3/trace
+same json exit=0 base=1.13s new=1.11s /h/ga-traces/scan-mpich/mtest-mpich-ppn2-1/trace
+DIFFERS json exit=1 base=1.24s new=1.07s /h/ga-traces/scan-mpich/mtest-mpich-ppn2-2/trace
+same json exit=0 base=1.03s new=1.11s /h/ga-traces/scan-mpich/mtest-mpich-ppn2-3/trace
+same json exit=0 base=18.13s new=18.99s /h/ga-traces/scan-openmpi/ga-mpi-openmpi-ppn1-1/trace
+same json exit=1 base=19.11s new=19.17s /h/ga-traces/scan-openmpi/ga-mpi-openmpi-ppn1-2/trace
+same json exit=0 base=20.23s new=20.52s /h/ga-traces/scan-openmpi/ga-mpi-openmpi-ppn1-3/trace
+same json exit=0 base=4.18s new=4.04s /h/ga-traces/scan-openmpi/ga-mpi-openmpi-ppn2-1/trace
+same json exit=0 base=3.89s new=3.96s /h/ga-traces/scan-openmpi/ga-mpi-openmpi-ppn2-2/trace
+same json exit=0 base=4.18s new=4.25s /h/ga-traces/scan-openmpi/ga-mpi-openmpi-ppn2-3/trace
+same json exit=0 base=25.94s new=25.87s /h/ga-traces/scan-openmpi/testc-openmpi-ppn1-1/trace
+same json exit=0 base=26.03s new=25.35s /h/ga-traces/scan-openmpi/testc-openmpi-ppn1-2/trace
+same json exit=1 base=24.84s new=24.28s /h/ga-traces/scan-openmpi/testc-openmpi-ppn1-3/trace
+same json exit=0 base=5.36s new=5.25s /h/ga-traces/scan-openmpi/testc-openmpi-ppn2-1/trace
+same json exit=0 base=5.01s new=4.98s /h/ga-traces/scan-openmpi/testc-openmpi-ppn2-2/trace
+same json exit=0 base=5.77s new=5.77s /h/ga-traces/scan-openmpi/testc-openmpi-ppn2-3/trace
+traces 18, comparisons 18, differing 1, base 169 s, new 169 s

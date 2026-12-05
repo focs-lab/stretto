@@ -1,0 +1,18 @@
+run,site,where,cls,level,tag,count,commit
+cohesion-cohesion-np4-1,-,,2-buffering,observed,-,1,6dc71fc-dirty
+cohesion-cohesion-np4-1,exe+0x22a2e8,"LAMMPS_NS::Irregular::create_data(int, int*) at /h/build/liggghts-plain/src/Obj_bscan/../irregular.cpp:610",1f,L1,-,106,6dc71fc-dirty
+cohesion-noCohesion-np4-1,-,,2-buffering,observed,-,1,6dc71fc-dirty
+cohesion-noCohesion-np4-1,exe+0x22a2e8,"LAMMPS_NS::Irregular::create_data(int, int*) at /h/build/liggghts-plain/src/Obj_bscan/../irregular.cpp:610",1f,L1,-,132,6dc71fc-dirty
+contactModels-newModels-np4-1,-,,2-buffering,observed,-,1,6dc71fc-dirty
+contactModels-newModels-np4-1,exe+0x22a2e8,"LAMMPS_NS::Irregular::create_data(int, int*) at /h/build/liggghts-plain/src/Obj_bscan/../irregular.cpp:610",1f,L1,-,229,6dc71fc-dirty
+hydrogel_multicontact-hydrogel_multicontact-np4-1,-,,1c,observed,-,3,6dc71fc-dirty
+hydrogel_multicontact-hydrogel_multicontact-np4-1,-,,2-blocked,observed,-,4,6dc71fc-dirty
+hydrogel_multicontact-hydrogel_multicontact-np4-1,-,,2-buffering,observed,-,1,6dc71fc-dirty
+hysteresis-hysteresis-np4-1,-,,2-buffering,observed,-,1,6dc71fc-dirty
+hysteresis-hysteresis-np4-1,exe+0x22a2e8,"LAMMPS_NS::Irregular::create_data(int, int*) at /h/build/liggghts-plain/src/Obj_bscan/../irregular.cpp:610",1f,L1,-,106,6dc71fc-dirty
+hysteresis-noHysteresis-np4-1,-,,2-buffering,observed,-,1,6dc71fc-dirty
+hysteresis-noHysteresis-np4-1,exe+0x22a2e8,"LAMMPS_NS::Irregular::create_data(int, int*) at /h/build/liggghts-plain/src/Obj_bscan/../irregular.cpp:610",1f,L1,-,106,6dc71fc-dirty
+insert_stream-insert_stream_reset_timestep-np4-1,-,,2-blocked,observed,-,3,6dc71fc-dirty
+insert_stream-insert_stream_reset_timestep-np4-1,-,,abort,observed,-,1,6dc71fc-dirty
+meshGran-meshGran-np4-1,-,,2-buffering,observed,-,1,6dc71fc-dirty
+meshGran-meshGran-np4-1,exe+0x22a2e8,"LAMMPS_NS::Irregular::create_data(int, int*) at /h/build/liggghts-plain/src/Obj_bscan/../irregular.cpp:610",1f,L1,-,725,6dc71fc-dirty
