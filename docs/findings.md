@@ -1159,6 +1159,17 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   the campaign confirmed 649 of 732. So a forced replay tells each bug from its fix, including at
   the bug's own call site. QE's, NPB MG's and stempy's fixes, and the thread bugs' fixed cells, have
   nothing to replay.
+- **Multiplicity** (5 Dec, the committed rows re-tested; `tables.py`, docs/results.md E12). Per
+  MBI program over the ten paired passes (McNemar), Stretto is ahead of MUST, the delays and NINJA
+  on 16, 21 and 25 programs at p < 0.05 raw, and on none after Holm over MBI's family of 109 tests
+  (ten paired passes give at best p = 0.002). In that family the sign test against MUST (p = 0.0039
+  raw) becomes 0.29; over the five pooled tests alone it is 0.012, and the permutation tests
+  against MUST and the delays stay below 0.001. On the applications, Fisher per configuration with
+  Holm over the table's 107 tests: 91 comparisons significant, all with Stretto ahead; not
+  significant are deal.II 9.3.0-rc1 against the delays and NINJA (38 and 40 of 40), MFEM against
+  both (p = 0.052 adjusted), stempy and LAMMPS against MUST, and 4 of SuperLU_DIST's 8
+  configurations against the delays and 2 against NINJA. Intervals are now given per configuration beside the pooled
+  cells.
 
 ## Not yet traced
 

@@ -2667,6 +2667,95 @@ listed apart. MUST's S is a lower bound: MUST stops a run at a deadlock it predi
 | LAMMPS | np8-eager0 (supplementary) | 0/40 [0, 0.088] | 40/40 [0.912, 1] | 40/40 [0.912, 1] | 40/40 [0.912, 1] | 40/40 [0.912, 1] | supported; out-of-scope |
 | LAMMPS | pooled | 80/80 [0.954, 1] | 0/80 [0, 0.046] | 0/80 [0, 0.046] | 0/80 [0, 0.046] | 80/80 [0.954, 1] | supported; out-of-scope |
 
+Per configuration (the bug's version, main configurations): Stretto's cell against each other tool's,
+Fisher's exact two-sided test, with Holm's adjustment over all 107 tests of the table; a cell that
+cannot run or whose runs are mostly tool failures is not tested. Each entry: configurations where Stretto's
+rate is significantly higher after the adjustment / where the other's is / configurations tested (least
+adjusted p).
+
+| bug | plain | random delays (D50) | NINJA, random | MUST 1.11.2 |
+|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (1.3e-16) | - |
+| HYPRE 3.2.0, hypre's `ex5` | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (7.5e-12) | 2 / 0 / 2 (2.0e-21) |
+| SuperLU_DIST 9.3.1 | 8 / 0 / 8 (2.0e-21) | 4 / 0 / 8 (2.0e-9) | 6 / 0 / 8 (1.3e-17) | 8 / 0 / 8 (2.0e-21) |
+| QE, `elph_prt` | 1 / 0 / 1 (2.2e-7) | 1 / 0 / 1 (0.000037) | 1 / 0 / 1 (0.00023) | - |
+| HYPRE 2.10.1 | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (1.9e-11) | 2 / 0 / 2 (2.0e-21) |
+| NPB MG 2.4.1 | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (5.4e-14) | 2 / 0 / 2 (1.6e-12) | 2 / 0 / 2 (2.0e-21) |
+| deal.II 9.3.0-rc1 | 1 / 0 / 1 (2.0e-21) | 0 / 0 / 1 (1) | 0 / 0 / 1 (1) | 1 / 0 / 1 (2.0e-21) |
+| deal.II, NBX | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) |
+| Cabana | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-9) | 2 / 0 / 2 (1.1e-15) | 2 / 0 / 2 (2.0e-21) |
+| stempy 3.3.5 | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (1.4e-10) | 2 / 0 / 2 (1.6e-12) | 0 / 0 / 2 (1) |
+| MFEM 3.3.2 | 2 / 0 / 2 (0.0000011) | 0 / 0 / 2 (0.052) | 0 / 0 / 2 (0.052) | - |
+| LAMMPS | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) | 2 / 0 / 2 (2.0e-21) | 0 / 0 / 2 (1) |
+
+Over the table: 95 of 107 comparisons at p < 0.05 raw, 91 after Holm's adjustment (91 with Stretto higher).
+
+The pooled rows above sum configurations that differ (process counts, inputs, MPI libraries), so their
+interval is not that of one proportion; the intervals per configuration, the lowest lower bound and the
+highest upper bound over a bug's main configurations (`Camp<bug><tool>CfgCILo`, `...CfgCIHi`):
+
+| bug | tool | per configuration |
+|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | Stretto, traced | np4 40/40 [0.912, 1]; np8 40/40 [0.912, 1] |
+| HYPRE 3.2.0, PETSc's `ex2` | plain | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| HYPRE 3.2.0, PETSc's `ex2` | random delays (D50) | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| HYPRE 3.2.0, PETSc's `ex2` | NINJA, random | np4 4/40 [0.040, 0.23]; np8 16/40 [0.26, 0.55] |
+| HYPRE 3.2.0, PETSc's `ex2` | MUST 1.11.2 | np4 **failed** in 40/40, 0 revealed; np8 **failed** in 40/40, 0 revealed |
+| HYPRE 3.2.0, hypre's `ex5` | Stretto, traced | np4 40/40 [0.912, 1]; np8 40/40 [0.912, 1] |
+| HYPRE 3.2.0, hypre's `ex5` | plain | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| HYPRE 3.2.0, hypre's `ex5` | random delays (D50) | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| HYPRE 3.2.0, hypre's `ex5` | NINJA, random | np4 10/40 [0.14, 0.40]; np8 12/40 [0.18, 0.45] |
+| HYPRE 3.2.0, hypre's `ex5` | MUST 1.11.2 | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| SuperLU_DIST 9.3.1 | Stretto, traced | blk12x6-mpich 40/40 [0.912, 1]; blk12x6-openmpi 40/40 [0.912, 1]; blk8x10-mpich 40/40 [0.912, 1]; blk8x10-openmpi 40/40 [0.912, 1]; mhd3200b-mpich 40/40 [0.912, 1]; mhd3200b-openmpi 40/40 [0.912, 1]; nos2-mpich 40/40 [0.912, 1]; nos2-openmpi 40/40 [0.912, 1] |
+| SuperLU_DIST 9.3.1 | plain | blk12x6-mpich 0/40 [0, 0.088]; blk12x6-openmpi 0/40 [0, 0.088]; blk8x10-mpich 2/40 [0.014, 0.17]; blk8x10-openmpi 3/40 [0.026, 0.20]; mhd3200b-mpich 0/40 [0, 0.088]; mhd3200b-openmpi 0/40 [0, 0.088]; nos2-mpich 0/40 [0, 0.088]; nos2-openmpi 0/40 [0, 0.088] |
+| SuperLU_DIST 9.3.1 | random delays (D50) | blk12x6-mpich 38/40 [0.83, 0.986]; blk12x6-openmpi 40/40 [0.912, 1]; blk8x10-mpich 40/40 [0.912, 1]; blk8x10-openmpi 40/40 [0.912, 1]; mhd3200b-mpich 14/40 [0.22, 0.50]; mhd3200b-openmpi 18/40 [0.31, 0.60]; nos2-mpich 17/40 [0.29, 0.58]; nos2-openmpi 20/40 [0.35, 0.65] |
+| SuperLU_DIST 9.3.1 | NINJA, random | blk12x6-mpich 14/40 [0.22, 0.50]; blk12x6-openmpi 19/40 [0.33, 0.63]; blk8x10-mpich 33/40 [0.68, 0.913]; blk8x10-openmpi 35/40 [0.74, 0.945]; mhd3200b-mpich 3/40 [0.026, 0.20]; mhd3200b-openmpi 5/40 [0.055, 0.26]; nos2-mpich 3/40 [0.026, 0.20]; nos2-openmpi 4/40 [0.040, 0.23] |
+| SuperLU_DIST 9.3.1 | MUST 1.11.2 | blk12x6-mpich 0/40 [0, 0.088]; blk12x6-openmpi 0/40 [0, 0.088]; blk8x10-mpich 5/40 [0.055, 0.26]; blk8x10-openmpi 4/40 [0.040, 0.23]; mhd3200b-mpich 0/40 [0, 0.088]; mhd3200b-openmpi 0/40 [0, 0.088]; nos2-mpich 0/40 [0, 0.088]; nos2-openmpi 0/40 [0, 0.088] |
+| QE, `elph_prt` | Stretto, traced | np3 40/40 [0.912, 1] |
+| QE, `elph_prt` | plain | np3 18/40 [0.31, 0.60] |
+| QE, `elph_prt` | random delays (D50) | np3 23/40 [0.42, 0.71] |
+| QE, `elph_prt` | NINJA, random | np3 25/40 [0.47, 0.76] |
+| HYPRE 2.10.1 | Stretto, traced | np4 33/40 [0.68, 0.913]; np8 40/40 [0.912, 1] |
+| HYPRE 2.10.1 | plain | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| HYPRE 2.10.1 | random delays (D50) | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| HYPRE 2.10.1 | NINJA, random | np4 2/40 [0.014, 0.17]; np8 12/40 [0.18, 0.45] |
+| HYPRE 2.10.1 | MUST 1.11.2 | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| NPB MG 2.4.1 | Stretto, traced | np16 40/40 [0.912, 1]; np32 40/40 [0.912, 1] (5 moved) |
+| NPB MG 2.4.1 | plain | np16 0/40 [0, 0.088]; np32 1/40 [0.0044, 0.13] (1 failed, 1 moved) |
+| NPB MG 2.4.1 | random delays (D50) | np16 7/40 [0.087, 0.32]; np32 10/40 [0.14, 0.40] (3 moved) |
+| NPB MG 2.4.1 | NINJA, random | np16 9/40 [0.12, 0.38]; np32 9/40 [0.12, 0.38] (4 failed, 7 moved) |
+| NPB MG 2.4.1 | MUST 1.11.2 | np16 0/40 [0, 0.088]; np32 0/40 [0, 0.088] |
+| deal.II 9.3.0-rc1 | Stretto, traced | np4 40/40 [0.912, 1] |
+| deal.II 9.3.0-rc1 | plain | np4 0/40 [0, 0.088] |
+| deal.II 9.3.0-rc1 | random delays (D50) | np4 38/40 [0.83, 0.986] |
+| deal.II 9.3.0-rc1 | NINJA, random | np4 40/40 [0.912, 1] |
+| deal.II 9.3.0-rc1 | MUST 1.11.2 | np4 0/40 [0, 0.088] |
+| deal.II, NBX | Stretto, traced | np4 40/40 [0.912, 1]; np8 40/40 [0.912, 1] |
+| deal.II, NBX | plain | np4 0/40 [0, 0.088]; np8 1/40 [0.0044, 0.13] |
+| deal.II, NBX | random delays (D50) | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| deal.II, NBX | NINJA, random | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| deal.II, NBX | MUST 1.11.2 | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| Cabana | Stretto, traced | np3 40/40 [0.912, 1]; np4 40/40 [0.912, 1] |
+| Cabana | plain | np3 0/40 [0, 0.088]; np4 2/40 [0.014, 0.17] |
+| Cabana | random delays (D50) | np3 14/40 [0.22, 0.50]; np4 26/40 [0.50, 0.78] |
+| Cabana | NINJA, random | np3 5/40 [0.055, 0.26]; np4 17/40 [0.29, 0.58] |
+| Cabana | MUST 1.11.2 | np3 0/40 [0, 0.088]; np4 0/40 [0, 0.088] |
+| stempy 3.3.5 | Stretto, traced | np4 40/40 [0.912, 1]; np8 40/40 [0.912, 1] |
+| stempy 3.3.5 | plain | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| stempy 3.3.5 | random delays (D50) | np4 12/40 [0.18, 0.45] (1 failed); np8 29/40 [0.57, 0.84] (5 failed) |
+| stempy 3.3.5 | NINJA, random | np4 9/40 [0.12, 0.38] (1 failed); np8 14/40 [0.22, 0.50] (4 failed) |
+| stempy 3.3.5 | MUST 1.11.2 | np4 39/40 [0.87, 0.9956]; np8 40/40 [0.912, 1] |
+| MFEM 3.3.2 | Stretto, traced | np4 28/40 [0.55, 0.82]; np8 39/40 [0.87, 0.9956] |
+| MFEM 3.3.2 | plain | np4 4/40 [0.040, 0.23]; np8 21/40 [0.37, 0.67] |
+| MFEM 3.3.2 | random delays (D50) | np4 14/40 [0.22, 0.50]; np8 37/40 [0.80, 0.974] |
+| MFEM 3.3.2 | NINJA, random | np4 16/40 [0.26, 0.55]; np8 29/40 [0.57, 0.84] |
+| MFEM 3.3.2 | MUST 1.11.2 | np4 **failed** in 40/40, 0 revealed; np8 **failed** in 40/40, 0 revealed |
+| LAMMPS | Stretto, traced | np4 40/40 [0.912, 1]; np8 40/40 [0.912, 1] |
+| LAMMPS | plain | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| LAMMPS | random delays (D50) | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| LAMMPS | NINJA, random | np4 0/40 [0, 0.088]; np8 0/40 [0, 0.088] |
+| LAMMPS | MUST 1.11.2 | np4 40/40 [0.912, 1]; np8 40/40 [0.912, 1] |
+
 False alarms on the fixed version (pooled over the main configurations; RULE.md Section 3: F without the
 bug), every tool:
 
@@ -3342,6 +3431,20 @@ and recall per pass.
 
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 9 only Stretto, 0 only the other, p = 0.0039; DelaysBudget: 12 only Stretto, 4 only the other, p = 0.077; NinjaRandomBudget: 12 only Stretto, 4 only the other, p = 0.077; over the passes, Must: paired permutation p = 0.00024 (13 labelled errors more often with Stretto, 0 less); over the passes, Delays: paired permutation p = 2.5e-8 (41 labelled errors more often with Stretto, 4 less); MUST's first pass and the delays' budget together find 65; Stretto's first pass finds 61, 0 of them found by neither.
 
+Per program, over the paired passes (Stretto's pass i against the other tool's pass i): McNemar's exact test
+on the passes in which one reports the program and the other does not, for every program with such a pass
+(*better*: Stretto reports an erroneous program more often or a correct one less often). Holm's adjustment runs
+over the suite's whole family of 109 tests: these and the sign and permutation tests above.
+
+| against | programs tested | better, p < 0.05 | worse, p < 0.05 | least p | better after Holm | worse after Holm |
+|---|---|---|---|---|---|---|
+| Must | 19 | 16 | 0 | 0.0020 | 0 | 0 |
+| Delays | 45 | 21 | 3 | 0.0020 | 0 | 0 |
+| NinjaRandom | 40 | 25 | 4 | 0.0020 | 0 | 0 |
+
+The sign and permutation tests above, raw, after Holm's adjustment over these tests alone (`...HolmAgg`)
+and over the whole family (`...Holm`): `CampMBISignMustP` 0.0039, 0.012, 0.29; `CampMBISignDelaysBudgetP` 0.077, 0.15, 1; `CampMBISignNinjaRandomBudgetP` 0.077, 0.15, 1; `CampMBIPermMustP` 0.00024, 0.00098, 0.026; `CampMBIPermDelaysP` 2.5e-8, 1.2e-7, 0.0000027.
+
 #### MPI-BugBench (388 programs, 236 labelled erroneous)
 
 | tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |
@@ -3367,6 +3470,20 @@ and recall per pass.
 
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 6 only Stretto, 7 only the other, p = 1; DelaysBudget: 41 only Stretto, 4 only the other, p = 9.3e-9; NinjaRandomBudget: 77 only Stretto, 4 only the other, p = 1.4e-18; over the passes, Must: paired permutation p = 1 (6 labelled errors more often with Stretto, 7 less); over the passes, Delays: paired permutation p = 9.3e-9 (41 labelled errors more often with Stretto, 4 less); MUST's first pass and the delays' budget together find 219; Stretto's first pass finds 212, 0 of them found by neither.
 
+Per program, over the paired passes (Stretto's pass i against the other tool's pass i): McNemar's exact test
+on the passes in which one reports the program and the other does not, for every program with such a pass
+(*better*: Stretto reports an erroneous program more often or a correct one less often). Holm's adjustment runs
+over the suite's whole family of 157 tests: these and the sign and permutation tests above.
+
+| against | programs tested | better, p < 0.05 | worse, p < 0.05 | least p | better after Holm | worse after Holm |
+|---|---|---|---|---|---|---|
+| Must | 17 | 10 | 7 | 0.0020 | 0 | 0 |
+| Delays | 49 | 45 | 4 | 0.0020 | 0 | 0 |
+| NinjaRandom | 86 | 81 | 4 | 0.0020 | 0 | 0 |
+
+The sign and permutation tests above, raw, after Holm's adjustment over these tests alone (`...HolmAgg`)
+and over the whole family (`...Holm`): `CampMBBSignMustP` 1, 1, 1; `CampMBBSignDelaysBudgetP` 9.3e-9, 3.7e-8, 0.0000015; `CampMBBSignNinjaRandomBudgetP` 1.4e-18, 7.2e-18, 2.3e-16; `CampMBBPermMustP` 1, 1, 1; `CampMBBPermDelaysP` 9.3e-9, 3.7e-8, 0.0000015.
+
 #### MPI-CorrBench, Open MPI (513 programs, 311 labelled erroneous)
 
 | tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |
@@ -3385,6 +3502,20 @@ Sign tests on the labelled errors, Stretto's first pass against each other tool'
 | NINJA, application-centric, up to 30 runs | budget | 1 | 243 | 75 | 0.77 | 0 | 21/318 | a-p13 1 |
 
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 1 only Stretto, 117 only the other, p = 7.2e-34; DelaysBudget: 8 only Stretto, 220 only the other, p = 7.7e-55; NinjaRandomBudget: 10 only Stretto, 221 only the other, p = 5.9e-53; over the passes, Must: paired permutation p = 1.3e-36 (1 labelled errors more often with Stretto, 127 less); over the passes, Delays: paired permutation p = 7.7e-55 (8 labelled errors more often with Stretto, 220 less); MUST's first pass and the delays' budget together find 271; Stretto's first pass finds 30, 0 of them found by neither.
+
+Per program, over the paired passes (Stretto's pass i against the other tool's pass i): McNemar's exact test
+on the passes in which one reports the program and the other does not, for every program with such a pass
+(*better*: Stretto reports an erroneous program more often or a correct one less often). Holm's adjustment runs
+over the suite's whole family of 756 tests: these and the sign and permutation tests above.
+
+| against | programs tested | better, p < 0.05 | worse, p < 0.05 | least p | better after Holm | worse after Holm |
+|---|---|---|---|---|---|---|
+| Must | 164 | 37 | 122 | 0.0020 | 0 | 0 |
+| Delays | 290 | 70 | 220 | 0.0020 | 0 | 0 |
+| NinjaRandom | 297 | 75 | 221 | 0.0020 | 0 | 0 |
+
+The sign and permutation tests above, raw, after Holm's adjustment over these tests alone (`...HolmAgg`)
+and over the whole family (`...Holm`): `CampCBOSignMustP` 7.2e-34, 7.2e-34, 5.4e-31; `CampCBOSignDelaysBudgetP` 7.7e-55, 3.8e-54, 5.8e-52; `CampCBOSignNinjaRandomBudgetP` 5.9e-53, 1.8e-52, 4.5e-50; `CampCBOPermMustP` 1.3e-36, 2.7e-36, 1.0e-33; `CampCBOPermDelaysP` 7.7e-55, 3.8e-54, 5.8e-52.
 
 #### MPI-CorrBench, MPICH (513 programs, 311 labelled erroneous)
 
@@ -3405,6 +3536,20 @@ Sign tests on the labelled errors, Stretto's first pass against each other tool'
 
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 0 only Stretto, 132 only the other, p = 3.7e-40; DelaysBudget: 10 only Stretto, 197 only the other, p = 3.3e-46; NinjaRandomBudget: 10 only Stretto, 189 only the other, p = 5.6e-44; over the passes, Must: paired permutation p = 3.6e-43 (0 labelled errors more often with Stretto, 142 less); over the passes, Delays: paired permutation p = 4.6e-47 (10 labelled errors more often with Stretto, 197 less); MUST's first pass and the delays' budget together find 251; Stretto's first pass finds 32, 0 of them found by neither.
 
+Per program, over the paired passes (Stretto's pass i against the other tool's pass i): McNemar's exact test
+on the passes in which one reports the program and the other does not, for every program with such a pass
+(*better*: Stretto reports an erroneous program more often or a correct one less often). Holm's adjustment runs
+over the suite's whole family of 603 tests: these and the sign and permutation tests above.
+
+| against | programs tested | better, p < 0.05 | worse, p < 0.05 | least p | better after Holm | worse after Holm |
+|---|---|---|---|---|---|---|
+| Must | 186 | 44 | 133 | 0.0020 | 0 | 0 |
+| Delays | 208 | 11 | 196 | 0.0020 | 0 | 0 |
+| NinjaRandom | 204 | 14 | 187 | 0.0020 | 0 | 0 |
+
+The sign and permutation tests above, raw, after Holm's adjustment over these tests alone (`...HolmAgg`)
+and over the whole family (`...Holm`): `CampCBMSignMustP` 3.7e-40, 3.7e-40, 2.2e-37; `CampCBMSignDelaysBudgetP` 3.3e-46, 1.3e-45, 2.0e-43; `CampCBMSignNinjaRandomBudgetP` 5.6e-44, 1.7e-43, 3.4e-41; `CampCBMPermMustP` 3.6e-43, 7.2e-43, 2.2e-40; `CampCBMPermDelaysP` 4.6e-47, 2.3e-46, 2.8e-44.
+
 #### MPI-CorrBench OpenMP, Open MPI (103 programs, 59 labelled erroneous)
 
 | tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |
@@ -3424,6 +3569,20 @@ Sign tests on the labelled errors, Stretto's first pass against each other tool'
 
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 15 only Stretto, 17 only the other, p = 0.86; DelaysBudget: 17 only Stretto, 10 only the other, p = 0.25; NinjaRandomBudget: 13 only Stretto, 9 only the other, p = 0.52; over the passes, Must: paired permutation p = 0.44 (20 labelled errors more often with Stretto, 20 less); over the passes, Delays: paired permutation p = 0.048 (20 labelled errors more often with Stretto, 10 less); MUST's first pass and the delays' budget together find 28; Stretto's first pass finds 22, 14 of them found by neither.
 
+Per program, over the paired passes (Stretto's pass i against the other tool's pass i): McNemar's exact test
+on the passes in which one reports the program and the other does not, for every program with such a pass
+(*better*: Stretto reports an erroneous program more often or a correct one less often). Holm's adjustment runs
+over the suite's whole family of 115 tests: these and the sign and permutation tests above.
+
+| against | programs tested | better, p < 0.05 | worse, p < 0.05 | least p | better after Holm | worse after Holm |
+|---|---|---|---|---|---|---|
+| Must | 45 | 14 | 18 | 0.0020 | 0 | 0 |
+| Delays | 34 | 18 | 10 | 0.0020 | 0 | 0 |
+| NinjaRandom | 31 | 14 | 8 | 0.0020 | 0 | 0 |
+
+The sign and permutation tests above, raw, after Holm's adjustment over these tests alone (`...HolmAgg`)
+and over the whole family (`...Holm`): `CampOMPOSignMustP` 0.86, 1, 1; `CampOMPOSignDelaysBudgetP` 0.25, 0.99, 1; `CampOMPOSignNinjaRandomBudgetP` 0.52, 1, 1; `CampOMPOPermMustP` 0.44, 1, 1; `CampOMPOPermDelaysP` 0.048, 0.24, 1.
+
 #### MPI-CorrBench OpenMP, MPICH (103 programs, 59 labelled erroneous)
 
 | tool | view | passes | errors found | false reports | F1 | tool failures | timeouts | hosts |
@@ -3442,6 +3601,20 @@ Sign tests on the labelled errors, Stretto's first pass against each other tool'
 | NINJA, application-centric, up to 30 runs | budget | 1 | 28 | 13 | 0.56 | 0 | 10/41 | a-p13 1 |
 
 Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget (exact two-sided): Must: 9 only Stretto, 10 only the other, p = 1; DelaysBudget: 14 only Stretto, 12 only the other, p = 0.85; NinjaRandomBudget: 14 only Stretto, 10 only the other, p = 0.54; over the passes, Must: paired permutation p = 0.78 (18 labelled errors more often with Stretto, 15 less); over the passes, Delays: paired permutation p = 0.37 (18 labelled errors more often with Stretto, 12 less); MUST's first pass and the delays' budget together find 28; Stretto's first pass finds 20, 8 of them found by neither.
+
+Per program, over the paired passes (Stretto's pass i against the other tool's pass i): McNemar's exact test
+on the passes in which one reports the program and the other does not, for every program with such a pass
+(*better*: Stretto reports an erroneous program more often or a correct one less often). Holm's adjustment runs
+over the suite's whole family of 114 tests: these and the sign and permutation tests above.
+
+| against | programs tested | better, p < 0.05 | worse, p < 0.05 | least p | better after Holm | worse after Holm |
+|---|---|---|---|---|---|---|
+| Must | 38 | 12 | 8 | 0.0020 | 0 | 0 |
+| Delays | 36 | 15 | 12 | 0.0020 | 0 | 0 |
+| NinjaRandom | 35 | 16 | 11 | 0.0020 | 0 | 0 |
+
+The sign and permutation tests above, raw, after Holm's adjustment over these tests alone (`...HolmAgg`)
+and over the whole family (`...Holm`): `CampOMPMSignMustP` 1, 1, 1; `CampOMPMSignDelaysBudgetP` 0.85, 1, 1; `CampOMPMSignNinjaRandomBudgetP` 0.54, 1, 1; `CampOMPMPermMustP` 0.78, 1, 1; `CampOMPMPermDelaysP` 0.37, 1, 1.
 
 
 ### The tracer's cost on the applications

@@ -27,7 +27,15 @@ The repeated stress passes on MBI (section E1, "Repeated stress passes") have th
   nRepsStressAsSingle                   the passes that make exactly the single pass's labelled errors fail
   nRepsStressRateStretto/Other,         the labelled errors whose detection rate is higher with Stretto's
   RepsStressMeanStretto/Other,          traced runs and with the passes, the labelled errors one traced run
-  RepsStressRateP                       and one pass find on average, and the paired permutation test's p"""
+  RepsStressRateP                       and one pass find on average, and the paired permutation test's p
+The campaign's tests (E12) have Holm's adjustment beside the raw p (5 Dec 2026):
+  Camp<suite>Sign...PHolm, ...PHolmAgg  a suite's sign and permutation tests adjusted over the suite's whole
+                                        family (with the per-program tests below) and over themselves alone
+  Camp<suite>McNemar<tool>...           per program over the paired passes (McNemar), programs better or
+                                        worse for Stretto at p < 0.05 raw and after the family's adjustment
+  CampFisher..., Camp<bug>Fisher<tool>  Stretto's cell against each tool's per application configuration
+                                        (Fisher), with Holm over the table's tests
+  Camp<bug><tool>CfgCILo, ...CfgCIHi    the envelope of a pooled cell's per-configuration Wilson intervals"""
 from __future__ import annotations
 import collections
 import csv
@@ -82,6 +90,21 @@ def sign_test(b: int, c: int) -> float:
     if n == 0:
         return 1.0
     return min(1.0, 2 * sum(math.comb(n, i) for i in range(min(b, c) + 1)) / 2 ** n)
+
+
+def holm(ps: list) -> list:
+    """Holm's step-down adjustment of the p-values ps of one family of tests, in their order: the
+    i-th smallest is multiplied by m - i + 1 (m tests, i from 1), the products made monotone and
+    capped at 1. A test is significant at level a after the adjustment iff its adjusted p < a,
+    which keeps the probability of any false rejection in the family at most a, whatever the
+    dependence between the tests."""
+    m = len(ps)
+    order = sorted(range(m), key=lambda i: ps[i])
+    out, run = [1.0] * m, 0.0
+    for rank, i in enumerate(order):
+        run = max(run, min(1.0, (m - rank) * ps[i]))
+        out[i] = run
+    return out
 
 
 def paired_permutation(d: list) -> float:
@@ -4114,6 +4137,60 @@ def _mean_range(xs, fmt="{:.1f}") -> str:
     return f"{fmt.format(m)} ({f(lo)}-{f(hi)})"
 
 
+def _camp_fisher(fisher, cfg_rows) -> list:
+    """Stretto's cell against each other tool's on each main configuration of the bugs' versions:
+    Fisher's exact two-sided test, with Holm's adjustment over every such test of the table (cells
+    that cannot run or whose runs are mostly tool failures are not tested). Macros: CampFisherTests,
+    CampFisherSig{Raw,Holm} (p < 0.05), CampFisherSigHolm{Stretto,Other} (by the cell that is
+    higher), Camp<bug>Fisher<tool>{Configs,SigHolm}; and per pooled cell the envelope of its
+    configurations' Wilson intervals, Camp<bug><tool>CfgCI{Lo,Hi} (set above)."""
+    if not fisher:
+        return []
+    adj = holm([x[7] for x in fisher])
+    num("CampFisherTests", len(fisher))
+    num("CampFisherSigRaw", sum(1 for x in fisher if x[7] < 0.05))
+    num("CampFisherSigHolm", sum(1 for q in adj if q < 0.05))
+    ahead = lambda x: x[5].k * x[6].n > x[6].k * x[5].n  # noqa: E731  (Stretto's rate the higher)
+    num("CampFisherSigHolmStretto", sum(1 for x, q in zip(fisher, adj) if q < 0.05 and ahead(x)))
+    num("CampFisherSigHolmOther", sum(1 for x, q in zip(fisher, adj) if q < 0.05 and not ahead(x)))
+    per = collections.OrderedDict()
+    for x, q in zip(fisher, adj):
+        e = per.setdefault((x[1], x[2], x[4]), [0, 0, 0, 1.0])
+        e[0] += 1
+        e[1] += q < 0.05 and ahead(x)
+        e[2] += q < 0.05 and not ahead(x)
+        e[3] = min(e[3], q)
+    tools = [tk for tk in ("Plain", "Delays", "Ninja", "Must")]
+    out = ["", "Per configuration (the bug's version, main configurations): Stretto's cell against each other tool's,",
+           f"Fisher's exact two-sided test, with Holm's adjustment over all {len(fisher)} tests of the table; a cell that",
+           "cannot run or whose runs are mostly tool failures is not tested. Each entry: configurations where Stretto's",
+           "rate is significantly higher after the adjustment / where the other's is / configurations tested (least",
+           "adjusted p).", "",
+           "| bug | " + " | ".join(CAMP_LABEL[tk] for tk in tools) + " |", "|---|" + "---|" * len(tools)]
+    labels = collections.OrderedDict((k, lab) for k, lab, _ in per)
+    for k, lab in labels.items():
+        cells = []
+        for tk in tools:
+            e = per.get((k, lab, tk))
+            if e is None:
+                cells.append("-")
+                continue
+            num(f"Camp{k}Fisher{tk}Configs", e[0])
+            num(f"Camp{k}Fisher{tk}SigHolm", e[1])
+            cells.append(f"{e[1]} / {e[2]} / {e[0]} ({p_text(e[3])})")
+        out.append(f"| {lab} | " + " | ".join(cells) + " |")
+    out += ["", f"Over the table: {sum(1 for x in fisher if x[7] < 0.05)} of {len(fisher)} comparisons at p < 0.05 raw, "
+            f"{sum(1 for q in adj if q < 0.05)} after Holm's adjustment "
+            f"({sum(1 for x, q in zip(fisher, adj) if q < 0.05 and ahead(x))} with Stretto higher).", "",
+            "The pooled rows above sum configurations that differ (process counts, inputs, MPI libraries), so their",
+            "interval is not that of one proportion; the intervals per configuration, the lowest lower bound and the",
+            "highest upper bound over a bug's main configurations (`Camp<bug><tool>CfgCILo`, `...CfgCIHi`):", "",
+            "| bug | tool | per configuration |", "|---|---|---|"]
+    for subj, label, tk, cs in cfg_rows:
+        out.append(f"| {label} | {CAMP_LABEL[tk]} | " + "; ".join(f"{cfg} {_camp_cell(c)}" for cfg, c in cs if c is not None) + " |")
+    return out
+
+
 def _camp_applications(C, kept) -> list:
     out = []
     tables = C.plan_tables()
@@ -4131,6 +4208,7 @@ def _camp_applications(C, kept) -> list:
     cost, cost_rate = [], []
     fa_rows, pred_rows, rep_rows, app_rows, serial_rows = [], [], [], [], []
     moved35 = 0
+    fisher, cfg_rows = [], []            # the per-configuration tests and cells (_camp_fisher)
     rep_all = collections.Counter()      # the replays of every bug, by verdict
     rep_subjects = collections.Counter()  # the bugs with a replay of each verdict
     for subj, key, label in C.BUGS:
@@ -4148,6 +4226,26 @@ def _camp_applications(C, kept) -> list:
                        + f" | {prv_text} |")
             for t, s, tk in C.MAIN:
                 _camp_num(f"Camp{key}{C.word(cfg)}{tk}", cells.get((cfg, "bug", t, s)))
+        # per configuration: Stretto's cell against each other tool's (Fisher), and each pooled
+        # cell's intervals per configuration (the envelope of their Wilson bounds)
+        for t, s, tk in C.MAIN:
+            per = [cells.get((cfg, "bug", t, s)) for cfg in main_cfg]
+            per = [c for c in per if c is not None and c.n and not c.cannot]
+            if per:
+                bounds = [wilson(c.k, c.n) for c in per]
+                lo, hi = bounds_text(min(b[0] for b in bounds), max(b[1] for b in bounds))
+                num(f"Camp{key}{tk}CfgCILo", lo)
+                num(f"Camp{key}{tk}CfgCIHi", hi)
+                cfg_rows.append((subj, label, tk, [(cfg, cells.get((cfg, "bug", t, s))) for cfg in main_cfg]))
+        for cfg in main_cfg:
+            cs = cells.get((cfg, "bug", "stretto", "traced"))
+            if cs is None or not cs.n or cs.cannot or _failed(cs):
+                continue
+            for t, s, tk in C.MAIN[1:]:
+                co = cells.get((cfg, "bug", t, s))
+                if co is None or not co.n or co.cannot or _failed(co):
+                    continue
+                fisher.append((subj, key, label, cfg, tk, cs, co, C.fisher(cs.k, cs.n - cs.k, co.k, co.n - co.k)))
         pooled = {tk: _pool([cells.get((cfg, "bug", t, s)) for cfg in main_cfg]) for t, s, tk in C.MAIN}
         out.append(f"| {label} | pooled | " + " | ".join(_camp_cell(pooled[tk]) for _, _, tk in C.MAIN) + f" | {prv_text} |")
         for tk, c in pooled.items():
@@ -4222,6 +4320,7 @@ def _camp_applications(C, kept) -> list:
                 serial_rows.append(f"| {label} | {cfg} | {c.k}/{c.n} | {par.k}/{par.n} | {p_text(p)} |")
                 num(f"Camp{key}SerialP", p_tex(p))
     num("CampAmendThirtyFiveMoved", moved35)
+    out += _camp_fisher(fisher, cfg_rows)
     out += ["", "False alarms on the fixed version (pooled over the main configurations; RULE.md Section 3: F without the",
             "bug), every tool:", "", "| bug | " + " | ".join(CAMP_LABEL[lbl] for _, _, lbl in C.MAIN) + " |", "|---|" + "---|" * len(C.MAIN)]
     out += fa_rows
@@ -4617,6 +4716,76 @@ def _suite_rate_nums(k: str, cs: list) -> None:
         num(k + name + "Max", f"{max(xs):.2f}")
 
 
+SUITE_MCNEMAR = (("Must", None), ("Delays", "delays-D50"), ("NinjaRandom", "ninja-random"))
+
+
+def _suite_family(C, suite, mpi, key, must, family) -> list:
+    """Per program, Stretto's traced passes against each other tool's passes of the same number
+    (McNemar's exact test over the paired passes: the passes in which one reports the program and
+    the other does not), and Holm's adjustment over the suite's whole family of tests: those
+    per-program tests (the ones with a discordant pass) and the suite's sign and permutation tests
+    (family). Macros: Camp<suite>McNemar<tool>{Tests,Better,Worse,BetterHolm,WorseHolm} (programs
+    whose test has a discordant pass; with Stretto's result the better or the worse one, a report
+    on a program labelled erroneous and none on a correct one being better, at p < 0.05 raw and
+    after the adjustment), Camp<suite>FamilyTests, and <macro of a raw p>Holm for the suite's sign
+    and permutation tests."""
+    stretto = collections.defaultdict(dict)
+    for pass_, rs in C.passes(C.suite_rows(suite, mpi, "stretto-traced", "stretto")).items():
+        for r in rs:
+            stretto[C.program(r)][pass_] = (C.erroneous(r), r["outcome"] in C.REVEALED)
+    if not stretto:
+        return []
+    tests = []         # (tool key, program, erroneous, b: Stretto only, c: the other only, p)
+    for tk, block in SUITE_MCNEMAR:
+        other = collections.defaultdict(dict)
+        for pass_, rs in C.passes(C.suite_rows(suite, mpi, block or must, "")).items():
+            for r in rs:
+                other[C.program(r)][pass_] = r["outcome"] in C.REVEALED
+        for prog in sorted(set(stretto) & set(other)):
+            both = sorted(set(stretto[prog]) & set(other[prog]))
+            b = sum(1 for i in both if stretto[prog][i][1] and not other[prog][i])
+            c = sum(1 for i in both if other[prog][i] and not stretto[prog][i][1])
+            if b + c:
+                tests.append((tk, prog, stretto[prog][both[0]][0], b, c, sign_test(b, c)))
+    ps = [p for _, p in family] + [t[5] for t in tests]
+    adj = holm(ps)
+    agg = holm([p for _, p in family])      # the sign and permutation tests alone
+    for (name, _), q, qa in zip(family, adj, agg):
+        num(name + "Holm", p_tex(q))
+        num(name + "HolmAgg", p_tex(qa))
+    madj = adj[len(family):]
+    num(f"Camp{key}FamilyTests", len(ps))
+    lines = []
+    for tk, _ in SUITE_MCNEMAR:
+        mine = [(t, q) for t, q in zip(tests, madj) if t[0] == tk]
+        # better for Stretto: more reports on an erroneous program, fewer on a correct one
+        better = [(t, q) for t, q in mine if (t[3] > t[4]) == t[2]]
+        worse = [(t, q) for t, q in mine if (t[3] > t[4]) != t[2]]
+        k = f"Camp{key}McNemar{tk}"
+        num(k + "Tests", len(mine))
+        num(k + "Better", sum(1 for t, _ in better if t[5] < 0.05))
+        num(k + "Worse", sum(1 for t, _ in worse if t[5] < 0.05))
+        num(k + "BetterHolm", sum(1 for _, q in better if q < 0.05))
+        num(k + "WorseHolm", sum(1 for _, q in worse if q < 0.05))
+        if mine:
+            num(k + "MinP", p_tex(min(t[5] for t, _ in mine)))
+            lines.append(f"| {tk} | {len(mine)} | {sum(1 for t, _ in better if t[5] < 0.05)} | "
+                         f"{sum(1 for t, _ in worse if t[5] < 0.05)} | {p_text(min(t[5] for t, _ in mine))} | "
+                         f"{sum(1 for _, q in better if q < 0.05)} | {sum(1 for _, q in worse if q < 0.05)} |")
+    out = ["Per program, over the paired passes (Stretto's pass i against the other tool's pass i): McNemar's exact test",
+           "on the passes in which one reports the program and the other does not, for every program with such a pass",
+           "(*better*: Stretto reports an erroneous program more often or a correct one less often). Holm's adjustment runs",
+           f"over the suite's whole family of {len(ps)} tests: these and the sign and permutation tests above.", "",
+           "| against | programs tested | better, p < 0.05 | worse, p < 0.05 | least p | better after Holm | worse after Holm |",
+           "|---|---|---|---|---|---|---|"] + lines
+    if family:
+        out += ["", "The sign and permutation tests above, raw, after Holm's adjustment over these tests alone (`...HolmAgg`)",
+                "and over the whole family (`...Holm`): "
+                + "; ".join(f"`{name}` {p_text(p)}, {p_text(qa)}, {p_text(q)}"
+                            for (name, p), q, qa in zip(family, adj, agg)) + "."]
+    return out + [""]
+
+
 def _camp_suites(C) -> list:
     out = ["### The suites", "",
            "R = 10 passes, one run per program per pass (RULE.md Section 5). *Per run*: the labelled errors a pass finds",
@@ -4693,6 +4862,7 @@ def _camp_suites(C) -> list:
         st = {C.program(r): r["outcome"] in C.REVEALED for r in C.passes(C.suite_rows(suite, mpi, "stretto-traced", "stretto")).get(1, [])
               if C.erroneous(r)}
         tests = []
+        family = []      # (macro of the raw p, p): this suite's tests, adjusted together (_suite_family)
         must = "must-1.11.2-tsan" if suite == "corrbench-openmp" else "must-1.11.2"     # amendment 21
         for b, cell, tk in ((must, "", "Must"), ("delays-D50-budget", "", "DelaysBudget"),
                             ("ninja-random-budget", "", "NinjaRandomBudget")):
@@ -4707,6 +4877,7 @@ def _camp_suites(C) -> list:
             num(f"Camp{key}Sign{tk}Stretto", s_only)
             num(f"Camp{key}Sign{tk}Other", o_only)
             num(f"Camp{key}Sign{tk}P", p_tex(p))
+            family.append((f"Camp{key}Sign{tk}P", p))
             tests.append(f"{tk}: {s_only} only Stretto, {o_only} only the other, p = {p_text(p)}")
         # over the passes: per program the passes that reveal it, Stretto's against MUST's and the delays'
         for b, tk in ((must, "Must"), ("delays-D50", "Delays")):
@@ -4716,6 +4887,7 @@ def _camp_suites(C) -> list:
             if d:
                 p = paired_permutation(d)
                 num(f"Camp{key}Perm{tk}P", p_tex(p))
+                family.append((f"Camp{key}Perm{tk}P", p))
                 tests.append(f"over the passes, {tk}: paired permutation p = {p_text(p)} "
                              f"({sum(x > 0 for x in d)} labelled errors more often with Stretto, {sum(x < 0 for x in d)} less)")
         if st:
@@ -4730,6 +4902,7 @@ def _camp_suites(C) -> list:
                          f"{len(found)}, {len(found - union)} of them found by neither")
         out += ["", f"Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget "
                 f"(exact two-sided): " + "; ".join(tests) + ".", ""]
+        out += _suite_family(C, suite, mpi, key, must, family)
         if key in ("MBI", "MBB"):
             tex.append((key, label, len(progs), have))
     CAMP_TEX["camprq2.tex"] = tex
