@@ -1,0 +1,577 @@
+% Soundness of the persistent-set reduction of the exhaustive explorer
+% (analysis/stretto/explore.py, reduce=True), written 5 Dec 2026.
+%
+% Standalone: pdflatex explorer-reduction.tex. The sections from "Setting" on are meant to be
+% moved into the paper's appendix; the proposed statement for the body is in the last section.
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[shortlabels]{enumitem}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ANY}{\code{ANY}}
+\newcommand{\en}{\mathit{en}}
+\newcommand{\Obs}{\mathit{Obs}}
+\newcommand{\Err}{\mathit{Err}}
+\newcommand{\Full}{\mathit{Full}}
+\newcommand{\vis}{\mathit{vis}}
+\newcommand{\Alone}{\mathcal{A}}
+\newcommand{\eqv}{\cong}
+\providecommand{\LoneSP}{L1+SP}
+\providecommand{\Ltwo}{L2}
+\providecommand{\SP}{\mathit{SP}}
+\providecommand{\trace}{\tau}
+\providecommand{\mpicall}[1]{\texttt{MPI\_#1}}
+\providecommand{\cref}[1]{\ref{#1}}
+\title{The explorer's reduction preserves every terminal state}
+\author{}
+\date{5 December 2026}
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+The \LoneSP{} and \Ltwo{} claims of the form ``in every execution with the changed match''
+(deadlock, orphan, error, abort, divergence, and the dismissals) are read off the set of
+terminal outcomes of the exhaustive explorer, which by default runs with a persistent-set
+reduction. We prove that the reduction reaches, up to an equivalence that forgets only the
+order of independent bookkeeping, every terminal state the unreduced semantics reaches, under
+four premises that the explorer either checks or that hold for programs built from a valid
+trace. The transitions the reduction takes alone are not merely persistent but globally
+independent, so no cycle proviso and no sleep sets are needed. We also give three
+counterexamples at the boundary: the outcome signature that the differential test compares is
+finer than what the theorem preserves; a collective whose root is outside its communicator
+breaks the theorem; and, independently of the reduction, the deduplication of outcomes by
+signature drops executions that the \Ltwo{} divergence check and dismissal need.
+\end{abstract}
+
+\section{Setting}
+
+We fix a DSL program $P$ (a finite map from ranks to op sequences, \code{analysis/stretto/dsl.py}),
+an eager threshold $B\in\mathbb{N}\cup\{\infty\}$, a receive force map $F$ (receive key $\mapsto$
+send key), a probe force map $\Phi$ (probe key $\mapsto$ send key or $\bot$ for a false flag),
+a flag \code{record} (\code{record\_probes}) and a communicator map $C$ (communicator $\mapsto$
+member ranks). Everything below refers to \code{explore.py} at commit \code{45402de}.
+
+\paragraph{States.} A state $x$ is a \code{GState}: per process (one per rank) a \code{PState}
+(position, injected ops, variables, counters of sends, receives, probes and collectives per
+communicator, the blocked fields, the live requests), and the global components
+\code{pending} (issued unmatched sends), \code{posted} (posted unmatched receives),
+\code{matched} (pairs in match order), \code{meta} (metadata of matched nonblocking
+receives), \code{completed\_recv}, \code{completed\_send}, \code{colls} (collective issues of
+groups not yet complete), \code{completed\_coll}, \code{errors}, \code{sent}, \code{aborted},
+\code{unknown}, \code{ready}, \code{probed}, \code{marks}. For the proof we add one ghost
+component $H(x)$, the set of all collective issues made so far (\code{colls} forgets the
+issues of complete groups); it changes no transition.
+
+\paragraph{Transitions.} Each transition has a label and, at a state where it is enabled, a
+unique successor. The reference semantics $\mathcal{T}$ has the following labels.
+\begin{itemize}[leftmargin=*]
+\item $\mathsf{loc}(i)$: the step of process $i$ at an op that is \code{If}, \code{Lazy},
+  \code{Abort}, \code{Unknown}, \code{Send}, \code{Recv}, \code{Test}, \code{Wait} or
+  \code{Coll} (\code{\_Ctx.local\_step}). Enabled iff $i$ is not blocked, not finished, and,
+  for a \code{Wait} of a live request, the request is complete.
+\item $\mathsf{match}(r,m)$ for a posted receive $r$ and a pending send $m$
+  (\code{enabled\_matches}): $r$ accepts $m$; $F(r)\in\{\text{undefined}, m\}$; no pending
+  send of $m$'s source to $r$'s rank on $m$'s communicator that $r$ accepts was issued before
+  $m$ (non-overtaking); no unmatched receive of $r$'s rank posted before $r$ accepts $m$.
+\item $\mathsf{fire}(c,k,j)$: member $j$ of the $k$-th collective on communicator $c$
+  completes; enabled iff $j$ has issued it, it is not complete for $j$, and the members its
+  shape requires have issued (\code{coll\_ready}). A blocked member is released and advances.
+  If every member of $C(c)$ has issued and the names differ, the error
+  $\mathit{mis}(c,k)$ is recorded; once every member has completed, the group leaves
+  \code{colls}.
+\item $\mathsf{wany}(i,q)$: the \code{Waitany} of process $i$ returns its live, complete
+  request $q$ (\code{waitany\_steps}).
+\item $\mathsf{probe}(i,v)$: the probe of process $i$ returns $v$, a message visible to it or
+  $\bot$ (\code{probe\_results}). $\vis_i(x)$, the messages visible to the probe, are the
+  pending sends to its rank on its communicator that it accepts, that are the earliest pending
+  one of their source among those whose tag it accepts, and that no posted receive of its rank
+  accepts. The results: if the probe's key $\kappa$ is in $\Phi$: $\{\bot\}$ for an
+  \code{Iprobe} forced to $\bot$, none for a blocking probe forced to $\bot$, and
+  $\{\Phi(\kappa)\}\cap\vis_i(x)$ otherwise; if not, and neither \code{record} is set nor
+  the probe binds a variable: $\{\bot\}$ for an \code{Iprobe} and, for a blocking probe,
+  the first element of $\vis_i(x)$ if any; otherwise every element of $\vis_i(x)$, and $\bot$
+  for an \code{Iprobe}. A result is appended to \code{probed} when $\kappa\in\Phi$, when
+  \code{record} is set or when the probe binds a variable.
+\end{itemize}
+The explorer itself fires collectives in batches: \code{coll\_fire} completes at once every
+ready member of the lowest ready group, which is the sequence of the corresponding
+$\mathsf{fire}$ transitions of $\mathcal{T}$. A state is \emph{terminal} if no transition is
+enabled; the unreduced explorer (\code{reduce=False}) returns the outcome of every terminal
+state it reaches.
+
+\paragraph{The reduction.} Let $\Alone$ (``alone'') be the transitions $\mathsf{loc}(i)$,
+$\mathsf{match}(r,m)$ with $r$'s source not \ANY, $\mathsf{fire}(c,k,j)$, and
+$\mathsf{probe}(i,v)$ for a probe whose key is in $\Phi$ or that is unobservable (no
+\code{record}, binds no variable). By the definitions above such a probe has at most one
+result in any state. \code{successors} with \code{reduce=True} does the following at $x$: if
+an $\Alone$ transition is enabled, it returns a single successor, reached by the first
+specific-source match, or else the batch of ready members of the lowest ready group, or else
+the first process's local step or alone probe step; otherwise it returns the successors of
+every enabled transition, which are then wildcard-source matches, \code{Waitany} choices and
+results of observable probes. The explorer is a depth-first search memoised on states. If the
+program has a ready-mode send (statically, or \code{dynamic\_rsend()} after a Lazy expansion)
+the explorer discards the reduction and explores unreduced.
+
+\paragraph{Outcomes.} The outcome of a terminal state $z$ (\code{\_Ctx.terminal}) has its kind
+($\mathsf{abort}$ if a rank aborted, else $\mathsf{unknown}$ if a rank stopped at an
+\code{Unknown} op, else $\mathsf{done}$ if every process finished unblocked, else
+$\mathsf{force\text{-}blocked}$ if $F$ starves a posted receive, else $\mathsf{deadlock}$),
+the matching as a set, the orphan sends, the leaked receives, the errors, the undetermined
+ranks, the recorded probe results and marks, the sends issued with destination and tag, the
+collective counts, the final position of every rank (\code{stops}) and the matching in match
+order (\code{order}). We write
+\[
+\Obs(z)=\bigl(\text{kind},\ \text{matching},\ \text{orphans},\ \text{leaked},\ \text{errors},\
+\text{unknown},\ \{\text{probes}\},\ \{\!\{\text{marks}\}\!\},\ \{\text{sent}\},\ \text{ncoll},\
+\text{stops}\bigr),
+\]
+the outcome without \code{order}, with the probe results as a set and the marks as a multiset.
+\code{Outcome.sig()} is the first eight components with probes and marks as tuples; it lacks
+\code{sent}, \code{ncoll} and \code{stops}.
+
+\section{Premises}
+
+\begin{enumerate}[leftmargin=*,label=(P\arabic*)]
+\item\label{P:rsend} No execution issues a ready-mode send. (Otherwise the explorer does not
+  reduce, and there is nothing to prove: posting a receive and issuing a ready send do not
+  commute.)
+\item\label{P:proc} One process per rank. This is \code{explore.py}'s model; the several-thread
+  explorer \code{explore\_threads.py} has no reduction.
+\item\label{P:coll} $C$ names every communicator a collective uses, and the root and the
+  in-neighbours (\code{srcs}) of every collective are members of its communicator.
+\item\label{P:lazy} A \code{Lazy} op's function is a function of the rank's variables (its
+  key determines it, as the DSL requires), and \code{If} conditions are functions of the
+  rank's variables. (For termination, not for the theorem: every rank executes finitely many
+  ops on every path.)
+\end{enumerate}
+
+\section{The theorem}
+
+\begin{definition}[Equivalence]\label{def:eqv}
+For a state $x$ let $\Err(x)$ be the errors of $x$ other than collective mismatches, together
+with $\mathit{mis}(c,k)$ for every group $(c,k)$ in which every member of $C(c)$ has an issue in
+$H(x)$ and the names of those issues differ. States $x$ and $y$ are \emph{equivalent},
+$x\eqv y$, if they have the same \code{PState} for every process, the same \code{pending},
+\code{posted}, \code{colls}, \code{matched}, \code{meta}, \code{sent} and \code{probed} as sets,
+the same \code{marks} as a multiset, the same \code{completed\_recv}, \code{completed\_send},
+\code{completed\_coll}, \code{aborted}, \code{unknown} and $H$, and $\Err(x)=\Err(y)$.
+\end{definition}
+
+\begin{theorem}[Reduction soundness]\label{thm:reduction}
+Assume \ref{P:rsend}--\ref{P:lazy}. Let $R$ be the set of terminal states reached by
+\code{explore(P, B, force=F, force\_probes=$\Phi$, record\_probes, comms=C)} with
+\code{reduce=True}, $U$ the same with \code{reduce=False}, and $T$ the terminal states
+reachable in $\mathcal{T}$ from the initial state. Then $R\subseteq U\subseteq T$, and for every
+$z\in T$ there are $z_R\in R$ and $z_U\in U$ with $z_R\eqv z\eqv z_U$. Equivalent terminal
+states have the same $\Obs$. Hence
+\[
+\{\Obs(z)\mid z\in R\}=\{\Obs(z)\mid z\in U\}=\{\Obs(z)\mid z\in T\},
+\]
+and the \code{order} of every outcome either explorer returns is the match order of an
+execution of $\mathcal{T}$ that ends in a terminal state with that outcome.
+\end{theorem}
+
+\begin{corollary}[What the claims use]\label{cor:claims}
+Under \ref{P:rsend}--\ref{P:lazy}, every verdict of the form ``every (some) execution that
+contains the pair $(r,s)$ has property $\pi$'', where $\pi$ is a predicate of $\Obs$, is the
+same for the reduced and the unreduced exploration and is the verdict over all maximal
+executions of $\mathcal{T}$. This covers what \code{report.py} reads: the kinds
+(deadlock in every execution, abort, unknown), the error kinds (truncate,
+collective-mismatch), the orphan sends against the baseline, the undetermined ranks, the
+\Ltwo{} divergence (\code{sent}, \code{ncoll}) and the \Ltwo{} dismissal, and the existence
+of a witness that respects the read bounds (\code{reads.witness\_respects} reads the matching,
+the errors and \code{stops}). The pins of a witness (\code{order}) replay a real execution.
+\end{corollary}
+
+The corollary speaks about outcomes before deduplication; see Proposition~\ref{prop:dedup} for
+what \code{explore()} returns.
+
+\begin{proposition}[What is not preserved]\label{prop:order}
+The reduction does not preserve the order of the \code{probed} and \code{marks} entries that
+different processes append, and therefore not \code{Outcome.sig()}: for
+$P=\{0:[\code{Iprobe}(\ANY,\ANY)],\ 1:[\code{Iprobe}(\ANY,\ANY)]\}$ with both probes forced to
+$\bot$, the reduced explorer returns one outcome with probes $((0,0),\bot),((1,0),\bot)$ and
+the unreduced one also the reverse order; likewise two marked waits on two ranks. Nor does it
+preserve the match order or any intermediate state. None of the claims reads them: the probe
+results are looked up by key and the marks by membership
+(\code{experiments/e6\_checker\_vs\_explorer.py}), and \code{order} serves only as one witness.
+\end{proposition}
+
+\begin{proposition}[Premise \ref{P:coll} is needed]\label{prop:root}
+For $P=\{0:[\code{Coll}(\code{bcast}, \text{root}=7)],\ 1:[\code{Coll}(\code{reduce},
+\text{root}=0)]\}$ over $C(0)=\{0,1\}$, the unreduced explorer has two deadlocks, with and
+without the collective-mismatch error, the reduced explorer only the one with it.
+\end{proposition}
+
+\begin{proof}
+Rank 0's member waits for root 7, which never issues, so it is never ready; rank 1's member is a
+non-root of a reduce and is ready at its issue. The mismatch is recorded only by a
+$\mathsf{fire}$ after both have issued. If rank 1 issues and fires first, rank 0's later issue
+completes the group's issues but nothing fires again. The reduced explorer takes the local step
+of the lowest process first, so rank 0 issues first and the error is always recorded.
+\end{proof}
+
+\begin{proposition}[Deduplication by signature]\label{prop:dedup}
+\code{explore()} keeps one outcome per \code{Outcome.sig()}, which omits \code{sent},
+\code{ncoll} and \code{stops}. With either value of \code{reduce}, two executions with the same
+signature that differ in those fields are returned as one. For
+$P=\{0:[\code{Irecv}(1,1,a),\code{Irecv}(2,1,b),\code{Waitany}((a,b),\code{i}),
+\code{If}(i=0, [\code{Send}(3,5)], [\code{Send}(3,6)])],\ 1:[\code{Send}(0,1)],\
+2:[\code{Send}(0,1)],\ 3:[\code{Recv}(0,\ANY)]\}$ at $B=\infty$, both executions finish with the
+same matching, and rank 0's send carries tag 5 in one and 6 in the other; \code{explore()}
+returns one outcome. Since \code{report.skeleton\_divergence} reads \code{sent} and
+\code{ncoll}, the \Ltwo{} verdicts ``diverges in every execution'' and ``dismissed: every
+execution \dots{} does not depart from the trace's calls'' are evaluated on one representative
+per signature and can be wrong for a twin whose continuation depends on a \code{Waitany}
+index, a probe result or a payload that the matching does not determine. The witness search
+for a respecting witness (\code{stops}) can likewise miss one, which costs only completeness.
+This is a gap between the explorer's output and the claims, not of the reduction.
+\end{proposition}
+
+All three propositions are executable tests in \code{analysis/tests/test\_explorer\_reduction.py}
+(classes \code{RawSigOrder}, \code{RootOutsideCommunicator}, \code{SigHidesSent}; they fail
+as stated, and \code{NormalisedSig} passes).
+
+\section{Proof}
+
+Throughout, \ref{P:rsend}--\ref{P:lazy} hold, so \code{ready} is always empty and the
+reduction is in force.
+
+\begin{lemma}[Process confinement]\label{lem:conf}
+A transition changes the \code{PState} of process $i$ only if it is a step of $i$
+($\mathsf{loc}(i)$, $\mathsf{wany}(i,\cdot)$, $\mathsf{probe}(i,\cdot)$), or a
+$\mathsf{match}$ or $\mathsf{fire}$ that releases $i$ from a blocked field. In the latter case
+$i$ is blocked, and a blocked process has no step of its own. In particular, while
+$\mathsf{loc}(i)$ or $\mathsf{probe}(i,\cdot)$ is enabled, only steps of $i$ change $i$'s
+\code{PState}, and the first step of $i$ on any path is a step at the same op from the same
+\code{PState}.
+\end{lemma}
+
+\begin{proof}
+By inspection of \code{match\_step}, \code{coll\_fire}, \code{local\_step},
+\code{\_finish\_request} and \code{probe\_step}. A match writes the sender's \code{PState} only
+when \code{blocked\_send} is that send, and the receiver's only for a blocking receive, whose
+posting set \code{blocked\_recv} (a process at an \code{Abort} or \code{Unknown} is not blocked,
+since those are steps it takes); a nonblocking receive's metadata goes to the global \code{meta}.
+A fire advances only the members with \code{blocked\_coll}. A step of $i$ writes only $i$'s
+\code{PState} and global components. A process whose next op is local has no
+$\mathsf{wany}$ or $\mathsf{probe}$ step, and vice versa.
+\end{proof}
+
+\begin{lemma}[Monotone visibility]\label{lem:vis}
+Let process $i$ be at a probe and $m\in\vis_i(x)$. For every transition $u$ that is not a step
+of $i$ and is enabled at $x$, $m\in\vis_i(u(x))$.
+\end{lemma}
+
+\begin{proof}
+$m$ could leave $\vis_i$ by being matched, by a new posted receive of $i$'s rank accepting it,
+or by a new pending send of $m$'s source issued before $m$. A match of $m$ needs a posted
+receive of $m$'s destination, $i$'s rank, that accepts $m$, which $m\in\vis_i(x)$ excludes;
+only process $i$ posts receives of its rank \ref{P:proc}, and it is at the probe; sends of a
+source are issued in key order, so a new one is later than $m$. Removing other sends from
+\code{pending} or receives from \code{posted} only weakens the conditions of $\vis_i$.
+\end{proof}
+
+\begin{lemma}[Alone transitions stay enabled]\label{lem:stay}
+Let $t\in\Alone$ be enabled at $x$ and $u\neq t$ enabled at $x$. Then $t$ is enabled at $u(x)$.
+\end{lemma}
+
+\begin{proof}
+\emph{$t=\mathsf{loc}(i)$.} By Lemma~\ref{lem:conf}, $u$ leaves $i$'s \code{PState}
+unchanged (a step of $i$ other than $t$ does not exist at $x$). The only further condition, for
+a \code{Wait}, is that its request is complete, i.e.\ its receive is in \code{matched}, its
+send in \code{completed\_send} or its collective member in \code{completed\_coll}; these grow
+monotonically, and a request is consumed only by its own process.
+
+\emph{$t=\mathsf{match}(r,m)$, $r$'s source $\sigma\neq\ANY$.} We show that $r$ and $m$ stay
+posted and pending and the two order conditions stay true. Only a match removes $r$ or $m$.
+A match $(r,m')$ with $m'\neq m$ would need $m'$ to be from $\sigma$, accepted by $r$ and not
+preceded by a pending send of $\sigma$ that $r$ accepts; $m$ precedes every other such send
+(non-overtaking condition of $t$), so $m'$ is not enabled. A match $(r',m)$ with $r'\neq r$:
+if $r'$ was posted before $r$ it does not accept $m$ (last condition of $t$); if after, $r$
+precedes it and accepts $m$, so $(r',m)$ is not enabled. The force map is static, so
+$F(r)\in\{\text{undefined},m\}$ still holds. A new send of $\sigma$ to $r$'s rank is issued
+after $m$, and a new receive of $r$'s rank is posted after $r$; neither falsifies the order
+conditions, and removals only weaken them.
+
+\emph{$t=\mathsf{fire}(c,k,j)$.} Issues are only added (to $H$, and to \code{colls} as long as
+the group is incomplete, which it is since $j$ has not completed), so the shape condition stays
+true, and only $t$ completes $j$'s member.
+
+\emph{$t=\mathsf{probe}(i,v)$, alone.} Process $i$'s \code{PState} is unchanged
+(Lemma~\ref{lem:conf}). If $v=\bot$ the transition is enabled whatever the global state. If
+$v=\Phi(\kappa)$ is a message, it stays visible by Lemma~\ref{lem:vis}. For an unobservable
+blocking probe the result is the first element of $\vis_i$, which stays nonempty by
+Lemma~\ref{lem:vis}; its effect does not depend on which element it is (nothing is bound or
+recorded), so we treat all its results as one transition.
+\end{proof}
+
+\begin{lemma}[Alone transitions disable nothing]\label{lem:nodisable}
+Let $t\in\Alone$ and $u\neq t$ be enabled at $x$. Then $u$ is enabled at $t(x)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:conf}, $t$ does not change the \code{PState} of the process of a step $u$,
+unless $t$ is that process's own step, which for $t$ of the kinds $\mathsf{loc}$ and
+$\mathsf{probe}$ excludes $u$ being a step of the same process (it has one step at $x$, a
+local op or a probe), and $\mathsf{match}$ and $\mathsf{fire}$ release only blocked processes.
+It remains to check the global conditions of $u$.
+
+\emph{$t=\mathsf{loc}(i)$.} A send issue adds a pending send later than every pending send of
+its source: it falsifies no non-overtaking condition of a match and, by the argument of
+Lemma~\ref{lem:vis}, removes nothing from a $\vis$ set. A receive posting adds a receive later
+than every receive of its rank, which falsifies no ``no earlier receive'' condition, and could
+hide a message only from a probe of its own rank, whose process is $i$, at the receive and not
+at a probe. A collective issue adds to $H$ and \code{colls}, which only enables
+$\mathsf{fire}$. \code{If}, \code{Lazy}, \code{Test}, \code{Wait}, \code{Abort} and
+\code{Unknown} change only $i$'s \code{PState}, $i$'s own requests, \code{meta} entries of
+$i$'s receives (read only by $i$'s waits), \code{errors}, \code{aborted}, \code{unknown} and
+\code{marks}, which enable nothing else and disable nothing. (\code{Abort} and \code{Unknown}
+move $i$ to its end; its sends and receives stay pending and posted.)
+
+\emph{$t=\mathsf{match}(r,m)$, specific.} It removes $r$ and $m$, and by the proof of
+Lemma~\ref{lem:stay} no other enabled match involves $r$ or $m$. Removing them only weakens
+the conditions of other matches and of $\vis$ ($m$ itself is in no $\vis$ set, being accepted
+by the posted $r$). It adds to \code{matched}, \code{completed\_send},
+\code{completed\_recv} and \code{meta}, which only enable waits.
+
+\emph{$t=\mathsf{fire}(c,k,j)$.} It adds to \code{completed\_coll} and removes a group only
+once every member has completed, which disables no fire; it enables waits.
+
+\emph{$t=\mathsf{probe}(i,v)$.} It changes only $i$'s \code{PState} and \code{probed}.
+\end{proof}
+
+\begin{lemma}[Commutation]\label{lem:comm}
+Let $t\in\Alone$ and $u\neq t$ be enabled at $x$. Then $t(u(x))\eqv u(t(x))$.
+\end{lemma}
+
+\begin{proof}
+Both sides are defined by Lemmas~\ref{lem:stay} and \ref{lem:nodisable}. Each transition
+changes (a) the \code{PState} of at most two processes, and by the argument of
+Lemma~\ref{lem:nodisable} $t$ and $u$ never change the same \code{PState}, nor does one change
+a \code{PState} component that the other reads (the variables read by \code{If},
+\code{Lazy} and computed destinations belong to the stepping process, which is not blocked, so
+no match writes them); and (b) global components, each by adding or removing distinct
+elements, which commute on sets: \code{pending}, \code{posted}, \code{matched},
+\code{meta}, \code{sent}, \code{colls}, $H$, the \code{completed} sets, \code{aborted},
+\code{unknown}, \code{probed} as a set and \code{marks} as a multiset. The values that the two
+transitions add do not depend on each other: a truncation error is a function of the pair
+matched; an abort's error of its op; the metadata bound at a match of the matched send; the
+request a wait completes of its own key, whose \code{meta} entry exists already since the wait
+is enabled.
+
+The \code{errors} component differs between the two orders only in collective mismatches:
+$\mathsf{fire}(c,k,j)$ records $\mathit{mis}(c,k)$ iff the group is fully issued at that point,
+which a later issue can change. $\Err$ replaces those entries by a function of $H$, which both
+orders agree on, and a recorded mismatch is always in $\Err$ (it was recorded when the group was
+fully issued in $H$). The removal of a group from \code{colls} happens at the fire that
+completes its last member, in either order, so \code{colls} agrees as a set.
+\end{proof}
+
+\begin{lemma}[Equivalence is a bisimulation]\label{lem:bisim}
+If $x\eqv y$ then $\en(x)=\en(y)$, $u(x)\eqv u(y)$ for every $u\in\en(x)$, $x$ is terminal iff
+$y$ is, and for terminal $x$, $\Obs(x)=\Obs(y)$.
+\end{lemma}
+
+\begin{proof}
+Enabledness reads the \code{PState}s, membership and key order in \code{pending},
+\code{posted}, \code{matched}, \code{colls} (shapes read the set of issuers), the completed sets
+and the static $F$, $\Phi$, \code{record}; none reads the order of a tuple or \code{errors}.
+The only choice that depends on a tuple order is the result of an unobservable blocking probe
+(the first visible message), whose effect does not depend on it. Successor values are computed
+from the same data, plus appends to tuples and to \code{errors}, which $\eqv$ compares up to
+order and through $\Err$ as in Lemma~\ref{lem:comm}. For the outcomes: kind, orphans, leaked,
+unknown, matching, \code{sent}, \code{ncoll}, \code{stops} and the force-blocked test are
+functions of the components that $\eqv$ compares; probes and marks are compared as a set and a
+multiset. For the errors it suffices that a terminal $z$ has $\Err(z)=\text{errors}(z)$, i.e.\
+that every group $g$ fully issued in $H(z)$ with differing names has $\mathit{mis}(g)$ recorded.
+Let $\ell$ be the member of $g$ that issued last. Once every member has issued, every member is
+ready: shapes ``all'' and ``root-in'' need everyone, ``root-out'' its root, ``in'' its
+in-neighbours, the scan its predecessors, all members by \ref{P:coll}. As $z$ is terminal,
+$\ell$'s member has completed, by a fire after $\ell$'s issue, when $g$ was fully issued and
+still in \code{colls} (not all of its members had completed); that fire recorded
+$\mathit{mis}(g)$.
+\end{proof}
+
+\begin{lemma}[Moving an alone transition forward]\label{lem:swap}
+Let $t\in\Alone$ be enabled at $x_0$ and $x_0\xrightarrow{u_1}x_1\cdots\xrightarrow{u_n}x_n$
+a path of $\mathcal{T}$ to a terminal state $x_n$. Then $t$ occurs on the path; let $u_k$ be
+its first occurrence. There is a path
+$t(x_0)\xrightarrow{u_1}y_1\cdots\xrightarrow{u_{k-1}}y_{k-1}\xrightarrow{u_{k+1}}\cdots
+\xrightarrow{u_n}y_{n-1}$ with $y_{n-1}\eqv x_n$, terminal.
+\end{lemma}
+
+\begin{proof}
+If $t$ did not occur, Lemma~\ref{lem:stay} applied along the path would keep it enabled at
+the terminal $x_n$. (``Occurs'' is well defined: for a match or a fire the label names its
+operations, each matched or completed once; for $\mathsf{loc}(i)$ and $\mathsf{probe}(i,\cdot)$
+the first step of $i$ on the path is a step at the same op from the same \code{PState} by
+Lemma~\ref{lem:conf}, hence $t$ itself, the alone probe having a single result.) Let
+$y_0=t(x_0)$. By induction on $j<k$ we show $y_j\eqv t(x_j)$ with $y_j=u_j(y_{j-1})$ defined:
+$t$ is enabled at $x_{j-1}$ (Lemma~\ref{lem:stay}), $u_j\neq t$ is enabled there, so $u_j$ is
+enabled at $t(x_{j-1})$ (Lemma~\ref{lem:nodisable}) and at $y_{j-1}\eqv t(x_{j-1})$
+(Lemma~\ref{lem:bisim}), and $u_j(y_{j-1})\eqv u_j(t(x_{j-1}))\eqv t(u_j(x_{j-1}))=t(x_j)$
+(Lemmas~\ref{lem:bisim} and~\ref{lem:comm}). At $j=k-1$, $y_{k-1}\eqv t(x_{k-1})=x_k$, and
+Lemma~\ref{lem:bisim} carries the suffix $u_{k+1}\cdots u_n$ from $x_k$ to $y_{k-1}$, ending in a
+state equivalent to $x_n$, hence terminal.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
+\emph{Inclusions.} Every successor the reduced explorer returns is one the unreduced explorer
+returns at the same state (same functions, a subset of the list), and a batch fire is a path
+of $\mathsf{fire}$ transitions of $\mathcal{T}$; a state without reduced successors has no
+enabled transition at all (if an alone transition is enabled, one is returned; otherwise all
+are). So both explorers' graphs are subgraphs of $\mathcal{T}$'s with batches contracted, the
+leaves they report are terminal in $\mathcal{T}$, and $R\subseteq U\subseteq T$ as sets of
+states (memoisation visits every state reachable in the explorer's own graph). Along the same
+paths, \code{order} is the match order of a path of $\mathcal{T}$.
+
+\emph{Covering.} We show by induction on $n$: for every state $x$ and every path of
+$\mathcal{T}$ of length $n$ from $x$ to a terminal $z$, the reduced explorer's graph has a path
+from $x$ to a terminal $z'\eqv z$. For $n=0$, $x=z$ has no successor. For $n>0$, let the path
+start with $u_1$. If the reduced explorer returns all enabled transitions at $x$, take the
+successor $u_1(x)$ and apply the hypothesis to the remaining path of length $n-1$. Otherwise it
+returns one successor $t_1\cdots t_p(x)$ with $p\ge1$ alone transitions (one, or the members of
+a batch), each enabled at the state reached by the ones before it (fires of distinct members
+of a ready group stay enabled by Lemma~\ref{lem:stay}). By Lemma~\ref{lem:swap} applied $p$
+times, there is a path of length $n-p$ from $t_1\cdots t_p(x)$ to a terminal state
+equivalent to $z$ (Lemma~\ref{lem:bisim} lets each application start from the equivalent state
+the previous one produced); apply the hypothesis to it. Starting from the initial state, every
+$z\in T$ thus has $z_R\in R$ with $z_R\eqv z$. The unreduced explorer is the special case in
+which only batch fires are taken alone, so the same induction gives $z_U$.
+
+\emph{Outcomes.} By Lemma~\ref{lem:bisim} equivalent terminal states have the same $\Obs$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:claims}]
+The claims quantify over the outcomes whose matching contains the forced pair
+(\code{Result.outcomes\_with}), and read kind, error kinds, orphans, unknown and error texts
+(\LoneSP{} and \Ltwo{} in \code{report.py}), \code{sent} and \code{ncoll}
+(\code{skeleton\_divergence}), and matching, errors and \code{stops}
+(\code{witness\_respects}); all are components of $\Obs$. Every maximal execution of
+$\mathcal{T}$ is finite and ends in a terminal state when every rank executes finitely many
+ops (\ref{P:lazy}, last sentence; see Remark~\ref{rem:cycles}).
+\end{proof}
+
+\section{Remarks}
+
+\begin{remark}[Persistent, not merely commuting]
+Lemmas~\ref{lem:stay}--\ref{lem:comm} hold at \emph{every} state at which the alone
+transition is enabled, against \emph{every} other enabled transition. So $\{t\}$ is a
+persistent set in the sense of the partial-order methods for the verification of concurrent
+systems (every transition reachable without $t$ is independent of $t$), and in fact $t$ is
+globally independent of everything else, which is stronger than commuting with the transitions
+enabled at the state where it is chosen. The cases the question raised:
+\begin{itemize}[leftmargin=*]
+\item \emph{A wildcard receive posted later} cannot take the send $m$ of a specific-source
+  match $(r,m)$: $r$ precedes it and accepts $m$. An \emph{earlier} wildcard receive that
+  accepts $m$ makes $(r,m)$ disabled to begin with. No later send of the same source can take
+  $r$ (non-overtaking). So the specific match is the only possible fate of both $r$ and $m$.
+\item \emph{Iprobe and Test.} \code{Test} never succeeds in the model (a successful test is a
+  \code{Wait}, \code{dsl.Test}), so it is a deterministic local step. An observable probe
+  (bound to a variable, or \code{record\_probes}) branches over every visible message and $\bot$
+  and is never taken alone. An unobservable \code{Iprobe} returns $\bot$, which is always
+  possible and binds nothing; an unobservable blocking probe waits for $\vis\neq\emptyset$,
+  which is monotone (Lemma~\ref{lem:vis}); a forced probe has one result, which stays
+  available. Lemma~\ref{lem:vis} uses \ref{P:proc}: with several threads per rank, another
+  thread's receive could hide a message from a probe.
+\item \emph{Waitany} choices are never taken alone; they are taken only at states where no
+  alone transition is enabled, together with everything else.
+\item \emph{Collectives with nonblocking members}: per-member completion is monotone, and a
+  member's completion enables that member's waits; the explorer's batch firing is a sequence
+  of such completions.
+\item \emph{Unknown and Abort} are local steps that move their rank to its end; they leave its
+  sends and receives in place and change only sets.
+\item \emph{Errors on the path}: truncation is a function of the matched pair; the collective
+  mismatch is order-dependent as recorded, but its eventual value at a terminal state is not,
+  under \ref{P:coll} (Proposition~\ref{prop:root} shows the premise is needed). This
+  refines the statement of \code{docs/model.md} section~4b that recording errors on the path
+  ``keeps every transition commutative''.
+\end{itemize}
+\end{remark}
+
+\begin{remark}[Cycles and memoisation]\label{rem:cycles}
+The theorem needs no cycle proviso: the covering induction is on the length of a path to a
+terminal state, and terminal states (in particular deadlocks) are preserved by persistent-set
+selective search on any finite state graph; the proviso is needed only for properties of
+non-terminal states (the ignoring problem). The state graph is in any case acyclic when every
+rank executes finitely many ops: with $R_i$ the size of the rest of process $i$'s unfolded
+program (an \code{If} counting one plus its larger branch, a \code{Lazy} one plus its largest
+expansion), every transition strictly decreases
+$\bigl(2\sum_i R_i-\#\{i \text{ blocked at a collective}\},\ |\code{pending}|+\#\{\text{issued,
+uncompleted collective members}\}\bigr)$ lexicographically (a blocking collective issue does
+not advance the position but sets the blocked field; its fire advances it; a match removes a
+pending send; a nonblocking member's fire completes a member). Memoisation is sound because the
+reduced successor set is a function of the state. A \code{Lazy} op that expands to itself would
+make a cycle; both explorers then report no outcome for the executions through it.
+\end{remark}
+
+\begin{remark}[Relation to POE and DPOR]
+The reduction is the static counterpart of POE (the scheduler of the dynamic verifier ISP,
+``Formal verification of practical MPI programs'' and ``Scheduling considerations for building
+dynamic verification tools for MPI''): POE also fires deterministic match-sets
+(specific-source matches, collectives, waits) without branching and branches only over the
+senders a wildcard receive can match. Here the model is exhaustive over interleavings of the
+remaining transitions rather than over a runtime's fence points, and the deterministic
+transitions are proved globally independent, so neither sleep sets nor a cycle proviso are
+needed. The reduction is not optimal in the sense of source-set DPOR (``Optimal dynamic partial
+order reduction''): at a state where only wildcard matches, \code{Waitany} choices and
+observable probes are enabled it expands all of them, including independent ones on different
+ranks, and since \code{matched} is kept in match order, the two orders of two independent
+wildcard matches reach distinct states that memoisation does not merge. A source-set or
+sleep-set reduction of that step, or keying the memo on $\eqv$-classes, would cut states
+without affecting Theorem~\ref{thm:reduction}, as long as the observation of
+Proposition~\ref{prop:order} is the one compared.
+\end{remark}
+
+\section{Evidence}
+
+\begin{itemize}[leftmargin=*]
+\item \code{analysis/tests/test\_explorer\_reduction.py}: \code{NormalisedSig} (2 tests)
+  passes; \code{RawSigOrder} (2), \code{RootOutsideCommunicator} (1) and \code{SigHidesSent}
+  (1) fail, as Propositions~\ref{prop:order}--\ref{prop:dedup} state.
+\item A differential fuzzer (random programs of 2--4 ranks and up to 7 ops per rank: every
+  send mode but ready, blocking and nonblocking receives with \ANY{} source and tag and small
+  capacities, blocking and nonblocking collectives of six shapes on two communicators, probes
+  and Iprobes with and without a bound variable and a branch on the result, forced probes,
+  forced receives, \code{Test}, marked waits, \code{Waitany} with a branch on the index,
+  \code{Abort}, \code{Unknown}, \code{Lazy} and \code{If} on metadata; $B\in\{0,64,\infty\}$)
+  compared $\{\Obs\}$ without \code{stops} for \code{reduce=True} and \code{reduce=False}, with
+  \code{Outcome.sig} patched to that observation so that deduplication keeps it: 16\,491
+  programs (\code{analysis/tests/fuzz\_explorer\_reduction.py}), no difference; 279 of them differ in \code{Outcome.sig()}, all in the order of
+  probes or marks. Run in the \code{stretto-exp:24.04} container, 5 Dec 2026.
+\end{itemize}
+
+\section{Proposed text for the paper}
+
+For \code{sections/levels.tex}, after ``using a persistent-set reduction in which only wildcard
+matches and \mpicall{Waitany} choices branch'':
+
+\begin{quote}
+The transitions it takes alone (a rank's next local call, a specific-source match, a
+collective's completion, a probe whose result the program does not read) stay enabled and
+commute with every other transition, so the exploration reaches every terminal state of the
+unreduced semantics, deadlocks included, and the claims over all executions are exact for
+$\SP(\trace)$ (\cref{thm:app-reduction}).
+\end{quote}
+
+For the appendix, Theorem~\ref{thm:reduction} as \texttt{thm:app-reduction} with premises
+\ref{P:rsend}--\ref{P:coll} (\ref{P:lazy} holds by construction of the DSL), followed by the
+lemmas of the proof section, compressed to: confinement and monotone visibility
+(Lemmas~\ref{lem:conf}, \ref{lem:vis}), the three independence lemmas
+(\ref{lem:stay}--\ref{lem:comm}) as one table by transition kind, and the covering induction.
+Proposition~\ref{prop:dedup} should be fixed in the tool (deduplicate by $\Obs$ without
+\code{stops}, or keep \code{sent} and \code{ncoll} in the signature) before the \Ltwo{}
+dismissal is stated for every execution.
+
+\end{document}
