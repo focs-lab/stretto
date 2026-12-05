@@ -4561,6 +4561,63 @@ def _camp_triage(C) -> list:
     return out
 
 
+def _camp_endtoend(C) -> list:
+    """The end-to-end cell of a traced run (experiments/protocol/endtoend.py, a declared addition
+    of 5 Dec 2026): per bug, the runs that reveal it by the triage rule T on the run's own report
+    and at most 3 forced replays judged by the version's own judge, on the bug and on the fix, with
+    the replays' cost. Macros: EndToEnd<bug>{Bug,BugN,Fix,FixN,Symptom,BugSite,Replays,Minutes},
+    the Wilson interval of EndToEnd<bug>Bug, and over the bugs EndToEnd{Bug,BugN,Fix,FixN,
+    Undecided,Replays,Minutes}."""
+    cs = rows(os.path.join(ROOT, "experiments", "results", "endtoend", "cells.csv"))
+    if not cs:
+        return []
+    out = ["### End-to-end cell of a traced run (declared addition, 5 Dec 2026)", "",
+           "Per counted traced run (main configurations): the triage rule T on the run's own report, then at most 3 forced",
+           "replays down its order, each with its control, judged by the version's own judge; a run reveals when one",
+           "replay's outcome changed (pins matched, control correct) and the user stops there (`endtoend.py`, rule",
+           "committed before it was computed). On the fix a revealing run is a false alarm. *symptom*: the change was the",
+           "bug's own symptom; *bug's site*: the replayed site was the bug's; *undecided*: a run whose next replay was not",
+           f"made. Rows by code commit: {commits(cs)}.", "",
+           "| bug | bug: revealing runs | symptom | bug's site | fix: revealing runs | replays (bug + fix) | replay minutes | undecided |",
+           "|---|---|---|---|---|---|---|---|"]
+    tot = collections.Counter()
+    for s, k, label in C.BUGS:
+        b = next((c for c in cs if c["subject"] == s and c["config"] == "all" and c["version"] == "bug"), None)
+        f = next((c for c in cs if c["subject"] == s and c["config"] == "all" and c["version"] == "fix"), None)
+        if b is None:
+            continue
+        rep = int(b["replays_total"]) + (int(f["replays_total"]) if f else 0)
+        mins = (float(b["replay_s_total"]) + (float(f["replay_s_total"]) if f else 0)) / 60
+        und = int(b["undecided"]) + (int(f["undecided"]) if f else 0)
+        num(f"EndToEnd{k}Bug", int(b["revealing"]))
+        num(f"EndToEnd{k}BugN", int(b["runs"]))
+        ci(f"EndToEnd{k}Bug", int(b["revealing"]), int(b["runs"]))
+        num(f"EndToEnd{k}Symptom", int(b["revealing_symptom"]))
+        num(f"EndToEnd{k}BugSite", int(b["revealing_at_bug_site"]))
+        if f:
+            num(f"EndToEnd{k}Fix", int(f["revealing"]))
+            num(f"EndToEnd{k}FixN", int(f["runs"]))
+        num(f"EndToEnd{k}Replays", rep)
+        num(f"EndToEnd{k}Minutes", f"{mins:.0f}")
+        for name, v in (("Bug", int(b["revealing"])), ("BugN", int(b["runs"])), ("Fix", int(f["revealing"]) if f else 0),
+                        ("FixN", int(f["runs"]) if f else 0), ("Undecided", und), ("Replays", rep),
+                        ("Symptom", int(b["revealing_symptom"])), ("Bugs", 1), ("BugsRevealed", int(b["revealing"]) > 0),
+                        ("BugsEveryRun", int(b["revealing"]) == int(b["runs"]))):
+            tot[name] += v
+        tot["Minutes"] += mins
+        out.append(f"| {label} | {_cell_text(int(b['revealing']), int(b['runs']))} | {b['revealing_symptom']} | "
+                   f"{b['revealing_at_bug_site']} | {f['revealing'] + '/' + f['runs'] if f else '-'} | {rep} | {mins:.0f} | {und} |")
+    for name, v in tot.items():
+        num(f"EndToEnd{name}", f"{v:.0f}" if name == "Minutes" else int(v))
+    if tot["BugN"]:
+        ci("EndToEndBug", tot["Bug"], tot["BugN"])
+    out += ["", f"Over the bugs: {tot['Bug']} of {tot['BugN']} runs on the bugs' versions reveal the bug this way "
+            f"({tot['BugsRevealed']} of the {tot['Bugs']} subjects in some run, {tot['BugsEveryRun']} in every run; PETSc's ex2 and hypre's ex5 are one bug), {tot['Fix']} of "
+            f"{tot['FixN']} runs on the fixes raise a false alarm; {tot['Replays']} replays, {tot['Minutes']:.0f} minutes; "
+            f"{tot['Undecided']} runs undecided.", ""]
+    return out
+
+
 def _camp_fixreplays(C) -> list:
     """The forced replays of the fixes' leads (experiments/protocol/fixreplays.py, a declared
     addition of 3 Dec 2026) beside the campaign's replays of the bugs' alternatives."""
@@ -5032,6 +5089,7 @@ def campaign() -> str:
     out += [""] + _camp_raw(C)
     out += [""] + _camp_triage(C)
     out += [""] + _camp_fixreplays(C)
+    out += [""] + _camp_endtoend(C)
     out += [""] + _camp_threads(C)
     out += [""] + _camp_suites(C)
     out += [""] + _camp_overhead(C)

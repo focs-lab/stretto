@@ -1159,6 +1159,15 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   the campaign confirmed 649 of 732. So a forced replay tells each bug from its fix, including at
   the bug's own call site. QE's, NPB MG's and stempy's fixes, and the thread bugs' fixed cells, have
   nothing to replay.
+- **End to end from one run** (5 Dec, a declared addition, rule committed before computing it;
+  [protocol README](../experiments/protocol/README.md), "End-to-end cell";
+  `experiments/results/endtoend/`). Per traced run, T on the run's own report and at most three
+  forced replays judged by the version's own judge, a run revealing only on a changed outcome:
+  255 of 1 120 bug runs reveal their bug (SuperLU_DIST 140/320, QE 19/40, deal.II NBX 13/80,
+  deal.II rc1 3/40, stempy 80/80), 0 of 1 120 fix runs raise a false alarm, at 4 457 replays (689
+  minutes). HYPRE 2.10.1, HYPRE 3.2.0, NPB MG, Cabana, MFEM and LAMMPS reveal nothing this way:
+  the replays reach the bug's site, but the site's first pinned alternative is not the bug's. The
+  campaign's 28 of 28 for T rests on knowing which alternative to replay.
 - **Multiplicity** (5 Dec, the committed rows re-tested; `tables.py`, docs/results.md E12). Per
   MBI program over the ten paired passes (McNemar), Stretto is ahead of MUST, the delays and NINJA
   on 16, 21 and 25 programs at p < 0.05 raw, and on none after Holm over MBI's family of 109 tests

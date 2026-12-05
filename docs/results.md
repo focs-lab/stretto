@@ -3208,6 +3208,33 @@ their control on the fixed program; beside them the campaign's replays of the bu
 Over the fixes: 224 of 225 replayed alternatives ran like their control, 0 changed the outcome, 1 were not realised, 0 inconclusive (6 leads without a pin); on the bugs' versions the campaign confirmed 649 of 732.
 
 
+### End-to-end cell of a traced run (declared addition, 5 Dec 2026)
+
+Per counted traced run (main configurations): the triage rule T on the run's own report, then at most 3 forced
+replays down its order, each with its control, judged by the version's own judge; a run reveals when one
+replay's outcome changed (pins matched, control correct) and the user stops there (`endtoend.py`, rule
+committed before it was computed). On the fix a revealing run is a false alarm. *symptom*: the change was the
+bug's own symptom; *bug's site*: the replayed site was the bug's; *undecided*: a run whose next replay was not
+made. Rows by code commit: 466055e (80).
+
+| bug | bug: revealing runs | symptom | bug's site | fix: revealing runs | replays (bug + fix) | replay minutes | undecided |
+|---|---|---|---|---|---|---|---|
+| HYPRE 3.2.0, PETSc's `ex2` | 0/80 [0, 0.046] | 0 | 0 | 0/80 | 480 | 14 | 0 |
+| HYPRE 3.2.0, hypre's `ex5` | 0/80 [0, 0.046] | 0 | 0 | 0/80 | 480 | 12 | 0 |
+| SuperLU_DIST 9.3.1 | 140/320 [0.38, 0.49] | 140 | 107 | 0/320 | 1609 | 383 | 0 |
+| QE, `elph_prt` | 19/40 [0.33, 0.63] | 19 | 19 | 0/40 | 61 | 31 | 0 |
+| HYPRE 2.10.1 | 0/80 [0, 0.046] | 0 | 0 | 0/80 | 480 | 78 | 0 |
+| NPB MG 2.4.1 | 0/80 [0, 0.046] | 0 | 0 | 0/80 | 200 | 101 | 0 |
+| deal.II 9.3.0-rc1 | 3/40 [0.026, 0.20] | 3 | 0 | 0/40 | 237 | 47 | 0 |
+| deal.II, NBX | 13/80 [0.097, 0.26] | 13 | 13 | 0/80 | 160 | 7 | 0 |
+| Cabana | 0/80 [0, 0.046] | 0 | 0 | 0/80 | 160 | 5 | 0 |
+| stempy 3.3.5 | 80/80 [0.954, 1] | 80 | 0 | 0/80 | 80 | 1 | 0 |
+| MFEM 3.3.2 | 0/80 [0, 0.046] | 0 | 0 | 0/80 | 350 | 6 | 0 |
+| LAMMPS | 0/80 [0, 0.046] | 0 | 0 | 0/80 | 160 | 3 | 0 |
+
+Over the bugs: 255 of 1120 runs on the bugs' versions reveal the bug this way (5 of the 12 subjects in some run, 1 in every run; PETSc's ex2 and hypre's ex5 are one bug), 0 of 1120 runs on the fixes raise a false alarm; 4457 replays, 689 minutes; 0 runs undecided.
+
+
 ### The thread bugs
 
 Each cell's runs as the committed scripts make them, one run per job (RULE.md amendment 20). Series: untraced
