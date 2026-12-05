@@ -407,7 +407,7 @@ CPUs.
 |---|---|---|---|
 | S1 tracer microcost | `submit-overhead.sh` (`SERIES=s1`) | build; 1 job on all 128 threads of 2 xcni nodes | the tracer's cost per MPI call, by message size, inside a node and across nodes, and with many pairs and a collective at 128 and 256 ranks: OSU 7.5.3 (release tarball, sha256 checked) `osu_latency`, `osu_bw`, `osu_mbw_mr`, `osu_allreduce`, plain and traced, 10 repetitions, interleaved |
 | S2 overhead at scale | `submit-overhead.sh` (`SERIES=s2`) | build; 1 job per application, 4 xcni nodes x 64 threads | the slowdown of whole runs and of the programs' own timed sections, and the trace's MB per rank per second: NPB LU, MG, CG class C at 16 to 256 ranks (strong scaling) and class D at 256; HYPRE 2.10.1 `ij` (BoomerAMG-PCG, 40^3 points a rank) and AMG (48^3 a rank), weak scaling; 5 plain and 5 traced runs each, interleaved; no trace kept (each measured on its nodes and removed) |
-| S3 analysis at scale, one commit | `submit-scale.sh` (`STEP3=0 EARLIER= CLEAN=1`) | build; per application runs, analyse, replays | the appendix scale table (E11b) again at one commit, so that no row comes from another: the traces of LU.A, NPB MG 2.4.1 and 3.3.1 class A, AMG and HYPRE 2.10.1 at 16 to 256 ranks, each analysed in one process on one xcnf node (1 TB, the most memory the probe found; xcnh's was not recorded), AMG's limit raised to 24 h an analysis; each trace removed once its analysis or its replays no longer need it |
+| S3 analysis at scale, one commit | `submit-scale.sh` (`STEP3=0 EARLIER= CLEAN=1`) | a build where needed; one runs job (every application in turn, 2 xcni nodes x 64 threads), two analyse jobs (AMG's; the others'), one replays job | the appendix scale table (E11b) again at one commit, so that no row comes from another: the traces of LU.A, NPB MG 2.4.1 and 3.3.1 class A, AMG and HYPRE 2.10.1 at 16 to 256 ranks, each analysed in one process on one xcnf node (1 TB, the most memory the probe found; xcnh's was not recorded), AMG's limit raised to 24 h an analysis; each trace removed once its analysis or its replays no longer need it |
 | S4 prediction at scale | `submit-protocol.sh` (`SCALED=1`, one count at a time) | per configuration, 4 xcni nodes x N / 4 | whether the campaign's comparison holds at 64, 128 and 256 ranks: its protocol unchanged (N = 40 on the bug and 40 on the fix per tool, T calibrated on the nodes, the replays of Section 6), every tool (Stretto traced, plain, D50, NINJA random with its no-noise check, MUST 1.11.2), on the subjects whose inputs grow with the ranks (`scaled.py`) |
 
 **S2's shape.** A 4-node job may not take whole nodes (the QOS's 256 threads are 64 a node), so
@@ -428,10 +428,11 @@ stempy with 32 scan positions a rank; MFEM 3.3.2 with both meshes' sides times s
 Configurations are named `s64`, `A-s64`, `blk48x64-s64-openmpi`, so no campaign cell's name is
 reused. What changes from the campaign's runs:
 
-- Each job holds 4 nodes, N / 4 hardware threads each (MUST's one tool process gets a slot of
-  its own at 64 and 128 ranks). At 256 ranks the job holds the QOS's 256 threads and MUST's tool
-  process has none to ask for: MUST's runs there map 65 processes on a node and allow Open MPI
-  to overload a thread (`MUST_OVERLOAD`, `job.py protocol_map`), and only MUST's.
+- Each job holds 4 nodes, N / 4 hardware threads each at 64 and 128 ranks (68 and 132 CPUs with
+  a slot for MUST's one tool process). At 256 ranks a job may not ask for 256 CPUs (below): it
+  holds 4 x 32 threads and places two ranks on each (`STRETTO_RANKS_PER_CPU`, each row's
+  `ranks_per_cpu` 2), with 6 GB a thread, so that a rank keeps its 3 GB; MUST's tool process then
+  takes one more place on a node (`MUST_OVERLOAD`, `job.py protocol_map`), and only MUST's.
 - The traced runs' analyses run after the counted runs, all of them in parallel on the job's
   nodes (`job.py protocol-analyses`), each within the campaign's 3 600 s: one analysis at a time
   would leave the job's other threads idle for hours (NPB MG's analysis took 1.6 h at 256 ranks,
@@ -441,18 +442,23 @@ reused. What changes from the campaign's runs:
 
 **Submission order.** The QOS lets 256 CPUs run at once and 32 jobs be submitted; Slurm holds
 what does not fit as pending, so nothing is oversubscribed, but a series must wait for room in
-the 32. S1 and S2 are 8 jobs, S3 15; S4 is submitted one count at a time (about 14 jobs at 64
+the 32. Another lane of the same user holds 20 to 40 CPUs most of the time (until about 8 Dec
+2026), so a job asking for all 256 would stay pending: since 5 Dec no job of S3 or S4 asks for
+more than 224 (`MAX_CPUS`). S3's runs and replays take 2 x 64 threads (a rank a thread up to 128
+ranks, two at 256, as each row's `ranks_per_cpu` says; at 128 ranks no rank has a core of its
+own, which would take 256 threads), S4's 256-rank cells 4 x 32 (above). S1 and S2 still ask for
+256 CPUs; they wait for a change of the tracer and are not part of this turn. S3 is 5 or 6 jobs
+(build only where a binary is missing); S4 is submitted one count at a time (about 14 jobs at 64
 ranks with its builds, then 10, then 10), its 64-rank cells first so that they finish first,
 each later count once the queue has room. Every turn pins the same commit (`PIN_COMMIT`), though
-each turn's `collect` job adds a result commit to the branch. Every job that holds 256 CPUs (S1,
-each S2 application, S3's runs and replays, S4 at 256 ranks) runs alone; S3's analyses (one xcnf
-node, CPUs by memory) and S4's 64- and 128-rank jobs (68 and 132 CPUs) run side by side. From a
-login node, in the checkout on `cluster-runs`:
+each turn's `collect` job adds a result commit to the branch. S3's runs (128 CPUs), S3's analyses
+(one xcnf node, CPUs by memory) and S4's jobs (68, 132 and 128 CPUs) run side by side as far as
+the QOS allows. From a login node, in the checkout on `cluster-runs`:
 
 ```bash
 git pull -q --ff-only && C=$(git rev-parse HEAD)          # the series' one commit
 PIN_COMMIT=$C experiments/cluster/submit-overhead.sh                        # S1, S2: 8 jobs
-PIN_COMMIT=$C STEP3=0 EARLIER= CLEAN=1 experiments/cluster/submit-scale.sh  # S3: 15 jobs
+PIN_COMMIT=$C STEP3=0 EARLIER= CLEAN=1 experiments/cluster/submit-scale.sh  # S3: 5 or 6 jobs
 # S4, one count at a time, each once `squeue -u $USER -h | wc -l` leaves room for it (at most 32)
 PIN_COMMIT=$C SCALED=1 SCALED_NPS=64 experiments/cluster/submit-protocol.sh
 PIN_COMMIT=$C SCALED=1 SCALED_NPS=128 experiments/cluster/submit-protocol.sh
@@ -468,8 +474,8 @@ node-hours as allocated, a 4-node job's nodes being shared; CPU-hours are what t
 |---|---|---|---|---|
 | S1 | 1 (+ build) | 2-3 h | 4-6 (2 whole nodes) | 500-800 |
 | S2 | 5 (+ build) | 0.3-2 h each, LU the longest (class C took 446 s at 4 ranks on a-p13) | 15-40 (4 half nodes) | 1 000-2 500 |
-| S3 | 14 (+ build) | runs 0.5-1 h each; analyses 1 h (LU, MG) to 13 h (AMG); replays 1-6 h | 25-40 | 3 000-5 000 |
-| S4 | 24 (+ builds) | 2-4 h at 64 ranks, 4-6 h at 128, 6-10 h at 256; NPB MG class B up to 10 h (its analyses at the 3 600 s budget) | 450-700 | 20 000-30 000 |
+| S3 | 4 (+ build) | runs 3-6 h; analyses 4 h (LU, MG, HYPRE in turn) and 13 h (AMG); replays 3-10 h | 15-30 | 1 500-3 000 |
+| S4 | 24 (+ builds) | 2-4 h at 64 ranks, 4-6 h at 128, 8-15 h at 256 (two ranks a CPU); NPB MG class B up to 20 h at 256 (its analyses at the 3 600 s budget, 8 at once) | 500-800 | 15 000-25 000 |
 
 At 256 CPUs at once S4 alone needs about 4 days of the QOS, S1 to S3 about one more.
 
@@ -497,6 +503,24 @@ and pinned at its commit; no timing claims):
   run of both versions and gave no alternative at 4 ranks (the campaign and E11b run it from 16).
 - Not run in the emulation: MUST and NINJA (not built there; MUST's overload at 256 ranks is
   covered by `job.py`'s unit test only), any count above 8, and any timing.
+
+**Within 224 CPUs, in the emulation** (5 Dec 2026, later the same day; the same two nodes):
+
+- S4 with `SCALED_NPS=8` and `MAX_CPUS_EMU=4`, so that each job holds 2 x 2 threads for 8 ranks,
+  two a CPU, as a 256-rank cell holds 4 x 32: HYPRE 2.10.1 at `s8` and NPB MG at `A-s8`. Every
+  row has `ranks_per_cpu` 2; HYPRE's two bug traces predicted the bug, no fixed trace did, and the
+  first 4 replays of its sample of 40 (of 97 distinct alternatives) were confirmed; NPB MG
+  class A gave no alternative at 8 ranks, as at 4.
+- S3 as now submitted (runs and replays on 2 x 2 threads, so that 8 ranks go two a CPU): 6 jobs
+  (a build, one runs job for the five applications, AMG's analyse job, the others', one replays
+  job, collect) all ended; the rows at 8 ranks have `ranks_per_cpu` 2 and binding `overload`, at
+  4 ranks 1; every analysis ran with its application's limit; HYPRE's and AMG's samples (4 each
+  at 4 and 8 ranks) were replayed after both analyses, and all 10 kept traces were removed. A dry
+  run of a second submission found every binary built and asked for no build job.
+- The emulation's nodes confine no job to its CPUs, so Open MPI there saw each node's 4 threads.
+  On one node of 4 threads (a container of the experiment image), the binding `job.py` gives
+  such runs (`ppr:8:node`, `hwthread:overload-allowed`, oversubscription) put 8 ranks two on
+  each thread, ranks r and r + 4 together.
 
 ## The two-node emulation
 
