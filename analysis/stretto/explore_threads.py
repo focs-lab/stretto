@@ -17,6 +17,11 @@ issue order, every chain of the sender together), and no receive of r's process 
 and still unmatched accepts s. A lock is taken when free. The explorer enumerates every
 interleaving (with memoisation).
 
+A program may also carry dependencies (TProgram.deps): an operation of a chain is not started
+before every chain it names has completed the given number of its first operations. They carry
+the synchronisation of a recorded run that the create, join and lock steps do not express
+(program_of_trace: a trace's hard happens-before between chains).
+
 simulate() runs one execution chosen by a random number generator and writes its trace as the
 tracer does (tracer/mpitrace.c, threads section): records with tid, seq, iseq, after, hafter
 and lock events, the vector clocks of chains and objects included, so that stretto.trace loads
@@ -24,7 +29,7 @@ it as a trace of format version 3.
 """
 from __future__ import annotations
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Dict, FrozenSet, List, Optional, Set, Tuple
 
 ANY = -1
@@ -42,6 +47,9 @@ class TOp:
 @dataclass
 class TProgram:
     procs: List[List[List[TOp]]]       # procs[p][c]: chain c of process p (0 the main chain)
+    # (p, c, j) -> ((c2, n), ...): operation j of chain c of process p starts only after chain c2 of
+    # p has completed its first n operations
+    deps: Dict[OpId, Tuple[Tuple[int, int], ...]] = field(default_factory=dict)
 
     def __str__(self) -> str:
         out = []
@@ -104,6 +112,12 @@ def _nlocks(prog: TProgram) -> List[int]:
     return [1 + max([o.a for ch in chains for o in ch if o.kind in ("lock", "unlock")], default=-1) for chains in prog.procs]
 
 
+def _completed(prog: TProgram, st: _St, p: int, c: int, n: int) -> bool:
+    """Has chain (p, c) completed its first n operations (a blocking one still waiting has not)?"""
+    off = len(prog.procs[p]) - 1 if c == 0 else 0
+    return st.pos[p][c] >= off + n and (n == 0 or st.wait[p][c] != (p, c, n - 1))
+
+
 def _set(tt, i, j, v):
     row = list(tt[i])
     row[j] = v
@@ -142,6 +156,8 @@ def _transitions(prog: TProgram, st: _St, B: Optional[int]):
                 continue
             _, j, o = s
             oid = (p, c, j)
+            if prog.deps and not all(_completed(prog, st, p, c2, n) for c2, n in prog.deps.get(oid, ())):
+                continue
             if o.kind == "lock":
                 if st.held[p][o.a] == -1:
                     out.append((("step", p, c, s), _St(nxt, st.started, st.wait, st.pending, st.posted, st.matched,
@@ -184,10 +200,10 @@ class StateCap(RuntimeError):
 
 
 def exists(prog: TProgram, B: Optional[int], pairs: Set[Tuple[OpId, OpId]], deadlock_of: Optional[Set[Tuple[int, int]]] = None,
-           max_states: int = 200_000) -> bool:
+           max_states: int = 200_000, finished: bool = False) -> bool:
     """Is there an execution at B whose matching contains every pair (receive, send) of pairs and,
     with deadlock_of, that ends in a deadlock in which every chain (process, chain) of
-    deadlock_of has not finished?"""
+    deadlock_of has not finished, or, with finished, in which every chain finishes?"""
     want_r = {r: s for r, s in pairs}
     st0 = _initial(prog, _nlocks(prog))
     seen = {st0}
@@ -198,7 +214,10 @@ def exists(prog: TProgram, B: Optional[int], pairs: Set[Tuple[OpId, OpId]], dead
             continue                          # a wanted receive took another message
         got = all(pr in st.matched for pr in pairs)
         nxt = _transitions(prog, st, B)
-        if deadlock_of is None:
+        if finished:
+            if got and _done(prog, st):
+                return True
+        elif deadlock_of is None:
             if got:
                 return True
         elif not nxt and got and not _done(prog, st):
@@ -559,6 +578,99 @@ def trace_of(prog: TProgram, B: Optional[int], rng: random.Random, tries: int = 
         T._build(t, {p: [dict(r) for r in recs] for p, recs in raw.items()})
         return t, where, matching
     return None
+
+
+# ------------------------------------------------------------------- a recorded run's program
+
+def program_of_trace(t) -> Tuple[TProgram, Dict[tuple, OpId], Dict[tuple, OpId]]:
+    """The trace of a run with several chains as a straight-line program of this explorer, and the
+    operation of every receive and of every send (by key). Process p is world rank p; its chain 0 is the
+    main chain, its other chains follow in the order of their ids. Operations: the blocking
+    standard sends and receives, in record order; the critical sections of t.locks (the locks
+    whose order the analysis may change) as lock and unlock steps in the gaps of their acquire
+    and release, by their ordinals; and as dependencies (TProgram.deps) the hard happens-before
+    between the chains (t.hb_hard, the full one where it is missing): the first step of the gap
+    before a record waits for every chain's records that precede the record, and a chain's last
+    record counts with everything after it. Raises ValueError(why) for a trace outside that
+    fragment: a nonblocking, synchronous, buffered or ready send, a nonblocking receive, a probe,
+    a wait, a collective or a created communicator, operations on two communicators (on one, a
+    world rank names each process), a call the run ended in."""
+    procs = sorted(set(t.proc.get(c, c) for c in t.ranks))
+    if procs != list(range(len(procs))):
+        raise ValueError(f"processes {procs} are not 0..{len(procs) - 1}")
+    sends = {(s.rank, s.idx): s for s in t.sends.values()}
+    recvs = {(r.rank, r.idx): r for r in t.recvs.values()}
+    comms = {x.comm for x in list(t.sends.values()) + list(t.recvs.values())}
+    if len(comms) > 1:
+        raise ValueError(f"operations on {len(comms)} communicators")
+    hb = t.hb_hard if t.hb_hard is not None else t.hb
+    cidx: Dict[object, Tuple[int, int]] = {}
+    for p in procs:
+        for i, ch in enumerate([p] + sorted(c for c in t.chains_of(p) if c != p)):
+            cidx[ch] = (p, i)
+    prog = TProgram([[[] for _ in range(1 + len(t.chains_of(p)) - (p in t.chains_of(p)))] for p in procs])
+    rop: Dict[tuple, OpId] = {}
+    sop: Dict[tuple, OpId] = {}
+    upto: Dict[Tuple[object, int], int] = {}            # (chain, record) -> steps up to and including the record's
+    # lock steps per chain and gap (the index of the record before it): (ordinal, kind, lock)
+    gaps: Dict[Tuple[object, int], List[Tuple[int, str, int]]] = {}
+    for p, by_lock in t.locks.items():
+        for n, lid in enumerate(sorted(by_lock)):
+            for cs in by_lock[lid]:
+                gaps.setdefault((cs.chain, cs.acq), []).append((cs.ka, "lock", n))
+                gaps.setdefault((cs.chain, cs.rel), []).append((cs.kr, "unlock", n))
+    for ch, recs in t.ranks.items():
+        p, ci = cidx[ch]
+        ops = prog.procs[p][ci]
+
+        def gap(i):
+            for _, kind, n in sorted(gaps.get((ch, i), ()), key=lambda e: (e[0], e[1] == "lock")):
+                ops.append(TOp(kind, n))
+        gap(-1)
+        for rec in recs:
+            op = rec.op
+            if op in ("init", "finalize") and ci == 0:
+                pass
+            elif op == "comm" and rec.raw.get("name") in ("world", "self"):
+                pass
+            elif (ch, rec.idx) in sends:
+                s = sends[(ch, rec.idx)]
+                if not s.blocking or s.mode != "std":
+                    raise ValueError(f"a {'nonblocking' if not s.blocking else s.mode} send")
+                sop[s.key] = (p, ci, len(ops))
+                ops.append(TOp("send", s.dst, s.tag, s.bytes))
+            elif (ch, rec.idx) in recvs:
+                r = recvs[(ch, rec.idx)]
+                if not r.blocking or r.mrecv or not r.completed:
+                    raise ValueError("a nonblocking, matched or unfinished receive")
+                rop[r.key] = (p, ci, len(ops))
+                ops.append(TOp("recv", r.src, r.tag, r.capacity))
+            else:
+                raise ValueError(f"a record {op!r}{' (' + str(rec.raw.get('call')) + ')' if op == 'blocked' else ''}")
+            upto[(ch, rec.idx)] = len(ops)
+            gap(rec.idx)
+    for ch, recs in t.ranks.items():
+        p, ci = cidx[ch]
+        for rec in recs:
+            need = []
+            for ch2 in t.chains_of(p):
+                if ch2 == ch:
+                    continue
+                last = hb.last_before(ch, rec.idx, ch2)
+                if last < 0:
+                    continue
+                n2 = len(prog.procs[p][cidx[ch2][1]]) if last >= len(t.ranks[ch2]) - 1 else upto[(ch2, last)]
+                if n2:
+                    need.append((cidx[ch2][1], n2))
+            if need:
+                # the gap before record i starts right after the step of record i - 1
+                j = upto.get((ch, rec.idx - 1), 0)
+                if j < len(prog.procs[p][ci]):
+                    old = dict(prog.deps.get((p, ci, j), ()))
+                    for c2, n2 in need:
+                        old[c2] = max(old.get(c2, 0), n2)
+                    prog.deps[(p, ci, j)] = tuple(sorted(old.items()))
+    return prog, rop, sop
 
 
 # --------------------------------------------------------------- checker against explorer

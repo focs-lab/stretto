@@ -191,5 +191,87 @@ class C_Differential(unittest.TestCase):
         self.assertTrue(all(claims.values()), claims)
 
 
+class C_ProgramOfTrace(unittest.TestCase):
+    """A recorded trace of several chains as a program of the explorer of several threads
+    (explore_threads.program_of_trace), which E6 runs on such traces since 5 Dec 2026: the
+    single-path explorer made each chain a rank of its own, to which no message is addressed,
+    and called every accepted alternative of the threaded idioms unsound."""
+
+    def test_two_receiving_threads(self):
+        """Idiom 15's shape: rank 0's threads each receive from rank 1 on one tag. Every
+        alternative the check accepts is realised in the trace's program; the straight-line
+        program of the single-path explorer delivers neither message."""
+        from stretto import dsl, explore
+        from stretto.feasible import check
+        from stretto.matching import candidates_full
+        prog = X.TProgram([[[], [X.TOp("recv", 1, 0, 8)], [X.TOp("recv", 1, 0, 8)]],
+                           [[X.TOp("send", 0, 0, 8), X.TOp("send", 0, 0, 8)]]])
+        t, _, _ = X.trace_of(prog, None, random.Random(3))
+        p2, rop, sop = X.program_of_trace(t)
+        self.assertEqual([[len(c) for c in ch] for ch in p2.procs], [[0, 1, 1], [2]])
+        alts = candidates_full(t)[0]
+        self.assertTrue(any(a.kind == "swap" for a in alts))
+        for a in alts:
+            for B in (0, None):
+                if check(t, a.M, a.changed, B, "L1").feasible:
+                    self.assertTrue(X.exists(p2, B, {(rop[k], sop[a.M[k]]) for k in a.changed}), (a.describe(t), B))
+        res = explore.explore(dsl.program_from_trace(t), None, max_states=10_000, comms=t.comm_members)
+        self.assertFalse(any(rk in t.recvs for o in res.outcomes for rk, _ in o.matching))
+
+    def test_critical_sections_and_hard_order(self):
+        """Idiom 22's trace: each send inside a critical section of the one mutex, whose order the
+        analysis may change, and no other edge between the threads."""
+        t = load(senders_in_a_mutex())
+        p2, rop, sop = X.program_of_trace(t)
+        self.assertEqual(str(p2), "p0.0: \np0.1: L0 S(1,0,4) U0\np0.2: L0 S(1,0,4) U0\np1.0: R(0,0,4) R(0,0,4)")
+        self.assertEqual(p2.deps, {})
+        a, b = (c for c in t.chains[0] if c != 0)
+        for s in ((a, 0), (b, 0)):
+            self.assertTrue(X.exists(p2, None, {(rop[(1, 0)], sop[s])}))
+
+    def test_dependencies_order_the_chains(self):
+        """A dependency holds an operation back until the named chain completed its operations."""
+        prog = X.TProgram([[[X.TOp("recv", 1, 0, 8)], [X.TOp("recv", 1, 0, 8)]], [[X.TOp("send", 0, 0, 8), X.TOp("send", 0, 0, 8)]]],
+                          deps={(0, 1, 0): ((0, 1),)})
+        for B in (0, None):
+            self.assertFalse(X.exists(prog, B, {((0, 1, 0), (1, 0, 0))}))
+            self.assertTrue(X.exists(prog, B, {((0, 1, 0), (1, 0, 1))}, finished=True))
+
+    def test_outside_the_fragment(self):
+        raw = senders_in_a_mutex()
+        raw[1][1] = dict(raw[1][1], op="probe", kind="probe", flag=1)
+        with self.assertRaises(ValueError):
+            X.program_of_trace(load(raw))
+
+    def test_random_programs(self):
+        """On random programs of several threads with locks: the trace's program reproduces the
+        observed matching, and it realises a changed pair only where the program does (its hard
+        order may keep a lock order the program leaves free, never the reverse); without locks,
+        exactly where the program does."""
+        from stretto.matching import candidates_full
+        rng = random.Random(7)
+        n = 0
+        for i in range(250):
+            prog = X.random_program(rng, nprocs=rng.choice((2, 3)))
+            got = X.trace_of(prog, None, rng)
+            if got is None:
+                continue
+            t, where, _ = got
+            p2, rop, sop = X.program_of_trace(t)
+            obs = {(rop[r], sop[s]) for r, s in t.observed.items()}
+            self.assertTrue(X.exists(p2, None, obs), f"program {i}\n{prog}\n{p2}")
+            locked = any(o.kind == "lock" for ch in prog.procs for ops in ch for o in ops)
+            for a in candidates_full(t)[0]:
+                pair = (X._op_of(t, where, t.recvs[a.recv]), X._op_of(t, where, t.sends[a.send]))
+                for B in (0, None):
+                    got2, got1 = X.exists(p2, B, {(rop[a.recv], sop[a.send])}), X.exists(prog, B, {pair})
+                    if locked:
+                        self.assertLessEqual(got2, got1, f"program {i} {a.describe(t)} B={B}\n{prog}\n{p2}")
+                    else:
+                        self.assertEqual(got2, got1, f"program {i} {a.describe(t)} B={B}\n{prog}\n{p2}")
+                    n += 1
+        self.assertGreater(n, 100)
+
+
 if __name__ == "__main__":
     unittest.main()
