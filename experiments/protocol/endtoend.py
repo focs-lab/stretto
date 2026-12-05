@@ -35,6 +35,7 @@ the campaign's subject builds, as fixreplays.py replays.
   endtoend.py pick --traces DIR --out PICK.csv [--jobs N] [--subjects RE]
   endtoend.py missing --pick PICK.csv --out TODO.csv [--rows ROWS.csv ...] [--staged]
   endtoend.py replay --todo TODO.csv --out ROWS.csv [--subjects RE] [--configs RE] [--min-np N] [--max-np N]
+  endtoend.py compact --pick PICK.csv --rows ROWS.csv ... --pick-out P.csv --rows-out R.csv
   endtoend.py summary --pick PICK.csv --rows ROWS.csv ... --outdir DIR [--commit C]
 
 `pick` writes, per run, its ordered sites and the alternatives of step 3 with their pins;
@@ -45,6 +46,7 @@ import argparse
 import collections
 import concurrent.futures as cf
 import csv
+import hashlib
 import json
 import os
 import re
@@ -76,9 +78,18 @@ def read_csv(path):
         return list(csv.DictReader(fh))
 
 
+def pins_id(pins):
+    """A set of pins (a JSON list, its text, or an id already) as 'sha256:' and the first 16 hex
+    digits of the SHA-256 of its canonical JSON: the tables of `compact` keep these ids in place
+    of the pins, which run to megabytes on SuperLU_DIST's larger matrices."""
+    if isinstance(pins, str) and pins.startswith("sha256:"):
+        return pins
+    text = json.dumps(json.loads(pins) if isinstance(pins, str) else pins)
+    return "sha256:" + hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
 def key_of(subject, config, version, pins, control_pins):
-    return (subject, config, version, json.dumps(json.loads(pins) if isinstance(pins, str) else pins),
-            json.dumps(json.loads(control_pins) if isinstance(control_pins, str) else control_pins))
+    return (subject, config, version, pins_id(pins), pins_id(control_pins))
 
 
 # ------------------------------------------------------------------ pick
@@ -339,6 +350,29 @@ def replay(a):
     return 0
 
 
+# ------------------------------------------------------------------ compact
+
+def compact(a):
+    """PICK.csv and the replay rows as committed: each set of pins (pins, control pins, required
+    matches; in a replay row's detail too) replaced by its pins_id, which `missing` and `summary`
+    read as they read the pins."""
+    def ids(x):
+        for k in ("pins", "control_pins", "required"):
+            if x.get(k):
+                x[k] = pins_id(x[k])
+        return x
+    rows_ = [ids(dict(x)) for x in read_csv(a.pick)]
+    _write(a.pick_out, rows_)
+    out = []
+    for path in a.rows:
+        for r in read_csv(path):
+            d = json.loads(r["detail"])
+            ids(d["alternative"])
+            out.append(dict(r, detail=json.dumps(d, sort_keys=True)))
+    _write(a.rows_out, out)
+    return 0
+
+
 # ------------------------------------------------------------------ summary
 
 def summary(a):
@@ -443,13 +477,18 @@ def main(argv=None):
     r.add_argument("--max-np", type=int, default=1 << 20)
     r.add_argument("--min-np", type=int, default=0)
     r.add_argument("--outputs", default="")
+    c = sub.add_parser("compact")
+    c.add_argument("--pick", required=True)
+    c.add_argument("--rows", nargs="*", default=[])
+    c.add_argument("--pick-out", required=True)
+    c.add_argument("--rows-out", required=True)
     s = sub.add_parser("summary")
     s.add_argument("--pick", required=True)
     s.add_argument("--rows", nargs="*", default=[])
     s.add_argument("--outdir", required=True)
     s.add_argument("--commit", default="")
     a = p.parse_args(argv)
-    return {"pick": pick, "missing": missing, "replay": replay, "summary": summary}[a.cmd](a)
+    return {"pick": pick, "missing": missing, "replay": replay, "compact": compact, "summary": summary}[a.cmd](a)
 
 
 if __name__ == "__main__":
