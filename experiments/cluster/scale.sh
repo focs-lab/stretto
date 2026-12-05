@@ -11,15 +11,18 @@
 #                 alternatives, a sample of SAMPLE of them (replay_sample.py --plan-only)
 #   scalereplays  on the runs' nodes: the sample replayed with the pins of each alternative's
 #                 horizon and its control (replay_sample.py --from-csv, OUT/samples/)
+#   APPS     the applications a job takes in turn (default APP)
 #   APP      hypre (HYPRE 2.10.1, ParaSails in ij), amg (AMG, 16^3 points per process, one OpenMP
 #            thread per rank), lu (NPB LU class A), mg-bug and mg-fix (NPB MG 2.4.1 and 3.3.1, class A)
 #   NPS      process counts (default "16 32 64 128 256")
 #   RUNS     timed runs per tool and count (default 5)
 #   CLASS    the NPB problem class (default A; S in the two-node emulation)
-#   CORES    cores per node (default 64, the xcni nodes): more ranks than that on a node bind to
+#   CORES    whole cores per node the job has (default 64, a whole xcni node; 32 for 64 of its
+#            threads); more ranks than the job's CPUs on a node go two to a hardware thread (the
+#            rows' ranks_per_cpu, 5 Dec 2026); more ranks than CORES on a node bind to
 #            hardware threads, and their times are not timing claims
 #   FROM     scaleanalyse, scalereplays: the scaleruns job's OUT; PLAN (scalereplays) the
-#            scaleanalyse job's OUT
+#            scaleanalyse jobs' OUTs, space-separated (each application's plan from the one that has it)
 #   CLEAN    1: a kept trace is removed once the series no longer needs it: by scaleanalyse when
 #            it has no sample to replay, by scalereplays after its sample (default 0: kept)
 #   SAMPLE   alternatives replayed per trace (default 10); TIMEOUT a run's limit (default 1200 s),
@@ -44,11 +47,14 @@ scale_app() {   # scale_app <app> <np>: sets MPI, CWD and CMD (the program and i
     [ -x "${CMD[0]}" ] || { echo "scale.sh: ${CMD[0]} is not built (submit-scale.sh's build job)" >&2; return 1; }
 }
 
-scale_bind() {   # the binding of np ranks on the job's nodes
-    local nodes ppn
-    nodes=$("$PYTHON" -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["nodes"]))' "$1/job.json")
+scale_bind() {   # the binding of np ranks on the job's nodes: a core each, a hardware thread each
+    # beyond CORES a node, two ranks to a hardware thread beyond the job's CPUs on a node (overload)
+    local nodes ppn cpus
+    read -r nodes cpus < <("$PYTHON" -c 'import json,sys; j = json.load(open(sys.argv[1])); print(len(j["nodes"]), j["ppn"])' "$1/job.json")
     ppn=$(( ($2 + nodes - 1) / nodes ))
-    if [ "$ppn" -gt "${CORES:-64}" ]; then echo hwthread; else echo core; fi
+    if [ "$ppn" -gt "$cpus" ]; then echo overload
+    elif [ "$ppn" -gt "${CORES:-64}" ]; then echo hwthread
+    else echo core; fi
 }
 
 scale_trace() {   # scale_trace <runs OUT> <name>: the kept trace (scaleruns keeps the first complete one)
@@ -59,7 +65,7 @@ scale_trace() {   # scale_trace <runs OUT> <name>: the kept trace (scaleruns kee
     return 1
 }
 
-step_scaleruns() {
+scale_runs_one() {
     local np bind
     for np in ${NPS:-16 32 64 128 256}; do
         scale_app "$APP" "$np" || continue
@@ -72,7 +78,7 @@ step_scaleruns() {
     done
 }
 
-step_scaleanalyse() {
+scale_analyse_one() {
     local np name tdir log t head recs wild probes finds run
     : "${FROM:?scaleanalyse needs FROM, the OUT of the scaleruns job}"
     mkdir -p "$OUT/samples"
@@ -117,12 +123,13 @@ PY
     done
 }
 
-step_scalereplays() {
-    local np name plan bind limit tdir
+scale_replays_one() {
+    local np name plan bind limit tdir p
     : "${FROM:?scalereplays needs FROM, the OUT of the scaleruns job}" "${PLAN:?scalereplays needs PLAN, the OUT of the scaleanalyse job}"
     mkdir -p "$OUT/samples"
     for np in ${NPS:-16 32 64 128 256}; do
-        name="$APP-np$np"; plan="$PLAN/samples/$name-plan.csv"
+        name="$APP-np$np"; plan=""
+        for p in $PLAN; do if [ -s "$p/samples/$name-plan.csv" ]; then plan="$p/samples/$name-plan.csv"; fi; done
         [ -s "$plan" ] || continue
         tdir=$(scale_trace "$FROM" "$name") || continue
         scale_app "$APP" "$np" || continue
@@ -141,9 +148,35 @@ PY
                 --out "$OUT/samples/$name.csv" "$tdir" "$np" "${CMD[@]}") \
             > "$OUT/samples/$name.log" 2>&1 || echo "scale.sh: the sample of $name did not finish"
         tail -1 "$OUT/samples/$name.log" || true
+        # the replays' ranks a CPU, as job.py's rows give it (replay_sample.py's rows have no column for it)
+        [ -s "$OUT/samples/$name.csv" ] && "$PYTHON" - "$OUT/samples/$name.csv" "$OUT/job.json" "$np" <<'PY' || true
+import csv, json, sys
+path, job, np = sys.argv[1], json.load(open(sys.argv[2])), int(sys.argv[3])
+rpc = max(1, -(-(-(-np // len(job["nodes"]))) // job["ppn"]))
+rows = list(csv.DictReader(open(path)))
+if rows and "ranks_per_cpu" not in rows[0]:
+    with open(path, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]) + ["ranks_per_cpu"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(dict(r, ranks_per_cpu=rpc) for r in rows)
+PY
         if [ "${CLEAN:-0}" = 1 ]; then rm -rf "$tdir"; echo "scale.sh: removed $tdir"; fi
     done
 }
+
+# each step for every application of APPS (default APP) in turn: one job runs several (5 Dec 2026:
+# the user's 32 submitted jobs favour fewer, longer jobs)
+scale_each() {   # scale_each <function>
+    local apps="${APPS:-$APP}"
+    local APP
+    for APP in $apps; do
+        echo "-- $APP"
+        "$1"
+    done
+}
+step_scaleruns() { scale_each scale_runs_one; }
+step_scaleanalyse() { scale_each scale_analyse_one; }
+step_scalereplays() { scale_each scale_replays_one; }
 
 step_scalebuild() {
     # what the series runs, each built once (natively: the system's Open MPI, mpich.sh's MPICH):
