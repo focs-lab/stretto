@@ -246,7 +246,8 @@ t_rq2() {
         MUST_CPUS="$CPUS" host rq2 python3 experiments/mbi/run_must.py "experiments/results/$c/$c.csv" --jobs 3 --timeout 60
     done
     # MUST 1.11.2, plain and with ThreadSanitizer, in its own image (experiments/RUNBOOK.md)
-    CPUS="$CPUS" host rq2 experiments/must/build.sh
+    # experiments/must/build.sh tags its image IMAGE, which names the experiments image here
+    IMAGE=stretto-must:1.11.2 CPUS="$CPUS" host rq2 experiments/must/build.sh
     for c in mbi mbb; do
         for tsan in 0 1; do
             MUST_TSAN=$tsan MUST_IMAGE=stretto-must:1.11.2 MUST_PREFIX=/MBB-builds/MUST1112 MUST_CACHE="$R/$OUT/must-cache" \
