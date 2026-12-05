@@ -405,18 +405,20 @@ CPUs.
 
 | series | script | jobs | what it answers |
 |---|---|---|---|
-| S1 tracer microcost | `submit-overhead.sh` (`SERIES=s1`) | build; 1 job on all 128 threads of 2 xcni nodes | the tracer's cost per MPI call, by message size, inside a node and across nodes, and with many pairs and a collective at 128 and 256 ranks: OSU 7.5.3 (release tarball, sha256 checked) `osu_latency`, `osu_bw`, `osu_mbw_mr`, `osu_allreduce`, plain and traced, 10 repetitions, interleaved |
-| S2 overhead at scale | `submit-overhead.sh` (`SERIES=s2`) | build; 1 job per application, 4 xcni nodes x 64 threads | the slowdown of whole runs and of the programs' own timed sections, and the trace's MB per rank per second: NPB LU, MG, CG class C at 16 to 256 ranks (strong scaling) and class D at 256; HYPRE 2.10.1 `ij` (BoomerAMG-PCG, 40^3 points a rank) and AMG (48^3 a rank), weak scaling; 5 plain and 5 traced runs each, interleaved; no trace kept (each measured on its nodes and removed) |
+| S1 tracer microcost | `submit-overhead.sh` (`SERIES=s1`) | build; 1 job on 64 threads of each of 2 xcni nodes | the tracer's cost per MPI call, by message size, inside a node and across nodes, and with many pairs and a collective at 64 and 128 ranks: OSU 7.5.3 (release tarball, sha256 checked) `osu_latency`, `osu_bw`, `osu_mbw_mr`, `osu_allreduce`, plain and traced, 10 repetitions, interleaved |
+| S2 overhead at scale | `submit-overhead.sh` (`SERIES=s2`) | build; 1 job per application, 4 xcni nodes x 32 threads | the slowdown of whole runs and of the programs' own timed sections, and the trace's MB per rank per second: NPB LU, MG, CG class C at 16 to 128 ranks (strong scaling) and class D at 128; HYPRE 2.10.1 `ij` (BoomerAMG-PCG, 40^3 points a rank) and AMG (48^3 a rank), weak scaling; 5 plain and 5 traced runs each, interleaved; no trace kept (each measured on its nodes and removed) |
 | S3 analysis at scale, one commit | `submit-scale.sh` (`STEP3=0 EARLIER= CLEAN=1`) | a build where needed; one runs job (every application in turn, 2 xcni nodes x 64 threads), two analyse jobs (AMG's; the others'), one replays job | the appendix scale table (E11b) again at one commit, so that no row comes from another: the traces of LU.A, NPB MG 2.4.1 and 3.3.1 class A, AMG and HYPRE 2.10.1 at 16 to 256 ranks, each analysed in one process on one xcnf node (1 TB, the most memory the probe found; xcnh's was not recorded), AMG's limit raised to 24 h an analysis; each trace removed once its analysis or its replays no longer need it |
 | S4 prediction at scale | `submit-protocol.sh` (`SCALED=1`, one count at a time) | per configuration, 4 xcni nodes x N / 4 | whether the campaign's comparison holds at 64, 128 and 256 ranks: its protocol unchanged (N = 40 on the bug and 40 on the fix per tool, T calibrated on the nodes, the replays of Section 6), every tool (Stretto traced, plain, D50, NINJA random with its no-noise check, MUST 1.11.2), on the subjects whose inputs grow with the ranks (`scaled.py`) |
 
-**S2's shape.** A 4-node job may not take whole nodes (the QOS's 256 threads are 64 a node), so
-its nodes are shared with other users' jobs; `cpusets.csv` records the processors each node gave
-the job and how many whole cores they make. Ranks are in blocks of np / 4 a node, a core each up
-to 32 a node (`OV_CORES`), a hardware thread each beyond: 256 ranks cannot have a core each
-within the QOS (that would take 512 threads). `S2_NODES=2` takes two whole nodes instead, with
-nothing else on them, 64 ranks a node on cores. Plain and traced runs alternate, so that drift
-on shared nodes spreads over both.
+**S1's and S2's shape.** Since 5 Dec each job asks for 128 CPUs (S1 2 x 64 threads, S2 4 x 32),
+within `MAX_CPUS` (224, below), so that one runs beside S3's and S4's jobs. A job may not take
+whole nodes, so its nodes are shared with other users' jobs; `cpusets.csv` records the processors
+each node gave the job and how many whole cores they make. S2's ranks are in blocks of np / 4 a
+node, a core each up to 16 a node (`OV_CORES`), a hardware thread each beyond. Both stop at 128
+ranks: 256 would need two ranks a thread, and a cost per call measured so means nothing (the
+tracer's measurements of 5 Dec, `experiments/perf/README.md`, found the same on 8 CPUs). Plain and
+traced runs alternate, so that drift on shared nodes spreads over both. The pinned commit must
+contain the tracer's mapped writer (13e09a6); the cost before it is the a-p13 measurement.
 
 **S4's configurations** (`scaled.py`; `python3 experiments/cluster/scaled.py` lists them): each
 keeps its subject's campaign density at 8 ranks. HYPRE 2.10.1 `ij` on a 3D process grid with 5^3
@@ -446,8 +448,8 @@ the 32. Another lane of the same user holds 20 to 40 CPUs most of the time (unti
 2026), so a job asking for all 256 would stay pending: since 5 Dec no job of S3 or S4 asks for
 more than 224 (`MAX_CPUS`). S3's runs and replays take 2 x 64 threads (a rank a thread up to 128
 ranks, two at 256, as each row's `ranks_per_cpu` says; at 128 ranks no rank has a core of its
-own, which would take 256 threads), S4's 256-rank cells 4 x 32 (above). S1 and S2 still ask for
-256 CPUs; they wait for a change of the tracer and are not part of this turn. S3 is 5 or 6 jobs
+own, which would take 256 threads), S4's 256-rank cells 4 x 32 (above). S1 and S2 take 128 CPUs a
+job (above) and are submitted once the tracer's change of 5 Dec is on the branch. S3 is 5 or 6 jobs
 (build only where a binary is missing); S4 is submitted one count at a time (about 14 jobs at 64
 ranks with its builds, then 10, then 10), its 64-rank cells first so that they finish first,
 each later count once the queue has room. Every turn pins the same commit (`PIN_COMMIT`), though

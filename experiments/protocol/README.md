@@ -694,6 +694,92 @@ SuperLU_DIST's forward-solve receives. On the versions with the bug the campaign
 NPB MG and stempy have no finding to replay, and neither do the thread bugs' fixed cells (no
 receive finding in SLATE's or PaRSEC's; DLA-Future's completion orders have no pin).
 
+## Ablations on the kept traces (declared addition, 5 Dec 2026)
+
+Which part of the analysis each bug's naming finding needs, from the campaign's kept traces alone
+(no program runs again): [`ablations.py`](ablations.py), every kept trace of a main configuration,
+both versions, analysed again as run.py did (`campaign`, checked against its row), and then with
+level L1 only (`l1`), without the single-path explorer (`nosp`; only Cabana's setting has it),
+with the eager threshold fixed at 0 or at infinity (`b0`, `binf`: the findings whose stated range
+of thresholds holds that B), without read bounds (`noreads`: the campaign's analysis takes none,
+so this is its report), and with the generic check instead of the indexed one (`generic`, a
+sample of 10 traces per configuration and version drawn with `random.Random("20261205:...")`,
+1 800 s each). The subject's classifier counts the findings that name the bug in each report.
+
+```bash
+# apollo, in stretto-exp:24.04, the traces copied from the archive (traces/protocol/...)
+python3 experiments/protocol/ablations.py run --traces TRACES --out ablations.jsonl --jobs 8 --generic-sample 10
+python3 experiments/protocol/ablations.py summary ablations.jsonl --outdir experiments/results/ablations --commit <commit>
+```
+
+**Result** (5 Dec, apollo, at b4f0fc8; `experiments/results/ablations/`: `traces.csv`, one row per
+trace and ablation, `summary.csv`, per bug, version and ablation; docs/results.md, E12, macros
+`Abl*`). 2 240 traces analysed again: every one gives its campaign row's classifier count; the
+reports differ from the rows only in the observed `2-buffering` of SuperLU_DIST's 640 traces and 18
+of QE's, which the poll fix of 3 Dec (5a3b040) removed after the campaign. Per ablation, on the
+bugs' versions (no fix trace is named under any):
+
+- *L1 only* loses two bugs entirely: Cabana (its 1d is at L1+SP) and LAMMPS (its 2-buffering is
+  observed). *Without SP* loses Cabana alone, whose analysis then takes 0.01 s a trace instead of a
+  median of 342 s.
+- *B fixed at 0* (every send synchronous) loses HYPRE 3.2.0 (both drivers) and NPB MG in every
+  trace and HYPRE 2.10.1 in 33 of its 73: their alternatives need a buffered send. *B fixed at
+  infinity* loses LAMMPS (a deadlock below 4 buffered bytes) and Cabana in 40 of 80 traces.
+- *Without read bounds* is the campaign's analysis itself: no change.
+- *The generic check*, on the sample: on every one of the 503 sampled traces it finished, the same
+  classifier verdict and the same predicted findings as the indexed check but one (a Cabana trace,
+  one finding more); median time 1 to 130 times the indexed check's (deal.II NBX 130, deal.II 80,
+  SuperLU_DIST 16, HYPRE 8 to 10), and 57 of the 560 ran past 1 800 s (SuperLU_DIST 44, NPB MG 10,
+  Cabana 3).
+
+Every part of the analysis is thus needed by some bug, and no bug needs read bounds.
+
+## End-to-end cell of a traced run (declared addition, 5 Dec 2026; rule committed before computing it)
+
+The rule is [`endtoend.py`](endtoend.py)'s docstring, committed (16db0a7) before any of it was
+computed: per counted traced run of a main configuration, on the bug and on the fix, the triage
+rule T on that run's report alone (n = 1), then at most K = 3 forced replays down T's order, one
+alternative with pins per site, each with its control, judged by the version's own judge; a run
+reveals iff one of them is *changed* (pins matched, control correct, replay not), and the user stops
+at the first. Replays already made with the same pins (the campaign's on the bugs, the fixes'
+replays of 3 Dec) give their verdicts by the same rule; the others were replayed on apollo with the
+campaign's subject builds (repo43's `third_party/apps`).
+
+```bash
+python3 experiments/protocol/endtoend.py pick --traces TRACES --out pick.csv --jobs 2
+python3 experiments/protocol/endtoend.py missing --pick pick.csv --out todo.csv
+python3 experiments/protocol/endtoend.py replay --todo todo.csv --out experiments/results/endtoend/replays.csv
+python3 experiments/protocol/endtoend.py summary --pick pick.csv --rows experiments/results/endtoend/replays.csv \
+    --outdir experiments/results/endtoend --commit <commit>
+```
+
+Two changes after the rule, neither to the rule: `missing --staged` (ba014fb) lists only the
+alternatives the rule reaches next, round by round, since a run stops at its first change; and the
+committed tables keep an id of each set of pins (`compact`, 466055e; the pins ran to 60 MB), which
+`missing` and `summary` read as the pins. The pick ran at 16db0a7 (its `commit` column), the
+replays at ba014fb, the summary at 466055e.
+
+**Result** (5 Dec, apollo, `experiments/results/endtoend/`: `pick.csv`, `replays.csv`, `runs.csv`,
+`cells.csv`). 2 240 runs (1 120 per version). 4 457 replays (with controls) are behind the cells:
+2 122 made here (apollo, CPUs 4-11 and 36-43, NPB MG 4-15 and 36-47 (32 ranks on 24 threads), beside this track's other jobs: 1 018 of
+the fixes' ran like their control and 1 was not realised; on the bugs 36 changed, 970 ran like
+their control, 1 was not realised, 96 were inconclusive, of which 33 because the control did not
+finish by T and 20 because MFEM's control failed with the bug's own message), the rest the
+campaign's and the fixes' replays of 3 Dec. Revealing runs on the bugs' versions, by the declared
+rule: SuperLU_DIST 140 of 320, QE 19 of 40, deal.II NBX 13 of 80, deal.II 9.3.0-rc1 3 of 40,
+stempy 80 of 80; HYPRE 2.10.1, HYPRE 3.2.0 (both drivers), NPB MG, Cabana, MFEM and LAMMPS 0. On
+the fixes no run raises a false alarm (0 of 1 120). Every revealing replay showed the bug's own
+symptom. Why the others reveal nothing (`pick.csv` against triage's `sites.csv`): the replays do
+reach the bug's site, in every run of HYPRE 3.2.0 (both drivers, at rank 2), NPB MG (all three),
+MFEM, Cabana and LAMMPS (rank 1) and in 42 of HYPRE 2.10.1's 80 (rank 3), but the site's first
+alternative with pins in the report's order is not the bug's: another probe alternative of the
+same call (HYPRE), another receive's 1f (NPB MG, MFEM), the 1f at the call whose 1d at L1+SP is
+Cabana's bug, a 1f beside LAMMPS's observed 2-buffering, which has no pin. One replay per site, as
+T says, is too few where the bug's alternatives are a share of the site's (triage.csv,
+`bug_share_at_site`). Of SuperLU_DIST's 140, 80 rest on the
+campaign's replays, 56 on hangs past T here (14 distinct alternatives; no replay of a fix timed
+out here) and 4 on a wrong x.
+
 ## Smoke test
 
 Every path ran with 2 runs (2 passes, a suite's first 4 programs) on a-p13 on 24 Nov 2026, into

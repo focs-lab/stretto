@@ -594,32 +594,57 @@ def load(tracedir: str) -> Trace:
         raise FileNotFoundError(f"no rank-*.jsonl in {tracedir} (was the run traced? A Fortran program under "
                                 "Open MPI, whose bindings call PMPI directly, or one that uses MPI sessions "
                                 "without MPI_Init, leaves no trace)")
-    raw_ranks: Dict[int, List[dict]] = {}
+    # Each rank's records are folded (_fold) as soon as they are read, so that the begin records,
+    # half of the records of a code of blocking calls, never all live at once (5 Dec 2026: NPB
+    # LU class A at 16 processes peaked at 4.4 GB, almost all of it the parsed records)
+    folded: Dict[int, List[dict]] = {}
     for f in files:
         rank = int(f[len("rank-"):-len(".jsonl")])
-        recs = []
         with open(os.path.join(tracedir, f)) as fh:
-            lines = fh.read().split("\n")
-        for i, line in enumerate(lines):
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                recs.append(json.loads(line))
-            except json.JSONDecodeError:
-                if i == len(lines) - 1 or (i == len(lines) - 2 and not lines[-1].strip()):
-                    t.warnings.append(f"rank {rank}: discarded a partial trailing record")
-                else:
-                    # a record lost in the middle shifts every later ordinal of the rank:
-                    # findings from such a trace would name the wrong operations
-                    raise ValueError(f"{f}: unparseable record at line {i + 1}")
+            # a rank the tracer could not close its file for (SIGKILL) leaves zero bytes after
+            # its last record, up to the end of the window it had mapped (tracer: trace writer)
+            lines = fh.read().rstrip("\0").split("\n")
+        recs = _parse_all(lines)
+        if recs is None:
+            recs = []
+            for i, line in enumerate(lines):
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    recs.append(json.loads(line))
+                except json.JSONDecodeError:
+                    if i == len(lines) - 1 or (i == len(lines) - 2 and not lines[-1].strip()):
+                        t.warnings.append(f"rank {rank}: discarded a partial trailing record")
+                    else:
+                        # a record lost in the middle shifts every later ordinal of the rank:
+                        # findings from such a trace would name the wrong operations
+                        raise ValueError(f"{f}: unparseable record at line {i + 1}")
+        del lines
         check_records(f, rank, recs)
-        raw_ranks[rank] = recs
-    nps = {r: next((x.get("np") for x in recs if x.get("op") == "init"), None) for r, recs in raw_ranks.items()}
+        folded[rank] = _fold(t, rank, recs)
+    nps = {r: next((x.get("np") for x in recs if x.get("op") == "init"), None) for r, recs in folded.items()}
     if len({v for v in nps.values() if v is not None}) > 1:
         raise ValueError(f"ranks disagree on the number of processes {nps}: files from different runs?")
-    _build(t, raw_ranks)
+    _build_folded(t, folded)
     return t
+
+
+def _parse_all(lines: List[str]) -> Optional[List[dict]]:
+    """The records of a rank's lines, parsed by one json.loads over all of them as an array:
+    within one call the parser makes each key's string once, where a call per line made every
+    record's keys anew (about half of a parsed record's memory), and it is faster. None when
+    the lines are not all whole records (a partial trailing record, a damaged line): each line
+    is then parsed alone, as the warnings and errors name the line. A line that is a record
+    starts with '{' and ends with '}', and the array has one value per line."""
+    body = [x for x in (line.strip() for line in lines) if x]
+    if any(x[0] != "{" or x[-1] != "}" for x in body):
+        return None
+    try:
+        recs = json.loads("[" + ",".join(body) + "]")
+    except json.JSONDecodeError:
+        return None
+    return recs if len(recs) == len(body) else None
 
 
 def check_records(fname: str, rank: int, recs: List[dict]) -> None:
@@ -724,14 +749,21 @@ def _fold_begins(raw: List[dict]) -> List[dict]:
     return out
 
 
+def _fold(t: Trace, rank: int, recs: List[dict]) -> List[dict]:
+    """Pass 0 of _build for one rank: its call-site records go to t.sites (a table, not
+    events), and its begins are folded (_fold_begins)."""
+    for r in recs:
+        if r.get("op") == "site":
+            t.sites[(rank, r.get("id"))] = r
+    return _fold_begins([r for r in recs if r.get("op") != "site"])
+
+
 def _build(t: Trace, raw_ranks: Dict[int, List[dict]]) -> None:
-    # pass 0: call-site records are a table, not events; fold begin/end, np, communicators
-    for rank, recs in raw_ranks.items():
-        for r in recs:
-            if r.get("op") == "site":
-                t.sites[(rank, r.get("id"))] = r
-    folded = {rank: _fold_begins([r for r in recs if r.get("op") != "site"]) for rank, recs in raw_ranks.items()}
-    # one sequence of records per rank, or per chain of a rank whose threads the tracer followed
+    _build_folded(t, {rank: _fold(t, rank, recs) for rank, recs in raw_ranks.items()})
+
+
+def _build_folded(t: Trace, folded: Dict[int, List[dict]]) -> None:
+    # the records of each rank as _fold left them. One sequence of records per rank, or per chain of a rank whose threads the tracer followed
     # (stretto.chains); proc_recs keeps each rank's records in file order
     proc_recs = split(t, folded, lambda ch, i, r: Rec(ch, i, r["op"], r))
     if t.multi:

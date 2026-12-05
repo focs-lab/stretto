@@ -34,16 +34,27 @@ NUMBERS = os.path.join(ROOT, "experiments", "generated", "numbers.tex")
 
 # which research question a macro belongs to, by name; the first match wins
 RQ_OF = [
-    (1, r"^nEsix|^nMBIReplay|^nAMGsample|^nNeksample|^nPin|^nReadsEsix|^nReadsReplay|^nValid"),
+    (1, r"^nEsix|^nMBIReplay|^nAMGsample|^nNeksample|^nPin|^nReadsEsix|^nReadsReplay|^nValid|^nRecheck"),
     (4, r"^nReads"),
     (6, r"^n?Ninja(Hypre|Replica|MG|Petsc|Cabana|Stempy|MfemGroup|DealNbx|Deal|Lammps|Superlu|Qe)|^nMust"
         r"|^Prv(Hypre|HypreNew|Petsc|MG|Deal|Cabana|Stempy|MfemGroup|DealNbx|Lammps|Superlu|Qe)"),
     (2, r"^n?NinjaMBI|^nMBIMUST|^nTsanLC|^(MBI|MBB)fone|^n(MBI|MBB)(tp|fn|fp|progs|notBuilt|correct|errors|race|Stress|Clean|OnlyStretto|LC)|^n?Guard|^n?Reps"
         r"|^n?PRV|^n?(MBI|MBB)(Union|Sign)"),
-    (3, r"^nEtwo|^B[a-z]+OMPI$"),
+    (3, r"^nEtwo|^B[a-z]+OMPI$|^Bimpl"),
     (4, r"^n(MBI|MBB)(one|sp|obs)[A-Z]"),
     (5, r"^TraceOverhead|^LuAnalysis|^LuEvents|^AMGtime|^Nek(GB|Minutes|PerAlt|Records)|^nEfour|^n?Scale"),
     (6, r"^nHypre|^BHypre|^nAMG|^nNek|^nDeal|^nPetsc|^BPetsc|^n(Cabana|Stempy|MfemGroup|Lammps)|^BLammps|^n(Slu|QeElph)"),
+    # the uniform campaign and the work after it (the paper's sections, 5 Dec 2026): the suites and
+    # the verifiers belong to RQ2, the levels' L2 by re-execution to RQ4, the cluster's runs from 16 to
+    # 256 processes and the campaign's overheads to RQ5, the applications, triage, forced replays of
+    # the fixes, the LLM baseline, the blind user and the evidence table to RQ6, the thread bugs, the
+    # blind scans and the cluster's replication of the campaign's cells to RQ7
+    (2, r"^Camp(MBI|MBB|CBO|CBM|OMPO|OMPM)[A-Z]|^n?Ver[A-Z]|^n?MbiPtp|^nMBBMUSTeleven"),
+    (4, r"^nMBIAutoLtwo"),
+    (5, r"^CampOverhead|^CampAnalyse|^n?Cluster(AMG|Hypre|Lu|Mg|Np|Runs|Sample)"),
+    (7, r"^Camp(Slate|Dlaf|Parsec|Uintah|Mustvc|Locks)|^n?Atomics|^n?Scan[A-Z]|^n?ClusterCamp"),
+    (6, r"^Camp|^n?Cluster|^n?Llm|^Triage|^FixReplay|^Benign|^n?Blind|^Evidence|^n?Ablation|^n?EndToEnd|^n?BufDl"
+        r"|^nHB|^nMG|^Deal(Buf)"),
 ]
 # numbers the inputs fix: a difference there is unexpected; every other number is a time or a
 # count taken from recorded runs, which depends on their schedule
@@ -77,8 +88,12 @@ def load(path: str) -> dict:
 
 
 def value(text: str):
-    """A macro's text as a number when it is one ('3\\,263' -> 3263, '0.97' -> 0.97)."""
+    """A macro's text as a number when it is one ('3\\,263' -> 3263, '0.97' -> 0.97, a p-value
+    '2.5\\cdot10^{-8}' -> 2.5e-08)."""
     t = text.replace("\\,", "")
+    m = re.fullmatch(r"([0-9.]+)\\cdot10\^\{(-?\d+)\}", t)
+    if m:
+        return float(m.group(1)) * 10 ** int(m.group(2))
     try:
         return int(t)
     except ValueError:
@@ -460,7 +475,91 @@ def claims(n: dict) -> list:
              "(exact two-sided sign test, 5%)",
           ["nMBISignMUSTStretto", "nMBISignMUSTOther", "MBISignMUSTP", "nMBISignMUSTsymStretto", "nMBISignMUSTsymOther",
            "MBISignMUSTsymP"], lambda s, o, p, ss, so, sp: s > o and p < 0.05 and ss > so and sp < 0.05, over=["nMBIUnionErrors"])
+    campaign_claims(claim)
     return out
+
+
+def campaign_claims(claim) -> None:
+    """The claims of the uniform campaign and of the work after it (RULE.md; the paper's RQ2, RQ5,
+    RQ6 and RQ7 since 25 Nov 2026), on the macro families Camp*, Cluster*, Ver*, MbiPtp*, Triage*,
+    FixReplay*, Llm*, Blind*, Scan*, Atomics* and nRecheck*."""
+    claim(1, "the generic check confirms every fast acceptance on the campaign's traces and accepts none of the rejections",
+          ["nRecheckBugAccepted", "nRecheckBugConfirmed", "nRecheckFixAccepted", "nRecheckFixConfirmed", "nRecheckRejectedAccepts"],
+          lambda a, b, c, d, r: a == b and c == d and r == 0, over=["nRecheckBugAccepted", "nRecheckRejected"])
+    # RQ2: the suites, ten passes of one run per program
+    claim(2, "campaign, MBI: Stretto reports no correct program in any pass", ["CampMBIStrettoFPMax"], lambda f: f == 0,
+          over=["CampMBIPrograms"])
+    claim(2, "campaign, MBI: Stretto's worst pass finds more labelled errors than MUST's best",
+          ["CampMBIStrettoFoundMin", "CampMBIMustFoundMax"], lambda s, m: s > m, over=["CampMBIErrors"])
+    claim(2, "campaign, MBI: Stretto's lead over one run of random delays is significant over the passes, raw and after "
+          "Holm over the suite's family", ["CampMBIPermDelaysP", "CampMBIPermDelaysPHolm"], lambda p, q: p < 0.05 and q < 0.05,
+          over=["CampMBIErrors"])
+    claim(2, "campaign, MBI: Stretto's lead over MUST's first pass is significant, raw and after Holm over the suite's "
+          "pooled tests", ["CampMBISignMustP", "CampMBISignMustPHolmAgg"], lambda p, q: p < 0.05 and q < 0.05,
+          over=["CampMBISignMustStretto"])
+    claim(2, "campaign, MBI: against random delays with up to 30 runs Stretto's lead is not significant",
+          ["CampMBISignDelaysBudgetP"], lambda p: p >= 0.05, over=["CampMBIErrors"])
+    claim(2, "campaign, MBI: MUST and random delays with up to 30 runs together find every labelled error",
+          ["CampMBIUnionMustDelays", "CampMBIErrors"], lambda u, e: u == e, over=["CampMBIErrors"])
+    claim(2, "campaign, MPI-BugBench: Stretto reports no correct program in any pass", ["CampMBBStrettoFPMax"],
+          lambda f: f == 0, over=["CampMBBPrograms"])
+    for v in ("Civl", "Dampi", "Hermes", "HermesU", "Isp", "Mopper", "Mpisv", "Simian"):
+        claim(2, f"MBI's verifiers: {v}'s F1 on the programs it decides is at most Stretto's on the same programs",
+              [f"Ver{v}FOneConclusive", f"Ver{v}StrettoFOneConclusive"], lambda a, b: a <= b, over=[f"Ver{v}Conclusive"])
+    claim(2, "MBI's verifiers: ISP is exact on the programs without buffered sends and persistent requests",
+          ["VerIspRestFOne"], lambda f: f == 1, over=["VerIspRestPrograms"])
+    claim(2, "MBI's point-to-point programs: MUST finds every matching error and Stretto and random delays fewer; Stretto "
+          "and MUST report the same correct programs", ["MbiPtpMustMatchingFoundMin", "MbiPtpMatchingErrors",
+                                                        "MbiPtpStrettoMatchingFoundMin", "MbiPtpDelaysMatchingFoundMin",
+                                                        "MbiPtpStrettoFPMin", "MbiPtpMustFPMin"],
+          lambda m, e, s, d, sf, mf: m == e and s < e and d < e and sf == mf, over=["MbiPtpMatchingErrors"])
+    # RQ5: the campaign's overheads and the cluster's runs to 256 processes
+    claim(5, "campaign: Stretto's traced runs cost at least as much time as plain runs", ["CampOverheadMin"],
+          lambda m: m >= 1, over=["CampOverheadConfigs"])
+    # RQ6: the applications
+    for key in ("Petsc", "HypreNew", "Superlu", "Qe", "Hypre", "MG", "Deal", "DealNbx", "Cabana", "Stempy", "MfemGroup",
+                "Lammps"):
+        claim(6, f"campaign, {key}: Stretto reveals the bug in more runs than plain runs do",
+              [f"Camp{key}Stretto", f"Camp{key}StrettoN", f"Camp{key}Plain", f"Camp{key}PlainN"],
+              lambda s, sn, p, pn: s * pn > p * sn, over=[f"Camp{key}StrettoN"])
+    claim(6, "campaign: no forced replay of a fix's lead changed the outcome",
+          ["FixReplayChanged"], lambda c: c == 0, over=["FixReplayReplayed"])
+    claim(6, "campaign: most replays of the bugs' alternatives confirm", ["FixReplayBugConfirmed", "FixReplayBugReplayed"],
+          lambda c, r: 2 * c > r, over=["FixReplayBugReplayed"])
+    claim(6, "triage rule T reports the bug's site in every main configuration of the bugs",
+          ["TriageBugSiteReported", "TriageConfigs"], lambda b, c: b == c, over=["TriageConfigs"])
+    claim(6, "triage rule T reports sites on the fixes too: the number of sites does not tell a bug from its fix",
+          ["TriageFixReportedTotal"], lambda t: t > 0, over=["TriageFixConfigs"])
+    claim(6, "LLM baseline: it flags every new and latent bug it answered on, and more than one safe or fixed site",
+          ["nLlmTreeNewFlagged", "nLlmTreeNew", "nLlmTreeLatentFlagged", "nLlmTreeLatent", "nLlmTreeFP"],
+          lambda nf, n, lf, l, fp: nf == n and lf == l and fp > 1, over=["nLlmTreeAnswered"])
+    claim(6, "blind user: no report of a blind run names a bug, and no bug counts as found once its replay is rechecked",
+          ["BlindNamedConfigs", "BlindFoundBugsRecheck"], lambda nm, f: nm == 0 and f == 0, over=["BlindTracedRuns"])
+    claim(6, "blind user: no false lead's changed output holds when rechecked", ["BlindFalseLeadsHolding"],
+          lambda h: h == 0, over=["BlindFalseLeads"])
+    # RQ7: the thread bugs, the blind scans, the cluster's replication
+    claim(7, "campaign, threads: plain runs reveal SLATE's and PaRSEC's bugs in some runs",
+          ["CampSlateSeriesOpenmpiWideTwoXTwoPlain", "CampParsecSeriesOpenmpiVpTwoMtPlain"], lambda s, p: s > 0 and p > 0,
+          over=["CampSlateSeriesOpenmpiWideTwoXTwoPlainN"])
+    claim(7, "campaign, threads: every replayed PaRSEC alternative that confirms has a confirmed replay",
+          ["CampParsecReplayAfterConfirmed", "CampParsecReplayAfterReplaysConfirmed"], lambda a, r: a > 0 and r >= a,
+          over=["CampParsecReplayAfterReplays"])
+    claim(7, "recording atomics costs time: the traced runs with atomics take longer than without",
+          ["AtomicsDlafTracedOn", "AtomicsDlafTracedOff", "AtomicsOverheadPct"], lambda on, off, pct: on > off and pct > 0,
+          vacuous=True)
+    for key in ("Zoltan", "ZoltanTwo", "Lammps", "Sparta", "Spparks", "Liggghts"):
+        claim(7, f"blind scans, {key}: at an eager limit of 0 the runs that reach the deadlock hang, none with the fix",
+              [f"nScan{key}ZeroHang", f"nScan{key}ZeroRuns", f"nScan{key}FixPass", f"nScan{key}FixRuns"],
+              lambda h, r, fp, fr: h > 0 and fp == fr, over=[f"nScan{key}ZeroRuns", f"nScan{key}FixRuns"])
+    claim(7, "blind scans, StarPU-MPI: every run with data but not envelopes eager hangs, none with the fix",
+          ["nScanStarpuEnvHang", "nScanStarpuEnvRuns", "nScanStarpuEnvFixPass", "nScanStarpuEnvFixRuns"],
+          lambda h, r, fp, fr: h == r and fp == fr, over=["nScanStarpuEnvRuns"])
+    claim(7, "cluster: plain runs reveal more bug runs across nodes than on the experiment machine",
+          ["nClusterCampPlainK", "nClusterCampPlainN", "nClusterCampPlainHereK", "nClusterCampPlainHereN"],
+          lambda k, n, hk, hn: k * hn > hk * n, over=["nClusterCampPlainN", "nClusterCampPlainHereN"])
+    claim(7, "cluster: no cell of Stretto changed between the cluster and the experiment machine",
+          ["nClusterCampStrettoHigher", "nClusterCampStrettoLower"], lambda h, lo: h == 0 and lo == 0,
+          over=["nClusterCampStrettoN"])
 
 
 def rq_of(name: str):
@@ -470,7 +569,7 @@ def rq_of(name: str):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("numbers", nargs="?", default=NUMBERS)
-    ap.add_argument("--rq", type=int, nargs="*", default=[1, 2, 3, 4, 5, 6])
+    ap.add_argument("--rq", type=int, nargs="*", default=[1, 2, 3, 4, 5, 6, 7])
     ap.add_argument("--against", help="an earlier numbers.tex to compare with")
     a = ap.parse_args()
     n = load(a.numbers)

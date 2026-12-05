@@ -140,3 +140,32 @@ runs (in 2 of 13 of the gcc build too, with 4): the 1a ones are a 96-byte receiv
 800-byte or a 128 MiB write. Per trace rank 0 records 31 atomic locations, 157 releases and
 5 500 to 6 900 acquires, 8 of which raise its clock. The observed `2-thread-finalize` stays in
 every trace (a concentrator's records are not ordered before `MPI_Finalize`; not examined).
+
+## Rerun at the current code (6 Dec 2026, a declared addition)
+
+The table of 1 Nov came from an analysis without the thread fixes of 6 Nov (1544c79, 56b8a47).
+[atomics.sh](atomics.sh) reruns the whole comparison: the same 13 traced runs per build and
+version, the per-pool split ([atomics_table.py](atomics_table.py), from `instances.py`), at commit
+da3b9af, on a-p13 (CPUs 12-15,52-55, image `atm-clang:24.04`, Open MPI 4.1.6). The output is
+[results-atomics-6dec.csv](results-atomics-6dec.csv), which `tables.py` now reads.
+
+| build | version | runs passed | traces with data alternatives | alternatives | within one pool | across pools |
+|---|---|---|---|---|---|---|
+| gcc (atomics unseen) | `pre` | 13 of 13 | 1 of 13 | 3 (1 of them 1a) | 3 | 0 |
+| clang, instrumented | `pre` | 13 of 13 | 2 of 13 | 5 (1 of them 1a) | 5 | 0 |
+| clang, instrumented | `fix` | 13 of 13 | 0 of 13 | 0 | 0 | 0 |
+
+The instrumented builds give what they gave on 1 Nov. The uninstrumented build lost its
+cross-pool over-predictions, so the comparison no longer shows that recording the atomics removes
+anything at HDF5. [tracer-bisect-6dec.csv](tracer-bisect-6dec.csv) shows that the cause is the
+tracer, not the analysis:
+
+- **Analysis held fixed.** The 13 gcc traces made with the code of 1 Nov (342428a) give the same
+  70 alternatives under three analyses: that of 1 Nov, the one just before the thread fixes
+  (2971d7d), and the current one. The 13 traces of the current tracer give 3 under both the
+  analysis before the fixes and the current one. So the thread fixes change no count here.
+- **Tracer bisected.** Three gcc runs per tracer commit: 57cad0c gives 16 alternatives, 85fe6cd
+  12, the merge 3b7abb5 14, 04d9f71 0, and 37376a4 0. 04d9f71 ("tracer: End a lock's clock with
+  the lock", 2 Nov) frees a lock's clock at its init and destroy. It also changes when a deferred
+  acquire's clock enters a chain's list, now under the objects' mutex. The second change is the
+  likely cause, since freeing a clock can only remove ordering; this is not verified further.

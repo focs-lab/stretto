@@ -15,6 +15,15 @@ def _B(s: str):
     return None if s in ("inf", "none", "None") else int(s)
 
 
+def _workers(s: str) -> int:
+    """A worker count: an explicit number, never the machine's processor count, since the
+    analysis shares its machine with others (experiments and other users)."""
+    n = int(s)
+    if n < 1:
+        raise argparse.ArgumentTypeError(f"--workers must be at least 1, not {n}")
+    return n
+
+
 class LoadError(Exception):
     """The trace directory cannot be loaded (exit status 2); an error anywhere else is a
     bug and propagates with its traceback instead of masquerading as a load failure."""
@@ -67,7 +76,8 @@ def _analyze(args):
     return t, report.analyze(t, with_sp=not args.no_sp, sp_max_events=args.sp_max_events,
                              max_states=args.max_states, generic=args.generic, full_profile=args.full_profile,
                              changes=args.changes, twin=twin, twin_label=label, reads=read_bounds(args, t),
-                             cross_check=args.cross_check, order=not getattr(args, "no_order", False))
+                             cross_check=args.cross_check, order=not getattr(args, "no_order", False),
+                             workers=args.workers)
 
 
 def read_bounds(args, t=None):
@@ -176,6 +186,9 @@ def _analysis_options(a):
                    help="confirm every alternative the indexed checker accepts with the generic one, and report any "
                         f"disagreement (done anyway on traces of up to {report.CROSS_CHECK_LIMIT} records)")
     a.add_argument("--changes", type=int, default=1, choices=[1, 2], help="also report alternatives that re-match two receives on different ranks")
+    a.add_argument("--workers", type=_workers, default=_workers(os.environ.get("STRETTO_WORKERS", "1")),
+                   help="processes that judge the alternatives, probes and completion orders (default 1, or "
+                        "STRETTO_WORKERS); the report is the same with any number")
     a.add_argument("--rerun", metavar="EXE", default=None,
                    help="level L2 by re-execution: the traced executable, whose ranks are rerun alone under the shim "
                         "(rerun/libstretto-rerun.so; the trace must carry payloads, STRETTO_PAYLOAD)")

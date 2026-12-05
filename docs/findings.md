@@ -366,6 +366,26 @@ with the hunt notes, outside this repository.
   barrier (the sound direction). Open.
 - The single-path explorer took over 13 minutes on 1 500-record Zoltan traces and over 10 on some
   4-rank AMReX traces (1 Dec); those scans ran with `--no-sp`. Open.
+- The tracer and the analysis were costly on large runs (systems audit, 5 Dec): a `malloc`, the
+  global lock and an `fflush` (`write(2)`) per record, and an analysis in one Python process whose
+  loader held every line as its own JSON dictionary (about 1.45 kB a line). Fixed, a declared
+  addition ([experiments/perf](../experiments/perf/README.md)): the tracer copies its records into
+  a shared mapping of the file (13e09a6), which still keeps every record of a run killed by any
+  signal; `--workers N` judges the alternatives, probes, completion orders and contained
+  deadlocks in N forked processes with the same report (2a8858a); the loader parses a rank's
+  lines with one `json.loads` and folds each rank at once (303b3d9). On a-p13 (OSU, 8-byte
+  ping-pong) a call costs 1.21 us instead of 1.86 at 2 processes and 1.98 instead of 2.83 at 4;
+  the rest is building the record (not profiled). Neither tracer slows NPB's kernels at 2 and 4
+  processes outside the host's noise; E4's 5-7x of small kernels was NPB's timer, which prints
+  hundredths of a second. The loader's peak halves (LU A at 16: 4.4 to 2.0 GB; LU A at 64's whole
+  analysis 23.1 to 11.7 GB). Four workers take NPB MG 2.4.1 at 64 from 84 to 46 s (eight no
+  better), AMG at 64 from 1 120 to 940 s at 2.5 times the memory, and nothing off LU, which has
+  no wildcard. Reports unchanged: `report_diff.py` against 45402de on the 603 corpus, idiom
+  and golden traces, 1 809 comparisons with one worker and 1 809 with four, and 600 on synthetic
+  traces, none differing. Open:
+  the rest of a record's cost, the serial part of the analysis (candidate
+  enumeration, the observed run's graphs and clocks; all of NPB LU's, which has no wildcard), and
+  the loaded trace's objects (a columnar layout was not tried).
 
 ## Multithreaded benchmarks (L1, and L1+L since 30 Oct)
 
@@ -876,6 +896,16 @@ receives from the probed source with the probed count and stores by source; `sc_
 tag per level and merges sorted lists: harmless by design. No bug. Evidence:
 [experiments/p4est](../experiments/p4est/README.md).
 
+**MUST on the seven buffering deadlocks** (5 Dec, a declared addition;
+[experiments/bufdeadlocks](../experiments/bufdeadlocks/README.md)). MUST 1.11.2 at the default
+eager limits reports the deadlock in 10 of 10 runs of each of Zoltan, Zoltan2, LAMMPS RCB, SPARTA,
+SPPARKS and LIGGGHTS, every report with a call in a file the fix changes; plain runs at a forced
+limit of 0 hang 10 of 10 for each. These six are not beyond MUST from one run: they are what its
+deadlock check, which takes a standard send as blocking, is for. StarPU-MPI's is: under MUST the
+library offers only `MPI_THREAD_FUNNELED` and every run hangs until T without a report, and its
+deadlock (a wait on an envelope's nonblocking send) needs a limit between 12 and 32 bytes (0 of 10
+hang at 0, 10 of 10 at 16).
+
 ## Blind user: the real bugs' codes without knowing the bugs (3 Dec)
 
 A declared addition after the campaign ([experiments/blind](../experiments/blind/README.md)):
@@ -1159,6 +1189,47 @@ version, one machine, MUST 1.11.2 only, NINJA's random mode in the main table. T
   the campaign confirmed 649 of 732. So a forced replay tells each bug from its fix, including at
   the bug's own call site. QE's, NPB MG's and stempy's fixes, and the thread bugs' fixed cells, have
   nothing to replay.
+- **RQ1, RQ3 and RQ4 at one clean commit** (5 Dec, apollo, 45402de;
+  [experiments/results/rerun-45402de](../experiments/results/rerun-45402de/README.md), kept apart
+  from the committed tables). RQ3's and RQ4's claims hold, their counts move by a few programs.
+  RQ1's fail: E6 now counts 36 unsound pairs and 8 unconfirmed contained deadlocks, all on the
+  multithreaded idioms added after 22 Oct, which E6's one-program-per-rank explorer does not model
+  (a guess, unchecked); 28 of Nekbone's 30 sampled replays did not match their pins (unexplained).
+  RQ2 was still running.
+- **Ablations on the kept traces** (5 Dec, a declared addition; [protocol
+  README](../experiments/protocol/README.md), "Ablations"; `experiments/results/ablations/`). The
+  2 240 main traces analysed again reproduce every classifier count. Without SP Cabana's bug is
+  lost (and its analysis drops from 342 s to 0.01 s); at L1 only Cabana's and LAMMPS's; with B
+  fixed at 0 HYPRE 3.2.0's, NPB MG's and 33 of HYPRE 2.10.1's 73; with B fixed at infinity
+  LAMMPS's and half of Cabana's. Read bounds are not used by the campaign. The generic check
+  agrees with the indexed one on all 503 sampled traces it finished, at up to 130 times the time
+  (57 of 560 past 30 minutes).
+- **End to end from one run** (5 Dec, a declared addition, rule committed before computing it;
+  [protocol README](../experiments/protocol/README.md), "End-to-end cell";
+  `experiments/results/endtoend/`). Per traced run, T on the run's own report and at most three
+  forced replays judged by the version's own judge, a run revealing only on a changed outcome:
+  255 of 1 120 bug runs reveal their bug (SuperLU_DIST 140/320, QE 19/40, deal.II NBX 13/80,
+  deal.II rc1 3/40, stempy 80/80), 0 of 1 120 fix runs raise a false alarm, at 4 457 replays (689
+  minutes). HYPRE 2.10.1, HYPRE 3.2.0, NPB MG, Cabana, MFEM and LAMMPS reveal nothing this way:
+  the replays reach the bug's site, but the site's first pinned alternative is not the bug's. The
+  campaign's 28 of 28 for T rests on knowing which alternative to replay.
+- **Multiplicity** (5 Dec, the committed rows re-tested; `tables.py`, docs/results.md E12). Per
+  MBI program over the ten paired passes (McNemar), Stretto is ahead of MUST, the delays and NINJA
+  on 16, 21 and 25 programs at p < 0.05 raw, and on none after Holm over MBI's family of 109 tests
+  (ten paired passes give at best p = 0.002). In that family the sign test against MUST (p = 0.0039
+  raw) becomes 0.29; over the five pooled tests alone it is 0.012, and the permutation tests
+  against MUST and the delays stay below 0.001. On the applications, Fisher per configuration with
+  Holm over the table's 107 tests: 91 comparisons significant, all with Stretto ahead; not
+  significant are deal.II 9.3.0-rc1 against the delays and NINJA (38 and 40 of 40), MFEM against
+  both (p = 0.052 adjusted), stempy and LAMMPS against MUST, and 4 of SuperLU_DIST's 8
+  configurations against the delays and 2 against NINJA. Intervals are now given per configuration
+  beside the pooled cells.
+- **The 45 amendments in one table** (5 Dec, docs/results.md E12, generated by `tables.py` from
+  RULE.md and the rows): 34 made before the counted runs (none moved a row), 8 during them and 3
+  after. By reading, 20 are neutral, 9 favour MUST (its layout, warm-up, ThreadSanitizer cells,
+  error counting), 4 favour Stretto and 2 go against it, 3 favour the testing baselines' symptom.
+  Seven moved counted rows, 15 025 in all, most of them by moving MUST's CorrBench passes to other
+  hosts (37) and by superseding Stretto's MBI blocks (43, 44).
 
 ## Theory audit (5 Dec)
 
@@ -1186,13 +1257,45 @@ Statements and proofs in [docs/theory](theory/README.md); no committed cell chan
   stated (rule H1 removes the gadgets of the known reductions).
 - **Explorer reduction proved sound** (`explorer-reduction.tex`): the persistent-set reduction
   reaches every terminal state of the unreduced explorer under four stated premises. Fuzzing:
-  16 491 random programs, no difference. Defect found: `explore()` keeps one outcome per `sig()`,
-  which leaves out the sends issued (`sent`, `ncoll`). So an L2 twin whose sends depend on a
-  `Waitany` index can lose an execution, and with it an L2 "diverges in every execution" claim or
-  dismissal (`SigHidesSent`, an expected failure until fixed).
+  16 491 random programs, no difference. Defect found: `explore()` kept one outcome per `sig()`,
+  which left out the sends issued (`sent`, `ncoll`). So an L2 twin whose sends depend on a
+  `Waitany` index could lose an execution, and with it an L2 "diverges in every execution" claim
+  or dismissal. Fixed 6 Dec (a9d2aa6); see the next entry.
+- **Explorer outcomes deduplicated by the theorem's observation** (6 Dec, a9d2aa6). The defect was
+  found by the reduction proof. `Outcome.sig()` now holds the sends issued, the collective counts
+  and the final positions. Errors, undetermined ranks and probe results count as sets, and marks
+  as a multiset. A collective group that never fires after its last issue now has its name
+  mismatch recorded at the terminal state, so premise (P3) of the theorem keeps only "every
+  communicator is named".
+  - The tests `SigHidesSent`, `RawSigOrder` and `RootOutsideCommunicator` pass. The full unit
+    suite passes: 727 tests, 52 skipped (`stretto-exp:24.04`, a-p13).
+  - No report and no L2 claim changed. `report_diff.py` against main 60c5dc0 (text and `--json`)
+    compared the 503 corpus traces of the last corpus run, the 84 golden traces and 100 of E6's
+    random programs: 0 of 1 374 comparisons differ. `experiments/l2_diff.py` compared both
+    versions on the same traces in three settings:
+    - E7's hand-written twins on the corpus MBI traces: 4 programs, same claims.
+    - The idiom twins on the golden Open MPI traces: 10 idioms, same claims.
+    - Automatic L2 by re-execution, on one new `run_mbi.py --rerun` pass of the 115 MBI
+      programs: 115 reports, 14 with L2 findings, 155 dismissals and 48 undetermined judgements,
+      the same with both versions. The abort is found in the four value-check programs, as in
+      `results/l2auto`.
+  - So no committed L2 claim or dismissal was wrong. On these corpora no twin's continuation
+    depends on a result that the matching leaves open, which is what the defect needs.
 - **Thread numbers** (`thread-numbers.md`): 37 of the paper's 45 thread macros were computed after
   the proof fixes of 6 Nov (1544c79, 56b8a47). 6 come from the atomics CSVs of 1 Nov, and 2 are
   partly from earlier scans. The HDF5 Subfiling atomics counts were not rechecked.
+- **HDF5 Subfiling atomics rerun** (6 Dec, a declared addition; `experiments/subfiling`, README
+  "Rerun at the current code", da3b9af). The uninstrumented build now has 3 data alternatives in
+  13 traces, none across pools, against 60 with 56 across pools on 1 Nov. The instrumented builds
+  are unchanged: 5 and 0 in 13 traces each.
+  - The thread fixes of 6 Nov change no count on the same traces (70 = 70, 3 = 3).
+  - The tracer's lock fix of 2 Nov (04d9f71, found by bisection) removed the cross-pool
+    over-predictions without the atomics.
+  - So the paper's "55 gone with the atomics" for HDF5 no longer holds, and the macros are
+    regenerated.
+  - The other four pre-fix thread macros are unaffected (`docs/theory/thread-numbers.md`,
+    update of 6 Dec): one is an observed count read from happens-before, one a tracer timing,
+    and two are patch sizes.
 
 ## Not yet traced
 

@@ -27,7 +27,15 @@ The repeated stress passes on MBI (section E1, "Repeated stress passes") have th
   nRepsStressAsSingle                   the passes that make exactly the single pass's labelled errors fail
   nRepsStressRateStretto/Other,         the labelled errors whose detection rate is higher with Stretto's
   RepsStressMeanStretto/Other,          traced runs and with the passes, the labelled errors one traced run
-  RepsStressRateP                       and one pass find on average, and the paired permutation test's p"""
+  RepsStressRateP                       and one pass find on average, and the paired permutation test's p
+The campaign's tests (E12) have Holm's adjustment beside the raw p (5 Dec 2026):
+  Camp<suite>Sign...PHolm, ...PHolmAgg  a suite's sign and permutation tests adjusted over the suite's whole
+                                        family (with the per-program tests below) and over themselves alone
+  Camp<suite>McNemar<tool>...           per program over the paired passes (McNemar), programs better or
+                                        worse for Stretto at p < 0.05 raw and after the family's adjustment
+  CampFisher..., Camp<bug>Fisher<tool>  Stretto's cell against each tool's per application configuration
+                                        (Fisher), with Holm over the table's tests
+  Camp<bug><tool>CfgCILo, ...CfgCIHi    the envelope of a pooled cell's per-configuration Wilson intervals"""
 from __future__ import annotations
 import collections
 import csv
@@ -82,6 +90,21 @@ def sign_test(b: int, c: int) -> float:
     if n == 0:
         return 1.0
     return min(1.0, 2 * sum(math.comb(n, i) for i in range(min(b, c) + 1)) / 2 ** n)
+
+
+def holm(ps: list) -> list:
+    """Holm's step-down adjustment of the p-values ps of one family of tests, in their order: the
+    i-th smallest is multiplied by m - i + 1 (m tests, i from 1), the products made monotone and
+    capped at 1. A test is significant at level a after the adjustment iff its adjusted p < a,
+    which keeps the probability of any false rejection in the family at most a, whatever the
+    dependence between the tests."""
+    m = len(ps)
+    order = sorted(range(m), key=lambda i: ps[i])
+    out, run = [1.0] * m, 0.0
+    for rank, i in enumerate(order):
+        run = max(run, min(1.0, (m - rank) * ps[i]))
+        out[i] = run
+    return out
 
 
 def paired_permutation(d: list) -> float:
@@ -4114,6 +4137,60 @@ def _mean_range(xs, fmt="{:.1f}") -> str:
     return f"{fmt.format(m)} ({f(lo)}-{f(hi)})"
 
 
+def _camp_fisher(fisher, cfg_rows) -> list:
+    """Stretto's cell against each other tool's on each main configuration of the bugs' versions:
+    Fisher's exact two-sided test, with Holm's adjustment over every such test of the table (cells
+    that cannot run or whose runs are mostly tool failures are not tested). Macros: CampFisherTests,
+    CampFisherSig{Raw,Holm} (p < 0.05), CampFisherSigHolm{Stretto,Other} (by the cell that is
+    higher), Camp<bug>Fisher<tool>{Configs,SigHolm}; and per pooled cell the envelope of its
+    configurations' Wilson intervals, Camp<bug><tool>CfgCI{Lo,Hi} (set above)."""
+    if not fisher:
+        return []
+    adj = holm([x[7] for x in fisher])
+    num("CampFisherTests", len(fisher))
+    num("CampFisherSigRaw", sum(1 for x in fisher if x[7] < 0.05))
+    num("CampFisherSigHolm", sum(1 for q in adj if q < 0.05))
+    ahead = lambda x: x[5].k * x[6].n > x[6].k * x[5].n  # noqa: E731  (Stretto's rate the higher)
+    num("CampFisherSigHolmStretto", sum(1 for x, q in zip(fisher, adj) if q < 0.05 and ahead(x)))
+    num("CampFisherSigHolmOther", sum(1 for x, q in zip(fisher, adj) if q < 0.05 and not ahead(x)))
+    per = collections.OrderedDict()
+    for x, q in zip(fisher, adj):
+        e = per.setdefault((x[1], x[2], x[4]), [0, 0, 0, 1.0])
+        e[0] += 1
+        e[1] += q < 0.05 and ahead(x)
+        e[2] += q < 0.05 and not ahead(x)
+        e[3] = min(e[3], q)
+    tools = [tk for tk in ("Plain", "Delays", "Ninja", "Must")]
+    out = ["", "Per configuration (the bug's version, main configurations): Stretto's cell against each other tool's,",
+           f"Fisher's exact two-sided test, with Holm's adjustment over all {len(fisher)} tests of the table; a cell that",
+           "cannot run or whose runs are mostly tool failures is not tested. Each entry: configurations where Stretto's",
+           "rate is significantly higher after the adjustment / where the other's is / configurations tested (least",
+           "adjusted p).", "",
+           "| bug | " + " | ".join(CAMP_LABEL[tk] for tk in tools) + " |", "|---|" + "---|" * len(tools)]
+    labels = collections.OrderedDict((k, lab) for k, lab, _ in per)
+    for k, lab in labels.items():
+        cells = []
+        for tk in tools:
+            e = per.get((k, lab, tk))
+            if e is None:
+                cells.append("-")
+                continue
+            num(f"Camp{k}Fisher{tk}Configs", e[0])
+            num(f"Camp{k}Fisher{tk}SigHolm", e[1])
+            cells.append(f"{e[1]} / {e[2]} / {e[0]} ({p_text(e[3])})")
+        out.append(f"| {lab} | " + " | ".join(cells) + " |")
+    out += ["", f"Over the table: {sum(1 for x in fisher if x[7] < 0.05)} of {len(fisher)} comparisons at p < 0.05 raw, "
+            f"{sum(1 for q in adj if q < 0.05)} after Holm's adjustment "
+            f"({sum(1 for x, q in zip(fisher, adj) if q < 0.05 and ahead(x))} with Stretto higher).", "",
+            "The pooled rows above sum configurations that differ (process counts, inputs, MPI libraries), so their",
+            "interval is not that of one proportion; the intervals per configuration, the lowest lower bound and the",
+            "highest upper bound over a bug's main configurations (`Camp<bug><tool>CfgCILo`, `...CfgCIHi`):", "",
+            "| bug | tool | per configuration |", "|---|---|---|"]
+    for subj, label, tk, cs in cfg_rows:
+        out.append(f"| {label} | {CAMP_LABEL[tk]} | " + "; ".join(f"{cfg} {_camp_cell(c)}" for cfg, c in cs if c is not None) + " |")
+    return out
+
+
 def _camp_applications(C, kept) -> list:
     out = []
     tables = C.plan_tables()
@@ -4131,6 +4208,7 @@ def _camp_applications(C, kept) -> list:
     cost, cost_rate = [], []
     fa_rows, pred_rows, rep_rows, app_rows, serial_rows = [], [], [], [], []
     moved35 = 0
+    fisher, cfg_rows = [], []            # the per-configuration tests and cells (_camp_fisher)
     rep_all = collections.Counter()      # the replays of every bug, by verdict
     rep_subjects = collections.Counter()  # the bugs with a replay of each verdict
     for subj, key, label in C.BUGS:
@@ -4148,6 +4226,26 @@ def _camp_applications(C, kept) -> list:
                        + f" | {prv_text} |")
             for t, s, tk in C.MAIN:
                 _camp_num(f"Camp{key}{C.word(cfg)}{tk}", cells.get((cfg, "bug", t, s)))
+        # per configuration: Stretto's cell against each other tool's (Fisher), and each pooled
+        # cell's intervals per configuration (the envelope of their Wilson bounds)
+        for t, s, tk in C.MAIN:
+            per = [cells.get((cfg, "bug", t, s)) for cfg in main_cfg]
+            per = [c for c in per if c is not None and c.n and not c.cannot]
+            if per:
+                bounds = [wilson(c.k, c.n) for c in per]
+                lo, hi = bounds_text(min(b[0] for b in bounds), max(b[1] for b in bounds))
+                num(f"Camp{key}{tk}CfgCILo", lo)
+                num(f"Camp{key}{tk}CfgCIHi", hi)
+                cfg_rows.append((subj, label, tk, [(cfg, cells.get((cfg, "bug", t, s))) for cfg in main_cfg]))
+        for cfg in main_cfg:
+            cs = cells.get((cfg, "bug", "stretto", "traced"))
+            if cs is None or not cs.n or cs.cannot or _failed(cs):
+                continue
+            for t, s, tk in C.MAIN[1:]:
+                co = cells.get((cfg, "bug", t, s))
+                if co is None or not co.n or co.cannot or _failed(co):
+                    continue
+                fisher.append((subj, key, label, cfg, tk, cs, co, C.fisher(cs.k, cs.n - cs.k, co.k, co.n - co.k)))
         pooled = {tk: _pool([cells.get((cfg, "bug", t, s)) for cfg in main_cfg]) for t, s, tk in C.MAIN}
         out.append(f"| {label} | pooled | " + " | ".join(_camp_cell(pooled[tk]) for _, _, tk in C.MAIN) + f" | {prv_text} |")
         for tk, c in pooled.items():
@@ -4222,6 +4320,7 @@ def _camp_applications(C, kept) -> list:
                 serial_rows.append(f"| {label} | {cfg} | {c.k}/{c.n} | {par.k}/{par.n} | {p_text(p)} |")
                 num(f"Camp{key}SerialP", p_tex(p))
     num("CampAmendThirtyFiveMoved", moved35)
+    out += _camp_fisher(fisher, cfg_rows)
     out += ["", "False alarms on the fixed version (pooled over the main configurations; RULE.md Section 3: F without the",
             "bug), every tool:", "", "| bug | " + " | ".join(CAMP_LABEL[lbl] for _, _, lbl in C.MAIN) + " |", "|---|" + "---|" * len(C.MAIN)]
     out += fa_rows
@@ -4462,6 +4561,126 @@ def _camp_triage(C) -> list:
     return out
 
 
+ABL_MODES = (("campaign", "Campaign", "as the campaign"), ("l1", "Lone", "L1 only"), ("nosp", "NoSP", "without SP"),
+             ("b0", "BZero", "B fixed at 0"), ("binf", "BInf", "B fixed at infinity"),
+             ("noreads", "NoReads", "without read bounds"), ("generic", "Generic", "generic check (sample)"))
+
+
+def _camp_ablations(C) -> list:
+    """Ablations of the analysis on the campaign's kept traces (experiments/protocol/ablations.py, a
+    declared addition of 5 Dec 2026): per bug and ablation, the traces whose report names the bug
+    (the subject's classifier), on the bug's version and on the fix, and what the analysis cost.
+    Macros: Abl<bug><mode>{Named,Traces,FixNamed,FixTraces,Seconds}; Abl<mode>{Kept,Lost} (bugs
+    named in every trace the campaign's report names it in, and in none); AblBugs."""
+    sm = rows(os.path.join(ROOT, "experiments", "results", "ablations", "summary.csv"))
+    tr = rows(os.path.join(ROOT, "experiments", "results", "ablations", "traces.csv"))
+    if not sm:
+        return []
+    cell = {(r["subject"], r["version"], r["ablation"]): r for r in sm}
+    key = {s: k for s, k, _ in C.BUGS}
+    out = ["### Ablations on the kept traces (declared addition, 5 Dec 2026)", "",
+           "The campaign's kept traces of the main configurations analysed again (`experiments/protocol/ablations.py`), as",
+           "the campaign did and without one part of the analysis; each cell: the bug's traces whose report names the bug",
+           "(the subject's classifier) / traces analysed, then the fix's traces whose report names the bug's class",
+           "(false alarms); the generic check on a seeded sample of 10 traces per configuration and version.",
+           f"Rows by code commit: {commits(sm)}.", "",
+           "| bug | " + " | ".join(lab for _, _, lab in ABL_MODES) + " |", "|---|" + "---|" * len(ABL_MODES)]
+    kept, lost = collections.Counter(), collections.Counter()
+    bugs = []
+    for s, k, label in C.BUGS:
+        if (s, "bug", "campaign") not in cell:
+            continue
+        bugs.append(s)
+        cells = []
+        base = {(r["config"], r["run"]) for r in tr if r["subject"] == s and r["version"] == "bug"
+                and r["ablation"] == "campaign" and r["named"] and int(r["named"]) > 0}
+        for m, mk, _ in ABL_MODES:
+            b, f = cell.get((s, "bug", m)), cell.get((s, "fix", m))
+            if b is None:
+                cells.append("-")
+                continue
+            num(f"Abl{k}{mk}Named", int(b["named_traces"]))
+            num(f"Abl{k}{mk}Traces", int(b["analysed"]))
+            num(f"Abl{k}{mk}Seconds", b["seconds_median"] or "-")
+            if f is not None:
+                num(f"Abl{k}{mk}FixNamed", int(f["named_traces"]))
+                num(f"Abl{k}{mk}FixTraces", int(f["analysed"]))
+            mine = {(r["config"], r["run"]): r for r in tr if r["subject"] == s and r["version"] == "bug" and r["ablation"] == m}
+            have = [x for x in base if x in mine and mine[x]["named"] != ""]
+            if have and all(int(mine[x]["named"]) > 0 for x in have):
+                kept[m] += 1
+            if have and not any(int(mine[x]["named"]) > 0 for x in have):
+                lost[m] += 1
+            unf = int(b["unfinished"]) + (int(f["unfinished"]) if f else 0)
+            cells.append(f"{b['named_traces']}/{b['analysed']}, fix {f['named_traces'] if f else '-'}/{f['analysed'] if f else '-'}"
+                         + (f", {unf} unfinished" if unf else "") + f" ({b['seconds_median']} s)")
+        out.append(f"| {label} | " + " | ".join(cells) + " |")
+    num("AblBugs", len(bugs))
+    for m, mk, _ in ABL_MODES:
+        num(f"Abl{mk}Kept", kept[m])
+        num(f"Abl{mk}Lost", lost[m])
+    out += ["", "Subjects whose naming finding survives in every trace the campaign's report names it in, and that lose it in",
+            "every such trace: " + "; ".join(f"{lab} {kept[m]} and {lost[m]}" for m, _, lab in ABL_MODES[1:]) + f" (of {len(bugs)} subjects; PETSc's ex2 and hypre's ex5 are one bug).", ""]
+    return out
+
+
+def _camp_endtoend(C) -> list:
+    """The end-to-end cell of a traced run (experiments/protocol/endtoend.py, a declared addition
+    of 5 Dec 2026): per bug, the runs that reveal it by the triage rule T on the run's own report
+    and at most 3 forced replays judged by the version's own judge, on the bug and on the fix, with
+    the replays' cost. Macros: EndToEnd<bug>{Bug,BugN,Fix,FixN,Symptom,BugSite,Replays,Minutes},
+    the Wilson interval of EndToEnd<bug>Bug, and over the bugs EndToEnd{Bug,BugN,Fix,FixN,
+    Undecided,Replays,Minutes}."""
+    cs = rows(os.path.join(ROOT, "experiments", "results", "endtoend", "cells.csv"))
+    if not cs:
+        return []
+    out = ["### End-to-end cell of a traced run (declared addition, 5 Dec 2026)", "",
+           "Per counted traced run (main configurations): the triage rule T on the run's own report, then at most 3 forced",
+           "replays down its order, each with its control, judged by the version's own judge; a run reveals when one",
+           "replay's outcome changed (pins matched, control correct) and the user stops there (`endtoend.py`, rule",
+           "committed before it was computed). On the fix a revealing run is a false alarm. *symptom*: the change was the",
+           "bug's own symptom; *bug's site*: the replayed site was the bug's; *undecided*: a run whose next replay was not",
+           f"made. Rows by code commit: {commits(cs)}.", "",
+           "| bug | bug: revealing runs | symptom | bug's site | fix: revealing runs | replays (bug + fix) | replay minutes | undecided |",
+           "|---|---|---|---|---|---|---|---|"]
+    tot = collections.Counter()
+    for s, k, label in C.BUGS:
+        b = next((c for c in cs if c["subject"] == s and c["config"] == "all" and c["version"] == "bug"), None)
+        f = next((c for c in cs if c["subject"] == s and c["config"] == "all" and c["version"] == "fix"), None)
+        if b is None:
+            continue
+        rep = int(b["replays_total"]) + (int(f["replays_total"]) if f else 0)
+        mins = (float(b["replay_s_total"]) + (float(f["replay_s_total"]) if f else 0)) / 60
+        und = int(b["undecided"]) + (int(f["undecided"]) if f else 0)
+        num(f"EndToEnd{k}Bug", int(b["revealing"]))
+        num(f"EndToEnd{k}BugN", int(b["runs"]))
+        ci(f"EndToEnd{k}Bug", int(b["revealing"]), int(b["runs"]))
+        num(f"EndToEnd{k}Symptom", int(b["revealing_symptom"]))
+        num(f"EndToEnd{k}BugSite", int(b["revealing_at_bug_site"]))
+        if f:
+            num(f"EndToEnd{k}Fix", int(f["revealing"]))
+            num(f"EndToEnd{k}FixN", int(f["runs"]))
+        num(f"EndToEnd{k}Replays", rep)
+        num(f"EndToEnd{k}Minutes", f"{mins:.0f}")
+        for name, v in (("Bug", int(b["revealing"])), ("BugN", int(b["runs"])), ("Fix", int(f["revealing"]) if f else 0),
+                        ("FixN", int(f["runs"]) if f else 0), ("Undecided", und), ("Replays", rep),
+                        ("Symptom", int(b["revealing_symptom"])), ("Bugs", 1), ("BugsRevealed", int(b["revealing"]) > 0),
+                        ("BugsEveryRun", int(b["revealing"]) == int(b["runs"]))):
+            tot[name] += v
+        tot["Minutes"] += mins
+        out.append(f"| {label} | {_cell_text(int(b['revealing']), int(b['runs']))} | {b['revealing_symptom']} | "
+                   f"{b['revealing_at_bug_site']} | {f['revealing'] + '/' + f['runs'] if f else '-'} | {rep} | {mins:.0f} | {und} |")
+    for name, v in tot.items():
+        num(f"EndToEnd{name}", f"{v:.0f}" if name == "Minutes" else int(v))
+    if tot["BugN"]:
+        ci("EndToEndBug", tot["Bug"], tot["BugN"])
+    out += ["", f"Over the bugs: {tot['Bug']} of {tot['BugN']} runs on the bugs' versions reveal the bug this way "
+            f"({tot['BugsRevealed']} of the {tot['Bugs']} subjects in some run, {tot['BugsEveryRun']} in every run; PETSc's ex2 and hypre's ex5 are one bug), {tot['Fix']} of "
+            f"{tot['FixN']} runs on the fixes raise a false alarm; {tot['Replays']} replays, {tot['Minutes']:.0f} minutes; "
+            f"{tot['Undecided']} runs undecided.", ""]
+    return out
+
+
 def _camp_fixreplays(C) -> list:
     """The forced replays of the fixes' leads (experiments/protocol/fixreplays.py, a declared
     addition of 3 Dec 2026) beside the campaign's replays of the bugs' alternatives."""
@@ -4617,6 +4836,76 @@ def _suite_rate_nums(k: str, cs: list) -> None:
         num(k + name + "Max", f"{max(xs):.2f}")
 
 
+SUITE_MCNEMAR = (("Must", None), ("Delays", "delays-D50"), ("NinjaRandom", "ninja-random"))
+
+
+def _suite_family(C, suite, mpi, key, must, family) -> list:
+    """Per program, Stretto's traced passes against each other tool's passes of the same number
+    (McNemar's exact test over the paired passes: the passes in which one reports the program and
+    the other does not), and Holm's adjustment over the suite's whole family of tests: those
+    per-program tests (the ones with a discordant pass) and the suite's sign and permutation tests
+    (family). Macros: Camp<suite>McNemar<tool>{Tests,Better,Worse,BetterHolm,WorseHolm} (programs
+    whose test has a discordant pass; with Stretto's result the better or the worse one, a report
+    on a program labelled erroneous and none on a correct one being better, at p < 0.05 raw and
+    after the adjustment), Camp<suite>FamilyTests, and <macro of a raw p>Holm for the suite's sign
+    and permutation tests."""
+    stretto = collections.defaultdict(dict)
+    for pass_, rs in C.passes(C.suite_rows(suite, mpi, "stretto-traced", "stretto")).items():
+        for r in rs:
+            stretto[C.program(r)][pass_] = (C.erroneous(r), r["outcome"] in C.REVEALED)
+    if not stretto:
+        return []
+    tests = []         # (tool key, program, erroneous, b: Stretto only, c: the other only, p)
+    for tk, block in SUITE_MCNEMAR:
+        other = collections.defaultdict(dict)
+        for pass_, rs in C.passes(C.suite_rows(suite, mpi, block or must, "")).items():
+            for r in rs:
+                other[C.program(r)][pass_] = r["outcome"] in C.REVEALED
+        for prog in sorted(set(stretto) & set(other)):
+            both = sorted(set(stretto[prog]) & set(other[prog]))
+            b = sum(1 for i in both if stretto[prog][i][1] and not other[prog][i])
+            c = sum(1 for i in both if other[prog][i] and not stretto[prog][i][1])
+            if b + c:
+                tests.append((tk, prog, stretto[prog][both[0]][0], b, c, sign_test(b, c)))
+    ps = [p for _, p in family] + [t[5] for t in tests]
+    adj = holm(ps)
+    agg = holm([p for _, p in family])      # the sign and permutation tests alone
+    for (name, _), q, qa in zip(family, adj, agg):
+        num(name + "Holm", p_tex(q))
+        num(name + "HolmAgg", p_tex(qa))
+    madj = adj[len(family):]
+    num(f"Camp{key}FamilyTests", len(ps))
+    lines = []
+    for tk, _ in SUITE_MCNEMAR:
+        mine = [(t, q) for t, q in zip(tests, madj) if t[0] == tk]
+        # better for Stretto: more reports on an erroneous program, fewer on a correct one
+        better = [(t, q) for t, q in mine if (t[3] > t[4]) == t[2]]
+        worse = [(t, q) for t, q in mine if (t[3] > t[4]) != t[2]]
+        k = f"Camp{key}McNemar{tk}"
+        num(k + "Tests", len(mine))
+        num(k + "Better", sum(1 for t, _ in better if t[5] < 0.05))
+        num(k + "Worse", sum(1 for t, _ in worse if t[5] < 0.05))
+        num(k + "BetterHolm", sum(1 for _, q in better if q < 0.05))
+        num(k + "WorseHolm", sum(1 for _, q in worse if q < 0.05))
+        if mine:
+            num(k + "MinP", p_tex(min(t[5] for t, _ in mine)))
+            lines.append(f"| {tk} | {len(mine)} | {sum(1 for t, _ in better if t[5] < 0.05)} | "
+                         f"{sum(1 for t, _ in worse if t[5] < 0.05)} | {p_text(min(t[5] for t, _ in mine))} | "
+                         f"{sum(1 for _, q in better if q < 0.05)} | {sum(1 for _, q in worse if q < 0.05)} |")
+    out = ["Per program, over the paired passes (Stretto's pass i against the other tool's pass i): McNemar's exact test",
+           "on the passes in which one reports the program and the other does not, for every program with such a pass",
+           "(*better*: Stretto reports an erroneous program more often or a correct one less often). Holm's adjustment runs",
+           f"over the suite's whole family of {len(ps)} tests: these and the sign and permutation tests above.", "",
+           "| against | programs tested | better, p < 0.05 | worse, p < 0.05 | least p | better after Holm | worse after Holm |",
+           "|---|---|---|---|---|---|---|"] + lines
+    if family:
+        out += ["", "The sign and permutation tests above, raw, after Holm's adjustment over these tests alone (`...HolmAgg`)",
+                "and over the whole family (`...Holm`): "
+                + "; ".join(f"`{name}` {p_text(p)}, {p_text(qa)}, {p_text(q)}"
+                            for (name, p), q, qa in zip(family, adj, agg)) + "."]
+    return out + [""]
+
+
 def _camp_suites(C) -> list:
     out = ["### The suites", "",
            "R = 10 passes, one run per program per pass (RULE.md Section 5). *Per run*: the labelled errors a pass finds",
@@ -4693,6 +4982,7 @@ def _camp_suites(C) -> list:
         st = {C.program(r): r["outcome"] in C.REVEALED for r in C.passes(C.suite_rows(suite, mpi, "stretto-traced", "stretto")).get(1, [])
               if C.erroneous(r)}
         tests = []
+        family = []      # (macro of the raw p, p): this suite's tests, adjusted together (_suite_family)
         must = "must-1.11.2-tsan" if suite == "corrbench-openmp" else "must-1.11.2"     # amendment 21
         for b, cell, tk in ((must, "", "Must"), ("delays-D50-budget", "", "DelaysBudget"),
                             ("ninja-random-budget", "", "NinjaRandomBudget")):
@@ -4707,6 +4997,7 @@ def _camp_suites(C) -> list:
             num(f"Camp{key}Sign{tk}Stretto", s_only)
             num(f"Camp{key}Sign{tk}Other", o_only)
             num(f"Camp{key}Sign{tk}P", p_tex(p))
+            family.append((f"Camp{key}Sign{tk}P", p))
             tests.append(f"{tk}: {s_only} only Stretto, {o_only} only the other, p = {p_text(p)}")
         # over the passes: per program the passes that reveal it, Stretto's against MUST's and the delays'
         for b, tk in ((must, "Must"), ("delays-D50", "Delays")):
@@ -4716,6 +5007,7 @@ def _camp_suites(C) -> list:
             if d:
                 p = paired_permutation(d)
                 num(f"Camp{key}Perm{tk}P", p_tex(p))
+                family.append((f"Camp{key}Perm{tk}P", p))
                 tests.append(f"over the passes, {tk}: paired permutation p = {p_text(p)} "
                              f"({sum(x > 0 for x in d)} labelled errors more often with Stretto, {sum(x < 0 for x in d)} less)")
         if st:
@@ -4730,9 +5022,113 @@ def _camp_suites(C) -> list:
                          f"{len(found)}, {len(found - union)} of them found by neither")
         out += ["", f"Sign tests on the labelled errors, Stretto's first pass against each other tool's first pass or budget "
                 f"(exact two-sided): " + "; ".join(tests) + ".", ""]
+        out += _suite_family(C, suite, mpi, key, must, family)
         if key in ("MBI", "MBB"):
             tex.append((key, label, len(progs), have))
     CAMP_TEX["camprq2.tex"] = tex
+    return out
+
+
+# What each amendment of RULE.md changes, for whom, by reading it (5 Dec 2026): (direction, why).
+# "for"/"against" a tool: it makes that tool's cells count more or fewer of its runs as revealing
+# or failed; "neutral": logistics, or the same for every tool.
+AMENDMENT_EFFECT = {
+    1: ("for MUST", "a layout under which MUST runs at 8 ranks"), 2: ("for MUST", "one launcher, under which MUST's ranks start"),
+    3: ("for MUST", "a run MUST stops at the racing calls counts as predicted"),
+    4: ("against MUST", "warnings no longer count, on bug and fix alike"),
+    5: ("neutral", "every tool's calibration"), 6: ("for MUST", "the layout is built outside the counted runs"),
+    7: ("for NINJA", "its learning run gets the cap and three tries"), 8: ("neutral", "every tool is bound alike"),
+    9: ("for Stretto", "its analysis gets the job's threads"), 10: ("neutral", "how replay rows are written"),
+    11: ("neutral", "MUST-vc added as its own tool"), 12: ("for the baselines", "a second message of MFEM's symptom"),
+    13: ("neutral", "tables only"), 14: ("for Stretto", "NPB MG's 32-rank analysis gets a thread of its own"),
+    15: ("neutral", "one calibrated T per suite and tool"), 16: ("for MUST", "ThreadSanitizer on the programs with threads"),
+    17: ("neutral", "thread replays as the applications'"), 18: ("neutral", "builds checked"),
+    19: ("for MPI-PRV", "attempted on the Fortran subjects"), 20: ("neutral", "T and the concurrency check for threads"),
+    21: ("for MUST", "MUST with ThreadSanitizer is the main OpenMP cell"),
+    22: ("for MUST", "any MUST error counts on a suite program"),
+    23: ("against Stretto", "untraced runs no longer count under Stretto"),
+    24: ("for Stretto", "a thread alternative confirmed by one of two replays"),
+    25: ("neutral", "early ends are tool failures for every tool"), 26: ("neutral", "replays from the counted analyses"),
+    27: ("for the baselines", "every failed Uintah run is the symptom"),
+    28: ("for the baselines", "a timeout on an erroneous suite program is the symptom"),
+    29: ("neutral", "which kill is a tool failure"), 30: ("neutral", "every Uintah cell runs"),
+    31: ("for MUST", "no MUST run before its warm-up"),
+    32: ("against Stretto", "observed-only findings on a failed suite run do not count"),
+    33: ("neutral", "which kill is a tool failure"), 34: ("neutral", "a cell that cannot run, for every tool"),
+    35: ("for Stretto and NINJA", "launcher aborts after the program's end judged by its output"),
+    36: ("for MUST-vc", "its Uintah block run again with its input, DLA-Future in Open MPI added"),
+    37: ("neutral", "MUST's CorrBench passes on two more machines"),
+    38: ("for the delays", "their CorrBench blocks run after a harness fix"),
+    39: ("for MUST", "ThreadSanitizer's start-up failures on one host not counted"),
+    40: ("neutral", "fields beyond 128 KiB read"), 41: ("neutral", "replay output with bytes that are not UTF-8"),
+    42: ("against MUST-vc", "crashed runs become tool failures instead of misses"),
+    43: ("for Stretto", "its L2 block run again with the shim"),
+    44: ("neutral", "Stretto's two MBI blocks run again apart"),
+    45: ("neutral", "the cluster's replication only")}
+COUNTED_PHASE_LAST_DAY = 29          # Nov 2026: the last counted runs (protocol README: replays and amendment 36's blocks)
+
+
+def amendments(C) -> list:
+    """The amendments of experiments/protocol/RULE.md as one table (docs/results.md, E12): number,
+    date (the item's own, else its section's), phase (before the counted runs: Sections 10 to 13;
+    during: Section 14 up to the counted phase's last day; after), direction (AMENDMENT_EFFECT) and
+    the counted rows it moved: rows superseded under it, reclassified by tables.py (35, 42), kept
+    apart (39: a host's table not counted) or run on another host (37)."""
+    rule = open(os.path.join(C.P, "RULE.md")).read()
+    sections = [(m.start(), int(m.group(1)), m.group(2))
+                for m in re.finditer(r"^## (\d+)\. Amendments .*\((\d+) Nov 2026\)", rule, re.M)]
+    items = []
+    for m in re.finditer(r"^(\d+)\. \*\*(.+?)\*\*", rule, re.M | re.S):
+        own = [s for s in sections if s[0] < m.start()]
+        if own:
+            items.append([int(m.group(1)), re.sub(r"\s+", " ", m.group(2)), own[-1][1], own[-1][2]])
+    supersede = collections.Counter()
+    host_moved, focs_apart = 0, 0
+    for path in glob.glob(os.path.join(C.RESULTS, "**", "*.csv"), recursive=True):
+        if "replay-alternatives" in path:
+            continue
+        if path.endswith(".focs.csv"):
+            focs_apart += len(C.prow.read(path))
+            continue
+        for r in C.prow.read(path):
+            m = re.match(r"amendment (\d+)", r.get("superseded") or "")
+            if m:
+                supersede[int(m.group(1))] += 1
+            elif (r.get("host") or "a-p13") not in ("a-p13", "unset") and "/corrbench" in path.replace(C.RESULTS, ""):
+                host_moved += 1
+    moved = {35: _count("CampAmendThirtyFiveMoved") or 0, 42: _count("CampAmendFortyTwoMoved") or 0,
+             39: focs_apart, 37: host_moved}
+    out = ["### The amendments (RULE.md Sections 10 to 14)", "",
+           "Each amendment with its date, the phase in which it was made (before the counted runs, during them, after the",
+           f"counted phase ended on {COUNTED_PHASE_LAST_DAY} Nov), whose cells it can move and which way (by reading it), and",
+           "the counted rows it moved: superseded under it, reclassified by `tables.py` (35, 42), kept apart (39) or run",
+           "on another host (37). An amendment made before the counted runs moved none.", "",
+           "| # | date | phase | amendment | direction | why | rows moved |", "|---|---|---|---|---|---|---|"]
+    phases = collections.Counter()
+    dirs = collections.Counter()
+    total = 0
+    for n, title, section, sdate in items:
+        m = re.search(r"(\d+) Nov 2026\)?\.?$", title)
+        day = int(m.group(1)) if m else int(sdate)
+        title = re.sub(r"\s*\([^()]*\)\.?$", "", title).rstrip(".")
+        phase = "before" if section < 14 else ("during" if day <= COUNTED_PHASE_LAST_DAY else "after")
+        direction, why = AMENDMENT_EFFECT.get(n, ("?", ""))
+        rows_ = supersede[n] + moved.get(n, 0)
+        phases[phase] += 1
+        dirs[direction] += 1
+        total += rows_
+        out.append(f"| {n} | {day} Nov | {phase} | {title} | {direction} | {why} | {rows_ or ''} |")
+    num("CampAmendments", len(items))
+    for ph, name in (("before", "Before"), ("during", "During"), ("after", "After")):
+        num(f"CampAmend{name}", phases[ph])
+    num("CampAmendRowsMoved", total)
+    num("CampAmendWithRows", sum(1 for n, *_ in items if supersede[n] + moved.get(n, 0)))
+    for d, name in (("for MUST", "ForMust"), ("against MUST", "AgainstMust"), ("for Stretto", "ForStretto"),
+                    ("against Stretto", "AgainstStretto"), ("for the baselines", "ForBaselines"), ("neutral", "Neutral")):
+        num(f"CampAmend{name}", dirs[d])
+    out += ["", f"{len(items)} amendments: {phases['before']} before the counted runs, {phases['during']} during them and "
+            f"{phases['after']} after; by direction " + ", ".join(f"{d} {k}" for d, k in sorted(dirs.items(), key=lambda kv: -kv[1]))
+            + f". Rows moved: {total} in all, by {sum(1 for n, *_ in items if supersede[n] + moved.get(n, 0))} amendments.", ""]
     return out
 
 
@@ -4756,9 +5152,12 @@ def campaign() -> str:
     out += [""] + _camp_raw(C)
     out += [""] + _camp_triage(C)
     out += [""] + _camp_fixreplays(C)
+    out += [""] + _camp_ablations(C)
+    out += [""] + _camp_endtoend(C)
     out += [""] + _camp_threads(C)
     out += [""] + _camp_suites(C)
     out += [""] + _camp_overhead(C)
+    out += [""] + amendments(C)
     return "\n".join(out) + "\n"
 
 
@@ -6012,20 +6411,28 @@ def atomics() -> str:
                    f"several workers have up to {max(map(coll, fb))} observed `2-thread-collective` findings per trace without "
                    f"the atomics ({max(map(thr, fb))} with `2-thread-wait`); with the atomics recorded, at most "
                    f"{max(map(thr, fa))} in these traces and {max(map(thr, after))} in any of the {len(after)}.")
-    h = rows(os.path.join(ROOT, "experiments", "subfiling", "results-atomics.csv"))
+    # the rerun of 6 Dec 2026 at a commit with the thread fixes of 6 Nov (atomics.sh) replaces the
+    # table of 1 Nov, which an analysis without them made
+    hp = os.path.join(ROOT, "experiments", "subfiling", "results-atomics-6dec.csv")
+    if not os.path.exists(hp):
+        hp = os.path.join(ROOT, "experiments", "subfiling", "results-atomics.csv")
+    h = rows(hp)
     if h:
         alts = lambda b, v, c="l1_data_tag": sum(int(r[c] or 0) for r in h if r["build"] == b and r["version"] == v)   # noqa: E731
         bef, aft = alts("gcc", "pre"), alts("clang-tsan", "pre")
         num("nAtomicsHdfTraces", sum(1 for r in h if r["build"] == "gcc" and r["version"] == "pre"))
         num("nAtomicsHdfAltsBefore", bef)
         num("nAtomicsHdfAltsAfter", aft)
-        num("nAtomicsHdfAltsGone", bef - aft)
+        num("nAtomicsHdfAltsGone", max(bef - aft, 0))
         num("nAtomicsHdfAcrossBefore", alts("gcc", "pre", "across_pools"))
         num("nAtomicsHdfAcrossAfter", alts("clang-tsan", "pre", "across_pools"))
         num("nAtomicsHdfFixAfter", alts("clang-tsan", "fix"))
-        out.append(f"HDF5 Subfiling (`experiments/subfiling/results-atomics.csv`): {bef} data-receive alternatives without the "
+        out.append(f"HDF5 Subfiling (`experiments/subfiling/{os.path.basename(hp)}`): {bef} data-receive alternatives without the "
                    f"atomics ({alts('gcc', 'pre', 'across_pools')} across two files' pools), {aft} with them "
-                   f"({alts('clang-tsan', 'pre', 'across_pools')} across pools): {bef - aft} gone.")
+                   f"({alts('clang-tsan', 'pre', 'across_pools')} across pools): "
+                   + (f"{bef - aft} gone." if bef > aft else
+                      "none gone: since the tracer's lock fix of 2 Nov (04d9f71) the uninstrumented build has no "
+                      "cross-pool alternatives either (`experiments/subfiling/tracer-bisect-6dec.csv`)."))
     out.append("Uintah's nightly tests (12 concurrent collective pairs per trace before, 0 after) are in "
                "`experiments/uintah/README.md` only: `pairs.py`'s output is not committed as a table.")
     return "\n\n".join(out) + "\n"
@@ -6040,6 +6447,93 @@ SCANS = (("ga", "Global Arrays"), ("smilei", "Smilei"), ("athena", "Athena++"), 
 LAMMPS_RCB = ("balance-balance", "balance-balance.bond.fast", "balance-balance.neigh.rcb", "grid-grid.2d", "grid-grid.3d")
 # the fixes of the deterministic hangs the scans' observed findings located (each case's README)
 SCAN_FIXES = (("ga", "nbtest-progress.patch"), ("smilei", "envelope-gil.patch"), ("starpu", "large-set-dump.patch"))
+
+
+# the seven buffering deadlocks of the blind scans: subject of experiments/bufdeadlocks/cases.tsv ->
+# (label, macro key, the fix patches whose files are the bug's sites)
+BUFDL = (("zoltan", "Zoltan", "Zoltan", ["zoltan/fix-buffering.patch"]),
+         ("zoltan2", "Zoltan2", "ZoltanTwo", ["trilinos/fix-zoltan2-exchange-sizes.patch", "zoltan/fix-buffering.patch"]),
+         ("lammps", "LAMMPS RCB", "Lammps", ["lammps-suite/fix-rcb.patch"]),
+         ("sparta", "SPARTA", "Sparta", ["sparta/fix-irregular-rcb.patch"]),
+         ("spparks", "SPPARKS", "Spparks", ["sparta/fix-spparks-irregular.patch"]),
+         ("liggghts", "LIGGGHTS", "Liggghts", ["sparta/fix-liggghts-irregular.patch"]),
+         ("starpu", "StarPU-MPI", "Starpu", ["starpu/fix-envelope-wait.patch"]))
+
+
+EAGER_WORD = {"0": "Zero", "16": "Sixteen", "default": "Default"}
+
+
+def _patched_files(patches) -> set:
+    """The base names of the files a fix's patches change."""
+    out = set()
+    for p in patches:
+        with open(os.path.join(ROOT, "experiments", p)) as fh:
+            out |= {os.path.basename(line.split()[1]) for line in fh if line.startswith("+++ ")}
+    return out
+
+
+def bufdeadlocks() -> str:
+    """MUST 1.11.2 at the default eager limits and plain runs at forced limits on the blind scans'
+    buffering deadlocks (experiments/bufdeadlocks, a declared addition of 5 Dec 2026): runs.csv
+    and MUST's JSON reports (must/<subject>-must-default-<run>.json). A deadlock report is at the
+    bug's site when one of its calls has a frame in a file that the code's fix changes."""
+    D = os.path.join(ROOT, "experiments", "bufdeadlocks")
+    rs = rows(os.path.join(D, "runs.csv"))
+    if not rs:
+        return "_no results_\n"
+    out = [f"Rows by code commit: {commits(rs)}. N runs per cell; MUST at the default eager limits (*deadlock*: a",
+           "MUST_ERROR_DEADLOCK in its report; *at the fix's files*: one of the deadlock's calls has a frame in a file",
+           "the code's fix changes), plain runs untraced at each forced limit (payload bytes).", "",
+           "| code | MUST runs | MUST: deadlock | at the fix's files | MUST: other ends | plain, limit: hang / runs |",
+           "|---|---|---|---|---|---|"]
+    tot = collections.Counter()
+    for subj, label, key, patches in BUFDL:
+        mine = [r for r in rs if r["subject"] == subj]
+        if not mine:
+            continue
+        files = _patched_files(patches)
+        must = [r for r in mine if r["mode"] == "must"]
+        dead = at = 0
+        for r in must:
+            path = os.path.join(D, "must", f"{subj}-must-default-{r['run']}.json")
+            if not os.path.exists(path):
+                continue
+            try:
+                with open(path) as fh:
+                    d = json.load(fh)
+            except ValueError:
+                continue                      # a report cut off when the run was killed at T
+            ds = [m for m in d.get("messages", []) if "DEADLOCK" in str(m.get("error_id", ""))
+                  and str(m.get("type", "")).lower().startswith("error")]
+            dead += bool(ds)
+            at += any(os.path.basename(f.get("file") or "") in files for m in ds
+                      for e in [m.get("from") or {}] + list(m.get("references") or []) for f in e.get("stacktrace") or [])
+        ends = collections.Counter(r["result"] for r in must if r["result"] != "must-deadlock")
+        plain = collections.OrderedDict()
+        for r in mine:
+            if r["mode"] == "plain":
+                e = plain.setdefault(r["eager"], [0, 0])
+                e[0] += r["result"] == "hang"
+                e[1] += 1
+        num(f"BufDl{key}MustRuns", len(must))
+        num(f"BufDl{key}MustDeadlock", dead)
+        num(f"BufDl{key}MustAtFix", at)
+        for e, (h, n) in plain.items():
+            num(f"BufDl{key}Plain{EAGER_WORD.get(e, e)}Hang", h)
+            num(f"BufDl{key}Plain{EAGER_WORD.get(e, e)}Runs", n)
+        tot["codes"] += 1
+        tot["reported"] += dead == len(must) and len(must) > 0
+        tot["at"] += at == len(must) and len(must) > 0
+        tot["never"] += dead == 0
+        out.append(f"| {label} | {len(must)} | {dead} | {at} | " + (", ".join(f"{k} {v}" for k, v in sorted(ends.items())) or "-")
+                   + " | " + "; ".join(f"{e} B: {h} / {n}" for e, (h, n) in plain.items()) + " |")
+    num("BufDlCodes", tot["codes"])
+    num("BufDlMustEveryRun", tot["reported"])
+    num("BufDlMustEveryRunAtFix", tot["at"])
+    num("BufDlMustNever", tot["never"])
+    out += ["", f"MUST reports the deadlock in every run of {tot['reported']} of the {tot['codes']} codes "
+            f"({tot['at']} with a call in the fix's files in every run), and in no run of {tot['never']}.", ""]
+    return "\n".join(out) + "\n"
 
 
 def scans() -> str:
@@ -6328,6 +6822,8 @@ def main():
            "## E13: reading the code with a language model (condition 3)", "", llm_tree(),
            "## E14: synchronisation through atomics recorded (experiments/atomics)", "", atomics(),
            "## E15: the blind scans (Global Arrays, Smilei, Athena++, MADNESS, StarPU-MPI)", "", scans(),
+           "## E15b: MUST and forced eager limits on the blind scans' buffering deadlocks (experiments/bufdeadlocks)", "",
+           bufdeadlocks(),
            "## E16: the blind user (configurations from public material, the triage rule T, replays)", "", blind_user(),
            statistics_section()]
     path = os.path.join(ROOT, "docs", "results.md")

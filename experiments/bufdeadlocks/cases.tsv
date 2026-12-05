@@ -1,0 +1,14 @@
+# One shipped case per buffering deadlock of the blind scans of 1-4 Dec (docs/findings.md, the table of real bugs), each one of the
+# cases its directory showed hanging at a forced eager limit. Columns: subject, ranks, the directory copied into each run's
+# working directory (the run starts in the copy), the command, the input file and the sed -E script applied to it ("-": none),
+# the forced eager limits of the plain runs (payload bytes), the regular expression of the bug's call site in MUST's stacks.
+# SPPARKS and LIGGGHTS need a sorted dump (experiments/sparta/README.md, "SPPARKS and LIGGGHTS"): the edits are that section's,
+# written out here. StarPU's deadlock needs an eager limit between its 12-byte data and its 32-byte envelope
+# (experiments/starpu/README.md, "Correction of 4 Dec"): 16 bytes beside 0.
+zoltan	3	/h/src/zoltan/test/ch_bug	/h/build/zoltan-plain/src/driver/zdrive.exe zdrive.inp.rcb-ts	-	-	0	Zoltan_Comm_Exchange_Sizes|comm_exchange_sizes
+zoltan2	4	/h/build/trilinos-plain/packages/zoltan2/test/core/driver	/h/build/trilinos-plain/packages/zoltan2/test/core/driver/Zoltan2_test_driver.exe ./driverinputs/chacoGraphMetricsTest.xml	-	-	0	exchange_sizes|Zoltan2_Directory_Comm|Zoltan_Comm_Exchange_Sizes
+lammps	2	/h/src/lammps/examples/balance	/h/build/lammps-plain/lmp -in in.balance -log log.lammps -screen none	-	-	0	RCB::compute|rcb\.cpp
+sparta	4	/h/src/sparta/examples/circle	/h/build/sparta-plain/exe -in in.circle -log log.sparta -screen none	-	-	0	Irregular::|irregular\.cpp|RCB::compute|rcb\.cpp
+spparks	4	/h/src/spparks/examples/ising	/h/build/spparks-plain/exe -in in.ising -log log.spparks -screen none	in.ising	s/^(dump[[:space:]]+1[[:space:]]+text.*)$/\1\ndump_modify 1 sort id/	0	Irregular::create_data|irregular\.cpp
+liggghts	4	/h/src/LIGGGHTS-PUBLIC/examples/LIGGGHTS/Tutorials_public/cohesion	/h/build/liggghts-plain/exe -in in.cohesion -log log.liggghts -screen /dev/null	in.cohesion	s#custom/vtk#custom#;s#(post/[^ ]*)\.vtk#\1.dump#;/^[[:space:]]*dump_modify/d;/mesh\//{/^[[:space:]]*dump/d};s/^(dump[[:space:]]+dmp[[:space:]].*)$/\1\ndump_modify dmp sort id/	0	Irregular::create_data|irregular\.cpp|SortBuffer
+starpu	4	-	/h/build/spu-openmpi-plain/mpi/tests/.libs/early_request	-	-	0,16	_starpu_mpi_mpi_handle_request_termination|starpu_mpi_mpi\.c
