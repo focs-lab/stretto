@@ -58,7 +58,11 @@
 #              256") the counts: submitted one count at a time, the user's 32 submitted jobs
 #              allow it. A MUST run at 256 ranks has one tool process more than the QOS's 256
 #              threads: it overloads one thread of each node (job.py protocol_map, MUST_OVERLOAD)
-#   QOS_CPUS   the user's QOS, CPUs over every running job (default 256): no job asks for more
+#   MAX_CPUS   no job asks for more CPUs (default 224: the user's QOS of 256 over every running job,
+#              less what the user's other lane holds, 5 Dec 2026). A job whose ranks would need more
+#              takes half the CPUs a node and places two ranks on each (STRETTO_RANKS_PER_CPU, each
+#              row's ranks_per_cpu; S4's 256-rank cells: 4 nodes x 32 threads), with twice the
+#              memory a CPU, so that a rank has what it had
 #   EMULATE    1: the same chain on the two-node emulation (experiments/cluster/emulate/): small
 #              jobs, hypre and hypre3 at 4 ranks and SuperLU_DIST's blk12x6 under MPICH (3 ranks
 #              on 2 nodes, 2 + 1), 2 runs per tool and version, 3 calibration runs, 4 replays, the
@@ -68,7 +72,7 @@ set -euo pipefail
 R="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$R"
 EMU="${EMULATE:-0}"
 SCALED="${SCALED:-0}"
-QOS_CPUS="${QOS_CPUS:-256}"
+MAX_CPUS="${MAX_CPUS:-224}"
 if [ "$SCALED" = 1 ]; then
     export STRETTO_SCALED=1 STRETTO_SCALED_NPS="${SCALED_NPS:-64 128 256}" DEFER=1
     SUBJECTS="${SUBJECTS:-hypre hypre3 petsc npbmg superlu3d stempy mfem332}"
@@ -121,9 +125,10 @@ if [ "$EMU" = 1 ]; then
     export MUST_PREFIX="${EMU_MUST_PREFIX:-$R/build/cluster-emulate/must-1.11.2}"
     if [ "$SCALED" = 1 ]; then
         # the scaled rules at small counts, on the emulation's two nodes
-        export STRETTO_SCALED_NPS="${SCALED_NPS:-4}"
+        # (8 ranks within 4 CPUs: the two nodes' 2 threads each take two ranks, as 256 ranks on the cluster)
+        export STRETTO_SCALED_NPS="${SCALED_NPS:-8}"
         SUBJECTS="${EMU_SUBJECTS:-hypre npbmg}"; CONFIGS="${EMU_CONFIGS:-^(s[0-9]+|A-s[0-9]+)$}"
-        TOOLS="${EMU_TOOLS:-plain:- delays:D50 stretto:traced}"; QOS_CPUS="${QOS_CPUS_EMU:-8}"
+        TOOLS="${EMU_TOOLS:-plain:- delays:D50 stretto:traced}"; MAX_CPUS="${MAX_CPUS_EMU:-4}"
     fi
 fi
 
@@ -252,17 +257,21 @@ sub() {   # sub <name> <environment...> -- <sbatch options...>: submit from the 
 plan=()     # "name nodes ppn time build subject np configs"
 while read -r s np mpi n configs built per_mpi procs; do
     read -r nodes ppn <<< "$(shape "$np")"
+    # more CPUs than a job may ask for: half the CPUs, two ranks on each (a job asking for more
+    # than is free to the user would stay pending)
+    rpc=1
+    while [ $(( nodes * ppn )) -gt "$MAX_CPUS" ] && [ "$ppn" -gt 1 ]; do ppn=$(( (ppn + 1) / 2 )); rpc=$(( rpc * 2 )); done
     # MUST's tool processes need slots beside the ranks: as many per node as the block mapping
     # gives them (job.py protocol_map at plan.must_procs)
-    must_ppn=$(( ppn > (procs + nodes - 1) / nodes ? ppn : (procs + nodes - 1) / nodes ))
+    must_k=$(( (procs + nodes - 1) / nodes ))
     over=0
-    if [ "$with_must" = 1 ]; then
-        # MUST's tool processes beside the ranks, unless the job would then exceed the QOS, which
-        # would hold it pending for ever: its MUST runs overload a thread instead (MUST_OVERLOAD)
-        if [ $(( nodes * must_ppn )) -le "$QOS_CPUS" ]; then ppn=$must_ppn; elif [ "$must_ppn" -gt "$ppn" ]; then over=1; fi
+    if [ "$with_must" = 1 ] && [ "$must_k" -gt $(( ppn * rpc )) ]; then
+        # a slot of their own, unless the job would then ask for more than MAX_CPUS or already
+        # places two ranks a CPU: then MUST's runs overload a thread (MUST_OVERLOAD)
+        if [ "$rpc" = 1 ] && [ $(( nodes * must_k )) -le "$MAX_CPUS" ]; then ppn=$must_k; else over=1; fi
     fi
-    [ $(( nodes * ppn )) -le "$QOS_CPUS" ] \
-        || { echo "submit-protocol.sh: $s at $np ranks needs $((nodes * ppn)) CPUs, more than the QOS's $QOS_CPUS" >&2; exit 1; }
+    [ $(( nodes * ppn )) -le "$MAX_CPUS" ] \
+        || { echo "submit-protocol.sh: $s at $np ranks needs $((nodes * ppn)) CPUs, more than MAX_CPUS=$MAX_CPUS" >&2; exit 1; }
     name="$P-$s-np$np"; [ "$per_mpi" = 1 ] && name="$name-$mpi"
     [ "$SCALED" = 1 ] && name="$P-$s-$configs"
     h=$(hours_of "$s" "$np")
@@ -270,7 +279,7 @@ while read -r s np mpi n configs built per_mpi procs; do
     # NINJA's and MUST's columns: on the experiment machine they took 0.2 to 3.6 h per configuration
     # (HYPRE 2.10.1 at 8 ranks the longest, its 1.2 s noise included); the nodes add a launch to each
     [ "$needs_tools" = 1 ] && [ "$SCALED" != 1 ] && h=$(( h + 2 )) && [ "$s" = hypre ] && h=$(( h + 2 ))
-    plan+=("$name $nodes $ppn $(limit $(( n * h ))) $built $s $np $mpi $over $configs")
+    plan+=("$name $nodes $ppn $(limit $(( n * h ))) $built $s $np $mpi $over $rpc $configs")
 done <<< "$groups"
 # the smaller counts first: their jobs are submitted, and so start, before the larger ones
 mapfile -t plan < <(printf '%s\n' "${plan[@]}" | sort -s -n -k7,7)
@@ -286,9 +295,10 @@ if [ "${DRY:-0}" != 1 ]; then
     [ "$needs_tools" = 0 ] || check "$B" "${O_TOOLBUILD[@]}"
     declare -A checked=()
     for p in "${plan[@]}"; do
-        read -r name nodes ppn t _ <<< "$p"
+        read -r name nodes ppn t _ _ _ _ _ rpc _ <<< "$p"
         [ -n "${checked[$nodes:$ppn:$t]:-}" ] && continue
-        check "$B" "${O_RUN[@]}" -N "$nodes" --ntasks-per-node "$ppn" -t "$t"; checked[$nodes:$ppn:$t]=1
+        mem=(); [ "$rpc" -gt 1 ] && [ "$EMU" != 1 ] && mem=(--mem-per-cpu "$(( 3 * rpc ))G")
+        check "$B" "${O_RUN[@]}" "${mem[@]}" -N "$nodes" --ntasks-per-node "$ppn" -t "$t"; checked[$nodes:$ppn:$t]=1
     done
     # a refusal half-way cancels what was submitted before it
     trap '[ ${#ids[@]} -gt 0 ] && scancel "${ids[@]}"; echo "submit-protocol.sh: failed; cancelled ${ids[*]:-nothing}" >&2' ERR
@@ -318,7 +328,9 @@ fi
 declare -A built_by=()
 total=0
 for p in "${plan[@]}"; do
-    read -r name nodes ppn t built s np mpi over configs <<< "$p"
+    read -r name nodes ppn t built s np mpi over rpc configs <<< "$p"
+    # two ranks a CPU: twice the memory a CPU, so that a rank has the 3 GB it has otherwise
+    mem=(); [ "$rpc" -gt 1 ] && [ "$EMU" != 1 ] && mem=(--mem-per-cpu "$(( 3 * rpc ))G")
     dep="$after"
     if [ "$built" = 0 ]; then
         if [ -z "${built_by[$s]:-}" ]; then
@@ -332,13 +344,13 @@ for p in "${plan[@]}"; do
     pairs=$(echo "$configs" | tr ',' '\n' | sed "s/^/$s:/" | tr '\n' ' ')
     if [ "$SCALED" = 1 ]; then
         # NPB MG's analyses take the most memory, about as its trace grows (13 GB at 256 ranks, class
-        # A, at 7069be4; class B's trace is about 5 times A's): N / 8 tasks' memory each, at least 5, so
-        # that 2 run at once on a node of N / 4 tasks of 3 GB
-        w=1; [ "$s" = npbmg ] && w=$(( np / 8 > 5 ? np / 8 : 5 ))
+        # A, at 7069be4; class B's trace is about 5 times A's): N / 8 ranks' memory each, at least 5
+        # tasks', so that 2 run at once on a node
+        w=1; [ "$s" = npbmg ] && w=$(( np / 8 / rpc > 5 ? np / 8 / rpc : 5 ))
         j=$(sub "$name" STEPS="setup prereq calibrate subjects" SUBJECTS="${pairs% }" TOOLS="$TOOLS" MUST_PREFIX="$MUST_PREFIX" \
             STRETTO_SCALED=1 STRETTO_SCALED_NPS="$STRETTO_SCALED_NPS" DEFER=1 ANALYSIS_WEIGHT=$w \
-            STRETTO_MUST_OVERLOAD=$( [ "$over" = 1 ] && echo 1) \
-            -- "${O_RUN[@]}" -N "$nodes" --ntasks-per-node "$ppn" -t "$t" ${dep:+--dependency=afterok"$dep"})
+            STRETTO_MUST_OVERLOAD=$( [ "$over" = 1 ] && echo 1) STRETTO_RANKS_PER_CPU="$rpc" \
+            -- "${O_RUN[@]}" "${mem[@]}" -N "$nodes" --ntasks-per-node "$ppn" -t "$t" ${dep:+--dependency=afterok"$dep"})
     elif [ -n "$TOOLS" ]; then
         tl="$TOOLS"; [ "$s" = hypre ] && case " $TOOLS " in *" ninja:random "*) tl="$tl ninja:random-1.2s";; esac
         j=$(sub "$name" STEPS="setup prereq calibrate subjects" SUBJECTS="${pairs% }" TOOLS="$tl" MUST_PREFIX="$MUST_PREFIX" \
@@ -349,7 +361,7 @@ for p in "${plan[@]}"; do
     fi
     ids+=("$j"); total=$((total + nodes * ppn))
     printf '%-10s %s %dx%d, %s: %s%s\n' "$j" "$name" "$nodes" "$ppn" "$t" "${pairs% }" \
-        "$( [ "$over" = 1 ] && echo " (MUST overloads a thread a node)")"
+        "$( [ "$rpc" -gt 1 ] && echo " ($rpc ranks a CPU)")$( [ "$over" = 1 ] && echo " (MUST's tool process overloads a thread)")"
 done
 echo "ranks      $total over ${#plan[@]} jobs (at most 16 run at once)"
 deps=$(IFS=:; echo "${ids[*]}")

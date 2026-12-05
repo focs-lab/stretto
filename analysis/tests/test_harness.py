@@ -856,6 +856,32 @@ class ClusterSeries(unittest.TestCase):
                                universal_newlines=True, env=dict(env, **extra))
             self.assertEqual(p.stdout.split(), want)
 
+    def test_two_ranks_a_cpu(self):
+        """A job that holds half the CPUs its ranks need (256 ranks on 4 x 32 threads, within the
+        CPUs a job may ask for) places two ranks on each, binding allowed to overload, and says so
+        in every row; MUST's tool process may still overload one more only where asked."""
+        job = {"nodes": ["n1", "n2", "n3", "n4"], "ppn": 32, "scheduler": "slurm", "job": "9"}
+        saved = dict(os.environ)
+        try:
+            os.environ.pop("STRETTO_RANKS_PER_CPU", None)
+            with self.assertRaises(SystemExit):
+                self.job.protocol_map(job, 256)
+            os.environ["STRETTO_RANKS_PER_CPU"] = "2"
+            self.assertEqual(self.job.protocol_map(job, 256), "ppr:64:node")
+            self.assertEqual(self.job.protocol_map(job, 257, overload=True), "ppr:65:node")
+            with self.assertRaises(SystemExit):
+                self.job.protocol_map(job, 257)
+        finally:
+            os.environ.clear()
+            os.environ.update(saved)
+        self.assertEqual([self.job.job_columns(job, "block", n)["ranks_per_cpu"] for n in (64, 128, 256)], [1, 1, 2])
+        self.assertIn("ranks_per_cpu", self.job.JOB_FIELDS)
+        env = self.job.mpi_env(dict(job, mpirun="/x/mpirun", tmp="/t", hostfile="", launcher="mpirun", node_exec="",
+                                    mpich_prefix="", net=""), "block", 256, "overload")
+        self.assertEqual((env["OMPI_MCA_hwloc_base_binding_policy"], env["OMPI_MCA_rmaps_base_oversubscribe"],
+                          env["OMPI_MCA_hwloc_base_use_hwthreads_as_cpus"], env["OMPI_MCA_rmaps_base_mapping_policy"]),
+                         ("hwthread:overload-allowed", "1", "1", "ppr:64:node"))
+
     def test_the_timed_sections(self):
         """--timed sums the seconds of every timed section a program reports."""
         hypre = ("Setup phase times:\n  wall clock time = 0.250000 seconds\n  cpu clock time  = 0.24 seconds\n"

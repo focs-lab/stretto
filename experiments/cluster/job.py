@@ -108,7 +108,9 @@ if os.environ.get("STRETTO_SCALED"):
 SRUN_MPIRUN = os.path.join(HERE, "srun-mpirun")
 TRACER = os.path.join(ROOT, "tracer", "bin", "{mpi}", "libstretto-trace.so")
 PINLIB = os.path.join(ROOT, "replay", "bin", "{mpi}", "libstretto-pin.so")
-JOB_FIELDS = ["nodes", "ppn", "map", "scheduler", "job"]
+# ranks_per_cpu: the ranks a node runs over the CPUs (hardware threads) the job has there, rounded
+# up: 2 where a job places two ranks on each CPU to stay within its CPUs (5 Dec 2026)
+JOB_FIELDS = ["nodes", "ppn", "map", "scheduler", "job", "ranks_per_cpu"]
 
 
 # ------------------------------------------------------------------ the job
@@ -172,8 +174,12 @@ def mpi_env(job, mapping="node", np=0, bind="core"):
            "OMPI_MCA_hwloc_base_binding_policy": bind,
            "OMPI_MCA_orte_tmpdir_base": "/tmp",
            "TMPDIR": job["tmp"]}
-    if bind == "hwthread":
+    if bind in ("hwthread", "overload"):
         env["OMPI_MCA_hwloc_base_use_hwthreads_as_cpus"] = "1"
+    if bind == "overload":
+        # more ranks on a node than its CPUs: each hardware thread takes two (or more) ranks in turn
+        env.update({"OMPI_MCA_hwloc_base_binding_policy": "hwthread:overload-allowed",
+                    "OMPI_MCA_rmaps_base_oversubscribe": "1"})
     if job.get("hostfile"):
         env["OMPI_MCA_orte_default_hostfile"] = job["hostfile"]
     if job["launcher"] == "srun":
@@ -307,7 +313,9 @@ def job_columns(job, mapping, np=0):
     """The job's columns; in blocks, ppn is the ranks placed on a node (np / nodes), not the
     allocation's tasks per node."""
     ppn = -(-np // len(job["nodes"])) if mapping == "block" and np else job["ppn"]
-    return {"nodes": len(job["nodes"]), "ppn": ppn, "map": mapping, "scheduler": job["scheduler"], "job": job["job"]}
+    per_node = -(-np // len(job["nodes"])) if np else 0
+    return {"nodes": len(job["nodes"]), "ppn": ppn, "map": mapping, "scheduler": job["scheduler"], "job": job["job"],
+            "ranks_per_cpu": max(1, -(-per_node // job["ppn"])) if per_node else ""}
 
 
 def append(path, row):
@@ -589,30 +597,41 @@ def protocol_config(subject, config):
     return s, s["configs"][config]
 
 
+def ranks_per_cpu():
+    """The ranks the job places on each of its CPUs (STRETTO_RANKS_PER_CPU, default 1): 2 where a
+    job holds half as many hardware threads as ranks, to stay within the CPUs it may ask for
+    (submit-protocol.sh, MAX_CPUS)."""
+    return max(1, int(os.environ.get("STRETTO_RANKS_PER_CPU") or 1))
+
+
 def protocol_map(job, np, overload=False):
     """The mapping of np ranks on the job's nodes: blocks of K = ceil(np / nodes) consecutive ranks
     per node (Open MPI's ppr:K:node), so that a run spans every node. Refused when a node would get
-    no rank (np at most (nodes - 1) x K) or more ranks than its slots: such a run would not cross
-    the nodes the job asked for, or would oversubscribe them (submit-protocol.sh asks for np =
-    nodes x ranks per node). With overload, a node may take one process more than its slots: a
-    MUST run in a job that already holds the user's whole QOS (256 ranks on 4 x 64 threads), whose
-    one tool process has no slot to ask for (submit-protocol.sh, MUST_OVERLOAD)."""
+    no rank (np at most (nodes - 1) x K) or more ranks than its slots times the job's ranks per
+    CPU (ranks_per_cpu): such a run would not cross the nodes the job asked for, or would
+    oversubscribe them more than the job declared (submit-protocol.sh asks for np = nodes x ranks
+    per node x ranks per CPU). With overload, a node may take one process more: a MUST run whose
+    one tool process the job has no CPU for within the CPUs it may ask for (submit-protocol.sh,
+    MUST_OVERLOAD)."""
     n, ppn = len(job["nodes"]), job["ppn"]
     k = -(-np // n)
-    if k > ppn + bool(overload) or (n - 1) * k >= np:
+    slots = ppn * ranks_per_cpu()
+    if k > slots + bool(overload) or (n - 1) * k >= np:
         raise SystemExit("job.py: %d ranks do not span the job's %d nodes of %d slots each: in blocks of %d a node "
                          "would have %s; ask for %d ranks as nodes x ranks per node"
-                         % (np, n, ppn, k, "more ranks than slots" if k > ppn else "none", np))
+                         % (np, n, slots, k, "more ranks than slots" if k > slots else "none", np))
     return "ppr:%d:node" % k
 
 
 def protocol_env(job, d, np, tool=""):
     apply_env(job, "block", np)
     procs = procs_of(np, tool)
-    # only MUST's own tool process may overload a node, and only where the job was submitted so
+    # only MUST's own tool process may overload a node beyond the job's ranks per CPU, and only
+    # where the job was submitted so
     overload = tool == "must" and procs > np and bool(os.environ.get("STRETTO_MUST_OVERLOAD"))
     os.environ["STRETTO_PROTOCOL_MAP"] = protocol_map(job, procs, overload)
-    if overload and -(-procs // len(job["nodes"])) > job["ppn"]:
+    # more processes on a node than its CPUs: Open MPI may oversubscribe and bind two to a thread
+    if -(-procs // len(job["nodes"])) > job["ppn"]:
         os.environ["STRETTO_PROTOCOL_OVERLOAD"] = "1"
     else:
         os.environ.pop("STRETTO_PROTOCOL_OVERLOAD", None)
@@ -915,7 +934,7 @@ def main():
     e.add_argument("--out", required=True)
     e.add_argument("--map", default="node", choices=["node", "slot", "block"])
     e.add_argument("--np", type=int, default=0)
-    e.add_argument("--bind", default="core", choices=["core", "hwthread", "none"])
+    e.add_argument("--bind", default="core", choices=["core", "hwthread", "overload", "none"])
     for name in ("bimpl", "run", "analyse", "replay", "protocol", "protocol-calibrate", "protocol-replays", "protocol-prereq",
                  "protocol-analyses", "protocol-analyses-worker"):
         p = sub.add_parser(name)
@@ -950,8 +969,9 @@ def main():
             # b_impl.py's: the seconds after which an exchange counts as hung
             p.add_argument("--timeout", type=int, default=10 if name == "bimpl" else 60)
             p.add_argument("--map", default="node", choices=["node", "slot", "block"])
-            p.add_argument("--bind", default="core", choices=["core", "hwthread", "none"],
-                           help="Open MPI's binding: hwthread when a node runs more ranks than it has cores")
+            p.add_argument("--bind", default="core", choices=["core", "hwthread", "overload", "none"],
+                           help="Open MPI's binding: hwthread when a node runs more ranks than it has cores, "
+                           "overload when more than its CPUs (two ranks a hardware thread)")
         if name in ("run", "analyse", "replay"):
             p.add_argument("--name", required=True)
             p.add_argument("--sp", action="store_true", help="run the single-path explorer too")

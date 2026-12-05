@@ -29,6 +29,14 @@ nodes, and the compute nodes take no ssh, so every rank starts through Slurm: `s
 | [srun-mpirun](srun-mpirun) | the harness's mpirun under `LAUNCHER=srun`: the Open MPI `mpirun` syntax the harness writes (`-np`, `-x`, `--mca`, `--map-by`) as an `srun --mpi=...` step, with the ranks' variables set by `env` inside the image's prefix |
 | [emulate/](emulate/) | a two-node Slurm cluster in two containers on one machine, and the test that submits the jobs to it |
 
+**Two ranks a CPU (declared 5 Dec 2026).** The user's QOS allows 256 CPUs over every running job,
+and another lane of the same user holds some of them, so no job of the scale series (S3) or of
+the scaled protocol (S4) asks for more than 224 (`MAX_CPUS`). Where a node's ranks exceed the
+threads the job holds there, Open MPI places two on each hardware thread (`job.py`: binding
+`overload`, `STRETTO_RANKS_PER_CPU`): the scale series' 256 ranks on 2 x 64 threads, the
+protocol's 256-rank cells on 4 x 32. Every row says so in its `ranks_per_cpu` column (1 or 2);
+such rows measure the trace, the analysis and the predictions, not the programs' speed.
+
 ## On the cluster, the first day
 
 On the SoC cluster (no Apptainer, no modules: docs/cluster.md, "The SoC cluster"):
